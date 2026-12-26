@@ -851,7 +851,8 @@ body.kb #onb.ask .q{padding-top:10px;padding-bottom:calc(var(--bar) + 20px)}
 /* ---------- the sound of the field: a quiet bed and a chime under the fingers ---------- */
 .snd{position:fixed;z-index:60;left:max(12px,3vw);top:max(14px,env(safe-area-inset-top));width:40px;height:40px;border:var(--ln) solid var(--ink);border-radius:99px;display:grid;place-items:center;background:color-mix(in srgb,var(--paper) 82%,transparent);color:var(--ink);cursor:pointer;opacity:.9}
 .top{padding-inline-end:calc(max(12px,3vw) + 54px)}
-.snd:hover{opacity:1}.snd .ic{width:20px;height:20px}
+.snd:hover{opacity:1}
+.duo{margin:22px 0 4px;display:grid;gap:8px}.duo .help{margin:0}.whos{display:grid;gap:8px;margin-top:8px}.whos .chip{min-height:44px;padding-inline:18px;font-size:17px}.whos .small{margin:4px 0 0;opacity:.75;max-width:52ch}.snd .ic{width:20px;height:20px}
 .snd.off .ic{opacity:.55}
 @media print{.snd{display:none}}
 .small.fine{font-size:13px;opacity:.62;margin-top:10px;line-height:1.4}.small.fine a,.small.fine .lnk{color:inherit}
@@ -1658,7 +1659,7 @@ function itemArt(it) {
   if (it.t === 'family') return rooted('family', familyBranch(rng(it.seed), it.birds));
   if (it.t === 'ghost') return ghostly(draw(it.key, it.seed)) + mound(184, 58, 142, 9, K.clay);
   if (it.t === 'sprout') return sprout(it.seed);
-  return rooted(it.key, draw(it.key, it.seed, it.opt));
+  return it.combo ? comboArt(it) : rooted(it.key, draw(it.key, it.seed, it.opt));
 }
 function sprout(seed) {
   const r = rng(seed), h = 118 + jit(r, 8), s = curve(100, 172, 101, h, jit(r, 6));
@@ -1768,7 +1769,8 @@ function track(o) { if (o) Object.assign(RUN, o); save(); if (!counting()) retur
 const did = k => { RUN.used[k] = (RUN.used[k] || 0) + 1; track(); };
 const mark = (list, k) => { if (!RUN[list].includes(k)) RUN[list].push(k); track(); };
 function reach(k) { RUN.last = k; if (RUN.t0 && RUN.steps[k] === undefined) RUN.steps[k] = Math.min(86400, Math.round((Date.now() - RUN.t0) / 1000)); track(); }
-function runRow() {
+function runRow() { return asP1(runRow1); }
+function runRow1() {
   const nums = p => Object.fromEntries((D?.areas || []).filter(a => +IN[p + a.key]).map(a => [a.key, +IN[p + a.key]]));
   return {id: RUN.id, name: NAMES && A.name ? clip(A.name, 30) : undefined, version: VERSION, env: 'site', lang: (navigator.language || '').slice(0, 5), source: RUN.source, campaign: RUN.campaign, invited_by: A.from?.c, share_code: RUN.code,
     device: innerWidth < 760 ? 'phone' : innerWidth < 1100 ? 'tablet' : 'desktop', os: IOS ? 'ios' : DROID ? 'android' : /Windows/.test(UA) ? 'windows' : /Mac/.test(UA) ? 'mac' : 'other',
@@ -1780,6 +1782,7 @@ function answersRow() {
   ['people', 'work', 'moments', 'hard', 'hard2', 'proud', 'proud2', 'wish', 'wish2'].forEach(k => { const v = t(A[k]); if (v) o[k] = v; });
   const g = [0, 1, 2].map(i => String(IN['g' + i] || '').trim()).filter(Boolean), w = [0, 1, 2].map(i => String(IN['s' + i] || '').trim()).filter(Boolean);
   if (g.length) o.goals = g; if (w.length) o.weekly = w;
+  const B = other(); if (B) { const b = {who: DUO.who, address: B.g || undefined, year_mood: B.year || undefined, obstacle: B.stop || undefined, areas: B.areas, saved: !!B.ok?.data}; if (B.ok?.data) { if (NAMES && B.name) b.name = clip(B.name, 30); ['people', 'work', 'moments', 'hard', 'hard2', 'proud', 'proud2', 'wish', 'wish2'].forEach(k => { const v = t(B[k]); if (v) b[k] = v; }); } o.together = b; }
   return Object.keys(o).length ? o : undefined;
 }
 function sendRun(last) { clearTimeout(sendT); sendT = 0; if (counting() && RUN.id) rpc('save_run', {run: runRow()}, last === true).catch(() => {}); }
@@ -1876,6 +1879,7 @@ const VX = {
   rings: [1.8, (c, o, t, v) => rep(6, i => tn(c, o, t + i * .26, {f: 660 - i * 62, f2: 640 - i * 62, d: .22, v: v * (.24 + i * .03), w: 'triangle'}))],
   root: [2, (c, o, t, v) => { tn(c, o, t, {f: 65, f2: 98, d: 1.9, v: v * .8, a: .6}); tn(c, o, t + .3, {f: 130, f2: 196, d: 1.6, v: v * .3, a: .6}); rep(4, i => hs(c, o, t + .5 + i * .26, {f: 420, q: 3, d: .08, v: v * .3})); }],
   bloom: [1.6, (c, o, t, v) => { [0, 4, 7, 11, 14].forEach((n, i) => pluck(c, o, 440 * 2 ** (n / 12), t + i * .13, v * .4)); hs(c, o, t, {f: 2200, f2: 5200, q: 1, d: 1, v: v * .07, a: .5}); }],
+  citrus: [1.9, (c, o, t, v) => { hs(c, o, t, {f: 2600, f2: 900, q: 3, d: .09, v: v * .5}); const r = rng('zest'); rep(22, i => hs(c, o, t + .14 + i * .028 + r() * .02, {f: 5200 + r() * 2400, q: 9, d: .016, v: v * (.32 - i * .011)})); [[0, 784], [.16, 1175], [.3, 1568], [.62, 1175], [.74, 1568]].forEach(([x, f], i) => { tn(c, o, t + .5 + x, {f, f2: f * 1.012, d: .14, v: v * .2, w: 'triangle'}); tn(c, o, t + .5 + x, {f: f * 2, d: .07, v: v * .06, w: 'square'}); }); }],
   bees: [1.8, (c, o, t, v) => { VX.bloom[1](c, o, t, v * .85); VX.buzz[1](c, o, t + .35, v * .3); }],
   puff: [1.7, (c, o, t, v) => { hs(c, o, t, {f: 900, f2: 3600, q: .8, d: .7, v: v * .4, a: .12}); [1568, 1318, 1760, 2093].forEach((f, i) => tn(c, o, t + .55 + i * .2, {f, d: .3, v: v * .07})); }],
   dawn: [2.2, (c, o, t, v) => { pad(c, o, [196, 294, 392, 494], t, 2.2, v * .2); [392, 494, 587, 784].forEach((f, i) => pluck(c, o, f, t + .5 + i * .24, v * .32)); }]
@@ -1887,7 +1891,7 @@ const VO = {
   yael: ['hoof', 'פרסות על סלע'], tzav: ['slow', 'צעד, ועוד צעד, בלי למהר'], hilazon: ['glide', 'החלקה אחת ארוכה'], kipod: ['sniff', 'קיפוד מרחרח בין העלים'], shual: ['fox', 'עלים, ואז קול של שועל'], tzavyam: ['wave', 'גל מגיע לחוף, וחוזר'], lavnit: ['drop', 'טיפה במים שקטים'],
   zricha: ['dawn', 'האור עולה לאט'], yareach: ['night', 'צרצרים בלילה'], kochavim: ['night', 'צרצרים, ושני כוכבים'], gal: ['wave', 'גל נבנה, ונשבר'], nahal: ['brook', 'מים עוקפים אבנים'], har: ['echo', 'קריאה, והד מההר שממול'], shvil: ['steps', 'צעדים על שביל'], holot: ['wind', 'רוח מסדרת חול'], agam: ['drop', 'טיפה אחת, ומעגלים'],
   geshem: ['rain', 'הטיפות הראשונות על העלים'], seara: ['storm', 'רוח, ורעם רחוק'], keshet: ['arc', 'טיפות אחרונות, ואז צבע אחרי צבע'], medura: ['fire', 'ענפים מתפצחים באש'], rogum: ['stones', 'אבן על אבן על אבן'], tzedef: ['shell', 'הים שבתוך הצדף'],
-  turmus: ['seeds', 'תרמילים יבשים מרשרשים'], pereg: ['seeds', 'זרעי פרג בתוך הקופסית'], shibolet: ['leaves', 'רוח בשדה מלא'], zayit: ['leaves', 'רוח קלה בעלי זית'], etzayit: ['leaves', 'רוח בעץ ותיק'], teena: ['leaves', 'עלים גדולים נעים'], gefen: ['leaves', 'עלי גפן בערב'], tamar: ['wind', 'רוח גבוהה, מעל הכפות'], marva: ['leaves', 'נגיעה בעלים'], rimon: ['beads', 'גרגרי רימון נופלים לקערה'], alon: ['acorn', 'בלוט נופל, וקופץ'], oren: ['crack', 'אצטרובל נפתח בחום'], sabres: ['hollow', 'הקשה על צבר מלא במים'], limon: ['pop', 'לימונים נקטפים'],
+  turmus: ['seeds', 'תרמילים יבשים מרשרשים'], pereg: ['seeds', 'זרעי פרג בתוך הקופסית'], shibolet: ['leaves', 'רוח בשדה מלא'], zayit: ['leaves', 'רוח קלה בעלי זית'], etzayit: ['leaves', 'רוח בעץ ותיק'], teena: ['leaves', 'עלים גדולים נעים'], gefen: ['leaves', 'עלי גפן בערב'], tamar: ['wind', 'רוח גבוהה, מעל הכפות'], marva: ['leaves', 'נגיעה בעלים'], rimon: ['beads', 'גרגרי רימון נופלים לקערה'], alon: ['acorn', 'בלוט נופל, וקופץ'], oren: ['crack', 'אצטרובל נפתח בחום'], sabres: ['hollow', 'הקשה על צבר מלא במים'], limon: ['citrus', 'לימון נחתך, טיפות חמוצות מתיזות, וצליל בהיר וחמצמץ'],
   pitriya: ['pop', 'אחת צצה, ועוד אחת'], nevet: ['crack', 'האדמה נסדקת, ונבט עולה'], shorashim: ['root', 'צליל נמוך, מתחת לאדמה'], tabaot: ['rings', 'טבעת אחרי טבעת'], etzruach: ['wind', 'הרוח דוחפת, והעץ נשאר'], selarakefet: ['drop', 'טיפה בסדק שבסלע'], savion: ['puff', 'נשיפה אחת, וזרעים באוויר'], hatzav: ['wind', 'רוח של סוף קיץ'],
   shaked: ['bees', 'פריחה ראשונה, ודבורים'], hartzit: ['bees', 'שדה צהוב מלא דבורים'], hamanit: ['bees', 'פרח גדול שנפתח, ודבורה'], zer: ['bees', 'פרח אחרי פרח, ודבורה'], nufar: ['drop', 'טיפה על עלה רחב']
 };
@@ -1902,17 +1906,31 @@ const CHORD = {S: 5, M: 3, C: 1, B: 4, K: 0, R: 0, Q: 3, F: 4};
 function tuning() { const [sc, beat] = MODE[A.year] || MODE.build, key = [0, 2, 3, 5, -2, -4][hash(A.name) % 6], deg = d => 261.63 * 2 ** ((sc[((d % 7) + 7) % 7] + 12 * Math.floor(d / 7) + key) / 12); return {beat, deg}; }
 const letterDeg = ch => { const i = 'אבגדהוזחטיכלמנסעפצקרשת'.indexOf('ךםןףץ'.includes(ch) ? 'כמנפצ'['ךםןףץ'.indexOf(ch)] : ch); return (i < 0 ? ch.codePointAt(0) : i) % 7; };
 const motif = () => { const l = letters(A.name).filter(c => /\p{L}/u.test(c)).slice(0, 6).map(letterDeg); return l.length ? l : [0, 2, 4]; };
+/* the sign of the year is the instrument of the whole song: a lemon year sounds bright and sour, a water year glassy, a bird year whistles */
+const TIMBRE = {citrus: 'zest', drop: 'glass', brook: 'glass', rain: 'glass', wave: 'glass', echo: 'glass', night: 'glass', shell: 'glass', leaves: 'air', wind: 'air', glide: 'air', wing: 'air', sunb: 'air', storm: 'air', hoop: 'whistle', wag: 'whistle', twit: 'whistle', duo: 'whistle', nest: 'whistle', peep: 'whistle', fox: 'whistle', bees: 'reed', buzz: 'reed', ants: 'reed', clat: 'reed', pop: 'wood', crack: 'wood', seeds: 'wood', beads: 'wood', acorn: 'wood', hollow: 'wood', steps: 'wood', hoof: 'wood', stones: 'wood', slow: 'wood', root: 'wood', rings: 'wood', puff: 'air'};
+const TIMBRE_SAY = {zest: 'בצליל בהיר וחמצמץ', glass: 'בצליל של זכוכית ומים', air: 'בצליל של נשיפה ורוח', whistle: 'בשריקה של ציפור', reed: 'בצליל מזמזם', wood: 'בצליל של עץ', bell: 'בצליל של פעמונים'};
+const timbreOf = key => TIMBRE[voiceOf(key)[0]] || 'bell';
+function voiced(kind) {
+  if (kind === 'zest') return (c, o, f, t, v = .2) => { hs(c, o, t, {f: Math.min(7800, f * 7), q: 6, d: .025, v: v * .22}); tn(c, o, t, {f, f2: f * 1.006, d: .26, v: v * .55, w: 'triangle', a: .004}); tn(c, o, t, {f: f * 2, d: .09, v: v * .12, w: 'square', a: .003}); tn(c, o, t, {f: f * 3, d: .05, v: v * .1, a: .002}); };
+  if (kind === 'glass') return (c, o, f, t, v = .2) => { [[1, .55, 1.6], [2.76, .2, .9], [5.4, .09, .5]].forEach(([m, g, d]) => tn(c, o, t, {f: f * m, d, v: v * g, a: .003})); };
+  if (kind === 'air') return (c, o, f, t, v = .2) => { hs(c, o, t, {f: f * 2, q: 8, d: .5, v: v * .18, a: .08}); tn(c, o, t, {f, d: .55, v: v * .45, a: .07, vib: f * .006, vr: 5}); };
+  if (kind === 'whistle') return (c, o, f, t, v = .2) => { const h = f < 700 ? f * 2 : f; tn(c, o, t, {f: h * .94, f2: h, d: .24, v: v * .4, a: .02}); tn(c, o, t + .2, {f: h, f2: h * 1.06, d: .1, v: v * .2, a: .01}); };
+  if (kind === 'reed') return (c, o, f, t, v = .2) => { const b = c.createBiquadFilter(); b.type = 'lowpass'; b.frequency.value = Math.min(4000, f * 4); b.connect(o); tn(c, b, t, {f, d: .4, v: v * .32, w: 'sawtooth', a: .03, vib: f * .01, vr: 7}); };
+  if (kind === 'wood') return (c, o, f, t, v = .2) => { hs(c, o, t, {f: Math.min(5000, f * 3), q: 4, d: .02, v: v * .3}); tn(c, o, t, {f, d: .3, v: v * .6, a: .002}); tn(c, o, t, {f: f * 3.9, d: .06, v: v * .14, a: .002}); };
+  return pluck;
+}
 /* the song of the year. on(event) is called with what is heard now */
 function yearSong(ctx, dest, t0, o = {}) {
-  const out = bus(ctx, dest), {beat: b, deg} = tuning(), m = motif(), ev = [], src = yearResult().src, mv = Math.min(b, .4); let t = t0;
+  const out = bus(ctx, dest), {beat: b, deg} = tuning(), m = motif(), ev = [], src = yearResult().src, mv = Math.min(b, .4), sk = o.sign !== false ? symbolKey() : null, pluck = voiced(sk ? timbreOf(sk) : 'bell'); let t = t0;
   const say = (text, it, d) => ev.push({t, text, it, d}), chord = (d, len, v) => pad(ctx, out, [d - 7, d, d + 2, d + 4].map(deg), t, len, v || .05);
+  if (sk) { say(`שנת ${SP[sk].d}. ${voiceOf(sk)[1]}`, {sign: 1}); chord(0, 2.2, .03); t += Math.min(2, speak(ctx, out, sk, t + .05, .3)) + .25; }
   say(A.name ? `האותיות של ${clip(A.name, 13)}, אות אחרי אות` : 'ככה זה מתחיל', {t: 'name'}); chord(0, m.length * mv + 1.2); m.forEach((d, i) => pluck(ctx, out, deg(d), t + i * mv, .2)); t += m.length * mv + .75;
   const top = q => Object.keys(q.f).sort((x, y) => q.f[y] - q.f[x])[0], hard = src.find(q => q.it.kind === 'hard'), proud = src.find(q => q.it.kind === 'proud');
   src.filter(q => q !== hard && q !== proud && q.it.kind !== 'year' && q.lab !== 'מה שחשוב לך').slice(0, 8).forEach((q, i) => {
     const f = top(q), c = CHORD[f], n = q.it.t === 'family' ? Math.min(7, birds().length) : 3, len = Math.max(1.35, n * b * .6 + .7), h = hash(q.say);
     say(q.it.t === 'family' ? `${q.say}, קול לכל אחד` : q.say, q.it); chord(c, len + .5, .045);
     rep(n, k => pluck(ctx, out, deg(c + [0, 2, 4, 7, 4, 2, 7][q.it.t === 'family' ? k : (k + h) % 4] + (k === n - 1 ? h % 3 : 0)), t + k * b * .6, .17));
-    if (!q.it.t && SP[q.it.key]) speak(ctx, out, q.it.key, t + b * 1.2, .13); t += len;
+    if (!q.it.t && SP[q.it.key]) speak(ctx, out, q.it.key, t + b * 1.2, .13); if (sk && i % 3 === 2) speak(ctx, out, sk, t + len * .55, .1); t += len;
   });
   if (hard) { say('כאן היה קשה. הכול יורד, ונשאר תו אחד', hard.it); pad(ctx, out, [deg(-9), deg(-7), deg(-5)], t, 2.7, .06); pluck(ctx, out, deg(-9), t + .1, .22); pluck(ctx, out, deg(-10), t + 1.2, .15); t += 2.5; }
   if (proud) { say(`ומכאן זה עולה: ${proud.say}`, proud.it); chord(0, 1.5, .055); m.forEach((d, i) => { pluck(ctx, out, deg(d + 7), t + i * mv * .8, .2); pluck(ctx, out, deg(d + 2), t + i * mv * .8, .1); }); t += m.length * mv * .8 + .7; }
@@ -1933,7 +1951,16 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const clip = (v, n) => { v = String(v ?? '').replace(/\s+/g, ' ').trim(); return v.length > n ? v.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : v; };
 /* him, her, or a plural that fits a couple and whoever has not chosen yet */
-const G = (m, f, p) => (A.g === 'm' ? m : A.g === 'f' ? f : p);
+let GJ = null; /* the joint plan speaks to both of them */
+const G = (m, f, p) => { const g = GJ || A.g; return g === 'm' ? m : g === 'f' ? f : p; };
+/* together: two people answer the same questions in turns, on one phone. A always holds whoever's turn it is */
+let DUO = null;
+const blankA = () => ({name: '', g: '', year: '', people: '', work: '', moments: '', hard: '', hard2: '', proud: '', proud2: '', stop: '', areas: [], wish: '', wish2: '', swap: {}, bird: 0, sym: 0, from: null, ok: null});
+const WHO = [['mate', 'בן או בת זוג', 'לבן או לבת הזוג'], ['mom', 'אמא', 'לאמא'], ['dad', 'אבא', 'לאבא'], ['sis', 'אחות', 'לאחות'], ['bro', 'אח', 'לאח'], ['friend', 'חבר או חברה', 'לחבר או לחברה'], ['other', 'מישהו אחר', 'למי שאיתך']];
+const swapP = () => { if (!DUO) return; const b = DUO.B; DUO.B = A; A = b; DUO.cur = DUO.cur ? 0 : 1; };
+const P1 = () => { if (DUO?.cur) swapP(); };
+const asP1 = f => { if (!DUO?.cur) return f(); swapP(); try { return f(); } finally { swapP(); } };
+const other = () => (DUO?.on ? DUO.B : null);
 const own = n => (A.name ? `של ${esc(clip(A.name, n || 14))}` : 'שלך'), ownT = n => (A.name ? `של ${clip(A.name, n || 14)}` : 'שלי');
 const KEY = 'yotzim2027-v1';
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1985,10 +2012,11 @@ let A = {name: '', g: '', year: '', people: '', work: '', moments: '', hard: '',
 let D = null;        // built deck content
 let IN = {};         // everything written or chosen inside the deck
 let step = 0, cur = 'field', built = false, usedAI = false;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({A, D, IN, step, cur, built, usedAI, RUN, sv: 2})); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({A, D, IN, step, cur, built, usedAI, RUN, DUO, sv: 2})); } catch (e) {} };
 function load(o) {
   if (!o || !o.A) return;
   A = Object.assign(A, o.A); A.swap = A.swap || {}; if (o.RUN && o.RUN.id) RUN = o.RUN; if (!A.stop && /yes|some/.test(A.relate || '')) A.stop = 'ideas'; if (!HALT[A.stop]) A.stop = ''; A.areas = (A.areas || []).filter(k => AREA[k]); A.bird = A.bird | 0;
+  DUO = o.DUO && o.DUO.B ? Object.assign({on: true, who: 'other', cur: 0}, o.DUO, {B: Object.assign(blankA(), o.DUO.B)}) : null; if (DUO) { DUO.B.swap = DUO.B.swap || {}; DUO.B.areas = (DUO.B.areas || []).filter(k => AREA[k]); }
   IN = o.IN || {}; step = Math.max(0, Math.min(STEPS.length - 1, (o.step | 0) + (!o.sv && o.step ? 1 : 0))); usedAI = !!o.usedAI;
   D = o.D ? upgrade(o.D) : null; built = !!o.built && !!D; cur = typeof o.cur === 'string' ? o.cur : 'field'; if (built && !IN.route && !['field', 'x'].includes(cur)) IN.route = 'full';
   cur = {recap: IN.route === 'short' ? 'vision' : 'recap', stop: 'weeks', rhythm: 'week', map: 'scores', seasons: 'pick', rules: 'pick'}[cur] || cur; if (IN.me27 && !IN.letter) IN.letter = IN.me27;
@@ -2012,6 +2040,26 @@ const moments = () => lines().filter(Boolean).slice(0, 8);
 const seedOf = t => A.name + '|' + norm(t).trim().split(' ').slice(0, 2).join(' ');
 const birds = () => { const b = countBirds(A.people); if (!b.length) return b; let n = A.bird | 0; while (n > 0 && b.length < 11) { b.push({k: .96, r: 'name'}); n--; } while (n < 0 && b.length > 1) { b.pop(); n++; } return b; };
 const swapKey = (kind, text) => kind + hash(norm(text));
+/* what fills the days: every role has its drawing, and two or more roles share one picture with a line of their own */
+const ROLES = [
+  ['emp', /שכיר|עובד ב|עובדת ב|מהנדס|מורה|אחות|רופא|הייטק|מנהל|מנהלת|בנק|משרד/, 'dvora', 'דבורה'],
+  ['self', /עצמא|עסק|פרילנס|סטודיו|לקוחות|יזם|יזמת/, 'etzayit', 'עץ זית'],
+  ['parent', /הורה|אמא|אבא|ילד|תינוק|לידה|הקטנים|הקטנות/, 'ken', 'קן'],
+  ['study', /סטודנט|לומד|לומדת|תואר|קורס|לימודים|מכינה/, 'alon', 'אלון'],
+  ['seek', /בין עבודות|מחפש|מחפשת|פוטר|פוטרה|אבטלה|הסבה/, 'shvil', 'שביל'],
+  ['retire', /גמלא|פנסי/, 'zayit', 'ענף זית']
+];
+const rolesOf = t => { t = ' ' + String(t || '') + ' '; const r = ROLES.filter(x => x[1].test(t)); return r; };
+const comboLine = r => {
+  const k = r.map(x => x[0]).sort().join('+'), L = {
+    'emp+parent': 'יום שלם בחוץ, ובערב חוזרים לקן', 'parent+self': 'עסק שגדל לאט, וקן שצריך אותך עכשיו', 'emp+self': G('משכורת ביד אחת, ובשנייה משהו משלך', 'משכורת ביד אחת, ובשנייה משהו משלך', 'משכורת ביד אחת, ובשנייה משהו משלכם'),
+    'emp+study': 'עבודה ביום, ולימודים שמצמיחים משהו גדול', 'self+study': 'בונים עסק, ולומדים תוך כדי', 'parent+study': 'ילדים וספרים, על אותו שולחן',
+    'parent+seek': 'הדרך הבאה עוד נוצרת, והקן מחזיק', 'seek+study': 'בין עבודות, ומשתמשים בזמן כדי לגדול', 'emp+seek': 'עובדים, וכבר מחפשים את הצעד הבא', 'seek+self': 'מחפשים, ובינתיים בונים משהו לבד',
+    'parent+retire': 'יש זמן, ויש למי לתת אותו', 'retire+study': 'סוף סוף זמן ללמוד מה שתמיד רצית', 'retire+self': 'יצאת לגמלאות, אבל לא מהעשייה', 'emp+retire': 'כמעט בפנסיה, ועדיין בעבודה', 'retire+seek': 'פרק חדש, ודרך שעוד נפתחת'
+  };
+  const names = r.map(x => x[3]); return [names.length > 2 ? names.slice(0, -1).join(', ') + ' ו' + names[names.length - 1] : names.join(' ו'), L[k] || 'כמה עולמות ביום אחד, וכולם באותו לב'];
+};
+const comboArt = it => { const k = it.combo, s = it.seed; return k.length === 2 ? at(-6, 54, -4, draw(k[1], s + 'b'), .56) + at(94, 32, 4, draw(k[0], s), .58) : at(-8, 82, -4, draw(k[2], s + 'c'), .46) + at(54, 12, 0, draw(k[1], s + 'b'), .48) + at(116, 82, 4, draw(k[0], s), .46); };
 function grown() {
   const used = [], out = {m: []};
   const put = (kind, text, lab, first) => {
@@ -2022,7 +2070,7 @@ function grown() {
   if (A.name) out.name = {t: 'name', key: 'name', seed: A.name, set: A.fl, text: A.name, lab: 'השם שלך'};
   if (A.year) out.year = put('year', yearOf(A.year)[1], '2026 שלך', yearOf(A.year)[2]);
   /* same order as the questions: a later answer never changes a drawing that was already planted */
-  out.work = put('work', A.work, 'העבודה');
+  out.work = put('work', A.work, 'העבודה'); const rl = rolesOf(A.work).slice(0, 3); if (out.work && rl.length > 1) Object.assign(out.work, {key: (rl.find(x => SP[x[2]].p !== 's') || rl[0])[2], combo: rl.map(x => x[2]), cn: comboLine(rl)});
   lines().forEach((t, i) => { if (t) out.m[i] = put('moment', t, 'רגע מ-2026'); });
   out.hard = put('hard', A.hard, 'מה שהיה הכי קשה');
   out.proud = put('proud', A.proud, 'הכי גאה');
@@ -2034,8 +2082,8 @@ function grown() {
   return out;
 }
 const fieldItems = () => { const g = grown(); return [g.name, g.people, g.work, ...g.m.filter(Boolean).slice(0, 6), g.hard, g.proud, g.stop, g.wish, g.from].filter(Boolean); };
-const nameOf = it => it.t === 'name' ? `הפרח של ${it.text}` : it.t === 'family' ? 'הענף שלך' : it.t === 'ghost' ? 'זרע' : (SP[it.key] || {}).n || '';
-const whyOf = it => it.guest ? 'ההזמנה הגיעה מכאן, והפרח נשאר בשדה שלך' : it.t === 'name' ? petalLine() : it.t === 'family' ? birdLine() : it.t === 'ghost' ? 'עוד לא צמח. הזרע כבר באדמה' : (SP[it.key] || {}).w || '';
+const nameOf = it => it.cn ? it.cn[0] : it.t === 'name' ? `הפרח של ${it.text}` : it.t === 'family' ? 'הענף שלך' : it.t === 'ghost' ? 'זרע' : (SP[it.key] || {}).n || '';
+const whyOf = it => it.cn && !it.guest ? it.cn[1] : it.guest ? 'ההזמנה הגיעה מכאן, והפרח נשאר בשדה שלך' : it.t === 'name' ? petalLine() : it.t === 'family' ? birdLine() : it.t === 'ghost' ? 'עוד לא צמח. הזרע כבר באדמה' : (SP[it.key] || {}).w || '';
 function petalLine() { const n = letters(A.name).length; return A.name && !/\p{L}/u.test(A.name) ? 'בלי אותיות, אז חמישה עלי כותרת' : n < 1 ? 'כל אות בשם תפתח עלה כותרת' : n === 1 ? 'אות אחת, עלה כותרת אחד' : n === 2 ? '2 אותיות, כל אחת פתחה שני עלי כותרת' : n > 12 ? 'שם ארוך: 12 עלי כותרת, וזה עוד לא הכול' : `${n} אותיות, ${n} עלי כותרת`; }
 function birdLine() {
   const b = birds(), n = b.length; if (!n) return 'על כל אחד נוחתת ציפור'; if (n === 1) return 'ציפור אחת, וכל הענף שלה';
@@ -2501,7 +2549,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-wipe]')) w
 function wipe() {
   sheet(`<h2>למחוק ולהתחיל מחדש?</h2><p>השדה, התשובות והתוכנית יימחקו מהמכשיר הזה. אי אפשר להחזיר אותם.</p><div class="nav"><button type="button" class="btn main" id="wipeYes">למחוק הכול</button><button type="button" class="btn" id="wipeNo">להשאיר</button></div>`);
   $('#wipeNo').onclick = closeSheet;
-  $('#wipeYes').onclick = () => { if (SITE && RUN.id && A.ok?.data) rpc('forget_run', {run_id: RUN.id}).catch(() => {}); clearTimeout(sendT); sendT = 0; try { localStorage.removeItem(KEY); } catch (e) {} const from = A.from; A = {name: '', g: '', year: '', people: '', work: '', moments: '', hard: '', hard2: '', proud: '', proud2: '', stop: '', areas: [], wish: '', wish2: '', swap: {}, bird: 0, sym: 0, from, ok: null}; D = null; IN = {}; built = false; usedAI = false; step = 0; cur = 'field'; mMore = 4; RUN = {steps: {}, used: {}, shared: [], exported: []}; closeSheet(); stopTimer(); $('#deck').hidden = true; $('#onb').hidden = false; renderOnb(); };
+  $('#wipeYes').onclick = () => { if (SITE && RUN.id && A.ok?.data) rpc('forget_run', {run_id: RUN.id}).catch(() => {}); clearTimeout(sendT); sendT = 0; try { localStorage.removeItem(KEY); } catch (e) {} P1(); const from = A.from; A = Object.assign(blankA(), {from}); DUO = null; GJ = null; D = null; IN = {}; built = false; usedAI = false; step = 0; cur = 'field'; mMore = 4; RUN = {steps: {}, used: {}, shared: [], exported: []}; closeSheet(); stopTimer(); $('#deck').hidden = true; $('#onb').hidden = false; renderOnb(); };
 }
 
 /* before the first question: what stays here, what is asked for, and two equal ways to go on */
@@ -2639,12 +2687,15 @@ const prepHTML = () => `<div class="prep"><div class="ph1">${H1('עם מה', 'י
     [pic(envelope()), 'מכתב ממך, אליך', 'נפתח ביומן ב-27.3, כשהחורף נגמר.']
   ].map(g => `<li><span class="gf">${g[0]}</span><div><b>${g[1]}</b><p>${g[2]}</p></div></li>`).join('')}</ul>
   <ol class="way" aria-label="איך זה הולך">${[['5 דקות', '2026: 10 שאלות'], ['הגרלה', 'איזו שנה זו הייתה'], ['10 דקות', '2027: חזון, יעדים, יומן']].map(w => `<li><b>${w[0]}</b><span>${w[1]}</span></li>`).join('')}</ol>
-  <div class="nav"><button type="button" class="btn main" id="prepGo">יוצאים לדרך</button></div></div>`;
+  <div class="duo"><p class="help" id="duoLab">עוברים את זה</p><div class="pair" role="group" aria-labelledby="duoLab"><button type="button" class="chip" data-duo="0" aria-pressed="${!DUO?.on}">לבד</button><button type="button" class="chip" data-duo="1" aria-pressed="${!!DUO?.on}">יחד עם מישהו</button></div>
+  <div class="whos" id="whos"${DUO?.on ? '' : ' hidden'}><p class="help" id="whoLab">עם מי?</p><div class="pair" role="group" aria-labelledby="whoLab">${WHO.map(w => `<button type="button" class="chip" data-who="${w[0]}" aria-pressed="${DUO?.who === w[0]}">${w[1]}</button>`).join('')}</div><p class="small">כל אחד עונה על אותן שאלות, בתורות, בטלפון אחד. לכל אחד יוצאת שנה משלו, ובסוף בונים יחד תוכנית אחת ל-2027.</p></div></div>
+  <div class="nav"><button type="button" class="btn main" id="prepGo">יוצאים לדרך</button></div><p class="err" id="prepErr" role="status"></p></div>`;
 const ballPic = () => pic([[62, 126, 34, K.red, 'kalanit'], [136, 132, 34, K.almond, 'parpar'], [100, 72, 42, K.sun, '']].map(([x, y, r, c, k]) => ci(x, y, r, c) + (k ? at(x - r * .76, y - r * .76, 0, draw(k, 'prep'), r * 1.52 / 200) : `<text x="${x}" y="${y + 17}" style="font:500 50px var(--f);text-anchor:middle;stroke:none;fill:var(--ink)">?</text>`)).join(''));
+const duoBtn = w => (DUO?.on && other()?.name ? `<button type="button" class="btn" id="duoSw">${w} של ${esc(clip(other().name, 12))}</button>` : '');
 const revealHTML = () => {
   const m = moments().length, b = birds().length, bits = [m ? (m === 1 ? 'רגע אחד' : `${m}\u00a0רגעים`) : '', b ? (b === 1 ? 'ציפור אחת' : `${b}\u00a0ציפורים`) : '', (A.name ? 'פרח אחד שיש רק ' : 'שדה אחד שיש רק ') + G('לך', 'לך', 'לכם')].filter(Boolean); if (bits.length > 1) bits[bits.length - 1] = 'ו' + bits[bits.length - 1];
   return posterHTML(`${H1('2026', own())}<p>${bits.join(', ')}. לחיצה על ציור מספרת מאיפה הוא צמח.</p>
-  <div class="nav"><button type="button" class="btn main" id="toSym">ואיזו שנה זו הייתה?</button><button type="button" class="btn ear" id="tune" aria-label="לשמוע אותה, המנגינה של השדה">${I.note}<span>לשמוע אותה</span></button></div>`, '<p class="heard" id="heard" role="status" hidden></p>' + (dawnNow ? `<div class="dark" aria-hidden="true"><svg class="il n" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">${times(26, i => { const r = rng('star' + i); return dot(r() * 400, r() * 250, .8 + r() * 1.5, i % 3 ? K.paper : K.sun); })}</svg><p>לילה אחד מפריד בין מה שהיה למה שיהיה…</p></div>` : ''), ' low');
+  <div class="nav"><button type="button" class="btn main" id="toSym">ואיזו שנה זו הייתה?</button>${duoBtn('לשדה')}<button type="button" class="btn ear" id="tune" aria-label="לשמוע אותה, המנגינה של השדה">${I.note}<span>לשמוע אותה</span></button></div>`, '<p class="heard" id="heard" role="status" hidden></p>' + (dawnNow ? `<div class="dark" aria-hidden="true"><svg class="il n" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">${times(26, i => { const r = rng('star' + i); return dot(r() * 400, r() * 250, .8 + r() * 1.5, i % 3 ? K.paper : K.sun); })}</svg><p>לילה אחד מפריד בין מה שהיה למה שיהיה…</p></div>` : ''), ' low');
 };
 const routeHTML = () => `<div class="route"><div>${H1('ומה שותלים', 'ב-2027?', 'row')}<p class="help">חזון, עד 3 יעדים, והכול ביומן. כמה זמן יש עכשיו?</p></div>
   <div class="rts">${[['short', 'nevet', '10 דקות', 'ישר לתוכנית. שאלה אחת בכל פעם.'], ['full', 'har', 'ערב שלם', 'קודם מדברים על 2026, תחום אחרי תחום. מעולה גם בזוג.']].map(r => `<button type="button" class="tile rt2" data-route="${r[0]}">${pic(draw(r[1], 'route'))}<span><b>${r[2]}</b><span>${r[3]}</span></span></button>`).join('')}</div>
@@ -2664,17 +2715,17 @@ function liveItem(id) {
 }
 function paintArt(id, force) {
   const box = $('#art'); if (!box) return;
-  const it = liveItem(id), sig = JSON.stringify([it.t, it.key, it.seed, it.opt, it.birds, it.set]);
+  const it = liveItem(id), sig = JSON.stringify([it.t, it.key, it.seed, it.opt, it.birds, it.set, it.combo]);
   if (sig !== lastArt || force) {
     const changed = lastArt && JSON.parse(lastArt)[1] !== it.key; lastArt = sig;
-    const inner = it.t === 'name' ? nameFlower(it.seed, true, it.set) : it.t === 'family' ? familyBranch(rng(it.seed), it.birds) : it.t === 'ghost' ? ghostly(draw(it.key, it.seed)) + mound(184, 58, 142, 9, K.clay) : it.t === 'sprout' ? sprout(it.seed) : draw(it.key, it.seed, it.opt);
+    const inner = it.t === 'name' ? nameFlower(it.seed, true, it.set) : it.t === 'family' ? familyBranch(rng(it.seed), it.birds) : it.t === 'ghost' ? ghostly(draw(it.key, it.seed)) + mound(184, 58, 142, 9, K.clay) : it.t === 'sprout' ? sprout(it.seed) : it.combo ? comboArt(it) : draw(it.key, it.seed, it.opt);
     box.innerHTML = `<div class="${changed || force ? 'grow' : ''}" style="height:100%">${pic(patchBack(it) + inner)}</div>`;
   }
   const can = it.kind && it.t !== 'sprout' && it.text, tag = $('#tag');
   if (tag.dataset.k !== sig || force) { tag.dataset.k = sig; if (it.t !== 'sprout' && !(it.t === 'name' && !letters(A.name).length) && !(it.t === 'family' && !it.birds.length)) sayTag(); else tag.classList.remove('on'); }
   const label = it.t === 'sprout' ? 'כאן יצמח משהו מהתשובה שלך' : it.t === 'name' ? petalLine() : it.t === 'family' ? birdLine() : it.t === 'ghost' ? 'עוד לא צמח. הזרע כבר באדמה' : '';
-  tag.innerHTML = (label ? `<span>${label}</span>` : `<span><b>${SP[it.key].n}.</b> ${SP[it.key].w}</span>`)
-    + (can && !label ? `<button type="button" class="swap" id="swap">${I.swap}ציור אחר</button>` : '')
+  tag.innerHTML = (label ? `<span>${label}</span>` : it.cn ? `<span><b>${it.cn[0]}.</b> ${it.cn[1]}</span>` : `<span><b>${SP[it.key].n}.</b> ${SP[it.key].w}</span>`)
+    + (can && !label && !it.combo ? `<button type="button" class="swap" id="swap">${I.swap}ציור אחר</button>` : '')
     + (it.t === 'name' && letters(A.name).length ? `<button type="button" class="swap" id="tint">${I.swap}צבע אחר</button>` : '')
     + (it.t === 'family' && it.birds.length ? `<button type="button" class="swap" data-bird="1">חסרה ציפור</button>${it.birds.length > 1 ? '<button type="button" class="swap" data-bird="-1">יש אחת מיותרת</button>' : ''}` : '');
   $('#swap')?.addEventListener('click', () => { const k = swapKey(it.kind, it.text); A.swap[k] = (A.swap[k] || 0) + 1; did('swap'); paintArt(id, true); if (id === 'moments') paintRows(); $('#swap')?.focus(); });
@@ -2763,15 +2814,15 @@ function renderStrip(fresh) {
 
 const LEFT = [5, 5, 4, 4, 3, 3, 2, 2, 1, 1];
 function renderOnb(dir) {
-  hush(); clearTimeout(demoT); const id = STEPS[step], q = QS.includes(id), onb = $('#onb'), spin = id === 'symbol' && !drawnNow(), poster = ['intro', 'reveal', 'symbol'].includes(id) && !spin; hushSong(); stopWheel();
+  GJ = null; hush(); clearTimeout(demoT); const id = STEPS[step], q = QS.includes(id), onb = $('#onb'), spin = id === 'symbol' && !drawnNow(), poster = ['intro', 'reveal', 'symbol'].includes(id) && !spin; hushSong(); stopWheel();
   document.body.style.setProperty('--bg', id === 'route' ? K.paper : ['reveal', 'symbol'].includes(id) ? skyOf(A.year).sky : BG[id]);
   onb.classList.toggle('ask', q); $('#strip').hidden = !q; lastArt = ''; $('#toast').hidden = true;
-  $('#top').innerHTML = `${step ? `<button type="button" class="round" id="obBack" aria-label="חזרה">${I.back}</button>` : ''}${q ? `<span class="cnt">${QS.indexOf(id) + 1} מתוך ${QS.length}, ${LEFT[QS.indexOf(id)] === 1 ? 'עוד דקה' : `עוד ${LEFT[QS.indexOf(id)]} דקות`}</span>` : ''}`;
+  $('#top').innerHTML = `${step ? `<button type="button" class="round" id="obBack" aria-label="חזרה">${I.back}</button>` : ''}${q ? `<span class="cnt">${QS.indexOf(id) + 1} מתוך ${QS.length}, ${DUO?.on ? (A.name ? `התור של ${esc(clip(A.name, 12))}` : DUO.cur ? 'התור השני' : 'התור הראשון') : LEFT[QS.indexOf(id)] === 1 ? 'עוד דקה' : `עוד ${LEFT[QS.indexOf(id)]} דקות`}</span>` : ''}`;
   const box = $('#qbox'); $('#top').classList.toggle('over', !q && id !== 'route' && id !== 'prep');
   if (poster) {
     box.className = 'full'; box.innerHTML = id === 'intro' ? introHTML() : id === 'reveal' ? revealHTML() : symbolHTML(); const p = box.querySelector('.poster');
     if (id === 'reveal' && dawnNow) p.classList.add('reveal', 'night2');
-    if (id === 'symbol') paintSymbol(p, dir === 'swap'); else paintPoster(p, id === 'intro' ? {items: A.from ? [{t: 'name', key: 'name', seed: A.from.n, set: A.from.f, text: A.from.n, lab: '', guest: 1}, ...demoItems().slice(0, 5)] : demoItems(), sky: SKIES.build, seed: 'intro', ...tallFit()} : {items: fieldItems(), sky: skyOf(A.year), rings: yearRings(), seed: A.name || 'x', ...tallFit()});
+    if (id === 'symbol') paintSymbol(p, dir === 'swap'); else paintPoster(p, id === 'intro' ? {items: A.from ? [{t: 'name', key: 'name', seed: A.from.n, set: A.from.f, text: A.from.n, lab: '', guest: 1}, ...demoItems().slice(0, 5)] : demoItems(), sky: SKIES.build, seed: 'intro', ...tallFit()} : {items: [...fieldItems(), ...(DUO?.on && other()?.name ? [{t: 'name', key: 'name', seed: other().name, set: other().fl, text: other().name, lab: '', guest: 1}] : [])], sky: skyOf(A.year), rings: yearRings(), seed: A.name || 'x', ...tallFit()});
     if (id === 'intro') { runDemo(p); howMany(); } dawnNow = false;
   } else if (spin) { box.className = 'full'; box.innerHTML = drawHTML(); wireDraw(); }
   else if (id === 'route' || id === 'prep') { box.className = 'rwrap'; box.innerHTML = id === 'prep' ? prepHTML() : routeHTML(); }
@@ -2792,7 +2843,8 @@ function collect() {
 function go(n, how) {
   step = Math.max(0, Math.min(STEPS.length - 1, n));
   /* the field opens the moment the last answer is in; the plan is built again only when an answer changed */
-  if (step > STEPS.indexOf('wish')) { const sig = hash(JSON.stringify([A.name, A.g, A.year, A.people, A.work, A.moments, A.hard, A.hard2, A.proud, A.proud2, A.stop, A.areas, A.wish, A.swap])); if (!D || (D.sig && D.sig !== sig)) { D = Object.assign(defaultDeck(), {sig}); usedAI = false; } if (!built) { built = true; dawnNow = true; } }
+  if (DUO?.on && ['route'].includes(STEPS[step])) P1(); if (!QS.includes(STEPS[step]) && !['reveal', 'symbol'].includes(STEPS[step])) P1();
+  if (step > STEPS.indexOf('wish')) { const sig = asP1(() => hash(JSON.stringify([A.name, A.g, A.year, A.people, A.work, A.moments, A.hard, A.hard2, A.proud, A.proud2, A.stop, A.areas, A.wish, A.swap]))); if (!D || (D.sig && D.sig !== sig)) { D = asP1(() => Object.assign(defaultDeck(), {sig})); usedAI = false; } if (!built) { built = true; dawnNow = true; } }
   save(); renderOnb(how);
 }
 /* planting: the drawing leaves its place and lands in the field */
@@ -2808,7 +2860,20 @@ function plantThen(from, id, next) {
 }
 const moreRows = () => { collect(); save(); mMore = Math.min(8, $$('[data-m]').length + 1); renderOnb(); const f = $$('[data-m]').find(x => !x.value.trim()); f?.focus(); };
 let moving = false;
-function forward(from) { if (moving) return; moving = true; hush(); const id = STEPS[step]; document.activeElement?.blur?.(); plantThen(from, id, () => { moving = false; go(step + 1, 'grew'); }); }
+function forward(from) { if (moving) return; moving = true; hush(); const id = STEPS[step]; document.activeElement?.blur?.(); plantThen(from, id, () => { moving = false; if (!turn(id)) go(step + 1, 'grew'); }); }
+function turn(id) {
+  if (!DUO?.on || !QS.includes(id)) return false;
+  if (!DUO.cur) { swapP(); go(step, 'turn'); handoff(); return true; }
+  swapP(); go(step + 1, 'grew'); if (id !== 'wish') handoff(); return true;
+}
+/* passing the phone: the next person says they are here, and the second one also says yes to saving, once */
+function handoff() {
+  const first = !A.ok, who = WHO.find(w => w[0] === DUO.who) || WHO[6], nm = A.name ? esc(clip(A.name, 16)) : '';
+  const t = first ? `<h2>מעבירים את הטלפון ${who[2]}</h2><p>אותן שאלות, בתורות. כל אחד עונה בשבילו, ובסוף לכל אחד יוצאת שנה משלו.</p>`
+    : `<h2>${nm ? `תורך, ${nm}` : 'התור עובר'}</h2><p>אותה שאלה, הפעם ${G('בשבילך', 'בשבילך', 'בשבילכם')}.</p>`;
+  sheet(`${t}<div class="nav"><button type="button" class="btn sun wide" id="hereGo">${first ? 'מתחילים' : 'אני כאן'}</button></div>${first ? `<p class="small fine">${SITE ? `בלחיצה, ${NAMES ? 'השם והתשובות שלך נשמרים' : 'התשובות שלך נשמרות'} לשיפור החוויה. מגיל 18 · ` : 'מגיל 18 · '}${legal('terms', 'תנאים')} · ${legal('privacy', 'פרטיות')}</p>` : ''}`, 'low', () => { if (!A.ok) { swapP(); go(step); } });
+  $('#hereGo').onclick = () => { if (!A.ok) A.ok = {v: CONSENT, at: new Date().toISOString(), data: !!SITE, voice: true}; save(); const d = $('#sheet'); d.onclose = null; closeSheet(); $('#sheet').innerHTML = ''; };
+}
 
 /* suggestions: a tap writes, another tap takes it back */
 function paintTaps() { const id = STEPS[step], v = id === 'moments' ? moments().join('\n') : String(A[id] || ''); $$('[data-tap]').forEach(b => b.setAttribute('aria-pressed', v.includes(b.dataset.tap))); }
@@ -2853,10 +2918,12 @@ function wireOnb(id, dir) {
     on();
   });
   $('#obStart')?.addEventListener('click', () => { const n = () => go(1); A.ok && A.ok.v === CONSENT ? n() : consent(n); });
-  $('#prepGo')?.addEventListener('click', () => go(step + 1));
-  $('#obBack')?.addEventListener('click', () => { collect(); go(step - 1); });
+  $('#prepGo')?.addEventListener('click', () => { if (DUO?.on && !DUO.who) { $('#prepErr').textContent = 'עם מי עוברים את זה? לחיצה אחת, וממשיכים.'; return; } go(step + 1); });
+  $$('[data-duo]').forEach(b => b.addEventListener('click', () => { const on = b.dataset.duo === '1'; P1(); if (on && !DUO) DUO = {on: true, who: '', cur: 0, B: blankA()}; if (DUO) DUO.on = on; if (!on) DUO = DUO && (DUO.B.name || DUO.B.year) ? Object.assign(DUO, {on: false}) : null; $$('[data-duo]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#whos').hidden = !on; $('#prepErr').textContent = ''; save(); }));
+  $$('[data-who]').forEach(b => b.addEventListener('click', () => { DUO.who = b.dataset.who; $$('[data-who]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#prepErr').textContent = ''; save(); }));
+  $('#obBack')?.addEventListener('click', () => { collect(); if (DUO?.on && QS.includes(id) && DUO.cur) { swapP(); return go(step); } if (DUO?.on && QS.includes(id) && step > STEPS.indexOf('name')) { swapP(); return go(step - 1); } P1(); go(step - 1); });
   $('#obOpen')?.addEventListener('click', () => (IN.route ? openDeck() : go(STEPS.indexOf('reveal'))));
-  $('#toSym')?.addEventListener('click', () => go(step + 1)); $('#tune')?.addEventListener('click', e => sing(e.currentTarget, $('.poster')));
+  $('#toSym')?.addEventListener('click', () => go(step + 1)); $('#duoSw')?.addEventListener('click', () => { swapP(); save(); renderOnb('swap'); }); $('#tune')?.addEventListener('click', e => sing(e.currentTarget, $('.poster')));
   $$('[data-g]').forEach(b => b.addEventListener('click', () => { A.g = b.dataset.g; $$('[data-g]').forEach(x => x.setAttribute('aria-pressed', x.dataset.g === A.g)); say(''); save(); }));
   $$('.qt .fld').forEach(wireField); $$('[data-tap]').forEach(b => b.addEventListener('click', () => tapped(b.dataset.tap)));
   $('#art')?.addEventListener('click', sayTag); $$('.mi').forEach(wireMi);
@@ -2886,7 +2953,7 @@ async function build() {
 const drawnNow = () => A.drawn === answersSig() || softly() || !yearResult().src.length;
 let actx = null, loud = true, wheel = null;
 function sound() { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AMB.quiet(14000); if (!actx || actx.state === 'closed') { actx = new C(); actx._bus = bus(actx, actx.destination); } actx.resume?.(); return actx; }
-const ballArt = it => it.t === 'family' ? familyBranch(rng(it.seed), it.birds) : it.t === 'name' ? nameFlower(it.seed, false, it.set) : draw(it.key, it.seed, it.opt);
+const ballArt = it => it.t === 'family' ? familyBranch(rng(it.seed), it.birds) : it.t === 'name' ? nameFlower(it.seed, false, it.set) : it.combo ? comboArt(it) : draw(it.key, it.seed, it.opt);
 const topForce = q => Object.keys(q.f).sort((a, b) => q.f[b] - q.f[a])[0];
 const ballHTML = (it, c, cls = '') => `<span class="ball ${cls}" style="--c:${c}">${pic(ballArt(it), 's')}</span>`;
 /* two balls or three for what they are proud of and for the year itself, one or two for the rest */
@@ -2963,7 +3030,7 @@ function symbolHTML() {
   return posterHTML(`${H1(G('2026 שלך הייתה', '2026 שלך הייתה', '2026 שלכם הייתה'), 'שנת ' + s.d, s.d.length > 11 ? 'long' : '')}<p class="i1">״${s.i}״</p>
   <p class="small tie">${n ? `מה שמחבר ביניכם: <b>${forcesOf(y)}</b>. ` : ''}${s.n}: ${s.w}.</p>
   <button type="button" class="whyb" id="whyOpen">${y.why.map(q => ballHTML(q.s.it, FORCE[q.c].c, 'xs')).join('')}<span>למה דווקא ${s.d}?</span></button>
-  <div class="nav"><button type="button" class="btn sun" id="shOpen">${I.share}<span>לשתף</span></button><button type="button" class="btn ear" id="tune" aria-label="לשמוע את השנה">${I.note}<span>לשמוע את השנה</span></button><button type="button" class="btn main" id="toPlan">ומה שותלים ב-2027?</button></div>`, `<div class="sym">${pic(rooted(it.key, draw(it.key, it.seed, it.opt)))}</div><p class="heard" id="heard" role="status" hidden></p>`, ' low');
+  <div class="nav"><button type="button" class="btn sun" id="shOpen">${I.share}<span>לשתף</span></button><button type="button" class="btn ear" id="tune" aria-label="לשמוע את השנה">${I.note}<span>לשמוע את השנה</span></button>${duoBtn('לשנה')}<button type="button" class="btn main" id="toPlan">${DUO?.on ? 'ומה שותלים יחד ב-2027?' : 'ומה שותלים ב-2027?'}</button></div>`, `<div class="sym">${pic(rooted(it.key, draw(it.key, it.seed, it.opt)))}</div><p class="heard" id="heard" role="status" hidden></p>`, ' low');
 }
 function paintSymbol(p, again) {
   const W = p.clientWidth, H = p.clientHeight, tall = tallView(), o = {items: [], sky: skyOf(A.year), rings: yearRings(), seed: (A.name || 'x') + 's', hz: tall ? .66 : .56, cx: tall ? .5 : .27, sun: tall ? .92 : 1.1, bare: tall};
@@ -2971,6 +3038,7 @@ function paintSymbol(p, again) {
   Object.assign(e.style, {width: f1(w) + 'px', height: f1(w) + 'px', left: f1((tall ? W * .5 : W * .27) - w / 2) + 'px', top: f1(foot - w * .94) + 'px'}); if (!again && !softly()) falling(p, 16);
 }
 function wireSymbol(dir) {
+  $('#duoSw')?.addEventListener('click', () => { swapP(); save(); renderOnb('swap'); });
   $('#shOpen').addEventListener('click', () => shareSheet()); $('#toPlan').addEventListener('click', () => go(step + 1)); $('#whyOpen').addEventListener('click', whySheet);
   if (dir === 'drawn' && loud && actx) { const t = actx.currentTime + .05, {deg} = tuning(); pad(actx, actx._bus, [-7, 0, 2, 4, 7].map(deg), t, 2.8, .08); [0, 2, 4, 7, 9].forEach((d, i) => pluck(actx, actx._bus, deg(d), t + i * .055, .16)); speak(actx, actx._bus, symbolKey(), t + .55, .36); hear(`${SP[symbolKey()].n}. ${voiceOf(symbolKey())[1]}`, 4200); }
 }
@@ -2984,7 +3052,7 @@ function whySheet() {
     <p>${y.why.length ? `כל תשובה הוסיפה כוחות. כוח אחד, ${FORCE[y.main].n}, ${y.count > 1 ? `חזר ב-${y.count} תשובות` : 'בלט אצל' + G('ך', 'ך', 'כם')}. מבין ${Object.keys(SF2).length} הסימנים, שנת ${s.d} ${y.key === r.list[0].key ? `היא הכי קרובה למה ש${G('כתבת', 'כתבת', 'כתבתם')}` : 'קרובה מאוד, ובחרת בה'}.` : `כמעט לא נכתב כאן כלום, אז השם ${G('שלך', 'שלך', 'שלכם')} בחר.`}</p>
     <ul class="wy">${y.why.map(q => `<li>${ballHTML(q.s.it, FORCE[q.c].c, 'md')}<span><b>${FORCE[q.c].n}</b><span>${esc(q.s.say)}</span></span></li>`).join('')}</ul>
     ${rg ? `<div class="fpr"><svg class="il" viewBox="0 0 200 200" role="img" aria-label="טביעת האצבע של השנה: ${rg.length} טבעות">${sun}</svg><div><h3>טביעת האצבע של השנה</h3><p>השמש שמאחור היא ${G('שלך', 'שלך', 'שלכם')} בלבד: ${rg.length} טבעות, אחת לכל תשובה. הצבע הוא הכוח, והרוחב הוא כמה התשובה אמרה.</p><ul class="fl">${fs.map(([c, v]) => `<li><i style="--c:${FORCE[c].c}"></i>${FORCE[c].n}<span>${Math.round(v / sum * 100)}%</span></li>`).join('')}</ul></div></div>` : ''}
-    <h3>ומה שומעים?</h3><p>${voiceOf(y.key)[1]}. אחר כך השנה, לפי הסדר: האותיות של השם, התשובות, החלק הקשה בתו נמוך, ומה שהכי גאים בו חוזר גבוה יותר. ${A.year ? MOODS[A.year] + '.' : ''} הצליל האחרון נשאר פתוח, כי 2027 עוד לא קרתה.</p>
+    <h3>ומה שומעים?</h3><p>השיר נפתח עם ${s.d}: ${voiceOf(y.key)[1]}. כל השיר מתנגן ${TIMBRE_SAY[timbreOf(y.key)]}, ו${s.d} חוזר באמצע ובסוף. בדרך השנה, לפי הסדר: האותיות של השם, התשובות, החלק הקשה בתו נמוך, ומה שהכי גאים בו חוזר גבוה יותר. ${A.year ? MOODS[A.year] + '.' : ''} הצליל האחרון נשאר פתוח, כי 2027 עוד לא קרתה.</p>
     <div class="nav"><button type="button" class="btn sun" id="voice">${I.note}<span>לשמוע ${s.n}</span></button></div>
     ${r.list.length > 1 ? `<h3>מרגישים אחרת?</h3><p>אלה השנים שהיו הכי קרובות. אפשר לבחור.</p><div class="near">${r.list.map(o => `<button type="button" class="tile" data-pick="${o.key}" aria-pressed="${o.key === y.key}">${pic(draw(o.key, o.it.seed, o.it.opt))}<span><b>שנת ${SP[o.key].d}</b><span>${forcesOf(o)}</span></span></button>`).join('')}</div>` : ''}`, 'whys');
   $('#voice').addEventListener('click', () => { const c = sound(); if (c) speak(c, c._bus, symbolKey(), c.currentTime + .05, .4); else toast('הדפדפן הזה לא מנגן.'); });
@@ -3457,7 +3525,7 @@ const val = id => esc(IN[id] || '');
 const ta = (id, label, ph = '', rows = 2) => `<textarea class="fld" id="${id}" rows="${rows}" aria-label="${esc(label)}" placeholder="${esc(ph)}">${val(id)}</textarea>`;
 const size = t => { const l = String(t).length; return l <= 15 ? '' : l <= 30 ? 'm' : 'xs'; };
 const caption = (n, w) => `<p class="cap"><b>${esc(n)}.</b> ${esc(w)}</p>`;
-const bare = it => !it.t && TRUNK[it.key] ? draw(it.key, it.seed, it.opt) : it.t === 'family' ? familyBranch(rng(it.seed), it.birds) : itemArt(it);
+const bare = it => !it.t && !it.combo && TRUNK[it.key] ? draw(it.key, it.seed, it.opt) : it.t === 'family' ? familyBranch(rng(it.seed), it.birds) : itemArt(it);
 const side = (it, cap) => `<div class="sa"><div class="pic">${pic(patchBack(it) + bare(it))}</div>${cap || ''}</div>`;
 const TONES = [K.almond, K.sky, '#FFF0A8', '#CDEFDB', K.peach, K.iris, K.sand];
 /* flower heads for the garden of scores, one for each area */
@@ -3630,7 +3698,7 @@ function micUp(root) {
 }
 const goTo = id => { const i = SL.findIndex(s => s.id === id); if (i >= 0) show(i, i < idx); };
 function openDeck() {
-  if (!D) return; ALL = slides(); SL = ALL.filter(x => !x.off?.()); const i = SL.findIndex(s => s.id === cur);
+  if (!D) return; P1(); GJ = DUO?.on ? 'p' : null; ALL = slides(); SL = ALL.filter(x => !x.off?.()); const i = SL.findIndex(s => s.id === cur);
   $('#onb').hidden = true; $('#deck').hidden = false; scrollTo(0, 0); show(i < 0 ? 0 : i);
 }
 function timer(b) {
