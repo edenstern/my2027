@@ -461,8 +461,8 @@ h1:focus,h2:focus{outline:none}
 @media(hover:hover){.tap:not([aria-pressed=true]):hover{background:var(--paper)}}
 .comp{position:relative}.comp textarea.fld{display:block}
 .legal a,.small a,.ft a,.v2 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
-.comp.v textarea.fld{padding-bottom:64px;height:150px}
-.comp .mic{position:absolute;inset-inline-end:10px;bottom:10px}
+.comp.v textarea.fld{padding-bottom:76px;height:164px}
+.comp .mic{position:absolute;inset-inline-end:16px;bottom:16px}
 .mic{min-height:44px;padding-inline:18px;font-size:17px}
 .mic.on,.mc.on{background:var(--red)}
 .mic.on .ic,.mc.on .ic{animation:hear .7s ease-in-out infinite alternate}
@@ -850,6 +850,7 @@ body.kb #onb.ask .q{padding-top:10px;padding-bottom:calc(var(--bar) + 20px)}
 
 /* ---------- the sound of the field: a quiet bed and a chime under the fingers ---------- */
 .snd{position:fixed;z-index:60;left:max(12px,3vw);top:max(14px,env(safe-area-inset-top));width:40px;height:40px;border:var(--ln) solid var(--ink);border-radius:99px;display:grid;place-items:center;background:color-mix(in srgb,var(--paper) 82%,transparent);color:var(--ink);cursor:pointer;opacity:.9}
+.top{padding-inline-end:calc(max(12px,3vw) + 54px)}
 .snd:hover{opacity:1}.snd .ic{width:20px;height:20px}
 .snd.off .ic{opacity:.55}
 @media print{.snd{display:none}}
@@ -1179,10 +1180,13 @@ function body(c, wf, fill, t0 = 0, t1 = 1, n = 9, cls = '') {
 }
 /* round little bird, feet at 0,0, looks right (dir -1 looks left) */
 const birdlet = (x, y, k, dir, o = {}) => {
-  const {b = K.sky, w = K.sea, c = null, br = K.white, bk = K.amber, up = 0} = o;
+  const {b = K.sky, w = K.sea, c = null, br = K.white, bk = K.amber, up = 0, sc = null, gl = 0, cr = 0} = o;
   return at(x, y, 0, pa('M-3 -3L-4 7M-8 7H0M4 -3L4 7M0 7H8') + pa('M-17 -13L-37 -17L-40 -8L-18 -5Z', w) + at(0, 0, 0,
     pa(sm([[17, -31], [13, -39], [4, -42], [-5, -37], [-11, -27], [-20, -14], [-17, -4], [-4, 0], [9, -2], [18, -12], [19, -23]]), b) + flat('M19 -22C20 -10 12 -1 0 -.4C-2 -8 6 -20 19 -22Z', br) + pa('M19 -22C16 -21 9 -18 5 -12') + (c ? pa('M17 -31C15 -40 6 -44 -2 -40C-7 -37 -9 -32 -10 -29C0 -27 10 -29 17 -31Z', c) : '')
-    + pa('M1 -25C-9 -24 -20 -14 -25 -6C-14 -4 -2 -7 2 -14C4 -19 4 -23 1 -25Z', w) + pa('M-3 -17C-8 -14 -13 -10 -17 -8M0 -12C-4 -9 -8 -8 -12 -7') + pa('M17 -33L27 -30L17 -27Z', bk) + dot(10, -32.5, 1.9)), k * dir, k);
+    + pa('M1 -25C-9 -24 -20 -14 -25 -6C-14 -4 -2 -7 2 -14C4 -19 4 -23 1 -25Z', w) + pa('M-3 -17C-8 -14 -13 -10 -17 -8M0 -12C-4 -9 -8 -8 -12 -7') + pa('M17 -33L27 -30L17 -27Z', bk) + dot(10, -32.5, 1.9)
+    + (cr ? pa('M2 -41Q-1 -50 -6 -49M-1 -40Q-5 -46 -10 -44') : '')
+    + (sc ? pa('M3 -21C9 -17 15 -17 20 -20L20 -15C14 -12 8 -12 2 -16Z', sc) + pa('M5 -16L-1 -4L6 -6L9 -15Z', sc) : '')
+    + (gl ? ci(10, -32.5, 5, 'none') + pa('M5 -33.5L-3 -35') : '')), k * dir, k);
 };
 const ovalet = (x, y, a, l, w, f) => at(x, y, a, pa(PT.round(l, w), f));
 
@@ -1298,12 +1302,19 @@ const FAUNA = {
 };
 /* the family branch: one bird for every person, sizes come from the answer */
 function familyBranch(r, birds) {
-  const pal = [[K.sky, K.sea], [K.peach, K.red], [K.iris, K.violet], [K.almond, K.rose], [K.sun, K.amber], [K.leaf, K.moss], [K.sand, K.clay]];
-  const n = birds.length, two = n > 5, A = two ? birds.slice(0, Math.ceil(n / 2)) : birds, B = two ? birds.slice(Math.ceil(n / 2)) : [];
-  const off = rint(r, 0, 6);
-  const row = (L, y, k0) => { const W = L.map(b => 40 * b.k + 6), tot = W.reduce((a, b) => a + b, 0), sc = Math.min(1.5, 176 / Math.max(tot, 1)); let x = 100 - tot * sc / 2; return L.map((b, i) => { const c = pal[(i + k0 + off) % pal.length], cx = x + W[i] * sc / 2, yy = y + Math.sin((cx - 20) / 60) * 2.4 - 4; x += W[i] * sc; return birdlet(cx + (i % 2 ? -4 : 4) * sc * .6, yy - 5 * b.k * sc * .9, b.k * sc, i % 2 ? -1 : 1, {b: c[0], w: c[1]}); }).join(''); };
+  const pal = [[K.sky, K.sea], [K.peach, K.red], [K.iris, K.violet], [K.almond, K.rose], [K.sun, K.amber], [K.leaf, K.moss], [K.sand, K.clay]], off = rint(r, 0, 6);
+  const elder = b => b.r === 'parent' || b.r === 'grand', young = b => b.r === 'kid' || b.r === 'baby';
+  const up = birds.filter(elder), kids = birds.filter(young), mid = birds.filter(b => !elder(b) && !young(b));
+  const row = (L, y, k0, x0 = 12, x1 = 188, max = 1.5) => { if (!L.length) return ''; const W = L.map(b => 40 * b.k + 6), tot = W.reduce((a, b) => a + b, 0), sc = Math.min(max, (x1 - x0) / Math.max(tot, 1)); let x = (x0 + x1) / 2 - tot * sc / 2; return L.map((b, i) => { const c = pal[(i + k0 + off) % pal.length], cx = x + W[i] * sc / 2, yy = y + Math.sin((cx - 20) / 60) * 2.4 - 4; x += W[i] * sc; const pair = L.length > 1 && elder(b); return birdlet(cx + (i % 2 ? -4 : 4) * sc * .6, yy - 5 * b.k * sc * .9, b.k * sc, pair ? (i % 2 ? -1 : 1) : (i % 2 ? -1 : 1), {b: c[0], w: c[1], sc: elder(b) ? K.red : null, cr: b.r === 'parent', gl: b.r === 'grand'}); }).join(''); };
+  const chick = (x, y, k, d, f) => at(x, y, 0, pa('M-15 24C-19 -4 -12 -22 0 -22C12 -22 19 -4 15 24Z', f) + pa('M-6 -22Q-8 -28 -4 -30M0 -22V-31M5 -21Q8 -26 6 -29') + pa('M4 -12L16 -16L5 -7Z', K.amber) + dot(-1, -13, 1.9), k * d, k);
+  const nest = (L, y, x0, x1) => { if (!L.length) return ''; const cx = (x0 + x1) / 2, w = x1 - x0, ry = y - 16, n = L.length, cs = Math.min(.74, (w - 14) / (n * 27)); let h = eli(cx, ry, w / 2, 7, K.bark);
+    L.forEach((b, i) => { const x = x0 + 10 + (i + .5) * (w - 20) / n, k = cs * (b.r === 'baby' ? .82 : 1) * (i % 2 ? .94 : 1); h += chick(x, ry - 4 - 2 * (i % 2), k, i < n / 2 ? 1 : -1, i % 3 === 2 ? K.almond : K.sun); });
+    return h + pa(`M${f1(x0)} ${f1(ry)}C${f1(x0)} ${f1(ry + 18)} ${f1(cx - w * .3)} ${f1(ry + 26)} ${f1(cx)} ${f1(ry + 26)}C${f1(cx + w * .3)} ${f1(ry + 26)} ${f1(x1)} ${f1(ry + 18)} ${f1(x1)} ${f1(ry)}C${f1(x1 - w * .15)} ${f1(ry + 8)} ${f1(x0 + w * .15)} ${f1(ry + 8)} ${f1(x0)} ${f1(ry)}Z`, K.clay) + pa(`M${f1(x0 + 8)} ${f1(ry + 10)}C${f1(cx - w * .2)} ${f1(ry + 18)} ${f1(cx + w * .2)} ${f1(ry + 18)} ${f1(x1 - 8)} ${f1(ry + 10)}M${f1(cx - w * .25)} ${f1(ry + 8)}L${f1(cx - w * .1)} ${f1(ry + 22)}M${f1(cx + w * .15)} ${f1(ry + 9)}L${f1(cx)} ${f1(ry + 22)}`); };
   const br = y => tube(poly([[2, y + 4], [60, y + 1], [130, y + 3], [198, y - 8]]), 7, 4, K.bark, 9) + leaf(18, y + 2, 158, 28, 8) + leaf(184, y - 6, 140, 30, 8) + leaf(188, y - 7, 24, 24, 7) + leaf(8, y + 3, -34, 24, 7);
-  return two ? br(92) + row(A, 90, 0) + br(170) + row(B, 168, A.length) : br(150) + (n ? row(A, 148, 0) : '');
+  const low = (L, y, k0) => { const nw = kids.length ? Math.min(74, 26 + kids.length * 16) : 0; return row(L, y, k0, 12, 188 - (nw ? nw + 8 : 0)) + nest(kids, y, 188 - nw, 188); };
+  if (up.length) return br(92) + row(up, 90, 3, 30, 170, 1.25) + br(170) + low(mid, 168, 0);
+  if (mid.length + kids.length > 5 && mid.length > 2) { const h = Math.ceil(mid.length / 2); return br(92) + row(mid.slice(0, h), 90, 0) + br(170) + low(mid.slice(h), 168, h); }
+  return br(150) + low(mid, 148, 0);
 }
 
 function storkBody() {
@@ -1415,20 +1426,20 @@ const STOP = /(^| )(לבד|לבדי|קרוב|קרובה|קרובים|קרובו�
 function countBirds(t) {
   const raw = String(t || '').trim(); if (!raw) return [];
   t = ' ' + raw.replace(/[^\u05D0-\u05EA0-9a-zA-Z]+/g, ' ').trim() + ' ';
-  const has = re => re.test(t), birds = [{k: 1}], add = (n, k) => { for (let i = 0; i < n && birds.length < 11; i++) birds.push({k}); };
+  const has = re => re.test(t), birds = [{k: 1, r: 'me'}], add = (n, k, r = 'name', l = '') => { for (let i = 0; i < n && birds.length < 11; i++) birds.push({k, r, l}); };
   const num = x => NUM[x] || Math.min(8, parseInt(x, 10) || 1), N = '(\\d+|' + Object.keys(NUM).join('|') + ')'; let m;
   /* first names: short pieces between commas and "ו" that are not a family word */
   const names = raw.split(/[,\n;.+]|\sו(?=[\u05D0-\u05EA]{2,})/).map(x => x.trim().replace(/^(אני )?(גר|גרה|חי|חיה|מתגורר|מתגוררת)\s+/, '').replace(/^(עם|אם|ו)\s+/, '').trim()).filter(x => x && !KIN.test(x) && !STOP.test(x) && x.split(/\s+/).length <= 2 && !/^\d+$/.test(x)).length;
-  if (has(/ (ו|עם |ל|ה)*(בעל|אישה|אשת|ארוס|בן זוג|בת זוג|בן הזוג|בת הזוג|החבר שלי|החברה שלי)/)) add(1, 1.04);
-  add(Math.min(6, names), 1.02);
-  if ((m = t.match(new RegExp(N + ' (ה)?(ילד|בנות|בנים|קטנ|תאומ|נכד)')))) add(num(m[1]), .62);
-  else if (has(/ (ו|ה|וה|עם ה)*(ילדים|ילדות|בנות|בנים|קטנים|תאומים|תאומות|נכדים)/)) add(2, .62);
-  else if (has(/ (ו|ה|וה|עם ה)*(תינוק|תינוקת|ילד|ילדה|הבת|הבן) /)) add(1, .54);
-  if (has(/ (ו|ה|וה)*הורים/)) add(2, .96); else { if (has(/ (ו|עם |ל)*(אמא|אימא|אמי) /)) add(1, .96); if (has(/ (ו|עם |ל)*(אבא|אבי) /)) add(1, 1); }
-  if (has(/סבתא/)) add(1, .84); if (has(/ (ו|עם )*סבא /)) add(1, .88);
-  if (has(/ (ו|ה|וה)*(אחים|אחיות|אחיי|אחיותיי)/)) add(2, .92); else if (has(/ (ו|עם |ה)*(אחות|אחותי|אח|אחי) /)) add(1, .92);
-  if (has(/ (ו|ה|וה)*(חברים|חברות|שותפים|שותפות)/)) add(2, .98); else if (has(/ (ו|ה|וה)*(חברה|חבר|שותף|שותפה) (הכי|טוב|טובה)/)) add(1, .98);
-  if (has(/ (ו|ה|וה)*(כלב|כלבה|חתול|חתולה)/)) add(1, .46);
+  if (has(/ (ו|עם |ל|ה)*(בעל|אישה|אשת|ארוס|בן זוג|בת זוג|בן הזוג|בת הזוג|החבר שלי|החברה שלי)/)) add(1, 1.04, 'mate');
+  add(Math.min(6, names), 1.02, 'name');
+  if ((m = t.match(new RegExp(N + ' (ה)?(ילד|בנות|בנים|קטנ|תאומ|נכד)')))) add(num(m[1]), .62, 'kid');
+  else if (has(/ (ו|ה|וה|עם ה)*(ילדים|ילדות|בנות|בנים|קטנים|תאומים|תאומות|נכדים)/)) add(2, .62, 'kid');
+  else if (has(/ (ו|ה|וה|עם ה)*(תינוק|תינוקת|ילד|ילדה|הבת|הבן) /)) add(1, .54, 'baby');
+  if (has(/ (ו|ה|וה)*הורים/)) add(2, .96, 'parent', 'ההורים'); else { if (has(/ (ו|עם |ל)*(אמא|אימא|אמי) /)) add(1, .96, 'parent', 'אמא'); if (has(/ (ו|עם |ל)*(אבא|אבי) /)) add(1, 1, 'parent', 'אבא'); }
+  if (has(/סבתא/)) add(1, .9, 'grand', 'סבתא'); if (has(/ (ו|עם )*סבא /)) add(1, .92, 'grand', 'סבא');
+  if (has(/ (ו|ה|וה)*(אחים|אחיות|אחיי|אחיותיי)/)) add(2, .92, 'sib'); else if (has(/ (ו|עם |ה)*(אחות|אחותי|אח|אחי) /)) add(1, .92, 'sib');
+  if (has(/ (ו|ה|וה)*(חברים|חברות|שותפים|שותפות)/)) add(2, .98, 'friend'); else if (has(/ (ו|ה|וה)*(חברה|חבר|שותף|שותפה) (הכי|טוב|טובה)/)) add(1, .98, 'friend');
+  if (has(/ (ו|ה|וה)*(כלב|כלבה|חתול|חתולה)/)) add(1, .46, 'pet');
   return birds;
 }
 
@@ -1999,7 +2010,7 @@ const lines = () => String(A.moments || '').split('\n').map(s => s.replace(/^\s*
 const moments = () => lines().filter(Boolean).slice(0, 8);
 /* the seed is the person's name and the first words, so the drawing is theirs and stays still while they type on */
 const seedOf = t => A.name + '|' + norm(t).trim().split(' ').slice(0, 2).join(' ');
-const birds = () => { const b = countBirds(A.people); if (!b.length) return b; let n = A.bird | 0; while (n > 0 && b.length < 11) { b.push({k: .96}); n--; } while (n < 0 && b.length > 1) { b.pop(); n++; } return b; };
+const birds = () => { const b = countBirds(A.people); if (!b.length) return b; let n = A.bird | 0; while (n > 0 && b.length < 11) { b.push({k: .96, r: 'name'}); n--; } while (n < 0 && b.length > 1) { b.pop(); n++; } return b; };
 const swapKey = (kind, text) => kind + hash(norm(text));
 function grown() {
   const used = [], out = {m: []};
@@ -2026,7 +2037,14 @@ const fieldItems = () => { const g = grown(); return [g.name, g.people, g.work, 
 const nameOf = it => it.t === 'name' ? `הפרח של ${it.text}` : it.t === 'family' ? 'הענף שלך' : it.t === 'ghost' ? 'זרע' : (SP[it.key] || {}).n || '';
 const whyOf = it => it.guest ? 'ההזמנה הגיעה מכאן, והפרח נשאר בשדה שלך' : it.t === 'name' ? petalLine() : it.t === 'family' ? birdLine() : it.t === 'ghost' ? 'עוד לא צמח. הזרע כבר באדמה' : (SP[it.key] || {}).w || '';
 function petalLine() { const n = letters(A.name).length; return A.name && !/\p{L}/u.test(A.name) ? 'בלי אותיות, אז חמישה עלי כותרת' : n < 1 ? 'כל אות בשם תפתח עלה כותרת' : n === 1 ? 'אות אחת, עלה כותרת אחד' : n === 2 ? '2 אותיות, כל אחת פתחה שני עלי כותרת' : n > 12 ? 'שם ארוך: 12 עלי כותרת, וזה עוד לא הכול' : `${n} אותיות, ${n} עלי כותרת`; }
-function birdLine() { const n = birds().length; return n === 0 ? 'על כל אחד נוחתת ציפור' : n === 1 ? 'ציפור אחת, וכל הענף שלה' : `${n} ציפורים על הענף, ${G('ואתה אחת מהן', 'ואת אחת מהן', 'ואתם ביניהן')}`; }
+function birdLine() {
+  const b = birds(), n = b.length; if (!n) return 'על כל אחד נוחתת ציפור'; if (n === 1) return 'ציפור אחת, וכל הענף שלה';
+  const W = ['', 'אחד', 'שני', 'שלושה', 'ארבעה', 'חמישה', 'שישה', 'שבעה', 'שמונה'], WF = ['', 'אחת', 'שתי', 'שלוש', 'ארבע', 'חמש', 'שש', 'שבע', 'שמונה'];
+  const k = b.filter(x => x.r === 'kid' || x.r === 'baby').length, el = b.filter(x => x.r === 'parent' || x.r === 'grand'), mid = b.filter(x => !['kid', 'baby', 'parent', 'grand'].includes(x.r)), mate = mid.some(x => x.r === 'mate'), o = mid.length - 1 - (mate ? 1 : 0);
+  let me = mid.length === 1 ? G('אתה על הענף', 'את על הענף', 'אתם על הענף') : mate && !o ? 'שניכם על הענף' : `${G('אתה', 'את', 'אתם')} ועוד ${mid.length - 1 === 1 ? 'ציפור אחת' : WF[mid.length - 1] + ' ציפורים'} על הענף`;
+  const nest = k ? (k === 1 ? 'אפרוח בקן' : `${W[k] || k} אפרוחים בקן`) : '', lab = [...new Set(el.map(x => x.l || 'ההורים'))], top = lab.length ? (lab.includes('ההורים') ? 'ההורים' : lab.length > 1 ? lab.slice(0, -1).join(', ') + ' ו' + lab[lab.length - 1] : lab[0]) + (lab.length > 1 || lab.includes('ההורים') ? ' בענף שמעל' : ' בענף שמעל') : '';
+  if (nest && top) return `${me}, ${nest}, ו${top}`; if (nest) return `${me}, ו${nest}`; if (top) return `${me}, ו${top}`; return me;
+}
 
 /* ================= deck content without Claude ================= */
 function areaLine(k) {
@@ -2547,37 +2565,37 @@ function sayOf(id) {
     stop: 'עד כאן 2026. מכאן מסתכלים קדימה.', areas: '', wish: 'שאלה אחרונה. מזה נבנה החזון.'
   }[id];
 }
-const HOWTO = {hard: 'גם מילה אחת זה בסדר. זה נשאר במכשיר שלך.', proud: 'לא עולה כלום? מה מישהו שאוהב אותך היה עונה?', wish: 'משפט אחד, כאילו זה כבר קרה.'};
+const HOWTO = {hard: SITE ? 'גם מילה אחת זה בסדר, ואפשר גם לדלג.' : 'גם מילה אחת זה בסדר. זה נשאר במכשיר שלך.', proud: 'לא עולה כלום? מה מישהו שאוהב אותך היה עונה?', wish: 'משפט אחד, כאילו זה כבר קרה.'};
 function qHTML(id) {
   const say = sayOf(id) ? `<p class="say">${sayOf(id)}</p>` : '';
   switch (id) {
     case 'name': return two(`${say}${H1('איך', 'קוראים לך?')}
-      <p class="help">כל אות תפתח עלה כותרת. אפשר גם כינוי.</p>
+      <p class="help">מכל אות בשם יצמח עלה. אפשר גם כינוי.</p>
       <input type="text" class="fld" id="fName" autocomplete="given-name" enterkeyhint="next" value="${esc(A.name)}" maxlength="30" aria-label="השם שלך">
       <p class="help" id="gLab" style="margin:16px 0 10px">ואיך לפנות?</p>
       <div class="pair" role="group" aria-labelledby="gLab">${[['f', 'את'], ['m', 'אתה'], ['p', 'אתם']].map(x => `<button type="button" class="chip" data-g="${x[0]}" aria-pressed="${A.g === x[0]}">${x[1]}</button>`).join('')}</div>${navHTML()}`);
     case 'year': return `<form class="qt" id="obForm">${say}${H1('2026 הייתה', G('בשבילך…', 'בשבילך…', 'בשבילכם…'), 'row')}
-      <p class="help">הכי קרוב, בלי לחשוב הרבה. זה יהיה גם צבע השמיים.</p>
+      <p class="help">מה שהכי קרוב, בלי לחשוב יותר מדי. זה גם יצבע את השמיים.</p>
       <div class="tiles years" role="group" aria-label="איך הייתה 2026">${YEARS.map(y => `<button type="button" class="tile" data-year="${y[0]}" aria-pressed="${A.year === y[0]}">${pic(draw(y[2], 'year'))}<span>${y[1]}</span></button>`).join('')}</div>${navHTML()}</form>`;
     case 'people': return two(`${say}${H1('מי', G('איתך בחיים?', 'איתך בחיים?', 'איתכם בחיים?'))}
-      <p class="help">על כל אחד נוחתת ציפור.</p>${tapHTML(id)}
+      <p class="help">לכל מי ${G('שתכתוב', 'שתכתבי', 'שתכתבו')} תהיה ציפור משלו.</p>${tapHTML(id)}
       ${write('fPeople', A.people, 'למשל: רוני, שני הקטנים, אמא', 'מי איתך בחיים')}${navHTML()}`);
     case 'work': return two(`${say}${H1('מה ממלא', G('לך את הימים?', 'לך את הימים?', 'לכם את הימים?'))}
       <p class="help">משפט אחד מספיק.</p>${tapHTML(id)}
       ${write('fWork', A.work, G('למשל: מהנדס, מחפש תפקיד חדש', 'למשל: מורה, ובונה עסק קטן בצד', 'למשל: עסק קטן ושני ילדים'), 'מה ממלא את הימים')}${navHTML()}`);
     case 'moments': {
-      const l = lines().filter(Boolean), n = Math.min(8, Math.max(4, l.length, mMore)), ph = ['בחורף: עברנו דירה', 'באביב: חתונה של אחותי', 'בקיץ: טיול ביוון', 'בסתיו: עבודה חדשה', 'ומה עוד?', 'משהו קטן שעשה טוב', 'רגע מצחיק', 'אחרון ודי'];
+      const l = lines().filter(Boolean), n = Math.min(8, Math.max(4, l.length, mMore)), ph = ['בחורף: עברנו דירה', 'באביב: חתונה של אחותי', 'בקיץ: טיול ביוון', 'בסתיו: עבודה חדשה', 'ומה עוד?', 'משהו קטן שעשה טוב', 'רגע מצחיק', 'ועוד אחד אחרון'];
       return two(`${say}${H1('מה קרה', 'ב-2026?', 'row')}
-      <p class="help">גדול או קטן. גלילה בתמונות בטלפון, מינואר, מחזירה הכול.</p>${tapHTML(id, micBtn())}${LIVE}
+      <p class="help">גדול או קטן. לא עולה? גלילה בגלריה מינואר מחזירה הכול.</p>${tapHTML(id, micBtn())}${LIVE}
       <div class="mrows">${Array.from({length: n}, (_, i) => `<div class="mrow"><button type="button" class="mi wait" id="mi${i}" tabindex="-1" aria-label="להחליף ציור"></button><input type="text" class="fld" id="m${i}" data-m="${i}" maxlength="90" enterkeyhint="next" value="${esc(l[i] || '')}" placeholder="${ph[i]}" aria-label="רגע ${i + 1}"></div>`).join('')}</div>${navHTML(n < 8 ? '<button type="button" class="btn" id="more">עוד רגע</button>' : '')}`);
     }
     case 'hard': return two(`${say}${H1('מה היה', 'הכי קשה?')}<p class="help">${HOWTO.hard}</p>${tapHTML(id)}${write('fHard', A.hard, '', 'מה היה הכי קשה')}${deepHTML('hard2')}${navHTML()}`);
     case 'proud': return two(`${say}${H1(G('במה אתה', 'במה את', 'במה אתם'), G('הכי גאה?', 'הכי גאה?', 'הכי גאים?'))}<p class="help">${HOWTO.proud}</p>${tapHTML(id)}${write('fProud', A.proud, '', 'במה הכי גאים')}${deepHTML('proud2')}${navHTML()}`);
     case 'stop': return `<form class="qt" id="obForm">${say}${H1('מה עוצר', G('אותך באמצע?', 'אותך באמצע?', 'אתכם באמצע?'), 'row')}
-      <p class="help">מה שקורה הכי הרבה. התוכנית תותאם לזה.</p>
+      <p class="help">מה שקורה הכי הרבה. התוכנית תיבנה סביב זה.</p>
       <div class="tiles years" role="group" aria-label="מה עוצר באמצע">${Object.keys(HALT).map(k => `<button type="button" class="tile" data-stop="${k}" aria-pressed="${A.stop === k}">${pic(draw(HALT[k].art, 'stop', HALT[k].opt))}<span>${stopName(k)}</span></button>`).join('')}</div>${navHTML()}</form>`;
     case 'areas': return `<form class="qt" id="obForm">${say}${H1('מה הכי', G('חשוב לך?', 'חשוב לך?', 'חשוב לכם?'), 'row')}
-      <p class="help">עד 6 תחומים.</p>
+      <p class="help">אפשר לבחור עד 6.</p>
       <div class="tiles areas" role="group" aria-label="תחומים">${AREAS.map(a => `<button type="button" class="tile" data-area="${a.k}" aria-pressed="${A.areas.includes(a.k)}">${pic(draw(a.i, 'area'), 's')}<span>${a.s}</span></button>`).join('')}</div>${navHTML()}</form>`;
     case 'wish': return two(`${say}${H1('סוף 2027.', 'מה השתנה?')}<p class="help">${HOWTO.wish}</p>${tapHTML(id)}${write('fWish', A.wish, '', 'מה השתנה עד סוף 2027')}${deepHTML('wish2')}${navHTML()}`);
   }
@@ -2587,7 +2605,7 @@ function paintCta(id) {
   const b = $('#cta'); if (!b) return; const n = moments().length, full = {name: letters(A.name).length || A.name.trim(), year: A.year, people: A.people.trim(), work: A.work.trim(), moments: n, hard: A.hard.trim(), proud: A.proud.trim(), stop: A.stop, areas: 1, wish: 1}[id];
   const t = {
     name: 'זה השם שלי', year: 'להמשיך', people: 'לשתול את הענף', work: 'לשתול', moments: n === 1 ? 'לשתול רגע אחד' : `לשתול ${n} רגעים`, hard: heavy(A.hard) ? 'להמשיך' : 'לשתול ולהמשיך', proud: 'לשתול ולהמשיך', stop: 'להמשיך',
-    areas: A.areas.length === 0 ? 'להמשיך עם הנפוצים' : A.areas.length === 1 ? 'להמשיך עם אחד' : `להמשיך עם ${A.areas.length}`, wish: A.wish.trim() ? 'לטמון ולראות את השדה' : 'לראות את השדה שלי'
+    areas: A.areas.length === 0 ? 'להמשיך עם הנפוצים' : A.areas.length === 1 ? 'להמשיך עם אחד' : `להמשיך עם ${A.areas.length}`, wish: A.wish.trim() ? 'לשתול ולראות את השדה' : 'לראות את השדה שלי'
   }, none = {name: 'זה השם שלי', year: 'קשה לי לבחור', stop: 'משהו אחר', hard: 'לא בא לי לכתוב על זה'};
   b.textContent = full ? t[id] : none[id] || 'לדלג על השאלה'; b.classList.toggle('main', !!full || id === 'name'); b.classList.toggle('skip', !full && id !== 'name');
 }
