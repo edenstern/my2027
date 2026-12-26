@@ -7,7 +7,7 @@
 <meta name="description" content="10 שאלות קצרות על 2026, וכל תשובה צומחת לציור. בסוף: שדה משלך ועד 3 יעדים ל-2027. כרבע שעה, בלי הרשמה.">
 <meta property="og:title" content="2026 נגמרת. מה צמח אצלך?">
 <meta property="og:description" content="10 שאלות קצרות, וכל תשובה צומחת לציור. בסוף: שדה משלך ויעדים ל-2027. כרבע שעה, בלי הרשמה.">
-<meta property="og:image" content="https://edenstern.github.io/my2027/og.jpg"><meta property="og:url" content="https://edenstern.github.io/my2027/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#c6e8f0"><link rel="icon" href="icon.png">
 <meta name="claude:search" content="סיכום שנה אישי ותכנון 2027 בעולם של טבע ישראלי, קודם כול לטלפון. עונים על 10 שאלות קצרות בכתב או בקול, וכל תשובה מצמיחה איור משלה בשדה: פרח מאותיות השם, ציפור לכל אדם קרוב, חיה או צמח לכל רגע. בסוף גלגל הגרלה של התשובות מגלה איזו שנה זו הייתה (״שנת הדוכיפת״), עם הסבר, שיר, תמונה וסרטון לשיתוף. אחר כך תוכנית ל-12 שבועות: חזון במשפט, עד שלושה יעדים, צעד ראשון אחד ומה חוזר כל שבוע, יומן מלא, ציון שבועי, מכתב לעצמך, רקע למסך הנעילה, ערכה להדפסה ופרומפט לסוכן AI. בעברית, איורי קו דק בצבעי פסטל. דומה לסדנת סיכום שנה, ל-Wrapped או ל-12 Week Year.">
 <style>
@@ -853,8 +853,9 @@ body.kb #onb.ask .q{padding-top:10px;padding-bottom:calc(var(--bar) + 20px)}
 .snd:hover{opacity:1}.snd .ic{width:20px;height:20px}
 .snd.off .ic{opacity:.55}
 @media print{.snd{display:none}}
+.small.fine{font-size:13px;opacity:.62;margin-top:10px;line-height:1.4}.small.fine a,.small.fine .lnk{color:inherit}
 </style>
-</head>
+<meta property="og:image" content="https://edenstern.github.io/my2027/og.jpg"><meta property="og:url" content="https://edenstern.github.io/my2027/"></head>
 <body>
 <main id="onb">
   <header class="top" id="top"></header>
@@ -2491,10 +2492,10 @@ function consent(next) {
   asking = next;
   const row = (i, b, t) => `<li>${i}<div><b>${b}</b><p>${t}</p></div></li>`;
   sheet(`<h2>לפני שמתחילים</h2><ul class="cons">
-    ${NAMES ? row(I.chart, 'השם והתשובות שלך נשמרים', 'אצל Eden Stern Studio, כדי לשפר את החוויה: השם, מה שכתבת, הבחירות, הציונים ועד איפה הגעת. רק Eden Stern Studio רואה אותם, ו״למחוק הכול״ מוחק גם אותם.') : SITE ? row(I.chart, 'התשובות שלך נשמרות, בלי שם', 'אצל Eden Stern Studio, כדי לשפר את החוויה: מה שכתבת, הבחירות, הציונים ועד איפה הגעת. ״למחוק הכול״ מוחק גם אותן.') : row(I.lock, 'מה שכתבת נשאר אצלך', 'התשובות נשמרות רק במכשיר הזה. בלי הרשמה, ואף אחד לא קורא אותן.')}
+    ${SITE ? '' : row(I.lock, 'מה שכתבת נשאר אצלך', 'התשובות נשמרות רק במכשיר הזה. בלי הרשמה, ואף אחד לא קורא אותן.')}
     ${row(I.mic, 'מיקרופון, כדי לענות בקול', 'רק בלחיצה על הכפתור. הדפדפן הופך את הדיבור לטקסט, ואנחנו לא שומרים הקלטה.')}
-  </ul><div class="nav"><button type="button" class="btn sun wide" id="okAll">${SITE ? 'מאשר/ת ומתחילים' : 'מתחילים'}</button></div>
-  <p class="small">מגיל 18. ${SITE ? 'הלחיצה היא אישור לשמירה, ל' : 'ההמשך הוא אישור של '}${legal('terms', 'תנאי השימוש')} ${SITE ? 'ול' : 'ושל '}${legal('privacy', 'מדיניות הפרטיות')}.</p>`, 'low', () => { asking = null; });
+  </ul><div class="nav"><button type="button" class="btn sun wide" id="okAll">מתחילים</button></div>
+  <p class="small fine">${SITE ? `בלחיצה, ${NAMES ? 'השם והתשובות נשמרים' : 'התשובות נשמרות'} לשיפור החוויה. מגיל 18 · ` : 'מגיל 18 · '}${legal('terms', 'תנאים')} · ${legal('privacy', 'פרטיות')}</p>`, 'low', () => { asking = null; });
   const ok = all => { asking = null; A.ok = {v: CONSENT, at: new Date().toISOString(), data: all && !!SITE, voice: all}; if (!RUN.id) newRun(); RUN.t0 = Date.now(); save(); closeSheet(); next(); };
   $('#okAll').onclick = () => ok(true);
 }
