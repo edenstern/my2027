@@ -461,8 +461,11 @@ h1:focus,h2:focus{outline:none}
 @media(hover:hover){.tap:not([aria-pressed=true]):hover{background:var(--paper)}}
 .comp{position:relative}.comp textarea.fld{display:block}
 .legal a,.small a,.ft a,.v2 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
-.comp.v textarea.fld{padding-bottom:76px;height:164px}
-.comp .mic{position:absolute;inset-inline-end:16px;bottom:16px}
+.comp.v{display:flex;flex-direction:column;background:#fff;border:var(--ln) solid var(--ink);border-radius:24px;padding-bottom:12px;transition:box-shadow .15s}
+.comp.v:focus-within{box-shadow:0 0 0 5px rgba(255,239,69,.75)}
+.comp.v textarea.fld{border:0;background:transparent;box-shadow:none;padding-bottom:10px;height:107px}
+.comp.v .mic{align-self:flex-end;margin:4px 12px 0}
+.comp:not(.v) .mic{position:absolute;inset-inline-end:16px;bottom:16px}
 .mic{min-height:44px;padding-inline:18px;font-size:17px}
 .mic.on,.mc.on{background:var(--red)}
 .mic.on .ic,.mc.on .ic{animation:hear .7s ease-in-out infinite alternate}
@@ -641,7 +644,8 @@ pre{white-space:pre-wrap;font:inherit;font-size:16px;line-height:1.45;margin:4px
   .q.keep .live{padding:0 0 8px}
   .taps{max-height:none;flex-wrap:nowrap;overflow:auto hidden;scrollbar-width:none;margin-inline:-16px;padding-inline:16px 40px;-webkit-mask-image:linear-gradient(to left,#000 88%,transparent);mask-image:linear-gradient(to left,#000 88%,transparent)}
   .taps::-webkit-scrollbar{display:none}
-  .comp.v textarea.fld,.qt .comp textarea.fld{height:124px}
+  .comp.v textarea.fld{height:79px}
+  .qt .comp:not(.v) textarea.fld{height:124px}
   .comp:not(.v) textarea.fld{height:96px}
   /* a tile lies on its side, so six choices fit without scrolling */
   .tiles.years{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -1919,6 +1923,10 @@ function voiced(kind) {
   if (kind === 'wood') return (c, o, f, t, v = .2) => { hs(c, o, t, {f: Math.min(5000, f * 3), q: 4, d: .02, v: v * .3}); tn(c, o, t, {f, d: .3, v: v * .6, a: .002}); tn(c, o, t, {f: f * 3.9, d: .06, v: v * .14, a: .002}); };
   return pluck;
 }
+/* the answer box grows with the answer, so the mic always sits under the last line and never on it */
+const growBox = t => { if (!t || !t.closest('.comp.v')) return; const cs = getComputedStyle(t), lh = parseFloat(cs.lineHeight) || 28, pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), lo = Math.round((matchMedia('(max-width: 700px)').matches ? 2 : 3) * lh + pad), hi = Math.round(5 * lh + pad); t.style.height = '0px'; t.style.height = Math.min(hi, Math.max(lo, t.scrollHeight)) + 'px'; const g = document.getElementById('tag'); if (g && g.classList.contains('on') && !tagFits(g)) g.classList.remove('on'); };
+document.addEventListener('input', e => growBox(e.target), true);
+new MutationObserver(() => document.querySelectorAll('.comp.v textarea').forEach(t => { if (!t.dataset.grown) { t.dataset.grown = 1; growBox(t); } })).observe(document.documentElement, {childList: true, subtree: true});
 /* the song of the year. on(event) is called with what is heard now */
 function yearSong(ctx, dest, t0, o = {}) {
   const out = bus(ctx, dest), {beat: b, deg} = tuning(), m = motif(), ev = [], src = yearResult().src, mv = Math.min(b, .4), sk = o.sign !== false ? symbolKey() : null, pluck = voiced(sk ? timbreOf(sk) : 'bell'); let t = t0;
@@ -2732,7 +2740,8 @@ function paintArt(id, force) {
   $('#tint')?.addEventListener('click', () => { const now = Number.isInteger(A.fl) ? A.fl : hash(letters(A.name).join('')) % PETALS.length; A.fl = (now + 1) % PETALS.length; save(); paintArt(id, true); $('#tint')?.focus(); });
   $$('[data-bird]').forEach(b => b.addEventListener('click', () => { A.bird = (A.bird | 0) + +b.dataset.bird; save(); paintArt(id); }));
 }
-let tagT = 0; function sayTag() { const t = $('#tag'); if (!t) return; clearTimeout(tagT); t.classList.add('on'); tagT = setTimeout(() => { if (t.isConnected && !t.contains(document.activeElement)) t.classList.remove('on'); }, 5200); }
+const tagFits = t => { const c = document.querySelector('.qt .comp'); if (!c || getComputedStyle(t).position !== 'fixed') return true; return c.getBoundingClientRect().bottom + 8 <= t.offsetTop; };
+let tagT = 0; function sayTag() { const t = $('#tag'); if (!t || !tagFits(t)) return; clearTimeout(tagT); t.classList.add('on'); tagT = setTimeout(() => { if (t.isConnected && !t.contains(document.activeElement)) t.classList.remove('on'); }, 5200); }
 const patchBack = it => { if (!it.t && LAND[it.key] && /^(zricha|yareach|gal|nahal|har|shvil|holot|kochavim|agam)$/.test(it.key)) return ''; const r = rng('pb' + (it.key || it.t)); return flat(sm(Array.from({length: 9}, (_, i) => { const a = i / 9 * Math.PI * 2, k = 1 + jit(r, .05); return [100 + Math.cos(a) * 97 * k, 100 + Math.sin(a) * 95 * k]; })), K.paper); };
 function paintRows() { const g = grown(); $$('[data-m]').forEach(inp => { const i = +inp.dataset.m, box = $('#mi' + i), it = g.m[i], sig = it ? it.key + it.seed : ''; if (box.dataset.sig === sig) return; box.dataset.sig = sig; box.className = 'mi' + (it ? '' : ' wait'); box.innerHTML = it ? `<div class="grow" style="height:100%">${pic(draw(it.key, it.seed), 's')}</div>` : ''; }); }
 /* the first sign: the guide proposes it, so nobody has to invent one. Small, seen within weeks, something you can point at */
