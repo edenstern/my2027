@@ -7,8 +7,7 @@
 <meta name="description" content="10 שאלות קצרות על 2026, וכל תשובה צומחת לציור. בסוף: שדה משלך ועד 3 יעדים ל-2027. כרבע שעה, בלי הרשמה.">
 <meta property="og:title" content="2026 נגמרת. מה צמח אצלך?">
 <meta property="og:description" content="10 שאלות קצרות, וכל תשובה צומחת לציור. בסוף: שדה משלך ויעדים ל-2027. כרבע שעה, בלי הרשמה.">
-<meta property="og:image" content="https://edenstern.github.io/my2027/og.jpg">
-<meta property="og:url" content="https://edenstern.github.io/my2027/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://edenstern.github.io/my2027/og.jpg"><meta property="og:url" content="https://edenstern.github.io/my2027/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#c6e8f0"><link rel="icon" href="icon.png">
 <meta name="claude:search" content="סיכום שנה אישי ותכנון 2027 בעולם של טבע ישראלי, קודם כול לטלפון. עונים על 10 שאלות קצרות בכתב או בקול, וכל תשובה מצמיחה איור משלה בשדה: פרח מאותיות השם, ציפור לכל אדם קרוב, חיה או צמח לכל רגע. בסוף מגלים איזו שנה זו הייתה (״שנת הדוכיפת״), עם תמונה וסרטון לשיתוף. אחר כך מסלול קצר או ערב שלם: גינת ציונים, עד שלושה יעדים לחורף, יומן עם שלבי החורף, מכתב לעצמך, רקע למסך הנעילה, ערכה להדפסה ופרומפט לסוכן AI. בעברית, איורי קו דק בצבעי פסטל. דומה לסדנת סיכום שנה, ל-Wrapped או ל-12 Week Year.">
 <style>
@@ -1557,7 +1556,7 @@ function patch(it, seed, tone = K.paper) {
   return `<path class="n" d="${sm(p)}" fill="${tone}"/>` + itemArt(it).replace(/^/, '') + (hang || fly ? '' : '');
 }
 /* ================= where the page lives: inside Claude, or on its own site (config.js sets window.SITE) ================= */
-const SITE = window.SITE || null, VERSION = '2027.1', CONSENT = '2026-12-26';
+const SITE = window.SITE || null, VERSION = '2027.1', CONSENT = '2026-12-26b';
 const HOME = () => SITE ? String(SITE.url || location.href).split(/[?#]/)[0].replace(/index\.html$/, '') : 'https://claude.ai/artifact/TPkThct5wZ7Xtj7Lyc9irm';
 const UA = navigator.userAgent, IOS = /iP(hone|ad|od)/.test(UA) || (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1), DROID = /Android/.test(UA);
 const TOUCH = matchMedia('(pointer:coarse)').matches, INAPP = /FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly|Twitter|LinkedInApp/.test(UA);
@@ -1589,7 +1588,14 @@ function runRow() {
   return {id: RUN.id, name: A.name ? clip(A.name, 30) : undefined, version: VERSION, env: 'site', lang: (navigator.language || '').slice(0, 5), source: RUN.source, campaign: RUN.campaign, invited_by: A.from?.c, share_code: RUN.code,
     device: innerWidth < 760 ? 'phone' : innerWidth < 1100 ? 'tablet' : 'desktop', os: IOS ? 'ios' : DROID ? 'android' : /Windows/.test(UA) ? 'windows' : /Mac/.test(UA) ? 'mac' : 'other',
     address: A.g || undefined, age_band: RUN.age, year_mood: A.year || undefined, symbol: built ? symbolKey() : undefined, obstacle: A.stop || undefined, people: birds().length, moments: moments().length, areas: A.areas, scores: nums('sc-'), targets: nums('sg-'),
-    route: IN.route, last_step: RUN.last, steps: RUN.steps, goals: goals().length, goal_areas: [0, 1, 2].map(i => IN['k' + i]).filter(Boolean), shared: RUN.shared, exported: RUN.exported, used: RUN.used, rating: RUN.rating, feedback: RUN.feedback, questions_done: built, finished: !!RUN.done};
+    route: IN.route, last_step: RUN.last, steps: RUN.steps, goals: goals().length, goal_areas: [0, 1, 2].map(i => IN['k' + i]).filter(Boolean), shared: RUN.shared, exported: RUN.exported, used: RUN.used, rating: RUN.rating, feedback: RUN.feedback, questions_done: built, finished: !!RUN.done, answers: answersRow()};
+}
+function answersRow() {
+  const t = v => (String(v || '').trim() ? clip(String(v).trim(), 2000) : undefined), o = {};
+  ['people', 'work', 'moments', 'hard', 'hard2', 'proud', 'proud2', 'wish', 'wish2'].forEach(k => { const v = t(A[k]); if (v) o[k] = v; });
+  const g = [0, 1, 2].map(i => String(IN['g' + i] || '').trim()).filter(Boolean), w = [0, 1, 2].map(i => String(IN['s' + i] || '').trim()).filter(Boolean);
+  if (g.length) o.goals = g; if (w.length) o.weekly = w;
+  return Object.keys(o).length ? o : undefined;
 }
 function sendRun(last) { clearTimeout(sendT); sendT = 0; if (counting() && RUN.id) rpc('save_run', {run: runRow()}, last === true).catch(() => {}); }
 addEventListener('pagehide', () => { if (sendT) sendRun(true); }); document.addEventListener('visibilitychange', () => { if (document.hidden && sendT) sendRun(true); });
@@ -2043,7 +2049,7 @@ function sheet(html, cls = '', shut) {
 const closeSheet = () => { const d = $('#sheet'); if (d.open) d.close(); };
 const legal = (page, t) => (SITE ? `<a href="${page}.html" target="_blank" rel="noopener">${t}</a>` : `<button type="button" class="lnk" data-legal="${page}">${t}</button>`);
 const HERE = {
-  privacy: SITE ? ['פרטיות', 'מה שכתבת בתשובות נשמר רק בדפדפן הזה, ואף אחד לא קורא אותו.', 'אם אישרת נתוני שימוש בפתיחה, נשמרים השם הפרטי, עד איזה שלב הגעת, זמנים, בחירות, ציונים ושיתופים. לא מה שכתבת. ״רק מה שחייבים״ לא שולח כלום.', 'מייל נשמר רק כשביקשת משהו במייל, כמו הסיכום, ורק בשביל זה. כדי לשלוח את הסיכום הוא עובר דרך שירות המיילים Resend, ולא נשמר אצלנו.', 'הנתונים נשמרים אצל Eden Stern Studio ב-Supabase, ולא מועברים הלאה.', 'דיבור הופך לטקסט בעזרת הדפדפן, רק אחרי אישור, ואנחנו לא שומרים הקלטה.', '״למחוק הכול״ מוחק מהמכשיר הזה, וגם את נתוני השימוש שנשלחו. למחיקת מייל: info@edenstern.studio.'] : ['פרטיות', 'מה שנכתב כאן נשמר רק בדפדפן הזה. אין הרשמה, ושום תשובה לא נשלחת אלינו.', 'דיבור הופך לטקסט בעזרת הדפדפן או Claude, רק אחרי אישור, ואנחנו לא שומרים הקלטה.', 'התאמה אישית עם Claude קורית רק בלחיצה, ואחרי אישור. אז התשובות נשלחות ל-Claude.', '״למחוק הכול״ מוחק מהמכשיר הזה את כל מה שנכתב.'],
+  privacy: SITE ? ['פרטיות', 'כדי להתחיל מאשרים בפתיחה ששומרים את השם והתשובות. נשמרים השם הפרטי, מה שכתבת בתשובות, היעדים, עד איזה שלב הגעת, זמנים, בחירות, ציונים ושיתופים, צורת הפנייה, טווח הגיל, סוג המכשיר, ודירוג ומשוב אם נתת.', 'המטרה: לשפר את החוויה. רק Eden Stern Studio רואה את זה.', 'מייל נשמר רק כשביקשת משהו במייל, כמו הסיכום, ורק בשביל זה. כדי לשלוח את הסיכום הוא עובר דרך שירות המיילים Resend, ולא נשמר אצלנו.', 'הנתונים נשמרים אצל Eden Stern Studio ב-Supabase, ולא מועברים הלאה.', 'דיבור הופך לטקסט בעזרת הדפדפן, רק אחרי אישור, ואנחנו לא שומרים הקלטה.', '״למחוק הכול״ מוחק מהמכשיר הזה, וגם את מה שנשמר אצלנו. למחיקת מייל: info@edenstern.studio.'] : ['פרטיות', 'מה שנכתב כאן נשמר רק בדפדפן הזה. אין הרשמה, ושום תשובה לא נשלחת אלינו.', 'דיבור הופך לטקסט בעזרת הדפדפן או Claude, רק אחרי אישור, ואנחנו לא שומרים הקלטה.', 'התאמה אישית עם Claude קורית רק בלחיצה, ואחרי אישור. אז התשובות נשלחות ל-Claude.', '״למחוק הכול״ מוחק מהמכשיר הזה את כל מה שנכתב.'],
   terms: ['תנאי שימוש', 'זו חוויה של סיכום ותכנון, לא ייעוץ מקצועי, רפואי או כלכלי. מיועד לגיל 18 ומעלה.', 'השדה והתמונות שלך הם שלך, ואפשר לשתף אותם בחופשיות.', 'האיורים, העיצוב והטקסטים שייכים ל-Eden Stern Studio.'],
   accessibility: ['נגישות', 'אפשר לעבור את כל המסלול במקלדת ובקורא מסך, הטקסט גדל עם הדפדפן, והתנועה נעצרת כשהמכשיר מבקש פחות תנועה.', 'משהו לא נגיש? info@edenstern.studio']
 };
@@ -2062,13 +2068,12 @@ function consent(next) {
   asking = next;
   const row = (i, b, t) => `<li>${i}<div><b>${b}</b><p>${t}</p></div></li>`;
   sheet(`<h2>לפני שמתחילים</h2><ul class="cons">
-    ${row(I.lock, 'מה שכתבת נשאר אצלך', 'התשובות נשמרות רק במכשיר הזה. בלי הרשמה, ואף אחד לא קורא אותן.')}
+    ${SITE ? row(I.chart, 'השם והתשובות שלך נשמרים', 'אצל Eden Stern Studio, כדי לשפר את החוויה: השם, מה שכתבת, הבחירות, הציונים ועד איפה הגעת. רק Eden Stern Studio רואה אותם, ו״למחוק הכול״ מוחק גם אותם.') : row(I.lock, 'מה שכתבת נשאר אצלך', 'התשובות נשמרות רק במכשיר הזה. בלי הרשמה, ואף אחד לא קורא אותן.')}
     ${row(I.mic, 'מיקרופון, כדי לענות בקול', 'רק בלחיצה על הכפתור. הדפדפן הופך את הדיבור לטקסט, ואנחנו לא שומרים הקלטה.')}
-    ${SITE ? row(I.chart, 'השם הפרטי ועד איפה הגעת', 'וגם זמנים, בחירות, ציונים ושיתופים. לא מה שכתבת. ככה רואים איפה קשה ומשפרים.') : row(I.chart, 'נתוני שימוש', 'הגרסה הזו לא שולחת שום נתון.')}
-  </ul><div class="nav duo"><button type="button" class="btn sun" id="okAll">לאשר ולהתחיל</button><button type="button" class="btn" id="okMin">רק מה שחייבים</button></div>
-  <p class="small">מגיל 18. ההמשך הוא אישור של ${legal('terms', 'תנאי השימוש')} ושל ${legal('privacy', 'מדיניות הפרטיות')}. אפשר לשנות את הבחירה בכל רגע.</p>`, 'low', () => { asking = null; });
+  </ul><div class="nav"><button type="button" class="btn sun wide" id="okAll">${SITE ? 'מאשר/ת ומתחילים' : 'מתחילים'}</button></div>
+  <p class="small">מגיל 18. הלחיצה היא אישור לשמירה, ל${legal('terms', 'תנאי השימוש')} ול${legal('privacy', 'מדיניות הפרטיות')}.</p>`, 'low', () => { asking = null; });
   const ok = all => { asking = null; A.ok = {v: CONSENT, at: new Date().toISOString(), data: all && !!SITE, voice: all}; if (!RUN.id) newRun(); RUN.t0 = Date.now(); save(); closeSheet(); next(); };
-  $('#okAll').onclick = () => ok(true); $('#okMin').onclick = () => ok(false);
+  $('#okAll').onclick = () => ok(true);
 }
 
 /* words of real danger: stop everything and show who answers now */
