@@ -860,6 +860,32 @@ body.kb #onb.ask .q{padding-top:10px;padding-bottom:calc(var(--bar) + 20px)}
 .snd.off .ic{opacity:.55}
 @media print{.snd{display:none}}
 .small.fine{font-size:13px;opacity:.62;margin-top:10px;line-height:1.4}.small.fine a,.small.fine .lnk{color:inherit}
+/* together, each on their own phone */
+#pairPill{position:fixed;z-index:45;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;min-height:44px;max-width:calc(100% - 150px);padding:2px 18px 5px;border:var(--ln) solid var(--ink);border-radius:99px;background:var(--paper);font:500 17px/1.15 var(--f);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#pairPill .pd{flex:0 0 auto;width:11px;height:11px;border-radius:50%;border:var(--ln) solid var(--ink);background:#fff}
+#pairPill .pd.on{background:var(--sun)}
+#pairPill.glow{background:var(--sun);animation:pairglow 1.8s ease-in-out infinite}
+@keyframes pairglow{50%{box-shadow:0 0 0 7px rgba(255,239,69,.55)}}
+@media(prefers-reduced-motion:reduce){#pairPill.glow{animation:none}}
+#pairPill[hidden]{display:none}
+.invb{margin-top:16px}.invb .chs{display:grid;gap:10px}.invb .btn{text-decoration:none;color:inherit}
+.duoart{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 10px}.duoart .il{width:130px;height:130px}.duoart .q{display:grid;place-items:center;width:110px;height:110px;border:var(--ln) dashed var(--ink);border-radius:50%;font-size:54px}
+.gcount{margin:0 0 6px}.gtiles{margin-top:6px}.gtiles .tile{min-height:0}.gtiles .tile .il{width:72%;height:auto}
+.gtiles .tile.hit{background:var(--sun);box-shadow:0 0 0 5px rgba(255,239,69,.6)}
+.gtiles .tile.miss{opacity:.55;text-decoration:line-through}
+.gtiles .tile:disabled{cursor:default;color:var(--ink)}
+.gsay{min-height:1.5em;margin-top:14px;font-size:20px;font-weight:500}
+.score b{font-size:40px;font-weight:500}.score{border-top:var(--ln) solid var(--ink);padding-top:12px}
+.cmps{list-style:none;padding:0;display:grid;gap:12px;margin-top:16px}
+.cmp{border:var(--ln) solid var(--ink);border-radius:22px;padding:12px 14px;background:#fff}
+.cmp.same{background:#FFF7B8;box-shadow:0 0 0 4px rgba(255,239,69,.55)}
+.cmp .cl{font-size:16px;margin:0 0 8px}.cmp .tw{font-weight:500;background:var(--sun);border:var(--ln) solid var(--ink);border-radius:99px;padding:0 9px 2px;margin-inline-start:6px;font-size:14px}
+.cmp .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cmp .two p{margin:2px 0 0;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+.cmp .who{font-size:14px;opacity:.75}
+.cmp .ask{margin-top:10px;font-size:16px;border-top:1px dashed var(--ink);padding-top:8px}
+.cmp .ch{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:0 8px 2px;margin:2px 0;font-size:15px}.cmp .ch.on{background:var(--sun)}
+#sheet.pairs .shin{width:min(100%,680px)}
+
 </style>
 <meta property="og:image" content="https://edenstern.github.io/my2027/og.jpg"><meta property="og:url" content="https://edenstern.github.io/my2027/"></head>
 <body>
@@ -2020,11 +2046,12 @@ let A = {name: '', g: '', year: '', people: '', work: '', moments: '', hard: '',
 let D = null;        // built deck content
 let IN = {};         // everything written or chosen inside the deck
 let step = 0, cur = 'field', built = false, usedAI = false;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({A, D, IN, step, cur, built, usedAI, RUN, DUO, sv: 2})); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({A, D, IN, step, cur, built, usedAI, RUN, DUO, PAIR, sv: 2})); } catch (e) {} };
 function load(o) {
   if (!o || !o.A) return;
   A = Object.assign(A, o.A); A.swap = A.swap || {}; if (o.RUN && o.RUN.id) RUN = o.RUN; if (!A.stop && /yes|some/.test(A.relate || '')) A.stop = 'ideas'; if (!HALT[A.stop]) A.stop = ''; A.areas = (A.areas || []).filter(k => AREA[k]); A.bird = A.bird | 0;
   DUO = o.DUO && o.DUO.B ? Object.assign({on: true, who: 'other', cur: 0}, o.DUO, {B: Object.assign(blankA(), o.DUO.B)}) : null; if (DUO) { DUO.B.swap = DUO.B.swap || {}; DUO.B.areas = (DUO.B.areas || []).filter(k => AREA[k]); }
+  PAIR = o.PAIR && /^[0-9a-f-]{36}$/i.test(o.PAIR.id || '') && /^[A-Za-z0-9_-]{20,64}$/.test(o.PAIR.sec || '') ? o.PAIR : null; if (PAIR?.got) PAIR.got = pairClean(PAIR.got);
   IN = o.IN || {}; step = Math.max(0, Math.min(STEPS.length - 1, (o.step | 0) + (!o.sv && o.step ? 1 : 0))); usedAI = !!o.usedAI;
   D = o.D ? upgrade(o.D) : null; built = !!o.built && !!D; cur = typeof o.cur === 'string' ? o.cur : 'field'; if (built && !IN.route && !['field', 'x'].includes(cur)) IN.route = 'full';
   cur = {recap: IN.route === 'short' ? 'vision' : 'recap', stop: 'weeks', rhythm: 'week', map: 'scores', seasons: 'pick', rules: 'pick'}[cur] || cur; if (IN.me27 && !IN.letter) IN.letter = IN.me27;
@@ -2547,7 +2574,7 @@ function sheet(html, cls = '', shut) {
 const closeSheet = () => { const d = $('#sheet'); if (d.open) d.close(); };
 const legal = (page, t) => (SITE ? `<a href="${page}.html" target="_blank" rel="noopener">${t}</a>` : `<button type="button" class="lnk" data-legal="${page}">${t}</button>`);
 const HERE = {
-  privacy: NAMES ? ['פרטיות', 'כדי להתחיל מאשרים בפתיחה ששומרים את השם והתשובות. נשמרים השם הפרטי, מה שכתבת בתשובות, היעדים, עד איזה שלב הגעת, זמנים, בחירות, ציונים ושיתופים, צורת הפנייה, טווח הגיל, סוג המכשיר, ודירוג ומשוב אם נתת.', 'המטרה: לשפר את החוויה. רק Eden Stern Studio רואה את זה.', 'מייל נשמר רק כשביקשת משהו במייל, כמו הסיכום, ורק בשביל זה. כדי לשלוח את הסיכום הוא עובר דרך שירות המיילים Resend, ולא נשמר אצלנו.', 'הנתונים נשמרים אצל Eden Stern Studio ב-Supabase, ולא מועברים הלאה.', 'דיבור הופך לטקסט בעזרת הדפדפן, רק אחרי אישור, ואנחנו לא שומרים הקלטה.', '״למחוק הכול״ מוחק מהמכשיר הזה, וגם את מה שנשמר אצלנו. למחיקת מייל: info@edenstern.studio.'] : ['פרטיות', 'מה שנכתב כאן נשמר רק בדפדפן הזה. אין הרשמה, ושום תשובה לא נשלחת אלינו.', 'דיבור הופך לטקסט בעזרת הדפדפן או Claude, רק אחרי אישור, ואנחנו לא שומרים הקלטה.', 'התאמה אישית עם Claude קורית רק בלחיצה, ואחרי אישור. אז התשובות נשלחות ל-Claude.', '״למחוק הכול״ מוחק מהמכשיר הזה את כל מה שנכתב.'],
+  privacy: NAMES ? ['פרטיות', 'כדי להתחיל מאשרים בפתיחה ששומרים את השם והתשובות. נשמרים השם הפרטי, מה שכתבת בתשובות, היעדים, עד איזה שלב הגעת, זמנים, בחירות, ציונים ושיתופים, צורת הפנייה, טווח הגיל, סוג המכשיר, ודירוג ומשוב אם נתת.', 'המטרה: לשפר את החוויה. רק Eden Stern Studio רואה את זה, חוץ ממסלול יחד מהטלפונים.', 'במסלול יחד, כל אחד מהטלפון שלו, השם והתשובות של כל אחד מוצגים גם לצד השני, ורק אחרי ששניכם סיימתם את השאלות. הקישור להזמנה פותח רק את הצד של מי שקיבל אותו.', 'מייל נשמר רק כשביקשת משהו במייל, כמו הסיכום, ורק בשביל זה. כדי לשלוח את הסיכום הוא עובר דרך שירות המיילים Resend, ולא נשמר אצלנו.', 'הנתונים נשמרים אצל Eden Stern Studio ב-Supabase, ולא מועברים הלאה.', 'דיבור הופך לטקסט בעזרת הדפדפן, רק אחרי אישור, ואנחנו לא שומרים הקלטה.', '״למחוק הכול״ מוחק מהמכשיר הזה, וגם את מה שנשמר אצלנו. למחיקת מייל: info@edenstern.studio.'] : ['פרטיות', 'מה שנכתב כאן נשמר רק בדפדפן הזה. אין הרשמה, ושום תשובה לא נשלחת אלינו.', 'דיבור הופך לטקסט בעזרת הדפדפן או Claude, רק אחרי אישור, ואנחנו לא שומרים הקלטה.', 'התאמה אישית עם Claude קורית רק בלחיצה, ואחרי אישור. אז התשובות נשלחות ל-Claude.', '״למחוק הכול״ מוחק מהמכשיר הזה את כל מה שנכתב.'],
   terms: ['תנאי שימוש', 'זו חוויה של סיכום ותכנון, לא ייעוץ מקצועי, רפואי או כלכלי. מיועד לגיל 18 ומעלה.', 'השדה והתמונות שלך הם שלך, ואפשר לשתף אותם בחופשיות.', 'האיורים, העיצוב והטקסטים שייכים ל-Eden Stern Studio.'],
   accessibility: ['נגישות', 'אפשר לעבור את כל המסלול במקלדת ובקורא מסך, הטקסט גדל עם הדפדפן, והתנועה נעצרת כשהמכשיר מבקש פחות תנועה.', 'משהו לא נגיש? info@edenstern.studio']
 };
@@ -2557,7 +2584,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-wipe]')) w
 function wipe() {
   sheet(`<h2>למחוק ולהתחיל מחדש?</h2><p>השדה, התשובות והתוכנית יימחקו מהמכשיר הזה. אי אפשר להחזיר אותם.</p><div class="nav"><button type="button" class="btn main" id="wipeYes">למחוק הכול</button><button type="button" class="btn" id="wipeNo">להשאיר</button></div>`);
   $('#wipeNo').onclick = closeSheet;
-  $('#wipeYes').onclick = () => { if (SITE && RUN.id && A.ok?.data) rpc('forget_run', {run_id: RUN.id}).catch(() => {}); clearTimeout(sendT); sendT = 0; try { localStorage.removeItem(KEY); } catch (e) {} P1(); const from = A.from; A = Object.assign(blankA(), {from}); DUO = null; GJ = null; D = null; IN = {}; built = false; usedAI = false; step = 0; cur = 'field'; mMore = 4; RUN = {steps: {}, used: {}, shared: [], exported: []}; closeSheet(); stopTimer(); $('#deck').hidden = true; $('#onb').hidden = false; renderOnb(); };
+  $('#wipeYes').onclick = () => { if (SITE && RUN.id && A.ok?.data) rpc('forget_run', {run_id: RUN.id}).catch(() => {}); if (PAIR) { rpc('pair_forget', {pair_id: PAIR.id, secret: PAIR.sec}).catch(() => {}); PAIR = null; pairUi(); } clearTimeout(sendT); sendT = 0; try { localStorage.removeItem(KEY); } catch (e) {} P1(); const from = A.from; A = Object.assign(blankA(), {from}); DUO = null; GJ = null; D = null; IN = {}; built = false; usedAI = false; step = 0; cur = 'field'; mMore = 4; RUN = {steps: {}, used: {}, shared: [], exported: []}; closeSheet(); stopTimer(); $('#deck').hidden = true; $('#onb').hidden = false; renderOnb(); };
 }
 
 /* before the first question: what stays here, what is asked for, and two equal ways to go on */
@@ -2569,14 +2596,14 @@ function consent(next) {
     ${SITE ? '' : row(I.lock, 'מה שכתבת נשאר אצלך', 'התשובות נשמרות רק במכשיר הזה. בלי הרשמה, ואף אחד לא קורא אותן.')}
     ${row(I.mic, 'מיקרופון, כדי לענות בקול', 'רק בלחיצה על הכפתור. הדפדפן הופך את הדיבור לטקסט, ואנחנו לא שומרים הקלטה.')}
   </ul><div class="nav"><button type="button" class="btn sun wide" id="okAll">מתחילים</button></div>
-  <p class="small fine">${SITE ? `בלחיצה, ${NAMES ? 'השם והתשובות נשמרים' : 'התשובות נשמרות'} לשיפור החוויה. מגיל 18 · ` : 'מגיל 18 · '}${legal('terms', 'תנאים')} · ${legal('privacy', 'פרטיות')}</p>`, 'low', () => { asking = null; });
+  <p class="small fine">${SITE ? `בלחיצה, ${NAMES ? 'השם והתשובות נשמרים' : 'התשובות נשמרות'} לשיפור החוויה${PAIR?.role === 'b' ? `, ו${PAIR.pn ? esc(PAIR.pn) + pg(' יראה', ' תראה', ' יראו') : 'מי שהזמין אותך יראה'} אותם כששניכם תסיימו` : ''}. מגיל 18 · ` : 'מגיל 18 · '}${legal('terms', 'תנאים')} · ${legal('privacy', 'פרטיות')}</p>`, 'low', () => { asking = null; });
   const ok = all => { asking = null; A.ok = {v: CONSENT, at: new Date().toISOString(), data: all && !!SITE, voice: all}; if (!RUN.id) newRun(); RUN.t0 = Date.now(); save(); closeSheet(); next(); };
   $('#okAll').onclick = () => ok(true);
 }
 
 /* words of real danger: stop everything and show who answers now */
 function care(next) {
-  RUN.off = true; if (SITE && RUN.id && A.ok?.data) rpc('forget_run', {run_id: RUN.id}).catch(() => {}); save();
+  RUN.off = true; if (SITE && RUN.id && A.ok?.data) rpc('forget_run', {run_id: RUN.id}).catch(() => {}); if (PAIR) { rpc('pair_forget', {pair_id: PAIR.id, secret: PAIR.sec}).catch(() => {}); PAIR = null; pairUi(); } save();
   sheet(`<h2>רגע, לפני שממשיכים</h2><p>המילים שכתבת נשמעות כבדות מאוד. אם זה מה שעובר עליך עכשיו, לא צריך להישאר עם זה לבד. יש מי שמקשיב, גם ברגע הזה, בחינם ובלי למסור שם.</p>
   <div class="help3"><a class="btn sun" href="tel:1201">ער״ן בטלפון: 1201</a><a class="btn" href="https://wa.me/972528451201" target="_blank" rel="noopener">ער״ן בוואטסאפ</a><a class="btn" href="https://www.eran.org.il/" target="_blank" rel="noopener">צ׳אט באתר ער״ן</a></div>
   <p class="small">פגיעה או פחד בבית: 118, מוקד הרווחה, בכל שעה. סכנה מיידית: 100 או 101.</p><div class="nav"><button type="button" class="btn txt" id="careOn">להמשיך כאן</button></div>`, 'calm', next);
@@ -2683,7 +2710,7 @@ function runDemo(p) {
 let many = null; function howMany() { const put = () => { const e = $('#many'); if (e && many?.total) e.textContent = `כבר ${Number(many.total).toLocaleString('he-IL')} שדות צמחו כאן${SP[many.symbol] ? `, והכי הרבה היו בשנת ${SP[many.symbol].d}` : ''}. `; }; if (many) return put(); if (SITE?.api) rpc('field_totals', {}).then(d => { many = d || {}; put(); }).catch(() => {}); }
 const footHTML = () => `<p class="small legal">${legal('privacy', 'פרטיות')} ${legal('terms', 'תנאים')} ${legal('accessibility', 'נגישות')}</p>`;
 const introHTML = () => posterHTML(`${H1('איזו שנה', 'הייתה לך?')}
-  <p>${A.from ? `קיבלת את זה באהבה מ${/^[א-ת]/.test(A.from.n) ? '' : '-'}${esc(A.from.n)}. שם יצאה שנת ${SP[A.from.s].d}. עכשיו תורך: 10 שאלות, ויוצאים עם תוכנית ל-2027 שכבר ביומן.` : 'עונים על 10 שאלות, מגלים את שם השנה, ויוצאים עם תוכנית ל-2027 שכבר ביומן.'}</p>
+  <p>${PAIR?.role === 'b' && !built ? `${PAIR.pn ? esc(PAIR.pn) + pg(' מזמין אותך', ' מזמינה אותך', ' מזמין/ה אותך') : 'הוזמנת'} לעשות את זה יחד: כל אחד עונה לבד מהטלפון שלו, ובסוף מגלים יחד מה דומה, מה שונה, וכמה טוב אתם מכירים. 10 שאלות, ויוצאים גם עם תוכנית ל-2027.` : A.from ? `קיבלת את זה באהבה מ${/^[א-ת]/.test(A.from.n) ? '' : '-'}${esc(A.from.n)}. שם יצאה שנת ${SP[A.from.s].d}. עכשיו תורך: 10 שאלות, ויוצאים עם תוכנית ל-2027 שכבר ביומן.` : 'עונים על 10 שאלות, מגלים את שם השנה, ויוצאים עם תוכנית ל-2027 שכבר ביומן.'}</p>
   <p class="small"><span id="many"></span>15 דקות, בלי הרשמה.${INAPP ? ' כדי לשמור תמונות ולענות בקול, כדאי לפתוח את הדף בדפדפן הרגיל.' : ''}</p>
   <div class="nav">${built ? '<button type="button" class="btn main" id="obOpen">לשדה שלי</button><button type="button" class="btn" data-wipe>להתחיל מחדש</button>' : `<button type="button" class="btn main" id="obStart">${step || A.name ? 'ממשיכים' : 'מתחילים'}</button>`}</div>${footHTML()}`, '<p class="brand">יוצאים ל-2027</p>', ' low');
 /* before the first question: what they will leave with, and how it goes */
@@ -2695,9 +2722,12 @@ const prepHTML = () => `<div class="prep"><div class="ph1">${H1('עם מה', 'י
     [pic(envelope()), 'מכתב ממך, אליך', 'נפתח ביומן ב-27.3, כשהחורף נגמר.']
   ].map(g => `<li><span class="gf">${g[0]}</span><div><b>${g[1]}</b><p>${g[2]}</p></div></li>`).join('')}</ul>
   <ol class="way" aria-label="איך זה הולך">${[['5 דקות', '2026: 10 שאלות'], ['הגרלה', 'איזו שנה זו הייתה'], ['10 דקות', '2027: חזון, יעדים, יומן']].map(w => `<li><b>${w[0]}</b><span>${w[1]}</span></li>`).join('')}</ol>
-  <div class="duo"><p class="help" id="duoLab">עוברים את זה</p><div class="pair" role="group" aria-labelledby="duoLab"><button type="button" class="chip" data-duo="0" aria-pressed="${!DUO?.on}">לבד</button><button type="button" class="chip" data-duo="1" aria-pressed="${!!DUO?.on}">יחד עם מישהו</button></div>
-  <div class="whos" id="whos"${DUO?.on ? '' : ' hidden'}><p class="help" id="whoLab">עם מי?</p><div class="pair" role="group" aria-labelledby="whoLab">${WHO.map(w => `<button type="button" class="chip" data-who="${w[0]}" aria-pressed="${DUO?.who === w[0]}">${w[1]}</button>`).join('')}</div><p class="small">כל אחד עונה על אותן שאלות, בתורות, בטלפון אחד. לכל אחד יוצאת שנה משלו, ובסוף בונים יחד תוכנית אחת ל-2027.</p></div></div>
+  ${PAIR?.role === 'b' ? `<div class="duo"><p class="help">עוברים את זה יחד${PAIR.pn ? ' עם ' + esc(PAIR.pn) : ''}</p><p class="small">כל אחד מהטלפון שלו. כששניכם מסיימים את 10 השאלות, מנחשים מה השני ענה, ואז רואים הכול זה לצד זה.</p></div>` : `<div class="duo"><p class="help" id="duoLab">עוברים את זה</p><div class="pair" role="group" aria-labelledby="duoLab"><button type="button" class="chip" data-duo="0" aria-pressed="${!DUO?.on && !PAIR}">לבד</button><button type="button" class="chip" data-duo="1" aria-pressed="${!!DUO?.on || !!PAIR}">יחד עם מישהו</button></div>
+  <div class="whos" id="whos"${DUO?.on || PAIR ? '' : ' hidden'}><p class="help" id="whoLab">עם מי?</p><div class="pair" role="group" aria-labelledby="whoLab">${WHO.map(w => `<button type="button" class="chip" data-who="${w[0]}" aria-pressed="${(PAIR?.who || DUO?.who) === w[0]}">${w[1]}</button>`).join('')}</div>
+  ${FAR() ? `<p class="help" id="howLab">איך?</p><div class="pair" role="group" aria-labelledby="howLab"><button type="button" class="chip" data-far="1" aria-pressed="${!!PAIR || !!DUO?.far}">כל אחד מהטלפון שלו</button><button type="button" class="chip" data-far="0" aria-pressed="${!PAIR && !DUO?.far}">בטלפון אחד</button></div>` : ''}
+  <p class="small" id="howTxt">${PAIR || DUO?.far ? FAR_TXT : ONE_TXT}</p></div></div>`}
   <div class="nav"><button type="button" class="btn main" id="prepGo">יוצאים לדרך</button></div><p class="err" id="prepErr" role="status"></p></div>`;
+const ONE_TXT = 'כל אחד עונה על אותן שאלות, בתורות, בטלפון אחד. לכל אחד יוצאת שנה משלו, ובסוף בונים יחד תוכנית אחת ל-2027.', FAR_TXT = 'כל אחד מקבל קישור משלו ועונה לבד, מתי שנוח לו. כששניכם מסיימים, מנחשים מה השני ענה ואז רואים הכול זה לצד זה.';
 const ballPic = () => pic([[62, 126, 34, K.red, 'kalanit'], [136, 132, 34, K.almond, 'parpar'], [100, 72, 42, K.sun, '']].map(([x, y, r, c, k]) => ci(x, y, r, c) + (k ? at(x - r * .76, y - r * .76, 0, draw(k, 'prep'), r * 1.52 / 200) : `<text x="${x}" y="${y + 17}" style="font:500 50px var(--f);text-anchor:middle;stroke:none;fill:var(--ink)">?</text>`)).join(''));
 const duoBtn = w => (DUO?.on && other()?.name ? `<button type="button" class="btn" id="duoSw">${w} של ${esc(clip(other().name, 12))}</button>` : '');
 const revealHTML = () => {
@@ -2854,7 +2884,7 @@ function go(n, how) {
   /* the field opens the moment the last answer is in; the plan is built again only when an answer changed */
   if (DUO?.on && ['route'].includes(STEPS[step])) P1(); if (!QS.includes(STEPS[step]) && !['reveal', 'symbol'].includes(STEPS[step])) P1();
   if (step > STEPS.indexOf('wish')) { const sig = asP1(() => hash(JSON.stringify([A.name, A.g, A.year, A.people, A.work, A.moments, A.hard, A.hard2, A.proud, A.proud2, A.stop, A.areas, A.wish, A.swap]))); if (!D || (D.sig && D.sig !== sig)) { D = asP1(() => Object.assign(defaultDeck(), {sig})); usedAI = false; } if (!built) { built = true; dawnNow = true; } }
-  save(); renderOnb(how);
+  save(); renderOnb(how); if (PAIR && built) pairPush(); pairUi();
 }
 /* planting: the drawing leaves its place and lands in the field */
 function plantThen(from, id, next) {
@@ -2869,7 +2899,7 @@ function plantThen(from, id, next) {
 }
 const moreRows = () => { collect(); save(); mMore = Math.min(8, $$('[data-m]').length + 1); renderOnb(); const f = $$('[data-m]').find(x => !x.value.trim()); f?.focus(); };
 let moving = false;
-function forward(from) { if (moving) return; moving = true; hush(); const id = STEPS[step]; document.activeElement?.blur?.(); plantThen(from, id, () => { moving = false; if (!turn(id)) go(step + 1, 'grew'); }); }
+function forward(from) { if (moving) return; moving = true; hush(); const id = STEPS[step]; document.activeElement?.blur?.(); plantThen(from, id, () => { moving = false; if (!turn(id)) go(step + 1, 'grew'); if (id === 'name' && PAIR) { if (PAIR.role === 'a' && !PAIR.sent) setTimeout(inviteSheet, 420); pairPush(); } }); }
 function turn(id) {
   if (!DUO?.on || !QS.includes(id)) return false;
   if (!DUO.cur) { swapP(); go(step, 'turn'); handoff(); return true; }
@@ -2927,9 +2957,10 @@ function wireOnb(id, dir) {
     on();
   });
   $('#obStart')?.addEventListener('click', () => { const n = () => go(1); A.ok && A.ok.v === CONSENT ? n() : consent(n); });
-  $('#prepGo')?.addEventListener('click', () => { if (DUO?.on && !DUO.who) { $('#prepErr').textContent = 'עם מי עוברים את זה? לחיצה אחת, וממשיכים.'; return; } go(step + 1); });
-  $$('[data-duo]').forEach(b => b.addEventListener('click', () => { const on = b.dataset.duo === '1'; P1(); if (on && !DUO) DUO = {on: true, who: '', cur: 0, B: blankA()}; if (DUO) DUO.on = on; if (!on) DUO = DUO && (DUO.B.name || DUO.B.year) ? Object.assign(DUO, {on: false}) : null; $$('[data-duo]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#whos').hidden = !on; $('#prepErr').textContent = ''; save(); }));
-  $$('[data-who]').forEach(b => b.addEventListener('click', () => { DUO.who = b.dataset.who; $$('[data-who]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#prepErr').textContent = ''; save(); }));
+  $('#prepGo')?.addEventListener('click', () => { if (DUO?.on && !DUO.who) { $('#prepErr').textContent = 'עם מי עוברים את זה? לחיצה אחת, וממשיכים.'; return; } if (DUO?.on && DUO.far && FAR()) { if (!PAIR || PAIR.role !== 'a') PAIR = {role: 'a', id: uid(), sec: secret(), bsec: secret(), who: DUO.who}; else PAIR.who = DUO.who; DUO = null; save(); } go(step + 1); });
+  $$('[data-far]').forEach(b => b.addEventListener('click', () => { const far = b.dataset.far === '1'; if (!DUO) DUO = {on: true, who: PAIR?.who || '', cur: 0, B: blankA()}; DUO.on = true; DUO.far = far; if (!far && PAIR?.role === 'a') PAIR = null; $$('[data-far]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#howTxt').textContent = far ? FAR_TXT : ONE_TXT; save(); }));
+  $$('[data-duo]').forEach(b => b.addEventListener('click', () => { const on = b.dataset.duo === '1'; P1(); if (PAIR?.role === 'a') { if (!DUO) DUO = {on: true, who: PAIR.who, cur: 0, far: true, B: blankA()}; PAIR = null; } if (on && FAR() && !DUO) DUO = {on: true, who: '', cur: 0, far: true, B: blankA()}; if (on && !DUO) DUO = {on: true, who: '', cur: 0, B: blankA()}; if (DUO) DUO.on = on; if (!on) DUO = DUO && (DUO.B.name || DUO.B.year) ? Object.assign(DUO, {on: false}) : null; $$('[data-duo]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#whos').hidden = !on; if ($('#howTxt')) { $$('[data-far]').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.far === '1') === !!DUO?.far))); $('#howTxt').textContent = DUO?.far ? FAR_TXT : ONE_TXT; } $('#prepErr').textContent = ''; save(); }));
+  $$('[data-who]').forEach(b => b.addEventListener('click', () => { if (!DUO) DUO = {on: true, who: '', cur: 0, far: !!PAIR, B: blankA()}; DUO.who = b.dataset.who; if (PAIR?.role === 'a') PAIR.who = b.dataset.who; $$('[data-who]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#prepErr').textContent = ''; save(); }));
   $('#obBack')?.addEventListener('click', () => { collect(); if (DUO?.on && QS.includes(id) && DUO.cur) { swapP(); return go(step); } if (DUO?.on && QS.includes(id) && step > STEPS.indexOf('name')) { swapP(); return go(step - 1); } P1(); go(step - 1); });
   $('#obOpen')?.addEventListener('click', () => (IN.route ? openDeck() : go(STEPS.indexOf('reveal'))));
   $('#toSym')?.addEventListener('click', () => go(step + 1)); $('#duoSw')?.addEventListener('click', () => { swapP(); save(); renderOnb('swap'); }); $('#tune')?.addEventListener('click', e => sing(e.currentTarget, $('.poster')));
@@ -3028,7 +3059,7 @@ async function runDraw(withSound) {
   const st = $('#strong'); st.hidden = false; st.innerHTML = `<span class="ball big" style="--c:${K.sun}"><b>?</b></span>`; if (c) { [0, 1, 2, 3, 4, 5, 6].forEach(i => note([0, 2, 4, 5, 6, 7, 8][i] - 7, .11 + i * .012, i * (.34 - i * .022))); hs(c, c._bus, c.currentTime + .2, {f: 300, f2: 3200, q: 1.2, d: 1.9, v: .1, a: 1.6}); }
   await spin(12, 2000); if (!here()) return; st.classList.add('pop'); await nap(230); if (here()) opened();
 }
-function opened() { stopWheel(); A.drawn = answersSig(); save(); renderOnb('drawn'); }
+function opened() { stopWheel(); A.drawn = answersSig(); save(); renderOnb('drawn'); if (PAIR) pairPush(true); }
 function wireDraw() {
   startWheel(); $('#dGo').addEventListener('click', () => runDraw(true)); $('#dQuiet').addEventListener('click', () => runDraw(false)); $('#dSkip').addEventListener('click', opened);
 }
@@ -3755,10 +3786,172 @@ if (SITE) {
   ['click', 'keydown'].forEach(n => document.addEventListener(n, () => setTimeout(guard, 60)));
   addEventListener('popstate', () => { if (!guarded) return; guarded = false; if ($('#sheet').open) closeSheet(); else if (!$('#deck').hidden) (idx ? show(idx - 1, true) : toField()); else if (step > 0) { collect(); go(step - 1); } setTimeout(guard, 60); });
 }
+/* ================= together, each on their own phone: an invite by link, private answers, a guess, and a reveal once both are done ================= */
+/* only on the site. Each side has its own secret; the other's answers come back from the server only when both have finished */
+let PAIR = null, pairT = 0, pairPoll = 0, pairBusy = false;
+const FAR = () => !!SITE?.api;
+const secret = () => { const b = crypto.getRandomValues(new Uint8Array(24)); return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const cleanName = v => [...String(v || '')].filter(c => /[\p{L} '׳״-]/u.test(c)).slice(0, 14).join('').trim();
+const PTXT = [['people', 'האנשים של השנה'], ['work', 'מה ממלא את הימים'], ['moments', 'רגעים מהשנה'], ['hard', 'מה היה הכי קשה'], ['proud', 'במה הכי גאים'], ['wish', 'משאלה ל-2027']];
+function pairClean(o) {
+  if (!o || typeof o !== 'object') return null;
+  const t = v => (typeof v === 'string' && v.trim() ? clip(v, 400) : ''), r = {n: cleanName(o.n), g: /^[mf]$/.test(o.g) ? o.g : 'p', year: YEARS.some(y => y[0] === o.year) ? o.year : '', stop: HALT[o.stop] ? o.stop : '', areas: Array.isArray(o.areas) ? o.areas.filter(k => AREA[k]).slice(0, 6) : [], sym: SP[o.sym] ? o.sym : ''};
+  PTXT.forEach(([k]) => { r[k] = t(o[k]); });
+  if (o.score && Number.isInteger(o.score.r) && Number.isInteger(o.score.of) && o.score.of > 0 && o.score.of <= 6 && o.score.r >= 0 && o.score.r <= o.score.of) r.score = {r: o.score.r, of: o.score.of};
+  return r;
+}
+const pnm = () => PAIR?.got?.n || PAIR?.pn || (PAIR?.role === 'a' ? (WHO.find(w => w[0] === PAIR.who) || WHO[6])[1] : 'מי שהזמין');
+const toN = n => (/^[א-ת]/.test(n) ? 'ל' : 'ל-') + n;
+const pg = (m, f, p) => { const g = PAIR?.got?.g || PAIR?.pgx; return g === 'm' ? m : g === 'f' ? f : p; };
+const stopG = (k, g) => { const s = HALT[k]; return s ? (g === 'f' && s.f) || (g === 'p' && s.p) || s.n : ''; };
+const pairLink = () => `${HOME()}?s=pair#j=${enc({p: PAIR.id, k: PAIR.bsec, n: clip(A.name, 14) || undefined, g: A.g === 'm' || A.g === 'f' ? A.g : undefined, w: PAIR.who})}`;
+const pairText = () => `${A.name ? clip(A.name, 20) + ' כאן. ' : ''}עשיתי משהו קטן לסגור את 2026, והפעם אני רוצה לעשות את זה איתך.\nכל אחד עונה לבד מהטלפון שלו, ובסוף מגלים יחד מה דומה, מה שונה, וכמה טוב אנחנו מכירים. בערך רבע שעה.\n${pairLink()}`;
+function pairMine() {
+  const t = v => (String(v || '').trim() ? clip(String(v).trim(), 400) : undefined), o = {v: 1, n: clip(A.name, 30) || undefined, g: A.g || undefined, year: A.year || undefined, stop: A.stop || undefined, areas: A.areas?.length ? A.areas : undefined};
+  PTXT.forEach(([k]) => { o[k] = t(k === 'moments' ? moments().join(', ') : A[k]); });
+  if (built && step >= STEPS.indexOf('symbol') && drawnNow()) o.sym = symbolKey();
+  if (PAIR?.score) o.score = PAIR.score;
+  return o;
+}
+function pairTake(st) {
+  if (!st || !PAIR) return;
+  PAIR.pn = cleanName(st.partner_name) || PAIR.pn; PAIR.joined = !!st.partner_joined; PAIR.pd = !!st.partner_done; PAIR.md = !!st.me_done;
+  const p = pairClean(st.partner); if (p) { const fresh = !PAIR.got; PAIR.got = p; if (fresh && !$('#sheet').open) toast(`התשובות של ${pnm()} הגיעו. אפשר לגלות יחד.`); }
+  save(); pairUi();
+}
+/* the first person's link works only once the server knows the pair */
+async function pairOpen() {
+  if (!PAIR || PAIR.role !== 'a' || PAIR.open) return !!PAIR?.open;
+  try { PAIR.open = (await rpc('pair_open', {pair_id: PAIR.id, a_secret: PAIR.sec, b_secret: PAIR.bsec, who: PAIR.who || 'other'})) === true; } catch (e) { PAIR.open = false; }
+  save(); return PAIR.open;
+}
+function pairPush(now) {
+  if (!PAIR || !A.ok?.data) return; clearTimeout(pairT);
+  pairT = setTimeout(async () => { pairT = 0; if (PAIR.role === 'a' && !(await pairOpen())) return; rpc('pair_save', {pair_id: PAIR.id, secret: PAIR.sec, name: A.name || null, data: pairMine(), done: !!built}).then(pairTake).catch(() => {}); }, now ? 0 : 1200);
+}
+const pairCheck = () => { if (!PAIR || pairBusy || (PAIR.role === 'a' && !PAIR.open)) return Promise.resolve(); pairBusy = true; return rpc('pair_state', {pair_id: PAIR.id, secret: PAIR.sec}).then(pairTake).catch(() => {}).finally(() => { pairBusy = false; }); };
+function pairWatch() { clearInterval(pairPoll); pairPoll = 0; if (PAIR && built && !(PAIR.got && PAIR.got.score)) pairPoll = setInterval(() => { if (!document.hidden) pairCheck(); }, 15000); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && PAIR && built) pairCheck(); });
+/* the small button that stays on top once the questions are done */
+function pairUi() {
+  let b = $('#pairPill'); const on = !!(PAIR && built);
+  if (!on) { if (b) b.hidden = true; return; }
+  if (!b) { b = Object.assign(document.createElement('button'), {type: 'button', id: 'pairPill'}); b.addEventListener('click', () => pairSheet()); document.body.append(b); }
+  const ready = !!PAIR.got, fresh = ready && !PAIR.seen;
+  b.hidden = false; b.classList.toggle('glow', fresh);
+  b.innerHTML = `<span class="pd${ready ? ' on' : ''}" aria-hidden="true"></span><span>${ready ? (fresh ? `${esc(clip(pnm(), 12))} ${pg('סיים', 'סיימה', 'סיימו')}. לגלות יחד` : 'השנה של שנינו') : (PAIR?.pn || PAIR?.got?.n ? `מחכים ל${esc(clip(pnm(), 14))}` : 'מחכים לצד השני')}</span>`;
+  pairWatch();
+}
+/* the invite: a link of their own, sent from the phone */
+async function inviteSheet() {
+  if (!PAIR || PAIR.role !== 'a') return;
+  const who = (WHO.find(w => w[0] === PAIR.who) || WHO[6]);
+  sheet(`<h2>ההזמנה ${who[2]}</h2><p>${esc(who[1] === 'מישהו אחר' ? 'מי שאיתך' : who[1])} ${'מקבל קישור משלו'}. כל אחד עונה לבד מהטלפון שלו, ובסוף נפתחת חשיפה: מה דומה, מה שונה, ומי מנחש טוב יותר.</p>
+    <div class="invb" id="invB"><p class="small" role="status">רגע, פותחים לכם מקום…</p></div>
+    <p class="small fine">התשובות שלך יוצגו לצד השני רק כששניכם תסיימו, ושלו לך. אפשר לשלוח עכשיו או מהשדה בסוף.</p>
+    <div class="nav"><button type="button" class="btn main wide" id="invGo">${step <= STEPS.indexOf('wish') ? 'להמשיך לשאלות' : 'סגירה'}</button></div>`, 'low');
+  $('#invGo').onclick = closeSheet;
+  const ok = await pairOpen(), box = $('#invB'); if (!box) return;
+  if (!ok) { box.innerHTML = '<p class="small" role="status">לא הצלחתי לפתוח את ההזמנה כרגע. אפשר להמשיך לענות, ולשלוח אותה מהשדה בסוף.</p>'; return; }
+  const native = TOUCH && navigator.share && !FRAMED;
+  box.innerHTML = `<div class="chs"><a class="btn sun" id="invWa" target="_blank" rel="noopener" href="https://wa.me/?text=${E(pairText())}">לשלוח בוואטסאפ</a>${native ? '<button type="button" class="btn" id="invSh">לשלוח מהטלפון</button>' : ''}<button type="button" class="btn" id="invCp">להעתיק קישור</button></div><p class="small" id="invNote" role="status"></p>`;
+  const sent = () => { PAIR.sent = 1; mark('shared', 'pair'); save(); };
+  $('#invWa').onclick = sent;
+  $('#invSh')?.addEventListener('click', async () => { try { await navigator.share({text: pairText()}); sent(); } catch (e) {} });
+  $('#invCp').onclick = async () => { try { await navigator.clipboard.writeText(pairText()); $('#invNote').textContent = 'הועתק, עם כמה מילים והקישור. אפשר להדביק בכל צ׳אט.'; sent(); } catch (e) { $('#invNote').textContent = pairLink(); } };
+}
+/* what they guess: four quick picks about the other, with the answer right after each */
+function pairQs() {
+  const P = PAIR.got, n = esc(clip(pnm(), 14)), seed = PAIR.id, pick = (all, keep, k) => { const r = rng(seed + k), rest = all.filter(x => !keep.includes(x)).sort(() => r() - .5); return [...keep.slice(0, 3), ...rest].slice(0, 6).sort(() => r() - .5); };
+  return [
+    P.year && {k: 'year', q: `איך ${n} ${pg('תיאר', 'תיארה', 'תיארו')} את 2026?`, opts: YEARS.map(y => [y[0], y[1], draw(y[2], 'year')]), ok: x => x === P.year, say: yearOf(P.year)[1]},
+    P.stop && {k: 'stop', q: `מה הכי עוצר את ${n} באמצע?`, opts: Object.keys(HALT).map(k => [k, stopG(k, P.g), draw(HALT[k].art, 'stop', HALT[k].opt)]), ok: x => x === P.stop, say: stopG(P.stop, P.g)},
+    P.areas.length && {k: 'areas', q: `מה ${n} ${pg('רוצה', 'רוצה', 'רוצים')} להזיז ב-2027? מספיק לפגוע באחד`, opts: pick(AREAS.map(a => a.k), P.areas, 'ar').map(k => [k, AREA[k].s, draw(AREA[k].i, 'areas')]), ok: x => P.areas.includes(x), say: P.areas.map(k => AREA[k].s).join(', ')},
+    P.sym && {k: 'sym', q: `ואיזו שנה יצאה ${toN(n)}?`, opts: pick(Object.keys(SP), [P.sym], 'sy').slice(0, 4).map(k => [k, 'שנת ' + SP[k].d, draw(k, 'sym')]), ok: x => x === P.sym, say: 'שנת ' + SP[P.sym].d}
+  ].filter(Boolean);
+}
+function pairSheet() {
+  if (!PAIR) return;
+  if (!PAIR.got) {
+    const mineSym = built && drawnNow() ? symbolKey() : '';
+    sheet(`<h2>מחכים ${toN(esc(clip(pnm(), 16)))}</h2><div class="duoart">${mineSym ? pic(draw(mineSym, 'pair')) : pic(draw('nevet', 'pair'))}<span class="q">?</span></div>
+      <p>${PAIR.role === 'a' && !PAIR.joined ? 'ההזמנה עוד לא נפתחה.' : `${esc(clip(pnm(), 16))} באמצע הדרך.`} כששניכם מסיימים את 10 השאלות, נפתחת כאן החשיפה: קודם מנחשים, ואז רואים הכול.</p>
+      <div class="nav">${PAIR.role === 'a' ? '<button type="button" class="btn sun" id="pInv">לשלוח שוב את ההזמנה</button>' : ''}<button type="button" class="btn" id="pChk">לבדוק שוב</button></div><p class="small" id="pNote" role="status"></p>`, 'pairs');
+    $('#pInv')?.addEventListener('click', inviteSheet);
+    $('#pChk').onclick = async () => { $('#pNote').textContent = 'בודק…'; await pairCheck(); if (PAIR.got) pairSheet(); else if ($('#pNote')) $('#pNote').textContent = 'עוד לא. נעדכן כאן ברגע שזה מוכן.'; };
+    return;
+  }
+  PAIR.seen = 1; save(); pairUi();
+  const qs = pairQs(), gs = PAIR.gs || (PAIR.gs = {}), i = qs.findIndex(q => gs[q.k] === undefined);
+  if (i >= 0) return guessCard(qs, i);
+  revealPair(qs);
+}
+function guessCard(qs, i) {
+  const q = qs[i], n = esc(clip(pnm(), 14));
+  sheet(`<p class="small gcount">ניחוש ${i + 1} מתוך ${qs.length}</p><h2>${q.q}</h2>
+    <div class="tiles years gtiles" role="group" aria-label="הניחוש שלך">${q.opts.map(o => `<button type="button" class="tile" data-gs="${o[0]}">${pic(o[2])}<span>${esc(o[1])}</span></button>`).join('')}</div>
+    <p class="gsay" id="gSay" role="status"></p><div class="nav" id="gNav" hidden><button type="button" class="btn main wide" id="gNext">${i + 1 < qs.length ? 'לניחוש הבא' : 'לראות הכול'}</button></div>`, 'pairs');
+  $$('[data-gs]').forEach(b => b.addEventListener('click', () => {
+    if (PAIR.gs[q.k] !== undefined) return; const v = b.dataset.gs, hit = q.ok(v); PAIR.gs[q.k] = v;
+    $$('[data-gs]').forEach(x => { x.disabled = true; x.classList.toggle('hit', q.ok(x.dataset.gs)); x.classList.toggle('miss', x === b && !hit); x.setAttribute('aria-pressed', x === b); });
+    $('#gSay').textContent = hit ? (q.k === 'areas' ? `בול. ${n} ${pg('בחר', 'בחרה', 'בחרו')}: ${q.say}.` : 'בול!') : `${n} ${pg('בחר', 'בחרה', 'בחרו')}: ${q.say}.`;
+    if (qs.every(x => PAIR.gs[x.k] !== undefined)) { PAIR.score = {r: qs.filter(x => x.ok(PAIR.gs[x.k])).length, of: qs.length}; pairPush(true); }
+    save(); $('#gNav').hidden = false; $('#gNext').focus();
+  }));
+  $('#gNext').onclick = () => pairSheet();
+}
+/* side by side: what you share glows, and where you differ there is one question to ask each other */
+const WORDS_OFF = /^(של|את|עם|על|זה|זו|גם|לא|כן|היה|הייתה|היו|אני|שלי|שלנו|הוא|היא|הם|כל|יותר|מאוד|הרבה|אחד|אחת|רק|עוד|כמו|אבל|שזה|מה|איך|למה|כי|או|אם|יש|אין|אחרי|לפני|עד|בין|בלי|כמה|שנה|השנה)$/;
+const wordsOf = t => new Set(String(t || '').replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).map(w => w.replace(/^[והבלמש](?=[א-ת]{3,})/, '')).filter(w => w.length >= 3 && !WORDS_OFF.test(w)));
+function revealPair(qs) {
+  const P = PAIR.got, n = esc(clip(pnm(), 14)), me = esc(clip(A.name, 14)) || 'אני', sc = PAIR.score, theirs = P.score;
+  const row = (lab, a, b, same, ask) => `<li class="cmp${same ? ' same' : ''}"><p class="cl">${lab}${same ? ' <b class="tw">דומה אצלכם</b>' : ''}</p><div class="two"><div><span class="who">${me}</span><p>${a || '–'}</p></div><div><span class="who">${n}</span><p>${b || '–'}</p></div></div>${!same && ask ? `<p class="ask">${ask}</p>` : ''}</li>`;
+  const shareA = A.areas.filter(k => P.areas.includes(k)), rows = [];
+  if (A.year && P.year) rows.push(row('איך הייתה 2026', esc(yearOf(A.year)[1]), esc(yearOf(P.year)[1]), A.year === P.year, 'שאלה ביניכם: מה הרגע שהכי מסכם לכל אחד את השנה הזאת?'));
+  const mySym = built && drawnNow() ? symbolKey() : '';
+  if (mySym && P.sym) rows.push(row('השנה יצאה', esc('שנת ' + SP[mySym].d), esc('שנת ' + SP[P.sym].d), mySym === P.sym, ''));
+  if (A.stop && P.stop) rows.push(row('מה עוצר באמצע', esc(stopName(A.stop)), esc(stopG(P.stop, P.g)), A.stop === P.stop, 'שאלה ביניכם: איך כל אחד יכול לעזור לשני בדיוק ברגע הזה?'));
+  if (A.areas.length && P.areas.length) rows.push(row('מה רוצים להזיז ב-2027', A.areas.map(k => `<span class="ch${shareA.includes(k) ? ' on' : ''}">${esc(AREA[k].s)}</span>`).join(' '), P.areas.map(k => `<span class="ch${shareA.includes(k) ? ' on' : ''}">${esc(AREA[k].s)}</span>`).join(' '), shareA.length > 0, 'שאלה ביניכם: מה מכל זה הכי חשוב לכל אחד, ולמה?'));
+  PTXT.forEach(([k, lab]) => { const a = k === 'moments' ? moments().join(', ') : A[k], b = P[k]; if (!String(a || '').trim() || !b) return; const w = [...wordsOf(a)].filter(x => wordsOf(b).has(x)); rows.push(row(lab, esc(clip(a, 160)), esc(clip(b, 160)), w.length > 0, ['hard', 'wish', 'proud'].includes(k) ? 'ספרו אחד לשני למה. משפט אחד כל אחד.' : '')); });
+  const total = sc && theirs ? `ביחד ניחשתם ${sc.r + theirs.r} מתוך ${sc.of + theirs.of}` : '';
+  sheet(`<h2>2026 של שניכם</h2><div class="score"><p><b>${sc ? `${sc.r} מתוך ${sc.of}` : ''}</b> ${sc ? 'ניחושים שלך פגעו' : ''}</p><p class="small">${theirs ? `${n} ${pg('ניחש', 'ניחשה', 'ניחשו')} עליך ${theirs.r} מתוך ${theirs.of}. ${total}.` : `ניחושים של ${n} עליך יופיעו כאן כש${pg('הוא יסיים', 'היא תסיים', 'יסיימו')} לנחש.`}</p></div>
+    <ul class="cmps">${rows.join('')}</ul>
+    <div class="nav"><button type="button" class="btn sun" id="pCard">${I.share}<span>כרטיס של שנינו</span></button><button type="button" class="btn" id="pAgain">לנחש שוב</button></div>`, 'pairs whys');
+  $('#pCard').onclick = pairCard; $('#pAgain').onclick = () => { PAIR.gs = {}; save(); pairSheet(); };
+}
+/* a picture for two: both signs, the score, and what you both want */
+async function pairCard() {
+  const P = PAIR.got, me = built && drawnNow() ? symbolKey() : '', W = 1080, H = 1350; await fontsIn();
+  const [cv, c] = canvas(W, H); c.fillStyle = K.sky; c.fillRect(0, 0, W, H); box1(c, 50, 50, W - 100, H - 100, 48, K.paper, 4);
+  c.textAlign = 'center'; say1(c, '2026 של שנינו', W / 2, 190, 500, 92);
+  const keys = [me || 'kalanit', P.sym || 'kalanit'], names = [clip(A.name, 14), clip(pnm(), 14)];
+  const imgs = await Promise.all(keys.map((k, i) => artImage({key: k}, 340, 3, rooted(k, draw(k, (i ? P.n : A.name) + 'card')))));
+  [[W * .72, 0], [W * .28, 1]].forEach(([x, i]) => { c.drawImage(imgs[i], x - 221, 250, 442, 442); c.textAlign = 'center'; say1(c, names[i] || '', x, 760, 500, 46); if (keys[i] && (i ? P.sym : me)) say1(c, 'שנת ' + SP[keys[i]].d, x, 822, 400, 38); });
+  c.textAlign = 'center'; say1(c, '+', W / 2, 520, 400, 90);
+  const sc = PAIR.score, th = P.score, lines = [];
+  if (sc && th) lines.push(`ניחשנו נכון ${sc.r + th.r} מתוך ${sc.of + th.of}`); else if (sc?.r) lines.push(`ניחשתי נכון ${sc.r} מתוך ${sc.of}`);
+  const sh = A.areas.filter(k => P.areas.includes(k)).map(k => AREA[k].s);
+  if (sh.length) lines.push('ב-2027 שנינו רוצים: ' + sh.slice(0, 2).join(' ו')); else if (A.year && A.year === P.year) lines.push('לשנינו זו הייתה ' + yearOf(A.year)[1]);
+  lines.forEach((t, i) => { c.textAlign = 'right'; pill(c, t, W / 2 + Math.min(440, (c.font = F(500, 44), c.measureText(t).width / 2 + 24)), 900 + i * 92, 44, 880); });
+  c.textAlign = 'center'; say1(c, 'גם אתם?', W / 2, 1180, 500, 44); const s = siteName(); if (s) say1(c, s, W / 2, 1236, 400, 34);
+  const blob = await blobOf(cv, 'image/jpeg', .92), name = '2026 של שנינו.jpg', file = new File([blob], name, {type: blob.type});
+  try { if (TOUCH && navigator.canShare?.({files: [file]}) && !FRAMED) { await navigator.share({files: [file]}); mark('shared', 'pair-card'); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+  try { await saveFile(name, blob, true); mark('exported', 'pair-card'); toast('הכרטיס נשמר.'); } catch (e) { toast('לא הצלחתי לשמור את הכרטיס כרגע.'); }
+}
+/* someone opened an invite: #j= holds the pair, the second secret, the first name and who they are to each other */
+function pairInvited() {
+  const m = /[#&]j=([\w-]{20,600})/.exec(location.hash); if (!m || !FAR()) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  let o; try { o = dec(m[1]); } catch (e) { return; }
+  if (!/^[0-9a-f-]{36}$/i.test(o.p || '') || !/^[A-Za-z0-9_-]{20,64}$/.test(o.k || '')) return;
+  if (PAIR && PAIR.id === o.p) return; /* the same invite again, or the first person opening their own link */
+  PAIR = {role: 'b', id: o.p, sec: o.k, who: WHO.some(w => w[0] === o.w) ? o.w : 'other', pn: cleanName(o.n), pgx: o.g === 'm' || o.g === 'f' ? o.g : '', open: true}; DUO = null; save();
+}
 function start(data) {
   let o = data && data.A ? data : null; if (!o) { try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} }
-  load(o); const from = invited(); if (from && !(A.from && A.from.n === from.n && A.from.s === from.s) && from.n !== A.name) { A.from = from; if (!built && !step) save(); }
+  load(o); pairInvited(); const from = invited(); if (from && !(A.from && A.from.n === from.n && A.from.s === from.s) && from.n !== A.name) { A.from = from; if (!built && !step) save(); }
   if (location.hash === '#bank') return bank(); if (built && D && IN.route) openDeck(); else { if (step && !built && !A.name) step = 0; renderOnb(); }
+  pairUi(); if (PAIR && built) { pairPush(true); setTimeout(pairCheck, 1500); }
 }
 window.claude?.hot?.snapshot?.(() => ({A, D, IN, step, cur, built, usedAI, RUN, sv: 2}));
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
