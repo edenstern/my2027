@@ -568,6 +568,7 @@ button.mi{border-radius:99px;display:block}
 .sl.end .hero{position:relative;min-height:100%;display:grid}
 .sl.end .hero>.poster{position:absolute;inset:0;height:auto}
 .sl.end .fin{position:relative;inset:auto;overflow:visible;z-index:5;padding-top:clamp(20px,5.4cqb,64px);padding-bottom:86px}
+#kitGo.btn.txt{position:relative;z-index:2;background:var(--paper)!important;border-radius:999px;padding:0 18px!important;min-height:44px;width:max-content!important;align-self:center!important;margin-inline:auto!important}
 .more{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;font-size:18px;background:var(--paper);border:var(--ln) solid var(--ink);border-radius:99px;padding:1px 20px 4px;justify-self:center;grid-column:1/-1;margin:4px auto 0}
 .more .ic{animation:nod 1.3s ease-in-out infinite alternate}
 @keyframes nod{to{transform:translateY(4px)}}
@@ -1122,6 +1123,37 @@ body.kb .sl{overflow:hidden auto}
 @media(max-width:760px){.player{width:100%;padding-inline-end:20px}.player .pnow{font-size:17px;min-height:2.5em;display:flex;align-items:flex-end}
 .ptx.yr h1{font-size:28px}.ptx.yr h1 .pl{font-size:1.85em}.ptx.yr h1.long .pl{font-size:1.38em}.poster .ptx.low.yr .nav #toPlan{order:9;flex:1 0 100%}
 #sheet.share .shs [data-ch="whatsapp"]{grid-column:1/-1}#sheet.share .shs [data-ch="story"],#sheet.share .shs [data-ch="full"]{grid-column:span 3}}
+.doc.lite{gap:10px;padding:16px 18px}
+.dgl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dgl li{display:flex;gap:10px;align-items:center;font-size:20px;line-height:1.2}
+.dgl li span{flex:none;width:28px;height:28px;border:var(--ln) solid var(--ink);border-radius:99px;display:inline-grid;place-items:center;font-size:15px;background:var(--leaf)}
+.doc.lite .dv{font-size:clamp(19px,2.4cqi,28px)}
+.doc.lite .sgs{position:relative;padding-top:10px}
+.doc.lite .sgs .stamp{top:auto;bottom:40px;width:86px;height:86px}
+.doc.lite .sgp{height:clamp(106px,17vh,160px)}
+.doc.lite .dc[hidden]{display:none}
+#costGo{justify-self:center;min-height:40px;font-size:16px}
+.wbl.blow span{animation-duration:1.15s;animation-delay:calc(var(--i)*.06s)}
+.fsym{justify-self:center;width:min(48vw,20vh,180px);aspect-ratio:1;margin:0}
+.fsym .il{display:block;width:100%;height:100%}
+.sl.end .fin .lz{padding:16px 20px 10px;margin:4px 0;text-align:center;justify-self:center}
+.lzk{font-size:16px;margin:0 0 2px;opacity:.75}
+.lz .lzb{justify-content:center}
+.lzf{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.lzf .btn{min-height:44px;font-size:16px}
+.lzdots{display:flex;gap:6px}
+.lzdots b{width:9px;height:9px;border-radius:99px;border:var(--ln) solid var(--ink)}
+.lzdots b.now{width:22px;background:var(--sun)}
+.lzdots b.done{background:var(--ink)}
+.sl.end .fin .lz.all{padding:20px 22px 18px}
+.sl.end .fin #kitGo{justify-self:center;background:none;border-color:transparent;text-decoration:underline;text-underline-offset:5px;min-height:44px}
+@media (min-width:821px){.sl.end .fin .lz{justify-self:start;max-width:520px}.sl.end .fin>.fsym{position:absolute;left:11%;top:24%;width:min(36vh,360px)}.sl.end .fin #kitGo{justify-self:start}}
+@media (max-height:620px){.fsym{display:none}}
+.doc.lite .sgs:has(.sg~.sg){grid-template-columns:1fr 1fr;gap:10px}
+.doc.lite .sgs:has(.sg~.sg) .sgx{display:none}
+.doc.lite .sgs:has(.sg~.sg) .sgh{font-size:14px;padding:0 6px;text-align:center}
+@media (max-width:400px) and (max-height:700px){.fh .stamp.on{zoom:.72}}
+@media (max-height:700px){.sl.sign>.v{display:none}.sl.sign h1{font-size:30px}.doc.lite{gap:7px;padding:10px 14px}.doc.lite .dh{font-size:16px}.doc.lite .dv{font-size:16px;line-height:1.25}.dgl{gap:4px}.dgl li{font-size:16px}.dgl li span{width:22px;height:22px;font-size:13px}.doc.lite .sgs{padding-top:6px}.doc.lite .sgp{height:88px}.doc.lite .sgs .stamp{width:66px;height:66px;bottom:36px;font-size:13px}#costGo{min-height:32px;font-size:14px}}
 /* room for the landscape strip and the button is kept outside the box that may be scaled down, so scaling never eats it */
 #onb.ask{padding-bottom:calc(var(--bar) + var(--fld) + 18px)}
 #onb.ask .q.q{padding-bottom:0}
@@ -2422,7 +2454,7 @@ function voiced(kind) {
   return pluck;
 }
 /* the answer box grows with the answer, so the mic always sits under the last line and never on it */
-const growBox = t => { if (!t || !t.closest('.comp.v')) return; const cs = getComputedStyle(t), lh = parseFloat(cs.lineHeight) || 28, pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), lo = Math.round((matchMedia('(max-width: 700px)').matches ? 2 : 3) * lh + pad), hi = Math.round(5 * lh + pad); t.style.height = '0px'; t.style.height = Math.min(hi, Math.max(lo, t.scrollHeight)) + 'px'; const g = document.getElementById('tag'); if (g && g.classList.contains('on') && !tagFits(g)) g.classList.remove('on'); };
+const growBox = t => { if (!t || !t.closest('.comp.v')) return; const cs = getComputedStyle(t), lh = parseFloat(cs.lineHeight) || 28, pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), lo = Math.round((matchMedia('(max-width: 700px)').matches ? 2 : 3) * lh + pad), hi = Math.round((t.id === 'open' ? (innerHeight > 700 ? 9 : 6) : 5) * lh + pad); t.style.height = '0px'; t.style.height = Math.min(hi, Math.max(lo, t.scrollHeight)) + 'px'; const g = document.getElementById('tag'); if (g && g.classList.contains('on') && !tagFits(g)) g.classList.remove('on'); };
 document.addEventListener('input', e => growBox(e.target), true);
 new MutationObserver(() => document.querySelectorAll('.comp.v textarea').forEach(t => { if (!t.dataset.grown) { t.dataset.grown = 1; growBox(t); } })).observe(document.documentElement, {childList: true, subtree: true});
 /* the song of the year. on(event) is called with what is heard now */
@@ -3258,7 +3290,9 @@ async function claude() {
 }
 
 /* ================= lists used by the deck ================= */
-const openLines = () => String(IN.open || '').split('\n').map(s => s.replace(/^\s*(?:[-•*]|\d+[.)])\s*/, '').trim()).filter(Boolean).slice(0, 24);
+/* a comma starts a new line. A figure such as 3,000 stays whole */
+const oneEach = t => String(t || '').replace(/[ \t]*[,،;][ \t]*/g, (m, i, s) => (m === ',' && /\d/.test(s[i - 1] || '') && /^(\d|$)/.test(s.slice(i + 1)) ? m : '\n'));
+const openLines = () => oneEach(IN.open).split('\n').map(s => s.replace(/^\s*(?:[-•*]|\d+[.)])\s*/, '').trim()).filter(Boolean).slice(0, 24);
 const sortOf = l => (IN.sort || {})[l] || '';
 const gaps = () => (D?.areas || []).map(a => ({a, v: +IN['sc-' + a.key] || 0, t: +IN['sg-' + a.key] || 0})).filter(x => x.v && x.t && x.t > x.v).sort((x, y) => (y.t - y.v) - (x.t - x.v));
 const short = a => AREA[a.key] ? AREA[a.key].s : a.name;
@@ -5145,16 +5179,19 @@ function launchSteps() {
   return (PAIR ? ['who', 'cal', 'eye'] : ({alone: ['who', 'cal', 'eye'], finish: ['who', 'cal', 'eye'], perfect: ['who', 'cal', 'eye']})[A.stop] || ['cal', 'who', 'eye']).map(k => Object.assign({k}, S[k]));
 }
 function launchHTML() {
-  const L = launchSteps(), n = L.filter(s => launchDone(s.k)).length, now = L.find(s => !launchDone(s.k));
-  const tail = ({alone: 'אז מתחילים ממי שמחכה.', time: 'אז קודם כול היומן: מה שיש לו שעה, קורה.', start: 'הצעד הראשון כבר כתוב, עם יום ושעה. נשאר ללחוץ.', finish: 'אז מתחילים ממי שמחכה. הוא מחזיק את זה גם בשבוע 5.', energy: 'לכן שלושה דברים קטנים, ולא יותר.', ideas: 'כאן יש רק שלושה, ובסדר קבוע.', perfect: 'אז שולחים עכשיו, גם אם זה עוד לא מלוטש.', control: 'שלושת אלה כן בידיים {שלך}.', lost: 'לא צריך לדעת הכול בשביל שלושת אלה.'})[A.stop];
-  const say = n === 3 ? 'מכאן זה ביומן, לא בראש.' : n ? `${n} מתוך 3. ${n === 2 ? 'עוד אחד.' : 'ממשיכים.'}` : tail ? mSay(`ב״מה עוצר {אותך}״ {בחרת} ״${stopName(A.stop)}״. ${tail}`) : 'עשר דקות עכשיו שוות יותר משעה בינואר.';
-  return `<section class="lz${n === 3 ? ' all' : ''}" id="lz" aria-label="שלושה דברים, ויוצאים לדרך"><h2>${n === 3 ? G('יצאת לדרך', 'יצאת לדרך', 'יצאתם לדרך') : 'שלושה דברים, ויוצאים לדרך'}</h2><p class="lzw" role="status">${esc(say)}</p>
-    <ol class="lzl">${L.map((s, i) => `<li class="${launchDone(s.k) ? 'done' : s === now ? 'now' : ''}"><span class="lzn" aria-hidden="true">${launchDone(s.k) ? I.check : i + 1}</span><div><b>${s.t}${launchDone(s.k) ? '<span class="lzd">, נעשה</span>' : ''}</b><p>${esc(s.p)}</p><div class="lzb">${s.b}</div></div></li>`).join('')}</ol></section>`;
+  const L = launchSteps(), n = L.filter(s => launchDone(s.k)).length, now = L.find(s => !launchDone(s.k) && !(IN.lzs || {})[s.k]), ahead = Math.round((WK1 - new Date(new Date().setHours(0, 0, 0, 0))) / 864e5) > 0, more = n || Object.keys(IN.lzs || {}).length;
+  const next = ahead ? 'נתראה ביום ראשון, 3.1.' : 'נתראה ביום חמישי, לציון השבועי.';
+  if (!now) return `<section class="lz all" id="lz" aria-label="סיימת"><h2>${n ? G('זהו. אתה מסודר.', 'זהו. את מסודרת.', 'זהו. אתם מסודרים.') : G('זהו. סיימת.', 'זהו. סיימת.', 'זהו. סיימתם.')}</h2><p class="lzw" role="status">${next} ${n ? G('עד אז, תיהנה מהערב.', 'עד אז, תיהני מהערב.', 'עד אז, תיהנו מהערב.') : 'הכול שמור כאן, ואפשר לחזור מתי שנוח.'}</p></section>`;
+  return `<section class="lz" id="lz" aria-label="צעד אחד קטן"><p class="lzk">${n ? 'יופי. עוד אחד, אם בא לך' : more ? 'אולי זה יתאים עכשיו' : 'נשאר רק דבר אחד'}</p><h2>${now.t}</h2><p class="lzw">${esc(now.p)}</p><div class="lzb">${now.b}</div><div class="lzf"><span class="lzdots" role="img" aria-label="${n} מתוך ${L.length} נעשו">${L.map(s => `<b class="${launchDone(s.k) ? 'done' : s === now ? 'now' : ''}"></b>`).join('')}</span><button type="button" class="btn txt" data-lskip="${more ? 'all' : now.k}">${more ? 'מספיק לי להיום' : 'אחר כך'}</button></div></section>`;
 }
+document.addEventListener('click', e => {
+  const b = e.target.closest('#lz [data-lskip]'); if (!b) return;
+  const k = b.dataset.lskip; IN.lzs = Object.assign({}, IN.lzs, k === 'all' ? {cal: 1, who: 1, eye: 1} : {[k]: 1}); save(); did('later_' + k); $('#lz').outerHTML = launchHTML();
+});
 function launchSet(k) {
   if (launchDone(k) || !$('#lz')) return; IN.lz = Object.assign({}, IN.lz, {[k]: 1}); save(); did('launch_' + k);
   const z = $('#lz'), all = ['cal', 'who', 'eye'].every(launchDone); z.outerHTML = launchHTML();
-  if (all) { did('launch_all'); const h = $('.hero'); if (h && !calm()) falling(h, 30); toast(G('שלושה מתוך שלושה. יצאת לדרך.', 'שלושה מתוך שלושה. יצאת לדרך.', 'שלושה מתוך שלושה. יצאתם לדרך.')); }
+  if (all) { did('launch_all'); const h = $('.hero'); if (h && !calm()) falling(h, 30); }
 }
 document.addEventListener('click', e => {
   if (e.target.closest('[data-g], #icsGo, [data-calok="1"]')) return void setTimeout(() => launchSet('cal'), 700);
@@ -5198,10 +5235,10 @@ function wireWow(el) {
   const play = async () => {
     const me = ++run, ok = () => me === run && box.isConnected, bl = box.querySelector('.wbl'), L = left(), K2 = taken(); end.hidden = true; tx.hidden = false; box.classList.remove('fin1'); at1(0); bl.innerHTML = '';
     const chips = (l, cls) => { bl.innerHTML = l.slice(0, 5).map((t, i) => `<span class="${cls}" style="--i:${i}">${esc(clip(t, 34))}</span>`).join(''); };
-    if (L.length) { set('הלילה, 2026', 'את זה משאירים מאחור'); chips(L, 'go'); await nap1(1500); if (!ok()) return; bl.classList.add('blow'); await nap1(1900); if (!ok()) return; bl.classList.remove('blow'); bl.innerHTML = ''; }
-    if (K2.length) { set('הלילה, 2026', G('וזה בא איתך', 'וזה בא איתך', 'וזה בא איתכם')); chips(K2, 'in'); await nap1(2300); if (!ok()) return; bl.innerHTML = ''; }
-    const f0 = gs.length ? firstTxt(gs[0]) : '', M = {0: [f0 || 'עוד השבוע', gs.length ? has('f', gs[0]) || IN['g' + gs[0]] : 'הצעד הראשון'], 1: ['שבוע 1', gs.length ? has('s', gs[0]) || IN['g' + gs[0]] : 'מתחילים'], 3: ['שבוע 3', 'המרץ יורד. זה צפוי.', ifThen() ? ifThen() : 'עושים את הגרסה הקטנה, וממשיכים.'], 6: ['שבוע 6', 'חצי דרך', `${weekTotal() * 6} צעדים מאחוריך`], 8: ['שבוע 8', gs.length > 1 ? has('s', gs[1]) || IN['g' + gs[1]] : 'זה כבר הרגל'], 11: ['שבוע 11', 'רואים את הסוף'], 12: ['שבוע 12', gs.length ? has('r', gs[0]) || IN['g' + gs[0]] : 'הגעת']};
-    for (let w = 0; w <= 12; w++) { if (!ok()) return; at1(w); if (M[w]) set(...M[w].map(x => clip(x, 74))); else K0.textContent = `שבוע ${w}`; await nap1(M[w] ? 1450 : 520); } if (ok()) finish();
+    if (L.length) { set('הלילה, 2026', 'את זה משאירים מאחור'); chips(L, 'go'); await nap1(1100); if (!ok()) return; bl.classList.add('blow'); await nap1(1400); if (!ok()) return; bl.classList.remove('blow'); bl.innerHTML = ''; }
+    if (K2.length) { set('הלילה, 2026', G('וזה בא איתך', 'וזה בא איתך', 'וזה בא איתכם')); chips(K2, 'in'); await nap1(1500); if (!ok()) return; bl.innerHTML = ''; }
+    const f0 = gs.length ? firstTxt(gs[0]) : '', M = {0: [f0 || 'עוד השבוע', gs.length ? has('f', gs[0]) || IN['g' + gs[0]] : 'הצעד הראשון'], 3: ['שבוע 3', 'לא כל יום מושלם, וזה בסדר', ifThen() ? ifThen() : 'ביום עמוס עושים את הגרסה הקטנה.'], 6: ['שבוע 6', 'חצי דרך', `${weekTotal() * 6} צעדים מאחוריך`], 12: ['שבוע 12', gs.length ? has('r', gs[0]) || IN['g' + gs[0]] : 'הגעת']};
+    for (let w = 0; w <= 12; w++) { if (!ok()) return; at1(w); if (M[w]) set(...M[w].map(x => clip(x, 74))); else K0.textContent = `שבוע ${w}`; await nap1(M[w] ? 1350 : 230); } if (ok()) finish();
   };
   box.addEventListener('click', e => { if (e.target.closest('button')) return; if (end.hidden) finish(); }); box.querySelector('#wwR').onclick = play; if (calm()) finish(); else play();
 }
@@ -5285,7 +5322,7 @@ const waitQuiet = given => `<div class="wnav"><button type="button" class="btn m
 
 function finalHTML() {
   const gs = goals(), art = goalArt(), w = weekNow(), live = w >= 1 && w <= 13, who = gs.filter(i => String(IN['w' + i] || '').trim()), kcard = (a, t, p, html) => `<section class="card kc"><div class="kh"><span class="ka">${pic(draw(a, 'kit'), 's')}</span><div><h2>${t}</h2><p>${p}</p></div></div>${html}</section>`;
-  return `<div class="hero"><div class="poster reveal"><div class="pbg"></div></div><div class="fin"><div class="fh">${!live && gs.length && IN.signedAt && signedAll() ? `<div class="stamp on" aria-hidden="true"><span>נחתם</span><i>${esc(IN.signedAt)}</i></div>` : ''}${live || !gs.length ? H1('החורף', own()) : arrived()}<p class="v">${live ? `שבוע ${w} מתוך 13, ${phaseOf(w).n}. ${phaseOf(w).d}` : gs.length ? startLine() : '3.1 עד 27.3.2027'}</p>${live || gs.length ? '' : firstUp()}</div>${!live && gs.length ? launchHTML() : ''}
+  return `<div class="hero"><div class="poster reveal"><div class="pbg"></div></div><div class="fin"><div class="fh">${!live && gs.length && IN.signedAt && signedAll() ? `<div class="stamp on" aria-hidden="true"><span>נחתם</span><i>${esc(IN.signedAt)}</i></div>` : ''}${live || !gs.length ? H1('החורף', own()) : arrived()}<p class="v">${live ? `שבוע ${w} מתוך 13, ${phaseOf(w).n}. ${phaseOf(w).d}` : gs.length ? startLine() : '3.1 עד 27.3.2027'}</p>${live || gs.length ? '' : firstUp()}</div>${!live && gs.length ? `<div class="fsym" aria-hidden="true">${pic(draw(symbolItem().key, symbolItem().seed))}</div>` + launchHTML() : ''}
     ${vision() ? `<p class="me">״${esc(clip(vision(), 140))}״</p>` : ''}
     ${gs.length ? `<div class="gpl" style="--n:${gs.length}">${gs.map((i, n) => `<div style="--i:${n}"><div class="pic">${pic(itemArt(art[i]))}</div><div class="card"><p class="g">${esc(clip(IN['g' + i], 80))}</p>${has('r', i) ? `<p class="w">${esc(clip(IN['r' + i], 80))}</p>` : ''}<p class="w wh">${esc(clip(has('s', i), 60))}${has('s', i) ? '. ' : ''}${whenTxt(i)}</p></div></div>`).join('')}</div>` : '<div class="gpl none"><div class="card"><p class="v">השדה מוכן, ועוד לא נשתלו בו יעדים. אפשר לחזור ל״מה שותלים בחורף הזה״ ולבחור עד שלושה.</p></div></div>'}
     ${gs.length ? `<div class="acts"><button type="button" class="btn" data-pledge>${IN.signedAt && signedAll() ? G('לשתף שחתמתי', 'לשתף שחתמתי', 'לשתף שחתמנו') : 'לשתף'}</button></div>` : ''}
@@ -5315,6 +5352,7 @@ function wireFinal(el) {
   RUN.done = true; track(); paintPoster(el.querySelector('.poster'), {items: [], sky: SKIES.winter, seed: A.name + 'w', hz: tallView() ? .46 : .5, sun: tallView() ? .8 : 1.12}); wireCal(el); setTimeout(() => falling(el.querySelector('.hero')), 900);
   const calSay = () => { const n = planEv(), o = n.filter(e => !e.rr).length, e = $('#calSay'); if (e) e.textContent = n.length ? `${o} ${o === 1 ? 'אירוע קורה' : 'אירועים קורים'} פעם אחת, ${n.length - o} ${n.length - o === 1 ? 'חוזר' : 'חוזרים'}. לחיצה על שורה משאירה אותה בחוץ.` : 'עוד לא נבחר מה להכניס.'; const p = $('#agentPre'); if (p) p.textContent = agentPrompt(); }; calSay();
   el.querySelectorAll('[data-part]').forEach(b => b.addEventListener('click', () => { const l = new Set(IN.calOff || []), k = b.dataset.part; l.has(k) ? l.delete(k) : l.add(k); IN.calOff = [...l]; b.setAttribute('aria-pressed', calOn(k)); save(); calSay(); }));
+  { const fs = $('.fsym svg'); if (fs && !calm()) setTimeout(() => fs.isConnected && alive(fs, symbolItem().key, 1900), 700); }
   $('#kitGo').addEventListener('click', () => $('#kit').scrollIntoView({behavior: calm() ? 'auto' : 'smooth'}));
   $('#agentCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(agentPrompt()); mark('exported', 'agent'); toast('הפרומפט הועתק. עכשיו מדביקים אותו אצל העוזר שלך.'); } catch (e) { toast('ההעתקה לא עבדה. אפשר לפתוח את הטקסט למטה ולהעתיק ממנו.'); } });
   el.querySelectorAll('[data-kit]').forEach(b => b.addEventListener('click', () => busyBtn(b, () => saveKit(b.dataset.kit)))); el.querySelector('[data-copy]').addEventListener('click', copyPlan);
@@ -5410,19 +5448,17 @@ function putSig(c, k, name, x, y, w, h) {
 const COSTS = () => ['חצי שעה של מסך בערב', 'להגיד כן לכל דבר', 'לחכות לרגע המושלם', 'ערב פנוי אחד בשבוע'];
 const padHTML = (k, name) => `<div class="sg" data-k="${k || ''}"><p class="k">${name ? 'חתימה של ' + esc(name) : 'חתימה'}</p><div class="sgp"><canvas class="sgc" role="img" aria-label="מקום לחתימה${name ? ' של ' + esc(name) : ''}. חותמים באצבע או בעכבר, או בוחרים ״לחתום בשם שלי״"></canvas><span class="sgx" aria-hidden="true">✕</span><span class="sgh">חותמים כאן, באצבע</span></div><div class="sgb"><button type="button" class="btn txt" data-sgt>${name ? 'לחתום בשם' : 'לחתום בשם שלי'}</button><button type="button" class="btn txt" data-sgc hidden>לנקות</button></div></div>`;
 function signHTML() {
-  const gs = goals(), S = signers(), two = S.length > 1, nm = S.filter(Boolean).join(' ו');
-  const row = (k, v, x) => (v ? `<p class="sr"><b>${k}</b><span>${esc(v)}${x ? `<i>${esc(x)}</i>` : ''}</span></p>` : '');
-  return `<div><p class="eye">רגע לפני שיוצאים</p>${H1('חותמים', 'על 2027', 'm row')}</div>
-  <p class="v">${G('חתימה לא מבטיחה שהכול יקרה. היא אומרת שהחלטת.', 'חתימה לא מבטיחה שהכול יקרה. היא אומרת שהחלטת.', 'חתימה לא מבטיחה שהכול יקרה. היא אומרת שהחלטתם.')}</p>
-  <article class="doc card" id="doc" aria-label="הדף שחותמים עליו"><div class="stamp" aria-hidden="true"><span>נחתם</span><i id="stampD">${esc(IN.signedAt || today())}</i></div>
+  const gs = goals(), S = signers(), two = S.length > 1, nm = S.filter(Boolean).join(' ו'), cost = String(IN.cost || '').trim();
+  return `<div>${H1('חותמים', 'על 2027', 'm row')}</div>
+  <p class="v">${G('לא הבטחה שהכול יקרה. רק שהחלטת.', 'לא הבטחה שהכול יקרה. רק שהחלטת.', 'לא הבטחה שהכול יקרה. רק שהחלטתם.')}</p>
+  <article class="doc card lite" id="doc" aria-label="הדף שחותמים עליו">
     <p class="dh">${two ? 'אנחנו' : 'אני'}${nm ? ', ' + esc(nm) + ',' : ''} ${G('יוצא ל-2027 עם זה:', 'יוצאת ל-2027 עם זה:', 'יוצאים ל-2027 עם זה:')}</p>
-    ${vision() ? `<p class="dv">״${esc(clip(vision(), 200))}״</p>` : ''}
-    ${gs.map((i, n) => `<section class="dg"><h2><span>${n + 1}</span>${esc(IN['g' + i])}</h2>${row('קודם, פעם אחת', has('f', i), `${firstTxt(i)}, ${firstHour(i)}`)}${row('כל שבוע', has('s', i), whenTxt(i))}${row('מחכה לזה', has('w', i))}</section>`).join('')}
-    ${ifThen() ? `<p class="di">${esc(ifThen())}.</p>` : ''}${DUO?.on && kdOf().k.length ? `<p class="di">שומרים: ${esc(kdOf().k.slice(0, 4).join(', '))}.</p>` : ''}${left().length || DUO?.on && kdOf().d.length ? `<p class="di">נשאר ב-2026: ${esc([...(DUO?.on ? kdOf().d.slice(0, 3) : []), ...left()].slice(0, 5).join(', '))}.</p>` : ''}
-    <div class="dc"><label class="k" for="cost">${G('ובשביל זה אני מוותר על', 'ובשביל זה אני מוותרת על', 'ובשביל זה אנחנו מוותרים על')}</label><input type="text" class="fld" id="cost" maxlength="80" value="${val('cost')}" placeholder="לא חובה" autocomplete="off" enterkeyhint="done">
+    ${vision() ? `<p class="dv">״${esc(clip(vision(), 110))}״</p>` : ''}
+    ${gs.length ? `<ul class="dgl">${gs.map((i, n) => `<li><span>${n + 1}</span>${esc(clip(IN['g' + i], 56))}</li>`).join('')}</ul>` : ''}
+    <div class="sgs">${S.map((n, k) => padHTML(k, two ? n : '')).join('')}<div class="stamp" aria-hidden="true"><span>נחתם</span><i id="stampD">${esc(IN.signedAt || today())}</i></div></div>
+    ${cost ? '' : `<button type="button" class="btn txt" id="costGo">${G('להוסיף: על מה אני מוותר בשביל זה', 'להוסיף: על מה אני מוותרת בשביל זה', 'להוסיף: על מה אנחנו מוותרים בשביל זה')}</button>`}
+    <div class="dc"${cost ? '' : ' hidden'}><label class="k" for="cost">${G('ובשביל זה אני מוותר על', 'ובשביל זה אני מוותרת על', 'ובשביל זה אנחנו מוותרים על')}</label><input type="text" class="fld" id="cost" maxlength="80" value="${val('cost')}" placeholder="לא חובה" autocomplete="off" enterkeyhint="done">
     <div class="signs" role="group" aria-label="הצעות, לחיצה כותבת">${COSTS().map(t => `<button type="button" class="tap" data-cost="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>
-    <div class="sgs">${S.map((n, k) => padHTML(k, two ? n : '')).join('')}</div>
-    <p class="small">החתימה נשמרת רק במכשיר הזה, ומופיעה על הדף להדפסה.</p>
   </article>`;
 }
 function sigPad(box, done) {
@@ -5442,12 +5478,13 @@ function sigPad(box, done) {
   new ResizeObserver(fit).observe(cv); fit();
 }
 function wireSign(el) {
+  el.querySelector('#costGo')?.addEventListener('click', e => { el.querySelector('.dc').hidden = false; e.currentTarget.remove(); });
   const doc = el.querySelector('#doc'); if (IN.signedAt && signedAll()) doc.classList.add('done', 'was');
   el.querySelectorAll('[data-cost]').forEach(b => b.addEventListener('click', () => { const f = $('#cost'); f.value = f.value.trim() === b.dataset.cost ? '' : b.dataset.cost; f.dispatchEvent(new Event('input', {bubbles: true})); el.querySelectorAll('[data-cost]').forEach(x => x.setAttribute('aria-pressed', x.dataset.cost === f.value.trim())); }));
   const done = cleared => {
     if (cleared || !signedAll()) { if (cleared) { doc.classList.remove('done', 'was'); delete IN.signedAt; save(); } return paintNext(); }
     const fresh = !doc.classList.contains('done'); IN.signedAt = IN.signedAt || today(); $('#stampD').textContent = IN.signedAt; save(); paintNext();
-    if (fresh) { doc.classList.remove('was'); doc.classList.add('done'); did('signed'); AMB.fan?.(); falling(el, 26); toast(G('נחתם. עכשיו זה שלך.', 'נחתם. עכשיו זה שלך.', 'נחתם. עכשיו זה שלכם.')); }
+    if (fresh) { doc.classList.remove('was'); doc.classList.add('done'); did('signed'); AMB.fan?.(); falling(el, 26); }
   };
   el.querySelectorAll('.sg').forEach(box => sigPad(box, done));
 }
@@ -5555,7 +5592,7 @@ function slides() {
   add('vision', 2, K.peach, () => `<div class="st"><div><p class="eye">${IN.route === 'short' ? 'עכשיו קדימה' : 'אחרי השנה שהייתה'}</p>${H1('איך נראה', 'סוף 2027?', 'm')}</div><p class="lead">${A.wish ? `זה מה ${G('שכתבת', 'שכתבת', 'שכתבתם')} קודם. אפשר לשנות, אפשר להשאיר.` : 'לכתוב כאילו זה כבר קרה. משפט אחד מספיק.'}</p>
     <textarea class="fld big2" id="v27" rows="3" maxlength="240" aria-label="החזון לסוף 2027" placeholder="${esc(visionPh())}">${esc(vision())}</textarea>${visionHelp()}${IN.route === 'short' ? '' : `<label class="hr"><span class="k" style="display:block;margin-bottom:8px">ובעוד שנתיים, ב-2029?</span>${ta('v29', '2029 במשפט אחד', '', 1)}</label>`}<p class="cap2">כדאי לקרוא את המשפט הזה מדי פעם, לפני השינה.</p></div>
     <div class="sa"><div class="pic">${pic(draw('har', A.name))}</div></div>`, {cls: 'two vis', init: wireVision, tm: IN.route === 'short' ? 0 : 5, next: () => IN.route === 'short' ? 'לבחור יעדים' : 'להמשיך'});
-  add('open', 3, '#CDEFDB', () => `<div class="st"><div><p class="eye">לפני שבוחרים</p>${H1('כל מה', 'שפתוח', 'm')}</div><p class="lead">שורה לכל דבר: פרויקטים, החלטות, דברים שמחכים, רעיונות. גדול וקטן, בלי סדר.</p>${ta('open', 'כל מה שפתוח, שורה לכל דבר', '', 8)}</div><div class="sa"><div class="pic" id="openArt"></div><p class="cap" id="openCap" role="status"></p></div>`, {cls: 'two', tm: 10, next: 'למיין', init: () => { const p = () => { const n = openLines().length; $('#openArt').innerHTML = pic(patchBack({key: 'savion'}) + FLORA.savion(rng('open'), Math.max(1, Math.min(8, n)))); $('#openCap').innerHTML = n ? `<b>${n === 1 ? 'זרע אחד' : n + ' זרעים'} באוויר.</b> עכשיו נחליט מי נוחת.` : 'כל שורה היא זרע באוויר.'; }; p(); $('#open').addEventListener('input', () => { IN.open = $('#open').value; p(); }); }});
+  add('open', 3, '#CDEFDB', () => `<div class="st"><div><p class="eye">לפני שבוחרים</p>${H1('כל מה', 'שפתוח', 'm')}</div><p class="lead">שורה לכל דבר, ופסיק פותח שורה חדשה. פרויקטים, החלטות, רעיונות, דברים שמחכים.</p>${ta('open', 'כל מה שפתוח, שורה לכל דבר', '', 8)}</div><div class="sa"><div class="pic" id="openArt"></div><p class="cap" id="openCap" role="status"></p></div>`, {cls: 'two', tm: 10, next: 'למיין', init: () => { const p = () => { const n = openLines().length; $('#openArt').innerHTML = pic(patchBack({key: 'savion'}) + FLORA.savion(rng('open'), Math.max(1, Math.min(8, n)))); $('#openCap').innerHTML = n ? `<b>${n === 1 ? 'זרע אחד' : n + ' זרעים'} באוויר.</b> עכשיו נחליט מי נוחת.` : 'כל שורה היא זרע באוויר.'; }; const f = $('#open'), tidy = t => oneEach(t).replace(/\n[ \t]+/g, '\n'), apart = () => { const v = f.value, w = tidy(v); if (w === v) return; const at = tidy(v.slice(0, f.selectionStart)).length; f.value = w; if (document.activeElement === f) f.setSelectionRange(at, at); }; apart(); IN.open = f.value; p(); growBox(f); f.addEventListener('input', () => { apart(); IN.open = f.value; p(); growBox(f); }); }});
   add('sort', 3, '#CDEFDB', () => {
     const L = openLines(); if (!L.length) return `${H1('מה', 'נכנס עכשיו?', 'm row')}<p class="lead">עוד אין מה למיין. אפשר לחזור צעד ולכתוב את מה שפתוח, או פשוט להמשיך.</p>`;
     return `<div class="head">${H1('מה', 'נכנס עכשיו?', 'm row')}<p class="v" id="sortN" role="status"></p></div><div class="sortl">${L.map((l, i) => `<div class="so"><p class="t">${esc(l)}</p><div class="seg" role="group" aria-label="${esc(l)}">${[['now', 'בחורף הזה'], ['later', 'אחר כך'], ['free', 'לשחרר']].map(o => `<button type="button" data-so="${i}" data-v="${o[0]}" aria-pressed="${sortOf(l) === o[0]}">${o[1]}</button>`).join('')}</div></div>`).join('')}</div>`;
@@ -5566,7 +5603,7 @@ function slides() {
   add('week', 4, K.iris, weekHTML, {cls: 'wk', off: () => !goals().length, init: wireWeek, next: 'להמשיך'});
   const st = HALT[A.stop]; add('weeks', 4, K.sand, () => `<div>${H1('ומה אם', 'נתקעים?', 'm row')}</div>${vine()}<div class="rl two2"><div class="hr"><p class="k">${st ? esc(stopName(A.stop)) : 'שבועות 3 עד 6'}</p><p class="v">${st ? st.see : 'השפל מגיע אצל כמעט כולם, והוא לא אומר כלום על היעד.'}</p></div><div class="hr"><p class="k">אז הפעם</p><p class="v">${st ? st.do : 'פספסת פעם אחת? לא מפספסים פעמיים.'}</p></div></div>${ifThenHTML()}`, {cls: 'up', init: wireIfThen, next: 'להמשיך'});
   add('me27', 5, K.almond, () => { const gs = goals(); return `<div class="st"><div><p class="eye">המכתב ייפתח ביומן בשבת 27.3, בסוף 12 השבועות</p>${H1(G('מכתב ממך,', 'מכתב ממך,', 'מכתב מכם,'), G('אליך', 'אלייך', 'אליכם'), 'm')}</div><p class="lead">${G('מה תרצה לקרוא ביום הזה?', 'מה תרצי לקרוא ביום הזה?', 'מה תרצו לקרוא ביום הזה?')}</p>${ta('letter', 'מכתב לעצמך', '', 5)}<div class="signs" role="group" aria-label="התחלות של משפט, לחיצה כותבת">${OPENERS().map(t => `<button type="button" class="tap" data-op="${esc(t)}">${esc(t)}…</button>`).join('')}</div></div>
-    <div class="sa"><div class="pic">${pic(patchBack({key: 'env'}) + envelope())}</div>${gs.length ? `<div class="lset"><p class="k">מה שנסגר היום</p>${gs.map(i => `<p>${esc(clip(has('r', i) || IN['g' + i], 60))}</p>`).join('')}</div>` : ''}</div>`; }, {cls: 'two letter', init: el => el.querySelectorAll('[data-op]').forEach(b => b.addEventListener('click', () => { const f = $('#letter'), v = f.value.trimEnd(); f.value = (v ? v + (/[.!?]$/.test(v) ? '\n' : '.\n') : '') + b.dataset.op + (/ש$/.test(b.dataset.op) ? '' : ' '); f.dispatchEvent(new Event('input', {bubbles: true})); f.focus(); f.setSelectionRange(f.value.length, f.value.length); b.hidden = true; })), next: () => (goals().length || vision() ? 'להמשיך לחתימה' : 'לראות את התוכנית שלי')});
+    <div class="sa"><div class="pic">${pic(patchBack({key: 'env'}) + envelope())}</div>${gs.length ? `<div class="lset"><p class="k">סימנים להצלחה</p>${gs.map(i => `<p>${esc(clip(has('r', i) || IN['g' + i], 60))}</p>`).join('')}</div>` : ''}</div>`; }, {cls: 'two letter', init: el => el.querySelectorAll('[data-op]').forEach(b => b.addEventListener('click', () => { const f = $('#letter'), v = f.value.trimEnd(); f.value = (v ? v + (/[.!?]$/.test(v) ? '\n' : '.\n') : '') + b.dataset.op + (/ש$/.test(b.dataset.op) ? '' : ' '); f.dispatchEvent(new Event('input', {bubbles: true})); f.focus(); f.setSelectionRange(f.value.length, f.value.length); b.hidden = true; })), next: () => (goals().length || vision() ? 'להמשיך לחתימה' : 'לראות את התוכנית שלי')});
   add('sign', 6, '#FFF0A8', signHTML, {cls: 'up sign', off: () => !goals().length && !vision(), init: wireSign, next: () => (signedAll() ? G('לראות את 2027 שלך', 'לראות את 2027 שלך', 'לראות את 2027 שלכם') : 'להמשיך בלי חתימה')});
   add('wow', 7, K.almond, wowHTML, {cls: 'full wowsl', off: () => !goals().length && !vision(), init: wireWow, next: 'להמשיך'});
   add('final', 7, SKIES.winter.sky, () => finalHTML(), {cls: 'full end', init: wireFinal});
@@ -5648,7 +5685,7 @@ let FS = 'arrive';
 function fitFinal(s) {
   if (!s.querySelector('#shelf')) { const k = s.querySelector('.kit'); if (!k) return; const g = [...k.querySelectorAll('.kgrid > section')].filter(x => !x.matches('.kcal,.ksign')); g.forEach(x => { const t = x.querySelector('h2')?.textContent || ''; x.id = /מחכה/.test(t) ? 'kWho' : /עיניים/.test(t) ? 'kEye' : /במייל/.test(t) ? 'kMail' : ''; });
     const box = document.createElement('div'); box.id = 'shelf'; box.innerHTML = `<div>${H1('כל מה', G('שיוצא איתך', 'שיוצא איתך', 'שיוצא איתכם'), 'm row')}</div><div class="shelf">${SHELF.filter(x => s.querySelector(x[0])).map(x => `<button type="button" class="tile" data-shelf="${x[0]}">${pic(draw(x[1], 'shelf'), 's')}<span>${x[2]}</span></button>`).join('')}</div>`; k.prepend(box); const bk = document.createElement('button'); bk.type = 'button'; bk.id = 'shBack'; bk.className = 'btn txt'; bk.textContent = 'לכל הכלים'; bk.onclick = () => { FS = 'shelf'; fitNow(); }; k.prepend(bk);
-    const go2 = s.querySelector('#kitGo'); if (go2) { const n = go2.cloneNode(false); n.textContent = 'לכל הכלים שלך'; n.className = 'btn'; go2.replaceWith(n); n.onclick = () => { FS = 'shelf'; fitNow(); }; } }
+    const go2 = s.querySelector('#kitGo'); if (go2) { const n = go2.cloneNode(false); n.textContent = 'לכל הכלים שלך'; n.className = 'btn txt'; go2.replaceWith(n); n.onclick = () => { FS = 'shelf'; fitNow(); }; } }
   const k = s.querySelector('.kit'), hero = s.querySelector('.hero'), arr = FS === 'arrive'; offPg(hero, !arr); offPg(k, arr); s.scrollTop = 0;
   if (!arr) { const sh = s.querySelector('#shelf'); offPg(sh, FS !== 'shelf'); offPg(s.querySelector('#shBack'), FS === 'shelf'); SHELF.forEach(x => { const e = s.querySelector(x[0]); if (e) offPg2(e, FS !== x[0]); }); const kg = s.querySelector('.kgrid'); if (kg) offPg2(kg, !kg.querySelector(':scope > section:not(.sh-off)')); }
   const tgt = arr ? hero : FS === 'shelf' ? s.querySelector('#shelf') : s.querySelector(FS); if (!tgt) return;
@@ -5685,7 +5722,7 @@ function show(i, back) {
 /* the button names what comes next */
 function paintNext() { const n = SL[idx]?.next, t = typeof n === 'function' ? n() : n; $('#bNext').textContent = PGS && PGS.host.closest('#stage') && PGS.i < PGS.pages.length - 1 && !SL[idx]?.skipPg?.() ? (SL[idx].id === 'pick' ? 'עוד הצעות' : 'להמשיך') : t || 'להמשיך'; }
 /* the last screen keeps its two big actions in reach the whole way down */
-function lastButton() { const on = idx === SL.length - 1, b = $('#bSave'), c = $('#bCal'); b.hidden = c.hidden = !on; b.innerHTML = `${I.share}<span>לשתף</span>`; c.textContent = 'ליומן'; }
+function lastButton() { const on = idx === SL.length - 1, b = $('#bSave'), c = $('#bCal'); b.hidden = !on; c.hidden = true; b.innerHTML = `${I.share}<span>לשתף</span>`; c.textContent = 'ליומן'; }
 /* a small microphone inside every long field */
 function micUp(root) {
   if (!canTalk() && !TOUCH) return;
