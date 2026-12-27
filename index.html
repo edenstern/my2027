@@ -1093,6 +1093,34 @@ body.kb .sl{overflow:hidden auto}
 @media(max-width:560px){#onb.ask .tiles.years{grid-template-columns:repeat(2,minmax(0,1fr))}#onb.ask .tiles.years .tile{flex-direction:row;justify-content:flex-start;text-align:start;min-width:0}#onb.ask .tiles.years .tile .il{width:54px;flex:none}#onb.ask .tiles.years:has(.tile:nth-child(7)) .tile{min-height:58px;padding:4px 10px;font-size:16px;line-height:1.12}#onb.ask .tiles.years:has(.tile:nth-child(7)) .tile .il{width:46px}}
 @media (min-aspect-ratio:1/1){.wpl{left:52%;right:3%}.wsun{left:75%}.wend h1{font-size:clamp(34px,4.5cqw,64px)}.wend h1 .m,.wend h1 mark{white-space:nowrap}.wend{padding-inline-start:0}}
 
+.cbox a.btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.ptx.yr .nav .btn:not(.main){background:var(--paper)}
+.cbox .cok:has(code){align-self:stretch;border-radius:18px;font-size:15px;min-width:0}
+.cbox .cok code{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:400}
+.player{display:flex;align-items:center;gap:14px;box-sizing:border-box;width:min(100%,540px);background:var(--paper);color:var(--ink);border:var(--ln) solid var(--ink);border-radius:99px;padding:5px;padding-inline-end:24px;animation:fade .25s both}
+.player .pstop{flex:0 0 44px;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;cursor:pointer}
+.player .pstop svg{width:18px;height:18px}
+.player .pmid{flex:1;min-width:0}
+.player .pnow{margin:0 0 7px;font-size:19px;font-weight:500;line-height:1.25;min-height:1.25em;text-align:start}
+.pline{display:flex;gap:3px;height:4px}
+.pline i{position:relative;flex:1 1 0;min-width:3px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.pline i::after{content:'';position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:right}
+.pline i.on::after{transform:none;transition:transform var(--d) linear}
+.nav:has(>.player)>:not(.player){display:none}
+.player.float{position:fixed;z-index:30;inset-inline:16px;bottom:max(16px,env(safe-area-inset-bottom));margin-inline:auto}
+.ptx.yr h1{font-size:clamp(28px,min(3.7vw,6.6vh),58px);line-height:1.1}
+.ptx.yr h1 .pl{font-size:1.95em;margin-top:.1em}
+.ptx.yr h1.long .pl{font-size:1.5em}
+.ptx.yr .whyb{border-color:transparent;background:transparent;padding-inline:0;min-height:44px;margin-top:6px;font-size:16px}
+.ptx.yr .whyb>span:last-child{text-decoration:underline;text-underline-offset:4px}
+#sheet.share .shs{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#sheet.share .shs .btn{grid-column:span 2}
+#sheet.share .shs .chsl{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:6px 0 0;min-height:0}
+#sheet.share .shs .chsl::before,#sheet.share .shs .chsl::after{content:'';flex:1;border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+#sheet.share .shs .chsl~.btn{min-height:42px;font-size:15px;padding-inline:4px;border-width:1px}
+@media(max-width:760px){.player{width:100%;padding-inline-end:20px}.player .pnow{font-size:17px;min-height:2.5em;display:flex;align-items:flex-end}
+.ptx.yr h1{font-size:28px}.ptx.yr h1 .pl{font-size:1.85em}.ptx.yr h1.long .pl{font-size:1.38em}.poster .ptx.low.yr .nav #toPlan{order:9;flex:1 0 100%}
+#sheet.share .shs [data-ch="whatsapp"]{grid-column:1/-1}#sheet.share .shs [data-ch="story"],#sheet.share .shs [data-ch="full"]{grid-column:span 3}}
 </style>
 <meta property="og:image" content="https://edenstern.github.io/my2027/og.jpg"><meta property="og:url" content="https://edenstern.github.io/my2027/"></head>
 <body>
@@ -1951,7 +1979,7 @@ const TOPICS = [
   ['s', 'התפייס|פיוס|סליחה|סלחתי|לסלוח|השלמנו', ['zayit', 'nahal', 'keshet'], 'מי עשה את הצעד הראשון, ומה זה שינה?'],
   ['s', 'גבולות|להגיד לא|אמרתי לא|לשמור על עצמי|שמרתי על עצמי', ['kipod', 'sabres', 'shual'], 'למה אמרת לא, ומה התפנה במקום?'],
   ['s', 'חתונ|התחתנ|נישוא|התארס|הצעת נישואין|חופה', ['zug', 'shaked', 'kalanit', 'teena'], 'איזה רגע מאותו יום שווה לשמור לתמיד?'],
-  ['s', 'תינוק|לידה|נולד|ילדתי|הריון|היריון|אמהות|אבהות', ['gozal', 'ken', 'nevet', 'tzavyam'], 'מה גילית על עצמך מאז?'],
+  ['s', 'תינוק|לידה|נולד|ילדתי|הריון|היריון|אמהות|אבהות|למדתי להיות אמא|למדתי להיות אבא|הפכתי לאמא|הפכתי לאבא|נהייתי אמא|נהייתי אבא', ['gozal', 'ken', 'nevet', 'tzavyam'], 'מה גילית על עצמך מאז?'],
   ['s', 'בן שנה|בת שנה|בן שנתיים|בת שנתיים|גן ילדים|כיתה א|הילד|ילדים|ילדה|ילד |הבן שלי|הבת שלי|הקטנ', ['gozal', 'tzavyam', 'nevet', 'kipod'], 'מה בא לך לזכור מהגיל הזה?'],
   ['s', 'עברנו|עברתי|מעבר דירה|לעבור דירה|דירה|השכרנו|נכנסנו לבית', ['hilazon', 'ken', 'tzav', 'snuniyot'], 'מה השארת מאחור, ומה לקחת איתך?'],
   ['s', 'גינה|גינת|שתלנו|שתלתי|עציצ|צמחים|ערוג', ['limon', 'zer', 'nevet', 'hartzit'], 'מה למדת דווקא ממה שלא צמח?'],
@@ -1974,7 +2002,7 @@ const TOPICS = [
   ['s', 'מכיר|שיווק|פרסום|סושיאל|רשתות|תוכן', ['dvora', 'dukhifat', 'pereg', 'hartzit'], 'איזה משפט שלך באמת עבד השנה?'],
   ['s', 'בישול|מבשל|שף|מסעדה|אפייה|אופה|אוכל|קפה', ['shibolet', 'teena', 'limon', 'gefen'], 'למי הכי כיף לך לבשל?'],
   ['s', 'עורך דין|עורכת דין|משפטים|רואה חשבון|רואת חשבון|חשבונ|כלכל', ['rimon', 'rogum', 'shibolet', 'lavnit'], 'איזה סיפור מהשנה נשאר איתך?'],
-  ['s', 'לימוד|לומד|תואר|קורס|מבחן|מבחנים|למדתי|אוניברסיט|מכללה|תעודה|תזה|ללמוד|סטודנט', ['alon', 'tabaot', 'shorashim', 'shibolet'], 'מה למדת שלא היה בחומר?'],
+  ['s', 'לימוד|לומד|תואר|קורס|מבחן|מבחנים|למדתי|אוניברסיט|מכללה|תעודה|תזה|ללמוד|סטודנט', ['alon', 'tabaot', 'shorashim', 'shibolet'], 'מה הלימודים לימדו אותך על עצמך?'],
   ['s', 'כסף|חיסכון|חסכ|לחסוך|משכנתא|חובות|השקע|הכנס|פיננס', ['rimon', 'shibolet', 'nemalim', 'gefen'], 'מה היה הרגע שבו הבנת איפה הכסף באמת?'],
   ['s', 'עבודה|עובד|עבדתי|פרויקט|פרוייקט|משרד|צוות|קריירה|דדליין', ['dvora', 'nemalim', 'tzufit', 'shibolet'], 'מה מכל זה באמת היה חשוב?'],
   ['s', 'סבא|סבתא|נכד', ['tabaot', 'etzayit', 'gozal', 'teena'], 'איזה משפט שלהם נשאר איתך?'],
@@ -2054,7 +2082,10 @@ const GENTLE = ['etzruach', 'sabres', 'selarakefet', 'hatzav', 'teena', 'gal', '
 /* loss, war, separation, illness: no light questions there */
 const heavy = text => { const t = norm(text), i = RX.slice(0, 4).findIndex(([re]) => re.test(t)); return i < 0 ? '' : i === 0 ? 'loss' : 'heavy'; };
 /* the deeper question that fits what they wrote; empty when no word is known */
-const askAbout = (text, only) => { const t = norm(text), i = RX.findIndex(([re], k) => (!only || only.includes(k)) && re.test(t)); return i < 0 ? '' : TOPICS[i][3]; };
+/* some words are enough to choose a drawing and too loose to choose a question: ״למדתי״ is not school, ״עברתי שנה״ is not a move */
+const STRICT = [['לימוד|לומד', stem('לימוד|תואר|קורס|מבחן|אוניברסיט|מכללה|תעודה|תזה|סטודנט')], ['עברנו', stem('עברנו דירה|עברתי דירה|עברנו בית|עברנו לגור|עברתי לגור|עברנו לקיבוץ|עברנו למושב|עברנו לעיר|מעבר|לעבור דירה|דירה|השכרנו|נכנסנו לבית')]];
+const askFits = (t, k) => { const s = STRICT.find(x => TOPICS[k][1].startsWith(x[0])); return !s || s[1].test(t); };
+const askAbout = (text, only) => { const t = norm(text), i = RX.findIndex(([re], k) => (!only || only.includes(k)) && re.test(t) && askFits(t, k)); return i < 0 ? '' : TOPICS[i][3]; };
 /* after "what was hardest" only questions that can stand next to pain: loss, war, a breakup, illness, overload, choosing, holding on, sleepless nights */
 const HARDQ = [0, 1, 2, 3, 39, 40, 42, 50];
 /* words of real danger: no drawing trick and no light question, only a number to call */
@@ -3106,7 +3137,9 @@ const VLIST = {
   r: {emp: ['dvora', 'nemalim', 'shibolet', 'almog', 'tzav'], self: ['etzayit', 'kurim', 'hamanit', 'tamar', 'gefen'], parent: ['ken', 'gozal', 'medura', 'maayan', 'etzim'], study: ['alon', 'tabaot', 'yanshuf', 'nevet', 'dukhifat'], seek: ['shvil', 'tzavyam', 'arafel', 'nahal', 'kochavim'], retire: ['zayit', 'shkia', 'narkis', 'tamar', 'snuniyot']},
   a: {family: ['etzayit', 'etzim', 'shorashim', 'snuniyot'], couple: ['zug', 'agurim', 'etzim', 'karnaim'], kids: ['gozal', 'nevet', 'dagim', 'pitriya'], health: ['yael', 'tzufit', 'mapal', 'limon'], work: ['dvora', 'almog', 'nemalim', 'shibolet'], money: ['rimon', 'gefen', 'pnina', 'sabres'], home: ['hilazon', 'ken', 'shual', 'snuniyot'], friends: ['medura', 'gahlilit', 'dagim', 'hartzit'], me: ['nufar', 'shual', 'tal', 'marva'], study: ['alon', 'yanshuf', 'tabaot', 'dukhifat'], create: ['parpar', 'barak', 'kurim', 'savion'], travel: ['hasida', 'livyatan', 'nedida', 'holot'], calm: ['agam', 'arafel', 'lavnit', 'mofa'], service: ['sabres', 'har', 'sela', 'etzruach'], give: ['zayit', 'maayan', 'turmus', 'narkis'], path: ['shvil', 'rogum', 'tzavyam', 'arafel'], spirit: ['kochavim', 'karnaim', 'moshit', 'yareach']}
 };
-[[YEARS, 'y', x => x[0], 2], [ROLES, 'r', x => x[0], 2], [AREAS, 'a', x => x.k, 'i']].forEach(([L, g, id, p]) => L.forEach(x => { const l = VLIST[g][id(x)]; if (!l) return; const old = x[p]; Object.defineProperty(x, p, {enumerable: true, get: () => (vyOn() ? vary(l, g + id(x)) : old)}); if (g === 'r') { const n = x[3]; Object.defineProperty(x, 3, {enumerable: true, get: () => (vyOn() ? SP[x[2]].n : n)}); } }));
+/* cards shown side by side never share a drawing: a later card that lands on a taken one moves to the next of its own */
+const apart = (L, g, id) => { const used = [], out = {}; L.forEach(x => { const l = VLIST[g][id(x)]; if (!l) return; let k = vary(l, g + id(x)); if (used.includes(k)) k = l.find(v => !used.includes(v)) || k; used.push(k); out[id(x)] = k; }); return out; };
+[[YEARS, 'y', x => x[0], 2], [ROLES, 'r', x => x[0], 2], [AREAS, 'a', x => x.k, 'i']].forEach(([L, g, id, p]) => L.forEach(x => { const l = VLIST[g][id(x)]; if (!l) return; const old = x[p]; Object.defineProperty(x, p, {enumerable: true, get: () => (vyOn() ? apart(L, g, id)[id(x)] : old)}); if (g === 'r') { const n = x[3]; Object.defineProperty(x, 3, {enumerable: true, get: () => (vyOn() ? SP[x[2]].n : n)}); } }));
 
 function defaultDeck() {
   const g = grown(), areas = chosenAreas(), ask = ['מה הרגע הזה לימד אותך?', 'מי היה שם איתך?', 'מה היה קורה אם זה לא היה קורה?', 'מה ממנו שווה לקחת ל-2027?', G('מה הוא אומר עליך?', 'מה הוא אומר עלייך?', 'מה הוא אומר עליכם?'), 'מה זכור לך ממנו הכי חזק?'], asked = [];
@@ -4353,7 +4386,7 @@ function symbolHTML() {
   return posterHTML(`${H1(G('2026 שלך הייתה', '2026 שלך הייתה', '2026 שלכם הייתה'), 'שנת ' + s.d, s.d.length > 11 ? 'long' : '')}<p class="i1">״${s.i}״</p>
   <p class="small tie">${yearBecause(y)}</p>
   <button type="button" class="whyb" id="whyOpen">${y.why.map(q => ballHTML(q.s.it, FORCE[q.c].c, 'xs')).join('')}<span>${s.d} ${G('ואני', 'ואני', 'ואנחנו')}</span></button>
-  <div class="nav"><button type="button" class="btn sun" id="shOpen">${I.share}<span>לשתף</span></button><button type="button" class="btn ear" id="tune" aria-label="לשמוע את השנה">${I.note}<span>לשמוע את השנה</span></button>${duoBtn('לשנה')}<button type="button" class="btn main" id="toPlan">${'לקרוא מה זה אומר'}</button></div>`, `<div class="sym">${pic(rooted(it.key, draw(it.key, it.seed, it.opt)))}</div><p class="heard" id="heard" role="status" hidden></p>`, ' low');
+  <div class="nav"><button type="button" class="btn main" id="toPlan">לקרוא מה זה אומר</button><button type="button" class="btn ear" id="tune" aria-label="לשמוע את השנה">${I.note}<span>לשמוע את השנה</span></button><button type="button" class="btn" id="shOpen">${I.share}<span>לשתף</span></button>${duoBtn('לשנה')}</div>`, `<div class="sym">${pic(rooted(it.key, draw(it.key, it.seed, it.opt)))}</div><p class="heard" id="heard" role="status" hidden></p>`, ' low yr');
 }
 function paintSymbol(p, again) {
   const W = p.clientWidth, H = p.clientHeight, tall = tallView(), o = {items: [], sky: skyOf(A.year), rings: yearRings(), seed: (A.name || 'x') + 's', hz: tall ? .66 : .56, cx: tall ? .5 : .27, sun: tall ? .92 : 1.1, bare: tall};
@@ -4399,21 +4432,24 @@ function whySheet() {
   const go1 = i => { if (i < 0 || i >= P.length) return d.close(); whyI = i; P.forEach((e, k) => { e.hidden = k !== i; }); d.querySelectorAll('.mrd b').forEach((b, k) => { b.className = k < i ? 'was' : k === i ? 'on' : ''; }); $('#wNx').textContent = 'להמשיך'; fitBpg(d); P[i].animate?.([{opacity: 0, transform: 'translateY(10px)'}, {opacity: 1, transform: 'none'}], {duration: calm() ? 0 : 450, easing: 'ease-out'}); const v = P[i].querySelector('.bmt svg'); if (v) setTimeout(() => alive(v, y.key, 1700), 300); };
   $('#wNx').onclick = () => go1(whyI + 1); $('#wBk').onclick = () => go1(whyI - 1); $('#wyA')?.addEventListener('input', () => { IN.signA = $('#wyA').value; save(); }); go1(0);
 }
-/* the shape of the year: one bar for each thing that is heard, in the colour of its force, as tall as it weighs */
-function waveOf(ev) {
-  $('#wave')?.remove(); const src = yearResult().src, w = document.createElement('div'); w.id = 'wave'; w.className = 'wave'; w.setAttribute('aria-hidden', 'true');
-  w.innerHTML = ev.map(e => { const q = src.find(x => x.it === e.it), c = e.it?.sign ? K.sun : e.it?.t === 'ghost' ? K.paper : q ? FORCE[topForce(q)].c : K.sky, h = e.it?.sign ? 46 : e.it?.t === 'ghost' ? 18 : q ? Math.round(18 + Math.min(1, q.w / 2) * 28) : 26; return `<i style="--c:${c};--h:${h}px"></i>`; }).join('');
-  document.body.append(w); return [...w.children];
+/* the player: while the year plays it takes the place of the buttons, so there is one thing to look at:
+   what is heard now, how far along it is, and how to stop */
+function waveOf(ev, until, btn, stop) {
+  $('#wave')?.remove(); const nav = btn.closest('.nav'), w = document.createElement('div'), len = i => Math.max(.2, (i + 1 < ev.length ? ev[i + 1].t : until) - ev[i].t).toFixed(2);
+  w.id = 'wave'; w.className = nav ? 'player' : 'player float';
+  w.innerHTML = `<button type="button" class="pstop" aria-label="לעצור את הנגינה"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2.5" fill="currentColor"/></svg></button><div class="pmid"><p class="pnow" role="status">השנה מתנגנת</p><div class="pline" aria-hidden="true">${ev.map((e, i) => `<i style="flex-grow:${len(i)};--d:${len(i)}s"></i>`).join('')}</div></div>`;
+  const had = document.activeElement === btn, s = w.querySelector('.pstop'); (nav || document.body).append(w); s.onclick = stop; if (had) s.focus({preventScroll: true});
+  return {bars: [...w.querySelector('.pline').children], say: t => { if (t) w.querySelector('.pnow').textContent = t; }};
 }
 /* the song: what is heard now is written on the screen, and the plant it came from answers */
 let singing = null;
 function sing(btn, box) {
-  const end = () => { if (!singing) return; singing.forEach(clearTimeout); singing = null; hear(''); $('#wave')?.remove(); $('#tune')?.classList.remove('on'); if (actx) { actx.close(); actx = null; } airplay(false); };
+  const end = () => { if (!singing) return; singing.forEach(clearTimeout); singing = null; hear(''); const back = $('#wave')?.contains(document.activeElement); $('#wave')?.remove(); if (back) btn.focus({preventScroll: true}); $('#tune')?.classList.remove('on'); if (actx) { actx.close(); actx = null; } airplay(false); };
   if (singing) return end(); const c = sound(); if (!c) return toast('הדפדפן הזה לא מנגן.');
   btn.classList.add('on'); did('tune'); const amp = c.createGain(); amp.gain.value = 1.5; amp.connect(c.destination);
-  const t0 = c.currentTime + .15, s = yearSong(c, amp, t0, {sign: STEPS[step] === 'symbol'}), bars = waveOf(s.ev), 
+  const t0 = c.currentTime + .15, s = yearSong(c, amp, t0, {sign: STEPS[step] === 'symbol'}), P = waveOf(s.ev, s.end, btn, end), bars = P.bars, 
      pl = [...box.querySelectorAll('.plant')], its = (box.scene?.plants || []).map(p => p.it);
-  singing = s.ev.map((e, n) => setTimeout(() => { hear(e.text); bars[n]?.classList.add('on'); const k = its.findIndex(i => e.it && (e.it.key ? i.key === e.it.key && i.text === e.it.text : i.t === e.it.t)), el = e.it?.sign ? box.querySelector('.sym') : pl[k]; el?.animate?.([{transform: 'none'}, {transform: 'translateY(-7%) scale(1.09)', offset: .3}, {transform: 'none'}], {duration: 800, easing: 'ease-out'}); }, (e.t - t0) * 1000 + 150)).concat(setTimeout(end, (s.end - t0) * 1000 + 700));
+  singing = s.ev.map((e, n) => setTimeout(() => { P.say(e.text); bars[n]?.classList.add('on'); const k = its.findIndex(i => e.it && (e.it.key ? i.key === e.it.key && i.text === e.it.text : i.t === e.it.t)), el = e.it?.sign ? box.querySelector('.sym') : pl[k]; el?.animate?.([{transform: 'none'}, {transform: 'translateY(-7%) scale(1.09)', offset: .3}, {transform: 'none'}], {duration: 800, easing: 'ease-out'}); }, (e.t - t0) * 1000 + 150)).concat(setTimeout(end, (s.end - t0) * 1000 + 700));
 }
 const hushSong = () => { if (singing) { singing.forEach(clearTimeout); singing = null; $('#wave')?.remove(); if (actx) { actx.close(); actx = null; } airplay(false); } };
 
@@ -4734,7 +4770,7 @@ const postText = ch => `${G('לי יצאה', 'לי יצאה', 'לנו יצאה')
 const FRAMED = (() => { try { return !SITE && window.self !== window.top; } catch (e) { return !SITE; } })();
 const CHANNELS = [
   ['whatsapp', 'וואטסאפ', () => `https://wa.me/?text=${E(shareText('whatsapp'))}`],
-  ['story', 'סטורי עם קישור', null],
+  ['story', 'אינסטגרם', null],
   ['facebook', 'פייסבוק', () => `https://www.facebook.com/sharer/sharer.php?u=${E(linkFor('facebook'))}`],
   ['telegram', 'טלגרם', () => `https://t.me/share/url?url=${E(linkFor('telegram'))}&text=${E(shareText('telegram').split('\n').slice(0, -1).join('\n'))}`],
   ['x', 'X', () => `https://x.com/intent/post?text=${E(postText('x'))}`],
@@ -4747,7 +4783,7 @@ async function shareSheet() {
     ${film ? '<div class="seg" role="group" aria-label="מה לשתף"><button type="button" data-fmt="pic" aria-pressed="true">תמונה</button><button type="button" data-fmt="film" aria-pressed="false">סרטון עם צליל</button></div>' : ''}
     <button type="button" class="btn main wide" id="shGo" disabled>רגע…</button>
     <p class="small stay" id="shNote" role="status">מה שכתבת לא מופיע בתמונה.</p>
-    <div class="chs">${(() => { const of = c => c[2] ? `<a class="btn" data-ch="${c[0]}"${SITE ? ' target="_blank" rel="noopener"' : ''} href="${esc(c[2]())}">${c[1]}</a>` : `<button type="button" class="btn" data-ch="${c[0]}">${c[1]}</button>`; return CHANNELS.slice(0, 2).map(of).join('') + '<button type="button" class="btn" data-ch="full">מסך מלא לצילום</button><button type="button" class="btn" data-ch="link">להעתיק קישור</button><span class="small chsl">רק קישור:</span>' + CHANNELS.slice(2).map(of).join(''); })()}</div>
+    <div class="chs shs">${(() => { const of = c => c[2] ? `<a class="btn" data-ch="${c[0]}"${SITE ? ' target="_blank" rel="noopener"' : ''} href="${esc(c[2]())}">${c[1]}</a>` : `<button type="button" class="btn" data-ch="${c[0]}">${c[1]}</button>`; return of(CHANNELS[0]) + of(CHANNELS[1]) + '<button type="button" class="btn" data-ch="full">מסך מלא לצילום</button><p class="small chsl">או רק את הקישור</p>' + CHANNELS.slice(2).map(of).join('') + '<button type="button" class="btn" data-ch="link">להעתיק קישור</button>'; })()}</div>
     </div></div>`, 'share');
   const cv = $('#prev'), c = cv.getContext('2d'), goB = $('#shGo'), note = t => { const e = $('#shNote'); if (e) e.textContent = t; };
   let copied = false; const storyHow = () => `בסטורי: מדבקה, ״קישור״, ${copied ? 'הדבקה (הקישור כבר הועתק)' : 'הדבקה של ' + linkFor('story')}, ומניחים אותה על המסגרת המקווקוות.`;
@@ -4783,21 +4819,21 @@ async function shareSheet() {
     copied = false; const u = linkFor('story'), f = fmt, film = f === 'film';
     const copy = () => { try { return navigator.clipboard.writeText(u).then(() => { copied = true; return true; }, () => false); } catch (e) { return Promise.resolve(false); } };
     const how = native(f) ? 'לפתוח את אינסטגרם' : canSave() ? (film ? 'לשמור את הסרטון' : 'לשמור את התמונה') : 'מסך מלא לצילום';
+    /* without a phone's share sheet the page saves the file and opens Instagram itself, on the same tap */
+    const opens = !native(f) && canSave(), desk = opens && !TOUCH, what = film ? 'הסרטון' : 'התמונה';
     const d = document.createElement('div'); d.className = 'coach'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'coachH');
-    d.innerHTML = `<div class="cbox"><p class="cok" id="coachOk">מעתיקים את הקישור…</p><h3 id="coachH">ככה העוקבים יוכלו ללחוץ ולהיכנס</h3>
-      <ol class="cst">
-        <li><b>1</b><span>${native(f) ? 'בחלון השיתוף בוחרים <strong>אינסטגרם</strong>, ואז <strong>סטורי</strong>.' : `פותחים סטורי באינסטגרם ומעלים את ${film ? 'הסרטון' : 'התמונה'}.`}</span></li>
+    d.innerHTML = `<div class="cbox"><p class="cok" id="coachOk">מעתיקים את הקישור…</p><h3 id="coachH">${desk ? 'לאינסטגרם מהמחשב' : 'ככה העוקבים יוכלו ללחוץ ולהיכנס'}</h3>
+      <ol class="cst">${desk ? `<li><b>1</b><span>הכפתור למטה שומר את ${what} ופותח את אינסטגרם.</span></li><li><b>2</b><span>שם לוחצים <span class="ctag">יצירה</span> ובוחרים את הקובץ שנשמר.</span></li><li><b>3</b><span>לסטורי עם קישור שאפשר ללחוץ עליו: שולחים את הקובץ לטלפון, ושם מוסיפים מדבקת <span class="ctag">קישור</span>.</span></li>` : `<li><b>1</b><span>${native(f) ? 'בחלון השיתוף בוחרים <strong>אינסטגרם</strong>, ואז <strong>סטורי</strong>.' : `פותחים סטורי באינסטגרם ומעלים את ${film ? 'הסרטון' : 'התמונה'}.`}</span></li>
         <li><b>2</b><span>לוחצים על <span class="ctag">מדבקה</span>, בוחרים <span class="ctag">קישור</span> ומדביקים. בטקסט של המדבקה כותבים ״לעשות גם״.</span></li>
-        <li><b>3</b><span>מניחים את המדבקה על המסגרת הצהובה המקווקוות. עליה העוקבים לוחצים.</span></li>
-      </ol>
-      <button type="button" class="btn main" id="coachGo">${how}</button><button type="button" class="btn txt" id="coachNo">אחר כך</button></div>`;
+        <li><b>3</b><span>מניחים את המדבקה על המסגרת הצהובה המקווקוות. עליה העוקבים לוחצים.</span></li>`}</ol>
+      ${opens ? `<a class="btn main" id="coachGo" href="https://www.instagram.com/"${SITE ? ' target="_blank" rel="noopener"' : ''}>לשמור ולפתוח את אינסטגרם</a>` : `<button type="button" class="btn main" id="coachGo">${how}</button>`}<button type="button" class="btn txt" id="coachNo">אחר כך</button></div>`;
     $('#sheet').append(d);
     const ok = d.querySelector('#coachOk'), close = () => { d.remove(); document.removeEventListener('keydown', esc1); }, esc1 = e => { if (e.key === 'Escape') close(); };
     copy().then(y => { if (!ok.isConnected) return; ok.innerHTML = y ? 'הקישור הועתק. רק להדביק.' : `הקישור להדבקה: <code>${esc(u)}</code>`; });
     document.addEventListener('keydown', esc1);
     d.addEventListener('click', e => { if (e.target === d) close(); });
     d.querySelector('#coachNo').onclick = close;
-    d.querySelector('#coachGo').onclick = () => { copy(); close(); if (!native(f) && !canSave()) return full(f, 'story'); return send(f, 'story'); };
+    d.querySelector('#coachGo').onclick = () => { copy(); if (opens) { send(f, 'story'); setTimeout(close, 60); return; } close(); if (!native(f) && !canSave()) return full(f, 'story'); return send(f, 'story'); };
     setTimeout(() => d.querySelector('#coachGo')?.focus(), 30);
   };
   $$('[data-ch]').forEach(b => b.addEventListener('click', async e => {
