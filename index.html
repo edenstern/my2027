@@ -4594,52 +4594,54 @@ function drawStory(c, L, t = 99) {
   const on = (a, d = .4) => (film ? ease((t - a) / d) : 1);
   const at = (k, fn, lift = 26) => { if (k <= 0) return; c.save(); c.globalAlpha = k; c.translate(0, (1 - k) * lift); fn(); c.restore(); };
   const mid = (txt, y, wt, size, max = W - 120) => { c.save(); c.direction = 'rtl'; c.textAlign = 'center'; c.fillStyle = K.ink; c.font = F(wt, size); c.fillText(txt, W / 2, y, max); c.restore(); };
-  const lines = (txt, y, wt, size, lh, n = 2) => { c.font = F(wt, size); wrapLines(c, txt, W - 160, n).forEach((l, i) => mid(l, y + i * lh, wt, size)); };
   c.fillStyle = s.sky; c.fillRect(0, 0, W, H);
   /* wide rays turn slowly behind the drawing, so no frame is ever still */
   c.save(); c.translate(W / 2, 830); c.rotate(film ? t * .11 : 0); c.fillStyle = K.white; c.globalAlpha = .3; for (let i = 0; i < 12; i++) { c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(0, 0); c.lineTo(-120, -1300); c.lineTo(120, -1300); c.closePath(); c.fill(); } c.restore();
+  /* nothing in the picture is boxed or outlined like a button: on Instagram none of it can be tapped */
   if (film && !soft && t < HOOK) {
-    mid('איזה ציור יצא', 340, 500, 108); mid('לשנה שלי?', 466, 500, 108);
+    mid('איזה ציור יצא', 380, 500, 108); mid('לשנה שלי?', 506, 500, 108);
     const i = FLIPS.reduce((a, f, k) => (t >= f ? k : a), 0), pop = .9 + .1 * back((t - FLIPS[i]) / .14);
-    c.save(); c.translate(W / 2, 920); c.scale(pop, pop); c.beginPath(); c.arc(0, 0, 350, 0, 7); c.fillStyle = K.paper; c.fill(); c.lineWidth = 4; c.strokeStyle = K.ink; c.stroke();
+    c.save(); c.translate(W / 2, 940); c.scale(pop, pop); c.beginPath(); c.arc(0, 0, 350, 0, 7); c.fillStyle = K.paper; c.fill(); c.lineWidth = 4; c.strokeStyle = K.ink; c.stroke();
     if (L.flick[i]) putArt(c, L.flick[i], -260, -270, 520); else { c.textAlign = 'center'; c.fillStyle = K.ink; c.font = F(500, 340); c.fillText('?', 0, 118); }
     c.restore();
-    const tx = 'להדליק צליל'; c.font = F(500, 46); const w = c.measureText(tx).width + 160, x = W / 2 - w / 2, y = 1380;
-    box1(c, x, y, w, 96, 48, K.sun); c.save(); c.direction = 'rtl'; c.textAlign = 'right'; c.font = F(500, 46); c.fillText(tx, x + w - 110, y + 63);
-    const sx = x + w - 88; c.lineWidth = 4; c.strokeStyle = K.ink; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(sx, y + 38); c.lineTo(sx + 12, y + 38); c.lineTo(sx + 28, y + 24); c.lineTo(sx + 28, y + 72); c.lineTo(sx + 12, y + 58); c.lineTo(sx, y + 58); c.closePath(); c.stroke(); c.beginPath(); c.arc(sx + 32, y + 48, 16, -.8, .8); c.stroke(); c.beginPath(); c.arc(sx + 32, y + 48, 30, -.8, .8); c.stroke(); c.restore();
+    const tx = 'עם צליל'; c.save(); c.font = F(400, 42); const w = c.measureText(tx).width + 84, x = W / 2 - w / 2, y = 1404; c.direction = 'rtl'; c.textAlign = 'right'; c.fillStyle = K.ink; c.fillText(tx, x + w, y + 15);
+    c.lineWidth = 4; c.strokeStyle = K.ink; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x, y - 9); c.lineTo(x + 11, y - 9); c.lineTo(x + 25, y - 22); c.lineTo(x + 25, y + 22); c.lineTo(x + 11, y + 9); c.lineTo(x, y + 9); c.closePath(); c.stroke(); c.beginPath(); c.arc(x + 29, y, 14, -.8, .8); c.stroke(); c.beginPath(); c.arc(x + 29, y, 27, -.8, .8); c.stroke(); c.restore();
     return;
   }
   const t0 = soft ? .2 : HOOK;
-  c.drawImage(L.land, 0, 170 + (film ? (1 - ease((t - t0) / .9)) * 640 : 0), W, H); c.fillStyle = K.ink;
+  const rise = film ? (1 - ease((t - t0) / .9)) * 640 : 0;
+  c.drawImage(L.land, 0, 170 + rise, W, H);
+  /* the lower ground fades into paper, so the words read without a card around them */
+  { const top = 1165 + rise, g = c.createLinearGradient(0, top, 0, top + 210); g.addColorStop(0, 'rgba(255,252,241,0)'); g.addColorStop(1, 'rgba(255,252,241,.8)'); c.fillStyle = g; c.fillRect(0, top, W, H); }
+  c.fillStyle = K.ink;
   /* the drawing of the year, alone and large */
   const k0 = film ? (soft ? .7 + .3 * ease(t / 1.4) : back((t - HOOK) / .55)) : 1;
   if (k0 > 0) { c.save(); c.translate(W / 2, FOOT); c.scale(k0, k0); c.rotate(film ? Math.sin(t * 1.7) * .014 : 0); putArt(c, L.sign, -SIGN / 2, -SIGN * .94, SIGN); c.restore(); }
   if (film && !soft && t < HOOK + 1) { const q = (t - HOOK) / 1; c.save(); c.globalAlpha = 1 - q; for (let i = 0; i < 22; i++) { const a = i * Math.PI * 2 / 22 + (i % 3) * .11, d = 230 + ease(q) * (300 + (i % 4) * 60); c.beginPath(); c.arc(W / 2 + Math.cos(a) * d, 820 + Math.sin(a) * d, 12 + (i % 3) * 7, 0, 7); c.fillStyle = [K.sun, K.almond, K.leaf, K.paper][i % 4]; c.fill(); c.lineWidth = 3; c.strokeStyle = K.ink; c.stroke(); } c.restore(); }
   const step = Math.min(.55, 3.2 / Math.max(1, L.bars.length));
   /* the other answers come up around it while the year is heard */
-  [[108, 1182, 180], [974, 1176, 180], [238, 1208, 128], [844, 1208, 128]].forEach(([x, y, w], i) => { const img = L.art[i]; if (!img) return; const k = film ? back((t - 5.1 - i * .6) / .5) : 1; if (k <= 0) return; c.save(); c.translate(x, y); c.scale(k, k); c.rotate(film ? Math.sin(t * 1.6 + i) * .02 : 0); putArt(c, img, -w / 2, -w * .92, w); c.restore(); });
-  at(on(t0 + .1), () => mid(A.name ? `2026 של ${clip(A.name, 13)} הייתה` : '2026 שלי הייתה', 232, 400, 78));
-  at(on(t0 + .35), () => { const tx = 'שנת ' + sp.d; let z = 130; c.font = F(500, z); while (c.measureText(tx).width > W - 230 && z > 68) { z -= 6; c.font = F(500, z); } const w = c.measureText(tx).width + z * .84; box1(c, W / 2 - w / 2, 282, w, z * 1.25, z * .62, K.sun); mid(tx, 282 + z * .97, 500, z); });
-  /* what it means, on paper so it reads over anything */
-  c.font = F(500, 48); const tl = wrapLines(c, L.tie + '.', W - 220, 2), iy = 1272 + 56 * (tl.length - 1) + 66, sung = film ? ease((t - 4.9) / .3) : 0;
-  at(on(t0 + 1, .45), () => { box1(c, 70, 1208, W - 140, iy - 1208 + 30, 40, K.paper); tl.forEach((l, i) => mid(l, 1272 + 56 * i, 500, 48, W - 200)); });
-  at(on(t0 + 1.8, .45) * (1 - sung), () => mid(`״${sp.i}״`, iy, 400, 42, W - 200));
+  [[108, 1182, 180], [974, 1176, 180], [238, 1196, 128], [844, 1196, 128]].forEach(([x, y, w], i) => { const img = L.art[i]; if (!img) return; const k = film ? back((t - 5.1 - i * .6) / .5) : 1; if (k <= 0) return; c.save(); c.translate(x, y); c.scale(k, k); c.rotate(film ? Math.sin(t * 1.6 + i) * .02 : 0); putArt(c, img, -w / 2, -w * .92, w); c.restore(); });
+  at(on(t0 + .1), () => mid(A.name ? `2026 של ${clip(A.name, 13)} הייתה` : '2026 שלי הייתה', 312, 400, 66));
+  /* the name of the year: a headline with a marker stroke behind it */
+  at(on(t0 + .35), () => { const tx = 'שנת ' + sp.d, base = 452; let z = 136; c.font = F(500, z); while (c.measureText(tx).width > W - 190 && z > 68) { z -= 6; c.font = F(500, z); } const w = c.measureText(tx).width, p = film ? ease((t - t0 - .6) / .5) : 1, y = base - z * .2;
+    if (p > 0) { c.save(); c.beginPath(); c.rect(W / 2 + w / 2 + 60 - p * (w + 120), y - z, p * (w + 120), z * 2); c.clip(); c.lineCap = 'round'; c.strokeStyle = K.sun; c.lineWidth = z * .44; c.beginPath(); c.moveTo(W / 2 + w / 2 + 8, y + 6); c.quadraticCurveTo(W / 2, y - 12, W / 2 - w / 2 - 8, y + 2); c.stroke(); c.restore(); }
+    mid(tx, base, 500, z); });
+  /* what it means */
+  c.font = F(500, 50); const tl = wrapLines(c, L.tie + '.', W - 180, 2), iy = 1262 + 60 * (tl.length - 1) + 62, sung = film ? ease((t - 4.9) / .3) : 0;
+  at(on(t0 + 1, .45), () => tl.forEach((l, i) => mid(l, 1262 + 60 * i, 500, 50, W - 160)));
+  at(on(t0 + 1.8, .45) * (1 - sung), () => mid(`״${sp.i}״`, iy, 400, 40, W - 200));
   if (film && t >= 5) {
-    const n = L.bars.length, bw = 54, gap = 22, total = n * bw + (n - 1) * gap;
-    L.bars.forEach((b, i) => { const since = t - 5 - i * step, k = back(since / .3), h = (26 + 32 * b.h) * Math.max(0, k) * (since >= 0 && since < .3 ? 1.15 : 1); if (h > 2) box1(c, W / 2 + total / 2 - bw - i * (bw + gap), iy - 15 - h / 2, bw, h, 18, b.c); });
-    at(ease((t - 5) / .4) * (1 - ease((t - 8.4) / .25)), () => { const tx = 'ככה השנה שלי נשמעת'; c.font = F(500, 46); const w = c.measureText(tx).width + 90; box1(c, W / 2 - w / 2, 1450, w, 86, 43, K.sun); mid(tx, 1508, 500, 46); });
+    /* a sound wave: three thin strokes to every note */
+    const n = L.bars.length, bw = 10, in1 = 7, gap = 17, one = bw * 3 + in1 * 2, total = n * one + (n - 1) * gap;
+    L.bars.forEach((b, i) => { const since = t - 5 - i * step, k = back(since / .3); if (k <= 0) return; const h = (24 + 30 * b.h) * k * (since < .3 ? 1.15 : 1), x = W / 2 + total / 2 - one - i * (one + gap);
+      [.5, 1, .66].forEach((m, j) => { const hh = Math.max(bw, h * m * (1 + .12 * Math.sin(t * 9 + i * 2 + j))); box1(c, x + j * (bw + in1), iy - 14 - hh / 2, bw, hh, bw / 2, b.c, 2); }); });
+    at(ease((t - 5) / .4) * (1 - ease((t - 8.4) / .25)), () => mid('ככה השנה שלי נשמעת', 1470, 400, 44));
   }
-  /* whose turn it is: a card, and a dashed place where the one who shares puts the link sticker */
+  /* whose turn it is. No card and no frame: replying to a story is something a viewer can really do, and the address is where the sharer may put the link sticker */
   at(on(8.6, .5), () => {
-    const x = 70, y = 1432, w = W - 140, h = 344;
-    box1(c, x, y, w, h, 44, K.paper);
-    mid(soft ? 'אם בא לך, גם לך מחכה ציור.' : 'ואיזה ציור יוצא לך?', y + 86, 500, soft ? 56 : 70, w - 60);
-    mid('10 שאלות על 2026, לפני ש-2027 מתחילה.', y + 140, 400, 38);
-    const pulse = film ? Math.max(0, Math.sin((t - 9.4) * 4.4)) : 0, sw = 600, sh = 94, sx = W / 2 - sw / 2, sy = y + 166;
-    c.save(); c.beginPath(); rounded(c, sx, sy, sw, sh, 47); c.fillStyle = K.sun; c.globalAlpha *= .4 + pulse * .45; c.fill(); c.restore();
-    c.save(); c.beginPath(); rounded(c, sx, sy, sw, sh, 47); c.setLineDash([16, 12]); c.lineWidth = 4; c.strokeStyle = K.ink; c.stroke(); c.restore();
-    mid(SITE ? HOME().replace(/^https?:\/\/|\/$/g, '') : 'הקישור לעשות גם', sy + 62, 500, SITE ? 40 : 44, sw - 56);
-    mid('ותשלחו למי שעבר את 2026 איתכם.', y + 314, 500, 36);
+    mid(soft ? 'אם בא לך, גם לך מחכה ציור.' : 'ואיזה ציור יוצא לך?', 1446, 500, soft ? 58 : 74);
+    mid(G('10 שאלות. כתבו לי ״גם אני״ ואשלח', '10 שאלות. כתבו לי ״גם אני״ ואשלח', '10 שאלות. כתבו לנו ״גם אני״ ונשלח'), 1520, 400, 44);
+    if (SITE) { c.save(); c.globalAlpha *= .75; mid(HOME().replace(/^https?:\/\/|\/$/g, ''), 1580, 400, 34); c.restore(); }
   }, 60);
   if (film && L.first && t > 11.75) { c.save(); c.globalAlpha = Math.min(1, (t - 11.75) / .4); c.drawImage(L.first, 0, 0, W, H); c.restore(); }
 }
@@ -4786,14 +4788,14 @@ async function shareSheet() {
     <div class="chs shs">${(() => { const of = c => c[2] ? `<a class="btn" data-ch="${c[0]}"${SITE ? ' target="_blank" rel="noopener"' : ''} href="${esc(c[2]())}">${c[1]}</a>` : `<button type="button" class="btn" data-ch="${c[0]}">${c[1]}</button>`; return of(CHANNELS[0]) + of(CHANNELS[1]) + '<button type="button" class="btn" data-ch="full">מסך מלא לצילום</button><p class="small chsl">או רק את הקישור</p>' + CHANNELS.slice(2).map(of).join('') + '<button type="button" class="btn" data-ch="link">להעתיק קישור</button>'; })()}</div>
     </div></div>`, 'share');
   const cv = $('#prev'), c = cv.getContext('2d'), goB = $('#shGo'), note = t => { const e = $('#shNote'); if (e) e.textContent = t; };
-  let copied = false; const storyHow = () => `בסטורי: מדבקה, ״קישור״, ${copied ? 'הדבקה (הקישור כבר הועתק)' : 'הדבקה של ' + linkFor('story')}, ומניחים אותה על המסגרת המקווקוות.`;
+  let copied = false; const storyHow = () => `בסטורי: מדבקה, ״קישור״, ${copied ? 'הדבקה (הקישור כבר הועתק)' : 'הדבקה של ' + linkFor('story')}, ומניחים אותה ${SITE ? 'על כתובת האתר שבתחתית' : 'בתחתית, מתחת לשאלה'}.`;
   const file = f => new File([got[f]], nameFile(name(f)), {type: got[f].type}), native = f => !!got[f] && canHand(file(f));
   const label = () => { if (!goB.isConnected) return; goB.disabled = !got[fmt]; goB.textContent = !got[fmt] ? 'רגע…' : native(fmt) ? (fmt === 'pic' ? 'לשלוח את התמונה בוואטסאפ ועוד' : 'לשלוח את הסרטון בוואטסאפ ועוד') : fmt === 'pic' ? 'לשמור את התמונה' : 'לשמור את הסרטון'; goB.hidden = !canSave() && !native(fmt); };
   const full = (f, ch) => {
     if (!got[f]) return note('עוד רגע, זה כמעט מוכן.');
     const u = URL.createObjectURL(got[f]), d = document.createElement('div'), film = f === 'film';
     d.className = 'fsv';
-    d.innerHTML = (film ? `<video src="${u}" playsinline controls preload="auto"></video>` : `<img src="${u}" alt="התמונה לשיתוף">`) + `<button type="button" class="btn fx">סגירה</button><p>${film ? 'מפעילים הקלטת מסך ממרכז הבקרה, ואז לוחצים הפעלה. הצליל נקלט בהקלטה.' : 'מצלמים את המסך, או לחיצה ארוכה על התמונה כדי לשמור אותה.'}${ch === 'story' ? ' הקישור כבר הועתק: בסטורי מוסיפים מדבקת ״קישור״ ומניחים אותה על המסגרת המקווקוות.' : ' בסטורי חותכים את הקצוות ומוסיפים מדבקת ״קישור״.'}</p>`;
+    d.innerHTML = (film ? `<video src="${u}" playsinline controls preload="auto"></video>` : `<img src="${u}" alt="התמונה לשיתוף">`) + `<button type="button" class="btn fx">סגירה</button><p>${film ? 'מפעילים הקלטת מסך ממרכז הבקרה, ואז לוחצים הפעלה. הצליל נקלט בהקלטה.' : 'מצלמים את המסך, או לחיצה ארוכה על התמונה כדי לשמור אותה.'}${ch === 'story' ? ` הקישור כבר הועתק: בסטורי מוסיפים מדבקת ״קישור״ ומניחים אותה ${SITE ? 'על כתובת האתר שבתחתית' : 'בתחתית, מתחת לשאלה'}.` : ' בסטורי חותכים את הקצוות ומוסיפים מדבקת ״קישור״.'}</p>`;
     $('#sheet').append(d);
     const hint = d.querySelector('p'), v = d.querySelector('video');
     d.querySelector('.fx').onclick = () => { d.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); };
@@ -4825,7 +4827,7 @@ async function shareSheet() {
     d.innerHTML = `<div class="cbox"><p class="cok" id="coachOk">מעתיקים את הקישור…</p><h3 id="coachH">${desk ? 'לאינסטגרם מהמחשב' : 'ככה העוקבים יוכלו ללחוץ ולהיכנס'}</h3>
       <ol class="cst">${desk ? `<li><b>1</b><span>הכפתור למטה שומר את ${what} ופותח את אינסטגרם.</span></li><li><b>2</b><span>שם לוחצים <span class="ctag">יצירה</span> ובוחרים את הקובץ שנשמר.</span></li><li><b>3</b><span>לסטורי עם קישור שאפשר ללחוץ עליו: שולחים את הקובץ לטלפון, ושם מוסיפים מדבקת <span class="ctag">קישור</span>.</span></li>` : `<li><b>1</b><span>${native(f) ? 'בחלון השיתוף בוחרים <strong>אינסטגרם</strong>, ואז <strong>סטורי</strong>.' : `פותחים סטורי באינסטגרם ומעלים את ${film ? 'הסרטון' : 'התמונה'}.`}</span></li>
         <li><b>2</b><span>לוחצים על <span class="ctag">מדבקה</span>, בוחרים <span class="ctag">קישור</span> ומדביקים. בטקסט של המדבקה כותבים ״לעשות גם״.</span></li>
-        <li><b>3</b><span>מניחים את המדבקה על המסגרת הצהובה המקווקוות. עליה העוקבים לוחצים.</span></li>`}</ol>
+        <li><b>3</b><span>מניחים את המדבקה ${SITE ? 'על כתובת האתר שבתחתית' : 'בתחתית, מתחת לשאלה'}. עליה העוקבים לוחצים.</span></li>`}</ol><p class="small">ומי שעונה ״גם אני״, שולחים לו את הקישור.</p>
       ${opens ? `<a class="btn main" id="coachGo" href="https://www.instagram.com/"${SITE ? ' target="_blank" rel="noopener"' : ''}>לשמור ולפתוח את אינסטגרם</a>` : `<button type="button" class="btn main" id="coachGo">${how}</button>`}<button type="button" class="btn txt" id="coachNo">אחר כך</button></div>`;
     $('#sheet').append(d);
     const ok = d.querySelector('#coachOk'), close = () => { d.remove(); document.removeEventListener('keydown', esc1); }, esc1 = e => { if (e.key === 'Escape') close(); };
