@@ -487,7 +487,7 @@ button.mi{border-radius:99px;display:block}
 .brand{position:absolute;z-index:5;top:22px;inset-inline-start:max(16px,5vw);font-weight:500;font-size:19px}
 .demo .plant{opacity:0;transform:translateY(20px) scale(.35);transition:opacity .4s,transform .7s cubic-bezier(.2,.9,.3,1.2)}
 .demo .plant.on{opacity:1;transform:none}
-.legal{display:flex;gap:4px 18px;flex-wrap:wrap;position:relative;z-index:3}
+.legal{display:flex;gap:4px 18px;flex-wrap:wrap;position:relative;z-index:3}@media (max-height:700px){body:has(#qbox.dp) #tag.gh0{display:none}}
 .legal .lnk{min-height:44px;display:inline-flex;align-items:center}
 .ptx .legal{margin-top:8px}
 .ear{background:var(--paper)}.ear.on{background:var(--sun)}
@@ -4057,6 +4057,7 @@ function paintArt(id, force) {
   const can = it.kind && it.t !== 'sprout' && it.text, tag = $('#tag');
   if (tag.dataset.k !== sig || force) { tag.dataset.k = sig; if (it.t !== 'sprout' && !(it.t === 'name' && !letters(A.name).length) && !(it.t === 'family' && !it.birds.length)) sayTag(); else tag.classList.remove('on'); }
   const label = it.t === 'sprout' ? 'כאן יצמח משהו מהתשובה שלך' : it.t === 'name' ? petalLine() : it.t === 'family' ? birdLine() : it.t === 'ghost' ? 'זה של 2027, אז בינתיים הוא זרע' : '';
+  tag.classList.toggle('gh0', it.t === 'ghost');
   tag.innerHTML = (label ? `<span>${label}</span>` : it.cn ? `<span><b>${it.cn[0]}.</b> ${it.cn[1]}</span>` : `<span><b>הציור שלך: ${SP[it.key].n}.</b> ${SP[it.key].w}<span class="mnl">מסמל: ${meanOf(it.key)}</span></span>`)
     + (can && !label && !it.combo ? `<button type="button" class="swap" id="swap">${I.swap}להחליף ציור</button>` : '')
     + (it.t === 'name' && letters(A.name).length ? `<button type="button" class="swap" id="tint">${I.swap}צבע אחר</button>` : '')
