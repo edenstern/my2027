@@ -487,7 +487,7 @@ button.mi{border-radius:99px;display:block}
 .brand{position:absolute;z-index:5;top:22px;inset-inline-start:max(16px,5vw);font-weight:500;font-size:19px}
 .demo .plant{opacity:0;transform:translateY(20px) scale(.35);transition:opacity .4s,transform .7s cubic-bezier(.2,.9,.3,1.2)}
 .demo .plant.on{opacity:1;transform:none}
-.legal{display:flex;gap:4px 18px;flex-wrap:wrap}
+.legal{display:flex;gap:4px 18px;flex-wrap:wrap;position:relative;z-index:3}
 .legal .lnk{min-height:44px;display:inline-flex;align-items:center}
 .ptx .legal{margin-top:8px}
 .ear{background:var(--paper)}.ear.on{background:var(--sun)}
@@ -1039,7 +1039,7 @@ body.kb .sl{overflow:hidden auto}
 .pw{list-style:none;margin:0;padding:0;display:grid;gap:0}.pw li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center;padding:9px 0;position:relative}.pw li+li{border-top:var(--ln) solid var(--ink)}
 .pw .gf{width:74px;height:74px}.pw b{font-weight:500;font-size:22px;line-height:1.15}.pw p{margin:0;font-size:17px;line-height:1.35}.pw .pwg{font-weight:500}.pw .pwg span{display:inline-block;background:var(--sun);border-radius:99px;padding:0 9px 2px;margin-inline-end:4px;font-size:15px}
 .ait{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ait .tile,.aisl{display:grid!important;grid-template-columns:58px minmax(0,1fr);text-align:start;align-items:center;gap:10px;padding:10px 12px;border-radius:22px;color:inherit;text-decoration:none}.ait .il,.aisl .il{width:58px;height:58px}.ait b,.aisl b{display:block;font-weight:500;font-size:19px;line-height:1.2}.ait span span,.aisl span span{display:block;font-size:16px;line-height:1.3;font-weight:400}
-.deep{display:none!important}.dp .deep{display:block!important}.dp #obForm .taps,.dp #obForm .comp,.dp #obForm>.help,.dp #obForm>h1,.dp #obForm>.live{display:none!important}.dp .deep label span{font-size:clamp(28px,4.6vw,46px);line-height:1.14;display:block;margin:4px 0 14px}.dp .deep textarea{min-height:96px;font-size:20px}.dpq{margin:0 0 6px;font-size:18px;display:none}.dp .dpq{display:block}
+.deep{display:none!important}.dp .deep{display:block!important}.dp #obForm .taps,.dp #obForm .comp,.dp #obForm>.help,.dp #obForm>h1,.dp #obForm>.live{display:none!important}.dp .deep label span{font-size:clamp(28px,4.6vw,46px);line-height:1.14;display:block;margin:4px 0 14px}.dp .deep textarea{min-height:96px;font-size:20px}.dpq{margin:0 0 6px;font-size:18px;display:none}.dp .dpq{display:block}@media (max-width:700px){.dp .dpq{padding-inline-end:124px}}
 .st8{gap:10px}.mrt{display:grid;gap:6px}.mrd{display:flex;gap:6px}.mrd b{flex:1;height:5px;border-radius:9px;background:rgba(30,69,49,.22)}.mrd b.was,.mrd b.on{background:var(--ink)}
 .mrp{display:grid;gap:12px;align-content:start}.mrp[hidden]{display:none}.mri{width:min(46vw,26vh,220px);justify-self:start}.mir h1.mrl{font-size:clamp(28px,4.4vw,46px);line-height:1.12}.mrs{font-size:clamp(21px,2.5vw,27px);line-height:1.38;margin:0}.mrp .mrh{font-size:17px;line-height:1.42;margin:0;border-top:var(--ln) solid var(--ink);padding-top:10px}.mrh b{font-weight:500}
 .mrq2 .signs{display:flex;flex-wrap:wrap;gap:8px}.reading{justify-items:center;text-align:center}.rdp{width:min(52vw,250px)}
@@ -2493,10 +2493,10 @@ const HALT = {
   ideas: {n: 'יותר מדי רעיונות', art: 'savion', opt: 8, t: ['הרבה רעיונות,', 'פוקוס אחד'], see: 'כשהכול חשוב, שום דבר לא זז עד הסוף. זה לא חוסר יכולת, זה עודף אפשרויות.', do: 'בוחרים אחד לחורף. כל השאר נכתבים בצד ומחכים לאביב.', q: 'איזה רעיון אחד, אם יקרה, יזיז את כל השאר?', rule: 'רעיון חדש באמצע? נכתב בצד, ומחכה לאביב.', tag: 'כל זרע עף לכיוון אחר'},
   time: {n: 'אין לי זמן', art: 'dvora', t: ['אין זמן,', 'יש 10 דקות'], see: 'זמן פנוי לא מגיע לבד. מה שיש לו שעה ביומן קורה, ומה שאין לו נדחה.', do: 'כל צעד שבועי מקבל יום ושעה, וגם גרסה של 10 דקות לשבוע עמוס.', q: 'איפה בשבוע שלך מתחבאות 10 דקות קבועות?', rule: 'שבוע עמוס? עושים את הגרסה של 10 הדקות.', tag: 'מפרח לפרח, בלי לנחות'},
   start: {n: 'קשה לי להתחיל', art: 'golem', t: ['הצעד הראשון', 'קטן מאוד'], see: 'ההתחלה מרגישה גדולה כי רואים את כל ההר. מהצעד הראשון רואים רק את הצעד השני.', do: 'מתחילים מפעולה של 2 דקות. היא כמעט תמיד נמשכת.', q: 'מה אפשר לעשות כבר היום, ב-2 דקות?', rule: 'לא מתחשק? רק 2 דקות, ואז מחליטים אם להמשיך.', tag: 'הכול כבר בפנים'},
-  finish: {n: 'מתחיל חזק, ואז נעלם', f: 'מתחילה חזק, ואז נעלמת', p: 'מתחילים חזק, ואז נעלמים', art: 'gal', t: ['גל גדול,', 'ואז שקט'], see: 'שבועות 3 עד 6 הם השפל של כמעט כל תוכנית. הגל חוזר למי שנשאר על החוף.', do: 'מחליטים עכשיו מה עושים כשהמרץ נגמר: הגרסה הקטנה, בלי לוותר על השבוע.', q: 'מה עצר אותך בפעם האחרונה, ומה יעזור הפעם?', rule: 'פספסת פעם אחת? לא מפספסים פעמיים.', tag: 'מגיע בגדול, ואז נסוג'},
-  alone: {n: 'קשה לי לבד', art: 'etzruach', t: ['לבד קשה.', 'מי מחכה לזה?'], see: 'הבטחה לעצמנו קל לדחות. כשמישהו בחוץ מחכה לתשובה, זה קורה.', do: 'לכל יעד בוחרים אדם אחד, ושולחים לו הודעה עוד היום.', q: 'את מי יהיה לך נעים לעדכן כל שבוע?', rule: 'כל יום ראשון שולחים הודעה קצרה למי שמחכה.', tag: 'עומד, אבל לבד מול הרוח'},
+  finish: {n: 'מתחיל חזק, ואז נעלם', f: 'מתחילה חזק, ואז נעלמת', p: 'מתחילים חזק, ואז נעלמים', art: 'gal', t: ['גל גדול,', 'ואז שקט'], see: 'בשבועות 3 עד 6 כמעט כולם נחלשים. מי שנשאר, חוזר לקצב.', do: 'מחליטים עכשיו מה עושים כשהמרץ נגמר: הגרסה הקטנה, בלי לוותר על השבוע.', q: 'מה עצר אותך בפעם האחרונה, ומה יעזור הפעם?', rule: 'פספסת פעם אחת? לא מפספסים פעמיים.', tag: 'מגיע בגדול, ואז נסוג'},
+  alone: {n: 'קשה לי לבד', art: 'etzruach', t: ['לבד קשה.', 'למי מספרים?'], see: 'הבטחה לעצמנו קל לדחות. כשמישהו בחוץ מחכה לתשובה, זה קורה.', do: 'לכל יעד בוחרים אדם אחד, ושולחים לו הודעה עוד היום.', q: 'את מי יהיה לך נעים לעדכן כל שבוע?', rule: 'כל יום ראשון שולחים הודעה קצרה למי שמחכה.', tag: 'עומד, אבל לבד מול הרוח'},
   perfect: {n: 'מחכה שזה יהיה מושלם', p: 'מחכים שזה יהיה מושלם', art: 'oren', t: ['לא מושלם,', 'גמור'], see: 'האצטרובל מחכה ליום חם כדי להיפתח. גם אנחנו מחכים לרגע הנכון, והוא לא תמיד מגיע.', do: 'קובעים עכשיו תאריך להראות גרסה ראשונה, גם אם היא עקומה.', q: 'מה אפשר להראות למישהו כבר בעוד שבועיים?', rule: 'בשבוע 2 מראים למישהו גרסה ראשונה, גם אם היא עקומה.', tag: 'נפתח רק כשחם'},
-  energy: {n: 'אין לי כוח', p: 'אין לנו כוח', art: 'tzav', t: ['לאט,', 'ובכל זאת'], see: 'כוח הוא לא אופי, הוא מצב. כשהוא נמוך, רק צעד קטן מאוד עובר.', do: 'בוחרים צעד של 5 דקות, ושמים אותו בשעה שבה יש הכי הרבה כוח.', q: 'באיזו שעה ביום יש לך הכי הרבה כוח?', rule: 'אין כוח? עושים 5 דקות, וזה נחשב.', tag: 'לאט, ובכל זאת מגיע'},
+  energy: {n: 'אין לי כוח', p: 'אין לנו כוח', art: 'tzav', t: ['לאט,', 'ובכל זאת'], see: 'כוח עולה ויורד. כשאין הרבה, מתחילים בצעד קטן מאוד.', do: 'בוחרים צעד של 5 דקות, ושמים אותו בשעה שבה יש הכי הרבה כוח.', q: 'באיזו שעה ביום יש לך הכי הרבה כוח?', rule: 'אין כוח? עושים 5 דקות, וזה נחשב.', tag: 'לאט, ובכל זאת מגיע'},
   control: {n: 'זה לא תלוי רק בי', p: 'זה לא תלוי רק בנו', art: 'nahal', t: ['קודם מה', 'שבידיים שלי'], see: 'כשהלו״ז בידיים של מישהו אחר, תוכנית רגילה נשברת כבר בשבוע הראשון. זו לא חולשה, זו תוכנית שלא מתאימה.', do: 'בוחרים צעד שאפשר לעשות מכל מקום ב-10 דקות, ומחליטים מראש מה עושים בשבוע שאי אפשר.', q: 'מה כן בידיים שלך, גם בשבוע הכי צפוף?', rule: 'שבוע שלא בידיים שלי? הגרסה של 10 דקות, מכל מקום.', tag: 'עוקף אבנים וממשיך'},
   lost: {n: 'לא יודע מה אני רוצה', f: 'לא יודעת מה אני רוצה', p: 'לא יודעים מה אנחנו רוצים', art: 'shvil', t: ['לא חייבים לדעת.', 'מנסים'], see: 'כיוון לא מגיע ממחשבה, הוא מגיע מניסיון. מי שמנסה דבר קטן אחד בשבוע יודע הרבה יותר אחרי חודש.', do: 'במקום יעד גדול בוחרים ניסוי: דבר קטן אחד בשבוע, ורושמים מה נתן כוח ומה לקח.', q: 'מה סקרן אותך פעם, ולא יצא לנסות?', rule: 'לא ברור לאן? ממשיכים בניסוי של השבוע. הבהירות מגיעה אחריו.', tag: 'מתגלה תוך כדי הליכה'}
 };
@@ -2581,8 +2581,8 @@ function grown() {
 }
 const fieldItems = () => { const g = grown(); return [g.name, g.people, g.work, ...g.m.filter(Boolean).slice(0, 6), g.hard, g.proud, g.stop, g.wish, g.from].filter(Boolean); };
 const nameOf = it => it.cn ? it.cn[0] : it.t === 'name' ? `הפרח של ${it.text}` : it.t === 'family' ? 'הענף שלך' : it.t === 'ghost' ? 'זרע' : (SP[it.key] || {}).n || '';
-const whyOf = it => it.cn && !it.guest ? it.cn[1] : it.guest ? 'ההזמנה הגיעה מכאן, והפרח נשאר בשדה שלך' : it.t === 'name' ? petalLine() : it.t === 'family' ? birdLine() : it.t === 'ghost' ? 'עוד לא צמח. הזרע כבר באדמה' : (SP[it.key] || {}).w ? SP[it.key].w + '. המשמעות: ' + meanOf(it.key) : '';
-function petalLine() { const n = letters(A.name).length; return A.name && !/\p{L}/u.test(A.name) ? 'בלי אותיות, אז חמישה עלי כותרת' : n < 1 ? 'כל אות בשם תפתח עלה כותרת' : n === 1 ? 'אות אחת, עלה כותרת אחד' : n === 2 ? '2 אותיות, כל אחת פתחה שני עלי כותרת' : n > 12 ? 'שם ארוך: 12 עלי כותרת, וזה עוד לא הכול' : `${n} אותיות, ${n} עלי כותרת`; }
+const whyOf = it => it.cn && !it.guest ? it.cn[1] : it.guest ? 'ההזמנה הגיעה מכאן, והפרח נשאר בשדה שלך' : it.t === 'name' ? petalLine() : it.t === 'family' ? birdLine() : it.t === 'ghost' ? 'זה של 2027, אז בינתיים הוא זרע' : (SP[it.key] || {}).w ? SP[it.key].w + '. מסמל: ' + meanOf(it.key) : '';
+function petalLine() { const n = letters(A.name).length; return A.name && !/\p{L}/u.test(A.name) ? 'בלי אותיות, אז חמישה עלי כותרת' : n < 1 ? 'כל אות בשם מוסיפה עלה' : n === 1 ? 'אות אחת, עלה כותרת אחד' : n === 2 ? '2 אותיות, כל אחת פתחה שני עלי כותרת' : n > 12 ? 'שם ארוך: 12 עלי כותרת, וזה עוד לא הכול' : `${n} אותיות, ${n} עלי כותרת`; }
 const MEANS = {"kalanit": "להתחיל מחדש, גם בלי סיבה מיוחדת", "rakefet": "כוח שקט, שלא צריך שיסתכלו עליו", "hatzav": "לא לחכות שיהיה נוח כדי להתחיל", "irus": "מנוחה היא חלק מהצמיחה", "narkis": "השפעה שמורגשת גם כשלא רואים", "hartzit": "שמחה פשוטה שמתפשטת", "pereg": "עדינות שמחזיקה מעמד", "turmus": "להשאיר מקום טוב יותר ממה שהיה", "shaked": "האומץ להתחיל ראשונים", "havatzelet": "יופי בתנאים לא פשוטים", "nufar": "להתחיל בבוץ, ולצאת יפה", "hamanit": "לבחור לאן מסתכלים", "marva": "קרבה שמשאירה סימן", "savion": "לשחרר, בלי לדעת איפה זה ינחת", "zer": "לא צריך להיות דומים כדי להיות ביחד", "zayit": "פיוס שלקח זמן", "etzayit": "נאמנות לאורך שנים", "rimon": "שפע שנאסף מהרבה דברים קטנים", "teena": "מה שנפל לא בהכרח נגמר", "alon": "דברים גדולים מתחילים קטן", "oren": "לחכות לרגע הנכון", "sabres": "לשמור כוח לימים קשים", "limon": "לתת ולהתחדש באותו זמן", "shibolet": "מי שמלא לא צריך להראות", "tamar": "מקור כוח שלא רואים מבחוץ", "gefen": "ויתור שמחזק", "nevet": "קודם יסודות, אחר כך תוצאות", "shorashim": "מה שמחזיק באמת, נסתר מהעין", "tabaot": "גם שנה קשה נספרת", "pitriya": "טוב שמגיע בהפתעה", "etzruach": "הקושי נתן צורה, ולא שבר", "selarakefet": "מספיק מקום קטן כדי לצמוח", "dukhifat": "סקרנות שפותחת", "nahlieli": "סימן שמשהו חדש מתחיל", "hasida": "מרחק שאפשר לחזור ממנו", "tzufit": "מרץ גדול בגוף קטן", "snuniyot": "מקום קבוע לחזור אליו", "zug": "להיות ביחד, גם בלי מילים", "ken": "בית שנבנה ממעשים קטנים", "gozal": "אהבה שנראית כמו עבודה", "tzav": "גם קצב איטי הוא קצב", "hilazon": "להרגיש בבית בכל מקום", "kipod": "מותר להתגונן, ואז להמשיך", "parpar": "שינוי שהופך לחיים אחרים", "golem": "שינוי שקורה לפני שרואים אותו", "dvora": "התמדה, ובסוף דבש", "nemalim": "כוח גדול ממה שנראה", "moshit": "מזל שבא לבקר", "yael": "לסמוך על הצעד, גם בגובה", "tzavyam": "לדעת את הכיוון מבפנים", "shual": "לשמור על עצמך כשקר", "lavnit": "סבלנות שהיא לא ויתור", "zricha": "יום חדש מתחיל, בכל מצב", "yareach": "השפעה שקטה וגדולה", "gal": "כוח שנאסף הרבה זמן", "nahal": "למצוא דרך מסביב", "har": "מאמץ ארוך, ונוף בסוף", "shvil": "הדרך מתבררת תוך כדי הליכה", "holot": "להסתגל, שוב ושוב", "kochavim": "מה שרואים רק כשחשוך", "agam": "כשנרגעים, מבינים", "geshem": "קושי שמצמיח", "seara": "להתכופף בלי להישבר", "keshet": "טוב וקשה באותו יום", "medura": "חום ששומרים עליו ביחד", "rogum": "מישהו כבר עבר כאן, ואפשר להמשיך", "notza": "זיכרון קטן ששווה לשמור", "tzedef": "מתנה שנשארת אחרי הגל", "barak": "הבנה שמגיעה ברגע אחד", "shkia": "סוף שהוא גם מנוחה", "ananim": "להשתנות בלי ללכת לאיבוד", "nedida": "לחלק את המאמץ עם אחרים", "shalechet": "לוותר על משהו כדי להישאר חזקים", "arafel": "מספיק לראות את הצעד הבא", "tal": "כוח שנאסף בשקט", "sheleg": "עצירה שתהפוך לתנועה", "likuy": "חושך שעובר", "mapal": "להמשיך גם אחרי הקצה", "geut": "עליות וירידות הן קצב, לא כישלון", "maayan": "משהו ישן ועמוק שיצא לאור", "shitafon": "יותר מדי בבת אחת, ומשהו עוד יצמח מזה", "midbar": "סבלנות עד שמגיע הרגע", "yaar": "להתחיל ממה שנשאר", "gaash": "כשמפסיקים להחזיק בפנים", "meteor": "רגע קצר שנשאר הרבה זמן", "mofa": "להיות שם, גם כשלא רואים", "neshel": "לגדול, ולהשאיר מאחור מה שקטן עליך", "kurim": "לתקן שוב, בלי דרמה", "gahlilit": "לאותת כדי שימצאו אותנו", "dolfin": "מותר לעלות לנשום", "livyatan": "לא צריך לצעוק כדי שישמעו", "almog": "הרבה קטנים עושים גדול", "agurim": "שמחה בלי תכלית", "yanshuf": "לראות ברור כשאחרים לא רואים", "etzim": "קשר שממשיך גם מתחת לפני השטח", "sela": "מה ששחק גם פתח חלון", "ee": "גם לבד, עדיין מחוברים", "pnina": "ערך שנוצר ממה שהפריע", "dagim": "לזוז ביחד, בלי מנהל", "karnaim": "אור שחיכה לסדק"};
 const meanOf = k => MEANS[k] || '';
 function birdLine() { const p = petSay(), l = birdLine0(); return p ? `${l}. מתחת לעץ: ${p}` : l; }
@@ -2642,7 +2642,7 @@ function goalFor(k) {
 }
 const chosenAreas = () => (A.areas.length ? A.areas : DEFAULT_AREAS).slice(0, 6);
 /* one more question, chosen by what was written; a wish always gets the question that makes it measurable */
-const deepFor = (kind, t) => (kind === 'wish' ? 'מה יהיה הסימן הראשון שזה קורה?' : kind === 'hard' ? askAbout(t, HARDQ) || 'מה עזר לך להחזיק?' : askAbout(t) || 'מה זה דרש ממך?');
+const deepFor = (kind, t) => (kind === 'wish' ? 'איך נדע שזה מתחיל לקרות?' : kind === 'hard' ? askAbout(t, HARDQ) || 'מה עזר לך להחזיק?' : askAbout(t) || 'מה זה דרש ממך?');
 
 /* ================= the mirror: what the answers say when they are read together =================
    No model and no network: it works the same on the open site and inside Claude. Every line is built from the words and
@@ -2677,7 +2677,7 @@ const MIR_R = {
   love: {i: 'zug', a: 'זוגיות לא נשחקת מריב גדול. היא נשחקת משבועות בלי ערב אחד לבד.', q: 'מתי היה הערב האחרון שהיה רק של שניכם?'},
   fam: {i: 'etzayit', a: 'מה שהכי חשוב הוא גם מה שהכי קל לדחות, כי הוא תמיד שם.', q: 'מה שווה שיקרה עם המשפחה בכל שבוע?'},
   friend: {i: 'medura', a: 'חברים לא נעלמים, הם נדחים. מפגש קבוע מנצח כוונה טובה.', q: 'עם מי לא {נפגשת} כבר יותר מדי זמן?'},
-  body: {i: 'yael', a: 'גוף לא משתנה מהחלטה. הוא משתנה מדבר קטן שחוזר באותה שעה.', q: 'מה הדבר הכי קטן שהגוף {שלך} יודה עליו כל שבוע?'},
+  body: {i: 'yael', a: 'גוף לא משתנה מהחלטה. הוא משתנה מדבר קטן שחוזר באותה שעה.', q: 'איזה דבר קטן אפשר לעשות כל שבוע בשביל הגוף?'},
   work: {i: 'dvora', a: 'כשהעבודה בכל תשובה, שווה לשאול מה היא נותנת ומה היא לוקחת.', q: 'מה בעבודה נותן {לך} כוח, ומה לוקח?'},
   money: {i: 'rimon', a: 'כסף מפסיק להטריד כשיודעים מספר אחד: כמה נכנס וכמה יוצא.', q: 'איזה מספר, אם [תדע|תדעי|תדעו] אותו, ירגיע?'},
   home: {i: 'hilazon', a: 'בית הוא פרויקט שלא נגמר. מותר להחליט שהחורף הזה הוא לא עליו.', q: 'מה בבית כבר מספיק טוב?'},
@@ -2691,7 +2691,7 @@ const MIR_R = {
 const MIR_A2T = {family: 'fam', couple: 'love', kids: 'kid', health: 'body', work: 'work', money: 'money', home: 'home', friends: 'friend', me: 'rest', study: 'learn', create: 'make', travel: 'go', calm: 'rest', path: 'path', spirit: 'rest'};
 const MIR_T2A = {fam: 'family', love: 'couple', kid: 'kids', body: 'health', work: 'work', money: 'money', home: 'home', friend: 'friends', rest: 'calm', learn: 'study', make: 'create', go: 'travel', load: 'calm', path: 'path', alone: 'friends'};
 const MIR_QO = ['people', 'work', 'moments', 'hard', 'proud', 'wish', 'wish2', 'areas'];
-const MIR_WH = {people: 'במי ש{איתך} בחיים', work: 'במה שממלא את הימים', moments: 'ברגעים של השנה', hard: 'במה שהיה קשה', proud: 'בגאווה {שלך}', wish: 'במשאלה ל-2027', wish2: 'בסימן הראשון', areas: 'בתחומים ש{בחרת}'};
+const MIR_WH = {people: 'במי ש{איתך} בחיים', work: 'במה שעשית השנה', moments: 'ברגעים של השנה', hard: 'במה שהיה קשה', proud: 'בגאווה {שלך}', wish: 'במשאלה ל-2027', wish2: 'בסימן הראשון', areas: 'בתחומים ש{בחרת}'};
 /* one answer on "what was hardest", when only one to three were given */
 const MIR_H1 = [
   [/עומס|עמוס/, 'nemalim', 'עומס הוא לא אירוע, הוא מצב. הוא לא נגמר ביום מסוים, ולכן אף פעם אין רגע שבו מותר לנוח ממנו.', 'עומס לא יורד מעצמו. משהו צריך לצאת כדי שמשהו ייכנס.', 'מה אפשר להוריד מהשבוע {שלך}, אפילו דבר אחד?'],
@@ -2766,7 +2766,7 @@ function mirror() {
   const rec = Object.entries(by).filter(([k]) => MIR_R[k]).map(([k, l]) => ({k, l, qs: MIR_QO.filter(q => l.some(s => s.q === q))})).filter(r => r.qs.length >= 3 && r.l.some(s => s.q !== 'areas')).sort((a, b) => b.qs.length - a.qs.length || b.l.length - a.l.length);
   if (rec[0]) {
     const r = rec[0], N = MIR_N[r.k], R = MIR_R[r.k], r2 = rec[1], ql = r.l.filter(s => s.q !== 'areas').sort((a, b) => a.hv - b.hv), qu = [...new Set([...r.qs.map(q => ql.find(s => s.q === q)).filter(Boolean), ...ql].map(s => s.t))].slice(0, 3).map(t => mqAt(t, MIR_T[r.k], 26)).join(' · ');
-    add('rec', 7.5 + r.qs.length, R.i, 'מה שחוזר {אצלך}', N[0], `ב-${r.qs.length} תשובות`, `${N[0]} ${['חוזר', 'חוזרת', 'חוזרים'][N[1]]} {אצלך} ב-${r.qs.length} תשובות שונות: ${andList(r.qs.map(q => MIR_WH[q]))}. כשאותו דבר עולה בכל כך הרבה מקומות, זה כבר לא נושא. זה הציר.${r2 ? ` ומיד אחריו: ${MIR_N[r2.k][0]}.` : ''}`, qu, R.a, R.q, {th: r.k});
+    add('rec', 7.5 + r.qs.length, R.i, 'מה שחוזר {אצלך}', N[0], `ב-${r.qs.length} תשובות`, `${N[0]} ${['חוזר', 'חוזרת', 'חוזרים'][N[1]]} {אצלך} ב-${r.qs.length} תשובות שונות: ${andList(r.qs.map(q => MIR_WH[q]))}. כשדבר אחד חוזר כל כך הרבה, כנראה הוא מאוד חשוב {לך} עכשיו.${r2 ? ` ומיד אחריו: ${MIR_N[r2.k][0]}.` : ''}`, qu, R.a, R.q, {th: r.k});
   }
 
   /* 2. the name the year was given, next to what was written in it */
@@ -2831,7 +2831,7 @@ function mirror() {
   /* 8. what was asked for 2027: how much, in which words, and whether it was there before */
   const wq = W.slice(0, 3).map(t => mq(t, 22)).join(' · '), WL = 'מה ש{ביקשת}';
   if (W.some(t => /שקט עם כסף/.test(t)) && H.some(t => /כסף/.test(t))) add('money', 8.3, 'rimon', WL, 'לא יותר כסף,', 'שקט', 'הכסף מופיע {אצלך} פעמיים: כקושי של 2026, וכמשאלה ל-2027. אבל במשאלה לא {כתבת} ״יותר כסף״. {כתבת} ״שקט עם כסף״. זה יעד אחר לגמרי.', '״הכסף״ · ״שקט עם כסף״', 'שקט עם כסף מתחיל בלדעת מספר אחד: כמה נכנס וכמה יוצא.', 'איזה מספר, אם [תדע|תדעי|תדעו] אותו, ירגיע?', {goal: Object.assign({k: 'money'}, goalFor('money'), {know: '3 חודשים שבהם רשום כל מה שנכנס ויצא', first: 'לפתוח טבלה אחת של הכנסות והוצאות'}), gwhy: 'מ״שקט עם כסף״'});
-  if (W.some(t => /עבודה שכיף לקום/.test(t)) && /עצמאי/.test(A.work)) add('boss', 8.1, 'dvora', WL, 'ומי', 'הבוס?', `{ביקשת} ״עבודה שכיף לקום אליה״, וב״מה ממלא את הימים״ {כתבת} ${mq(mItems(A.work).find(t => /עצמאי/.test(t)), 20)}. כלומר מי שצריך לאשר את השינוי [הוא אתה|היא את|הם אתם].`, '״עבודה שכיף לקום אליה״ · ' + mq(mItems(A.work).find(t => /עצמאי/.test(t)), 20), 'לעצמאים אין מי שיגיד ״מעכשיו עושים אחרת״. צריך לקבוע את זה ביומן.', 'מה בעבודה [היית מוחק|היית מוחקת|הייתם מוחקים] מחר, אילו אפשר?', {goal: {goal: 'לבדוק כיוון אחד שעושה לי טוב בעבודה', k: 'work', step: 'שעתיים רק על זה, בלי הודעות', know: /לקוח|פרויקט|כיוון/.test(A.wish2 || '') ? clip(A.wish2, 60) : 'לקוח או פרויקט אחד מהכיוון החדש', first: 'לכתוב מה בעבודה נותן לי כוח ומה לוקח'}, gwhy: 'מ״עבודה שכיף לקום אליה״'});
+  if (W.some(t => /עבודה שכיף לקום/.test(t)) && /עצמאי/.test(A.work)) add('boss', 8.1, 'dvora', WL, 'ומי', 'הבוס?', `{ביקשת} ״עבודה שכיף לקום אליה״, וב״מה עשית רוב השנה״ {כתבת} ${mq(mItems(A.work).find(t => /עצמאי/.test(t)), 20)}. כלומר מי שצריך לאשר את השינוי [הוא אתה|היא את|הם אתם].`, '״עבודה שכיף לקום אליה״ · ' + mq(mItems(A.work).find(t => /עצמאי/.test(t)), 20), 'לעצמאים אין מי שיגיד ״מעכשיו עושים אחרת״. צריך לקבוע את זה ביומן.', 'מה בעבודה [היית מוחק|היית מוחקת|הייתם מוחקים] מחר, אילו אפשר?', {goal: {goal: 'לבדוק כיוון אחד שעושה לי טוב בעבודה', k: 'work', step: 'שעתיים רק על זה, בלי הודעות', know: /לקוח|פרויקט|כיוון/.test(A.wish2 || '') ? clip(A.wish2, 60) : 'לקוח או פרויקט אחד מהכיוון החדש', first: 'לכתוב מה בעבודה נותן לי כוח ומה לוקח'}, gwhy: 'מ״עבודה שכיף לקום אליה״'});
   if (W.length >= 4) add('wish', 8, 'savion', WL, `${W.length} משאלות,`, 'חורף אחד', `לסוף 2027 {ביקשת} ${W.length} דברים: ${W.slice(0, 5).join(', ')}. זו רשימה של חיים שלמים, לא של שנה אחת.${A.stop === 'ideas' ? ' וב״מה עוצר {אותך}״ {בחרת} ״יותר מדי רעיונות״. רואים את זה גם כאן.' : ''}`, wq, '12 שבועות מספיקים לדבר אחד או שניים. מה שנבחר ראשון קובע את הטון.', 'מה מהרשימה, אם יקרה ראשון, יעזור לכל השאר?', {pick: W.slice(0, 6).map(t => clip(t, 40)), opt: 8, askq: `לסוף 2027 {ביקשת} ${W.length} דברים. מה מהם, אם יקרה ראשון, יעזור לכל השאר?`});
   else if (W.length === 1 && A.wish.length < 44) { const hk = mTh(A.wish).find(k => has('hard', k)); add('wish', 7.8, 'zricha', WL, 'משאלה', 'אחת', `מכל מה שאפשר לבקש לסוף 2027, {ביקשת} דבר אחד: ${mq(A.wish, 40)}.${A.wish2 && ok(A.wish2) ? ` וכבר {כתבת} איך זה מתחיל: ${mq(A.wish2, 64)}.` : ''}${hk ? ' זה גם מה שהיה קשה השנה, אז זו לא משאלה מהאוויר.' : ''}`, [mq(A.wish, 30), A.wish2 && ok(A.wish2) && mq(A.wish2, 34)].filter(Boolean).join(' · '), 'משאלה אחת ברורה שווה יותר מעשר. יש כבר יעד, חסר רק היומן.', 'מה הצעד הראשון, הכי קטן, לכיוון הזה?'); }
   else if (W.length) { const w1 = W.map(t => [t, MIR_W1.find(r => r[0].test(t))]).find(x => x[1]); if (w1) add('wish', 7.2, w1[1][1], WL, clip(w1[0], 16), '', `לסוף 2027 {ביקשת}: ${mq(w1[0], 36)}. ${w1[1][2]}`, mq(w1[0], 36), w1[1][3], w1[1][4]); }
@@ -2850,11 +2850,11 @@ function mirror() {
       start: !A.wish.trim() ? 'וגם את השאלה על 2027 {השארת} ריקה' : '',
       finish: yN >= 4 ? `וב-2026 {כתבת} ${yN} רגעים. להתחיל [אתה יודע|את יודעת|אתם יודעים]` : '',
       perfect: /עצמאי|מעצב|יוצר|אמנ|סטודיו|כותב/.test(A.work) ? 'ו[אתה עובד|את עובדת|אתם עובדים] לבד, אז אין מי שיגיד ״מספיק טוב, שולחים״' : '',
-      energy: hx ? `וב״מה היה קשה״ {כתבת} ${mq(hx, 20)}. אז זה לא עצלות, זה חשבון אמיתי` : '',
+      energy: hx ? `וב״מה היה קשה״ {כתבת} ${mq(hx, 20)}. אז זו לא עצלות. יש לזה סיבה אמיתית` : '',
       control: L.duty ? 'ומי שבשירות באמת לא קובע את השעות שלו' : L.kids ? 'וכשיש ילדים, הלו״ז באמת לא רק {שלך}' : H.some(t => /המצב/.test(t)) ? 'וב״מה היה קשה״ {כתבת} ״המצב בארץ״. באמת לא הכול בידיים' : '',
       lost: L.between ? 'ו[אתה|את|אתם] בין עבודות, אז השאלה הזאת לא תיאורטית' : ''
     })[A.stop] || '';
-    add('stop', ctx ? 7.6 : 5.6, st.art, 'איפה זה נעצר', st.t[0], st.t[1], `ב״מה עוצר {אותך} באמצע״ {בחרת}: ״${stopName(A.stop)}״${ctx ? '. ' + ctx : ''}. ${st.see}`, `״${stopName(A.stop)}״`, st.do, st.q, st.opt ? {opt: st.opt} : null);
+    add('stop', ctx ? 7.6 : 5.6, st.art, 'איפה זה נעצר', st.t[0], st.t[1], `ב״מה עוצר {אותך}״ {בחרת}: ״${stopName(A.stop)}״${ctx ? '. ' + ctx : ''}. ${st.see}`, `״${stopName(A.stop)}״`, st.do, st.q, st.opt ? {opt: st.opt} : null);
   }
 
   /* 10. who is in the picture: every moment has someone else in it */
@@ -2863,7 +2863,7 @@ function mirror() {
   if (yN >= 3 && mo.length >= yN - 1 && !ms.length) add('others', 7.4 + (A.areas.includes('me') ? .8 : 0), 'medura', 'מי בתמונה', 'כולם', 'בתמונה', `ב-${mo.length} מתוך ${yN} הרגעים ש{כתבת} יש עוד מישהו: ${mo.slice(0, 2).map(s => mq(s.t, 24)).join(', ')}. רגע שהוא רק {שלך} לא מצאתי.${A.areas.includes('me') ? ' ובתחומים {בחרת} ״זמן לעצמי״. כנראה לא במקרה.' : ''}`, mo.slice(0, 3).map(s => mq(s.t, 22)).join(' · '), 'מי שהשנה שלו מלאה באחרים צריך שורה אחת ביומן שהיא רק שלו.', 'מה היה הרגע האחרון שהיה רק {שלך}?', {goal: Object.assign({k: 'me'}, goalFor('me'), {know: '12 שעות שהיו רק שלי', first: 'להגיד בבית מתי השעה שלי'}), gwhy: 'ממה שלא מצאתי ברגעים {שלך}'});
 
   /* 11. what fills the days, as it was written */
-  const wk = mItems(A.work).filter(ok), WK = 'מה שממלא את הימים', wAt = 'ב״מה ממלא את הימים״';
+  const wk = mItems(A.work).filter(ok), WK = 'מה עשית השנה', wAt = 'ב״מה עשית רוב השנה״';
   if (wk.length) {
     if (L.home && /עצמאי|שכיר|עובד/.test(A.work) && wk.length >= 2) add('work', 8.4, 'dvora', WK, 'שתי', 'משרות', `${wAt} {כתבת} שני דברים: ${wk.slice(0, 2).map(t => mq(t, 24)).join(' ו')}. שתי משרות מלאות, ואף אחת מהן לא נגמרת בחמש.`, wk.slice(0, 2).map(t => mq(t, 24)).join(' · '), 'כששתי המשרות לא נגמרות, מה שנעלם ראשון הוא מה שלא שייך לאף אחת מהן.', 'איזו שעה ביום היא רק {שלך}?');
     else if (/סיימתי|גמרתי|סגרתי/.test(A.work) && A.work.length < 60) add('work', 8.5, 'hilazon', WK, 'נגמר,', 'ומתפנה מקום', `${wAt} לא {כתבת} מקצוע. {כתבת}: ${mq(A.work, 50)}. זה מה שמילא את השנה, ועכשיו זה נגמר. כשדבר גדול נגמר, מתפנה מקום. השאלה במה הוא יתמלא.`, mq(A.work, 40), 'מקום שהתפנה מתמלא מעצמו, אם לא מחליטים עליו. עדיף להחליט.', 'מה שווה שייכנס למקום שהתפנה?');
@@ -2892,7 +2892,7 @@ function mirrorScores() {
 /* goals that start from their own words: what was picked on the mirror, what the mirror raised, the first sign, and every wish */
 function mirrorGoals(part) {
   const out = [], add = (g, why) => { if (g && g.goal) out.push(Object.assign({}, g, {goal: gx(g.goal), why: mSay(why)})); };
-  const from = (k, why) => { if (k === 'grand') return add({goal: 'יום קבוע עם הנכדים', k: 'grand', step: 'יום אחד עם הנכדים', know: '12 ימים עם הנכדים שקרו', first: 'לתאם עם ההורים שלהם יום ושעה'}, why); const a = MIR_T2A[k]; if (a && AREA[a]) add(Object.assign({k: a}, goalFor(a)), why); };
+  const from = (k, why) => { if (k === 'grand') return add({goal: 'יום קבוע עם הנכדים', k: 'grand', step: 'יום אחד עם הנכדים', know: '12 ימים עם הנכדים', first: 'לתאם עם ההורים שלהם יום ושעה'}, why); const a = MIR_T2A[k]; if (a && AREA[a]) add(Object.assign({k: a}, goalFor(a)), why); };
   if (atRisk(`${A.hard} ${A.wish} ${A.moments}`)) return out;
   const th1 = t => mTh(t).find(k => k === 'grand' || MIR_T2A[k]);
   if (part === 2) return wishes();
@@ -2920,7 +2920,7 @@ function mirrorHTML() {
   if (AION()) aiRead(); if (AIP?.sig === mSig()) return `<div class="mir reading"><div class="rdp">${pic(draw('yanshuf', 'read'))}</div><div>${H1('Claude קורא', G('אותך', 'אותך', 'אתכם'), 'row')}</div><p class="help" id="rdSay" role="status">מה כתבת על האנשים שלך…</p><div class="nav"><button type="button" class="btn txt" id="rdSkip">להמשיך בלי לחכות</button></div></div>`;
   const L = mirror(), pg = Math.min(IN.mpage | 0, Math.max(0, Math.ceil(L.length / 3) - 1)), show = L.slice(pg * 3, pg * 3 + 3), ask = mirrorAsk(), nx = DUO?.on && other()?.name ? 'לסיכום המשותף' : 'להמשיך', go = `<div class="nav">${duoBtn('המראה')}<button type="button" class="btn main" id="mirGo" data-end="${nx}">${show.length ? 'להמשיך' : nx}</button></div>`;
   if (!show.length) return `<div class="mir"><div>${H1('קראתי', 'הכול', 'row')}</div><p class="help">${mSay('כל מה ש{כתבת} נשמר. לא על כל דבר צריך להגיד משהו.')}</p>${go}</div>`;
-  return `<div class="mir st8"><div class="mrt"><i class="mrd">${show.map(() => '<b></b>').join('')}<b></b></i><p class="eye">מה עולה מהתשובות</p></div>
+  return `<div class="mir st8"><div class="mrt"><i class="mrd">${show.map(() => '<b></b>').join('')}<b></b></i><p class="eye">מה ראינו בתשובות</p></div>
     ${show.map((c, i) => `<section class="mrp" data-k0="${c.icon}"><div class="mri">${pic(patchBack({key: c.icon}) + itemArt({key: c.icon, opt: c.opt, seed: seedOf(c.id)}))}</div><h1 class="mrl">${esc(c.lab)}</h1><p class="mrs">${esc(c.see)}</p>${c.heard ? `<p class="mrh"><b>${mSay('מהתשובות {שלך}')}:</b> ${esc(c.heard)}</p>` : ''}${i === show.length - 1 ? `<div class="mrf"><p class="k" id="mfitL">זה מדויק?</p><div class="pair" role="group" aria-labelledby="mfitL">${[['yes', 'כן'], ['mid', 'בערך'], ['no', 'לא']].map(x => `<button type="button" class="chip" data-mfit="${x[0]}" aria-pressed="${IN.mfit === x[0]}">${x[1]}</button>`).join('')}</div><p class="small" id="mfitSay" role="status"></p></div>` : ''}</section>`).join('')}
     <section class="mrp mrq2"><p class="eye">שאלה לקחת ל-2027</p><h1 class="mrl">${esc(ask ? ask.q : '')}</h1>${ask?.pick ? `<div class="signs" role="group" aria-label="${mSay('התשובות {שלך}. לחיצה בוחרת אחת')}">${ask.pick.map(t => `<button type="button" class="tap" data-mf="${esc(t)}" aria-pressed="${IN.mfocus === t}">${esc(t)}</button>`).join('')}</div>` : ''}<p class="small" id="mfSay" role="status">${ask?.pick ? (IN.mfocus ? '' : 'לוחצים על תשובה אחת, וממנה יתחיל היעד הראשון.') : 'לא צריך לענות עכשיו, רק לחשוב.'}</p>
       <p class="small mrn">${A.aim?.sig === mSig() ? 'Claude קרא רק את מה שכתבת. זה לא אבחון.' : 'נכתב כאן במכשיר, לפי מה שכתבת. זה לא אבחון.'}</p></section>${go}</div>`;
@@ -3032,25 +3032,25 @@ function aiRead() {
 }
 /* ================= the way in ================= */
 const PATHWAY = () => [
-  [ballPic(), 'נזכרים', '10 שאלות קצרות על 2026', 'שנה עם שם, וציור לכל תשובה'],
-  [pic(draw('agam', 'prep')), 'מבינים', 'רואים מה חוזר בתשובות', 'תובנות מהמילים שלך'],
-  [pic(draw('shalechet', 'prep')), 'מחליטים', 'מה בא איתך, ומה נשאר מאחור', 'כניסה קלה יותר ל-2027'],
-  [pic(draw('nedida', 'prep')), 'יוצאים', 'בוחרים עד 3 יעדים וחותמים', 'יומן, דף חתום וצעד ראשון']
+  [ballPic(), 'עונים', '10 שאלות קצרות על 2026'],
+  [pic(draw('agam', 'prep')), 'רואים', 'מה חוזר בתשובות שלך'],
+  [pic(draw('shalechet', 'prep')), 'בוחרים', 'עד 3 דברים לינואר־מרץ'],
+  [pic(draw('nedida', 'prep')), 'מכניסים ליומן', 'צעד ראשון, עם יום ושעה']
 ];
-const pathHTML = () => `<div class="prep"><div class="ph1">${H1('איך זה', 'עובד?', 'row')}<p class="help">קודם מסתכלים על 2026, ואז מתכננים את 2027. ככל שכותבים יותר בהתחלה, התוכנית מדויקת יותר. <button type="button" class="lnk" id="flAgain">לצפות שוב בהסבר</button></p></div>
-  <ol class="pw">${PATHWAY().map(g => `<li><span class="gf">${g[0]}</span><div><b>${g[1]}</b><p>${g[2]}</p><p class="pwg"><span>יוצאים עם</span> ${g[3]}</p></div></li>`).join('')}</ol>
+const pathHTML = () => `<div class="prep"><div class="ph1">${H1('איך זה', 'עובד?', 'row')}<p class="help">4 שלבים, בערך 15 דקות. <button type="button" class="lnk" id="flAgain">לצפות שוב בהסבר</button></p></div>
+  <ol class="pw">${PATHWAY().map(g => `<li><span class="gf">${g[0]}</span><div><b>${g[1]}</b><p>${g[2]}</p></div></li>`).join('')}</ol>
   <div class="nav"><button type="button" class="btn main" id="prepNext">להמשיך</button></div></div>`;
 const aiPick = () => `<div class="duo aib"><p class="help" id="aiLab">מי קורא את התשובות?</p><div class="ait" role="group" aria-labelledby="aiLab">
   <button type="button" class="tile" data-cl="1" aria-pressed="${!!IN.cl}">${pic(draw('yanshuf', 'ai'), 's')}<span><b>Claude שלי</b><span>שואל שאלות המשך ומנתח רק אותך. מדויק יותר.</span></span></button>
   <button type="button" class="tile" data-cl="0" aria-pressed="${IN.cl === 0 || (!IN.cl && !window.claude)}">${pic(draw('tzedef', 'ai'), 's')}<span><b>רק המכשיר</b><span>ניתוח לפי המילים שלך. שום דבר לא יוצא מכאן.</span></span></button></div>
   <p class="small" id="aiSay" role="status">${IN.cl ? 'מחובר. התשובות יישלחו ל-Claude בחשבון שלך.' : ''}</p></div>`;
-const aiSite = () => `<div class="duo aib"><p class="help">יש לך Claude?</p><a class="tile aisl" href="https://claude.ai/artifact/TPkThct5wZ7Xtj7Lyc9irm" target="_blank" rel="noopener">${pic(draw('yanshuf', 'ai'), 's')}<span><b>לעשות את זה בתוך Claude</b><span>Claude קורא את התשובות ומתאים לך שאלות ותובנות. גם בלי זה הכול עובד.</span></span></a></div>`;
+const aiSite = () => `<div class="duo aib"><p class="help">יש לך חשבון ב-Claude?</p><a class="tile aisl" href="https://claude.ai/artifact/TPkThct5wZ7Xtj7Lyc9irm" target="_blank" rel="noopener">${pic(draw('yanshuf', 'ai'), 's')}<span><b>לעשות את זה שם</b><span>התובנות יהיו אישיות יותר. לא חובה.</span></span></a></div>`;
 /* ================= what comes along to 2027, and what stays ================= */
 const tlItems = () => { const g = grown(), L = [...moments().slice(0, 5).map((t, i) => ({t, it: g.m.filter(Boolean)[i]})), ...mItems(A.hard).slice(0, 2).map(t => ({t, it: g.hard})), ...mItems(A.proud).slice(0, 2).map(t => ({t, it: g.proud, up: 1}))]; const seen = new Set(); return L.filter(x => x.t && heavy(x.t) !== 'loss' && !atRisk(x.t) && !seen.has(x.t) && seen.add(x.t)); };
 const tlOf = t => (IN.tl || {})[t] || 0, tlPut = (t, v) => { IN.tl = Object.assign({}, IN.tl); if (IN.tl[t] === v) delete IN.tl[t]; else IN.tl[t] = v; save(); };
 const taken = () => tlItems().filter(x => tlOf(x.t) === 1).map(x => x.t), left = () => tlItems().filter(x => tlOf(x.t) === -1).map(x => x.t);
 const tlBtns = t => `<span class="tlb" role="group" aria-label="${esc(clip(t, 40))}"><button type="button" data-tl="1" data-tt="${esc(t)}" aria-pressed="${tlOf(t) === 1}">${G('בא איתי', 'בא איתי', 'בא איתנו')}</button><button type="button" data-tl="-1" data-tt="${esc(t)}" aria-pressed="${tlOf(t) === -1}">נשאר ב-2026</button></span>`;
-const tlSay = () => { const a = taken().length, b = left().length; return a || b ? [a && (a === 1 ? 'דבר אחד בא איתך' : `${a} דברים באים איתך`), b && (b === 1 ? 'דבר אחד נשאר מאחור' : `${b} נשארים מאחור`)].filter(Boolean).join(', ') + '.' : 'אפשר גם לדלג על שורה.'; };
+const tlSay = () => { const a = taken().length, b = left().length; return a || b ? [a && (a === 1 ? 'דבר אחד בא איתך' : `${a} דברים באים איתך`), b && (b === 1 ? 'דבר אחד נשאר מאחור' : `${b} נשארים מאחור`)].filter(Boolean).join(', ') + '.' : 'בכל שורה לבחור: בא איתך, או נשאר.'; };
 const bringHTML = () => `<div class="head">${H1('מה בא איתך', 'ל-2027?', 'm row')}<p class="v tls" role="status">${tlSay()}</p></div><ul class="tll">${tlItems().slice(0, 7).map(x => `<li><span class="tlp">${x.it ? pic(itemArt(x.it), 's') : ''}</span><b>${esc(clip(x.t, 44))}</b>${tlBtns(x.t)}</li>`).join('')}</ul>`;
 document.addEventListener('click', e => { const b = e.target.closest('[data-tl]'); if (!b) return; tlPut(b.dataset.tt, +b.dataset.tl); did('carry'); b.parentElement.querySelectorAll('[data-tl]').forEach(x => x.setAttribute('aria-pressed', tlOf(x.dataset.tt) === +x.dataset.tl)); const row = b.closest('li'); if (row) row.dataset.on = tlOf(b.dataset.tt); $$('.tls').forEach(s => { s.textContent = tlSay(); }); });
 
@@ -3088,24 +3088,17 @@ const seasonScene = (i, s, d) => { const q = Q4[i]; return {bg: q.c, k: `${q.n} 
     setTimeout(() => big.isConnected && alive(big, q.k, 2000), 1150); every(big, () => alive(big, q.k, 2000), 4200);
     if (AMBIENT[i].move) fDrift(e, A2, '.am', AMBIENT[i].move); if (AMBIENT[i].spin) A2(e.querySelector('.sun'), [{transform: 'rotate(0deg)'}, {transform: 'rotate(360deg)'}], {duration: 26000, iterations: Infinity, easing: 'linear'}); }}; };
 const FLMS = () => [
-  {bg: K.sand, h: 'בינואר היו לך תוכניות.', s: 'ואז החיים קרו, ופתאום דצמבר.', d: 'זה לא כי לא רצית מספיק. שנה פשוט ארוכה מדי: תמיד אפשר להתחיל בשבוע הבא.',
+  {bg: K.sand, h: 'בינואר היו לך תוכניות.', s: 'ואז התחילו החיים, ופתאום דצמבר.', d: 'שנה שלמה זה יותר מדי זמן. תמיד אפשר לדחות ל״שבוע הבא״.',
     art: () => fSvg(times(12, i => `<g class="mm" style="transform-box:fill-box;transform-origin:50% 50%">${pa(arc4(i * 30 + 1.5, i * 30 + 28.5, 158, 112), K.white)}</g>`) + fTxt(238, 98, 17, 'ינואר') + fTxt(160, 98, 17, 'דצמבר') + pa('M136 214C150 196 250 196 264 214Z', K.clay) + `<g class="sd">${eli(200, 199, 9, 6.5, K.bark)}</g>` + `<g class="hand">${pa(`M200 176V34`)}${ci(200, 34, 13, K.sun)}</g>`),
     play: (e, A2) => { const h = e.querySelector('.hand'); h.style.transformOrigin = '200px 176px'; A2(h, [{transform: 'rotate(0)'}, {transform: 'rotate(345deg)'}], {duration: 5200, delay: 300, easing: 'cubic-bezier(.45,0,.4,1)'}); e.querySelectorAll('.mm path').forEach((m, i) => A2(m, [{fill: K.white}, {fill: i === 11 ? K.red : i > 8 ? K.peach : K.sky}], {duration: 300, delay: 600 + i * 400})); A2(e.querySelectorAll('.mm')[11], [{transform: 'none'}, {transform: 'scale(1.16)'}, {transform: 'none'}], {duration: 900, delay: 5600, iterations: 3}); }},
-  {bg: K.almond, h: 'לעץ אין החלטות של ינואר.', s: 'יש לו עונות. בכל עונה הוא עושה דבר אחד, עד הסוף.', d: 'ככה נבנה את 2027.',
-    art: () => fSvg(Q4.map((q, i) => { const d = [[1, -1], [1, 1], [-1, 1], [-1, -1]][i], cx = 200 + d[0] * 74, cy = 176 + (d[1] > 0 ? 68 : -76); return `<g class="qq" data-d="${d}">${pa(fPie(200, 176, i * 90, i * 90 + 90, 170, 0), q.c === K.peach ? K.peach : q.c)}${fd(q.k, cx, cy + 8, .4)}${fTxt(cx, cy + 31, 23, q.n, 500)}${fTxt(cx, cy + 50, 15.5, q.m, 400)}</g>`; }).join('')),
-    play: (e, A2) => e.querySelectorAll('.qq').forEach((q, i) => { const [x, y] = q.dataset.d.split(',').map(Number); A2(q, [{transform: `translate(0px,0px)`, opacity: 0}, {transform: `translate(${x * 8}px,${y * 8}px)`, opacity: 1}], {duration: 800, delay: 500 + i * 750, easing: 'cubic-bezier(.2,1.2,.4,1)'}); })},
-  seasonScene(0, 'מלמעלה כמעט לא רואים כלום. מתחת לאדמה, הכול קורה.', 'בוחרים מעט, ומתחילים בקטן.'),
-  seasonScene(1, 'מה שגדל בשקט כל החורף, פתאום רואים אותו.', 'נותנים עוד מים למה שעובד, ומשנים את מה שלא.'),
-  seasonScene(2, 'הפרי בשל, והוא מחכה שיגיעו אליו.', 'מסיימים את מה שהתחלנו, ונהנים ממנו.'),
-  seasonScene(3, 'העץ לא נאחז בעלים. הוא מפנה מקום.', 'מה שכבר לא שלך, נשאר מאחור.'),
-  {bg: '#CDEFDB', h: 'ארבע התחלות בשנה, לא אחת.', s: 'התפספס החורף? באביב מתחילים נקי.', d: 'כל עונה היא 12 שבועות ועוד שבוע לחגוג. היום מתכננים רק את הראשונה.', card: 1, src: 'הרעיון: The 12 Week Year, מורן ולנינגטון', party: 1,
-    art: () => fSvg(Q4.map((q, i) => { const x = 352 - i * 101; return `<g class="f4">${pa(`M${x - 49} 268C${x - 24} 240 ${x + 24} 240 ${x + 49} 268V292H${x - 49}Z`, q.c)}${fd(q.k, x, 262, .47, 'sz')}${fTxt(x, 318, 21, q.n)}${fTxt(x, 341, 17.5, q.v, 400)}</g>`; }).join('') + `<g class="rn">${pa('M22 60C110 104 290 104 378 60')}${times(9, i => { const x = 48 + i * 38, y = 62 + 34 * Math.sin((x - 22) / 356 * Math.PI) - 1; return pa(`M${x - 11} ${f1(y)}H${x + 11}L${x} ${f1(y + 24)}Z`, [K.red, K.sun, K.iris, K.white][i % 4]); })}</g>`),
-    play: (e, A2) => { A2(e.querySelector('.rn'), [{transform: 'translateY(-110px)'}, {transform: 'translateY(8px)', offset: .8}, {transform: 'none'}], {duration: 1100, delay: 2600}); e.querySelectorAll('.f4').forEach((q, i) => A2(q, [{transform: 'translateY(120px)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 700, delay: 300 + i * 550, easing: 'cubic-bezier(.2,1.2,.4,1)'})); }},
-  {bg: K.peach, h: 'אבל קודם, 2026.', s: 'שום דבר ממה שעברת השנה לא הלך לאיבוד. גם לא מה שכאב.', d: 'כמו עלים שנהפכים לאדמה, הכול מזין את מה שיצמח.',
+  {bg: '#CDEFDB', h: 'אז מתכננים רק 3 חודשים.', s: 'היום בוחרים מה עושים מינואר עד מרץ. זה קרוב מספיק כדי להתחיל.', d: 'באפריל בוחרים מחדש. משהו לא הלך? מתחילים שוב, נקי.', card: 1, src: 'הרעיון: The 12 Week Year, מורן ולנינגטון',
+    art: () => fSvg(Q4.map((q, i) => { const x = 352 - i * 101, mm = ['ינואר־מרץ', 'אפריל־יוני', 'יולי־ספט׳', 'אוק׳־דצמ׳'][i]; return `<g class="f4"><g opacity="${i ? '.45' : '1'}">${pa(`M${x - 49} 268C${x - 24} 240 ${x + 24} 240 ${x + 49} 268V292H${x - 49}Z`, q.c)}${fd(q.k, x, 262, .47, 'sz')}${fTxt(x, 318, 21, q.n)}${fTxt(x, 341, 15.5, mm, 400)}</g></g>`; }).join('') + `<g class="go" style="transform-box:fill-box;transform-origin:50% 100%">${pa('M320 112h64a14 14 0 0 1 0 28h-24l-8 10l-8-10h-24a14 14 0 0 1 0-28Z', K.sun)}${fTxt(352, 131, 15, 'מתחילים כאן', 500)}</g>`),
+    play: (e, A2) => { e.querySelectorAll('.f4').forEach((q, i) => A2(q, [{transform: 'translateY(120px)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 700, delay: 200 + i * 300, easing: 'cubic-bezier(.2,1.2,.4,1)'})); A2(e.querySelector('.go'), [{transform: 'scale(0)', opacity: 0}, {transform: 'scale(1.12)', opacity: 1, offset: .7}, {transform: 'none', opacity: 1}], {duration: 800, delay: 1600, fill: 'both'}); }},
+  {bg: K.peach, h: 'אבל קודם, 2026.', s: '10 שאלות קצרות על השנה שהייתה. כל תשובה הופכת לציור.', d: 'בסוף מקבלים תמונה של השנה, ותוכנית קצרה ביומן.',
     art: () => fSvg(pa('M14 236C110 224 290 224 386 236V340H14Z', K.clay) + LEAFS.map(l => `<g class="lf">${at(l.x, l.y, l.r, pa(leafD(34, 12), l.c) + pa('M0 0V-26'))}</g>`).join('') + `<g class="rt" style="transform-box:fill-box;transform-origin:50% 0%">${pa('M200 238C198 262 206 280 200 312M200 258C186 266 178 280 168 288M201 270C216 278 224 290 236 296')}</g>` + dr('nevet', 200, 240, .96, 'sp')),
     play: (e, A2) => { e.querySelectorAll('.lf').forEach((l, i) => A2(l, [{transform: `translate(${(i % 3 - 1) * 60}px,-${300 + i * 6}px) rotate(${i % 2 ? 70 : -70}deg)`}, {transform: `translate(${(i % 2 ? 1 : -1) * 34}px,-120px) rotate(${i % 2 ? -30 : 30}deg)`, offset: .55}, {transform: 'none'}], {duration: 2100, delay: i * 140, easing: 'cubic-bezier(.3,.2,.4,1)'})); A2(e.querySelector('.rt'), [{transform: 'scaleY(0)'}, {transform: 'none'}], {duration: 1100, delay: 3900}); A2(e.querySelector('.sp'), [{transform: 'scale(0)'}, {transform: 'scale(1.1)', offset: .75}, {transform: 'none'}], {duration: 1400, delay: 4400}); }}
 ];
-const filmHTML = () => `<div class="opn" id="opn" role="group" aria-label="סיפור קצר: למה עובדים לפי עונות"><i class="mrd">${FLMS().map(() => '<b><u></u></b>').join('')}</i><button type="button" class="btn txt" id="flSkip">לדלג</button><div class="flA" id="flA"></div><div class="flT" aria-live="polite"><p class="flK" id="flK"></p><h1 id="flH"></h1><p id="flS"></p><p class="flD" id="flD"></p><p class="small" id="flX"></p></div><div class="nav"><button type="button" class="btn" id="flB" hidden>חזרה</button><button type="button" class="btn main" id="flN">להמשיך</button></div></div>`;
+const filmHTML = () => `<div class="opn" id="opn" role="group" aria-label="למה מתכננים 3 חודשים"><i class="mrd">${FLMS().map(() => '<b><u></u></b>').join('')}</i><button type="button" class="btn txt" id="flSkip">לדלג</button><div class="flA" id="flA"></div><div class="flT" aria-live="polite"><p class="flK" id="flK"></p><h1 id="flH"></h1><p id="flS"></p><p class="flD" id="flD"></p><p class="small" id="flX"></p></div><div class="nav"><button type="button" class="btn" id="flB" hidden>חזרה</button><button type="button" class="btn main" id="flN">להמשיך</button></div></div>`;
 let flI = 0, flT = 0;
 function wireFilm() {
   const box = $('#opn'), F = FLMS(), quiet = calm(); if (!box) return; document.body.classList.add('inFilm');
@@ -3259,7 +3252,7 @@ function suggestions() {
 function planText() {
   const L = [`יוצאים ל-2027${A.name ? ', ' + A.name : ''}`, 'החורף: 3.1 עד 27.3.2027', ''], gs = goals(), part = (t, l) => { l = l.filter(Boolean); if (l.length) L.push(t, ...l, ''); };
   part('החזון', [vision()]); if (IN.v29) part('2029', [IN.v29]);
-  gs.forEach((i, n) => part(`יעד ${n + 1}: ${IN['g' + i]}`, [has('r', i) && `נדע שזה קרה: ${has('r', i)}`, has('f', i) && `פעם אחת: ${has('f', i)} (${firstTxt(i)})`, has('s', i) && `כל שבוע: ${has('s', i)} (${whenTxt(i)})`, has('w', i) && `מחכה לזה: ${has('w', i)}`]));
+  gs.forEach((i, n) => part(`יעד ${n + 1}: ${IN['g' + i]}`, [has('r', i) && `סימן להצלחה: ${has('r', i)}`, has('f', i) && `פעם אחת: ${has('f', i)} (${firstTxt(i)})`, has('s', i) && `כל שבוע: ${has('s', i)} (${whenTxt(i)})`, has('w', i) && `יודעים על זה: ${has('w', i)}`]));
   part('הציונים', (D?.areas || []).filter(a => IN['sc-' + a.key] || IN['sg-' + a.key]).map(a => `${a.name}:${IN['sc-' + a.key] ? ` היום ${IN['sc-' + a.key]}` : ''}${IN['sg-' + a.key] ? ` בסוף 2027 ${IN['sg-' + a.key]}` : ''}`));
   part('מה לוקחים ל-2027', (D?.areas || []).filter(a => IN['ar-' + a.key + '-2']).map(a => `${a.name}: ${IN['ar-' + a.key + '-2']}`)); part('מחכה לאביב', openLines().filter(l => sortOf(l) === 'later'));
   if (stuckLine()) part('אם נתקעים', [stuckLine()]);
@@ -3511,9 +3504,9 @@ const p2 = n => String(n).padStart(2, '0');
 /* week 1 starts on Sunday 3.1.2027, week 12 ends on Saturday 27.3, week 13 is for summing up */
 const RULES = () => [stuckLine() || 'פספסת פעם אחת? לא מפספסים פעמיים.', 'שבועות 3 עד 6 קשים. זה צפוי, ולא משנים יעדים.', 'שבועיים מתחת ל-65%? מקטינים את הצעד, לא את היעד.', A.stop === 'ideas' ? 'יום קשה? עושים לפחות את הגרסה הקטנה.' : 'רעיון חדש באמצע? נכתב בצד, ומחכה לאביב.'];
 const PHASES = [
-  {n: 'הקמה', w: 'שבועות 1 ו-2', from: [2027, 1, 3], to: [2027, 1, 17], art: 'nevet', d: 'בונים את ההרגל. כל צעד מקבל יום ושעה, ולא משנים כלום.'},
-  {n: 'שפל צפוי', w: 'שבועות 3 עד 6', from: [2027, 1, 17], to: [2027, 2, 14], art: 'geshem', d: 'המרץ יורד. זה צפוי, וזה לא אומר כלום על היעד. עושים את הגרסה הקטנה.'},
-  {n: 'דחיפה', w: 'שבועות 7 עד 11', from: [2027, 2, 14], to: [2027, 3, 21], art: 'shaked', d: 'הקצב חוזר. כל שבוע עוד קצת.'},
+  {n: 'מתחילים', w: 'שבועות 1 ו-2', from: [2027, 1, 3], to: [2027, 1, 17], art: 'nevet', d: 'בונים את ההרגל. כל צעד מקבל יום ושעה, ולא משנים כלום.'},
+  {n: 'קשה באמצע', w: 'שבועות 3 עד 6', from: [2027, 1, 17], to: [2027, 2, 14], art: 'geshem', d: 'המרץ יורד. זה צפוי, וזה לא אומר כלום על היעד. עושים את הגרסה הקטנה.'},
+  {n: 'דוחפים', w: 'שבועות 7 עד 11', from: [2027, 2, 14], to: [2027, 3, 21], art: 'shaked', d: 'הקצב חוזר. כל שבוע עוד קצת.'},
   {n: 'סיום', w: 'שבוע 12', from: [2027, 3, 21], to: [2027, 3, 28], art: 'rimon', d: 'בלי יעדים חדשים. רק מסיימים את מה שהתחלנו.'},
   {n: 'סיכום', w: 'שבוע 13', from: [2027, 3, 28], to: [2027, 4, 4], art: 'medura', d: 'מה עבד, מה לא, ומה שותלים באביב.'}
 ];
@@ -3550,9 +3543,9 @@ const dayName = n => (n === 0 ? 'היום' : n === 1 ? 'מחר' : (d => `${DAYS[
 const firstOf = i => { const v = /^(\d{4})-(\d+)-(\d+)$/.exec(IN['fd' + i] || ''); if (v) return [+v[1], +v[2], +v[3]]; let n = 2 + i; while ([5, 6].includes(inDays(n).getDay())) n++; return ymdOf(inDays(n)); };
 const firstTxt = i => { const f = firstOf(i), d = new Date(f[0], f[1] - 1, f[2], 12), n = Math.round((d - inDays(0)) / 864e5); return n === 0 || n === 1 ? dayName(n) : `יום ${DAYS[d.getDay()]}, ${f[2]}.${f[1]}`; };
 
-const goalsTxt = () => goals().map((i, n) => `${n + 1}. ${IN['g' + i]}${has('r', i) ? ` (נדע שזה קרה: ${has('r', i)})` : ''}${has('s', i) ? `. כל שבוע: ${has('s', i)}` : ''}`).join('\n');
+const goalsTxt = () => goals().map((i, n) => `${n + 1}. ${IN['g' + i]}${has('r', i) ? ` (סימן להצלחה: ${has('r', i)})` : ''}${has('s', i) ? `. כל שבוע: ${has('s', i)}` : ''}`).join('\n');
 const stuck = () => (stuckLine() ? `\n\nההחלטה מראש: ${stuckLine()}` : '');
-const aim = i => `היעד עד 27.3: ${IN['g' + i]}${has('r', i) ? `\nנדע שזה קרה: ${has('r', i)}` : ''}`;
+const aim = i => `היעד עד 27.3: ${IN['g' + i]}${has('r', i) ? `\nסימן להצלחה: ${has('r', i)}` : ''}`;
 /* the vision is read every evening; when it is not written yet, writing it is one event, once */
 const writeDay = () => { const d = new Date(2027, 0, 2), t = inDays(1); return ymdOf(t > d ? t : d); };
 const readDay = () => { if (vision()) return [2027, 1, 3]; const w = writeDay(), d = new Date(w[0], w[1] - 1, w[2] + 1), s = new Date(2027, 0, 3); return ymdOf(d > s ? d : s); };
@@ -3566,7 +3559,7 @@ const ONCE = {
   sum: () => [{id: 'sum', row: 'ערב סיכום החורף', when: 'חמישי, 1.4, 20:00', title: 'ערב סיכום החורף', date: [2027, 4, 1], t: '20:00', min: 90, desc: `מה עבד, מה לא, ובוחרים מה שותלים באביב (מתחיל 4.4).${goalsTxt() ? `\n\nהיעדים שלי:\n${goalsTxt()}` : ''}`}]
 };
 const AGAIN = {
-  week: () => goals().map(i => { const d = daysOf(i); return {id: 'g' + i, row: has('s', i) || IN['g' + i], when: whenTxt(i), title: has('s', i) || IN['g' + i], date: [2027, 1, 3 + d[0]], t: hourOf(i), min: minOf(i), rr: `${d.length === 7 ? 'FREQ=DAILY' : `FREQ=WEEKLY;BYDAY=${d.map(x => BY[x]).join()}`};UNTIL=${GOALEND}`, desc: `${aim(i)}${has('w', i) ? `\nמחכה לזה: ${has('w', i)}` : ''}${stuck()}`}; }),
+  week: () => goals().map(i => { const d = daysOf(i); return {id: 'g' + i, row: has('s', i) || IN['g' + i], when: whenTxt(i), title: has('s', i) || IN['g' + i], date: [2027, 1, 3 + d[0]], t: hourOf(i), min: minOf(i), rr: `${d.length === 7 ? 'FREQ=DAILY' : `FREQ=WEEKLY;BYDAY=${d.map(x => BY[x]).join()}`};UNTIL=${GOALEND}`, desc: `${aim(i)}${has('w', i) ? `\nיודעים על זה: ${has('w', i)}` : ''}${stuck()}`}; }),
   read: () => [{id: 'read', row: 'לקרוא את החזון לפני השינה', when: `כל ערב ב-${IN.rt2 || '21:45'}`, title: 'לקרוא את החזון לפני השינה', date: readDay(), t: IN.rt2 || '21:45', min: 5, now: 1, rr: `FREQ=DAILY;UNTIL=${GOALEND}`, desc: `${vision() ? `״${vision()}״\n\n` : ''}קוראים, מדמיינים דקה, וזהו. לא כותבים שוב.`}],
   plan: () => [{id: 'plan', row: 'תכנון השבוע', when: `כל יום ראשון ב-${IN.rt0 || '20:00'}`, title: 'תכנון השבוע, 20 דקות', date: [2027, 1, 3], t: IN.rt0 || '20:00', min: 20, rr: `FREQ=WEEKLY;BYDAY=SU;UNTIL=${UNTIL}`, desc: `רק מה ששייך לשבוע הזה. לכל צעד יש שעה.${goals().length ? `\n\nהצעדים:\n${goals().map(i => `${has('s', i) || IN['g' + i]}, ${whenTxt(i)}`).join('\n')}` : ''}`}],
   score: () => [{id: 'score', row: 'הציון של השבוע', when: `כל יום חמישי ב-${IN.rt1 || '20:30'}`, title: 'הציון של השבוע, 10 דקות', date: [2027, 1, 7], t: IN.rt1 || '20:30', min: 10, rr: `FREQ=WEEKLY;BYDAY=TH;UNTIL=${UNTIL}`, desc: `${weekTotal() ? `כמה מתוך ${weekTotal()} הצעדים קרו השבוע? ` : ''}85% זה שבוע מצוין. מתחת ל-65% שבועיים ברצף? מקטינים את הצעד, לא את היעד.`}]
@@ -3614,14 +3607,14 @@ function wireCal(el) {
 /* ================= how a goal is set, by the order of the 12 week year: how we will know, one first step, what comes back every week, who waits =================
    every question comes with answers that can be taken as they are, by what the goal is about */
 const GB = {
-  grand: {re: /נכד|נכדה|נכדים/, know: ['12 ימים עם הנכדים שקרו', 'יום קבוע בשבוע, שכולם יודעים עליו'], one: ['לתאם עם ההורים שלהם יום ושעה', 'לשאול כל נכד מה בא לו שנעשה יחד'], week: ['יום אחד עם הנכדים', 'שיחת וידאו אחת עם מי שרחוק']},
+  grand: {re: /נכד|נכדה|נכדים/, know: ['12 ימים עם הנכדים', 'יום קבוע בשבוע, שכולם יודעים עליו'], one: ['לתאם עם ההורים שלהם יום ושעה', 'לשאול כל נכד מה בא לו שנעשה יחד'], week: ['יום אחד עם הנכדים', 'שיחת וידאו אחת עם מי שרחוק']},
   job: {re: /למצוא עבודה|עבודה חדשה|עבודה שמתאימה|משרה חדשה|ראיון|ראיונות|קורות חיים|להתקבל|חיפוש עבודה/, know: ['20 פניות שנשלחו ו-5 שיחות שהתקיימו', 'הצעה אחת שקיבלתי'], one: ['לעדכן קורות חיים ולשלוח לאדם אחד שיקרא', 'לכתוב 10 מקומות שבא לי לעבוד בהם'], week: ['5 פניות', 'שיחה אחת עם מישהו מהתחום']},
   path: {re: /למצוא כיוון|כיוון חדש|ניסוי|ניסויים|דברים חדשים|מה אני רוצה|מדליק|משמעות/, know: ['6 ניסויים שעשיתי, ורשימה של מה נתן לי כוח', '3 שיחות עם אנשים שעושים משהו שמסקרן אותי'], one: ['לכתוב 10 דברים שסקרנו אותי פעם', 'לבחור את הניסוי הראשון ולקבוע לו יום'], week: ['ניסוי אחד קטן, שעה', 'לרשום 3 רגעים שנתנו לי כוח השבוע']},
   give: {re: /להתנדב|התנדבות|לתרום|קהילה/, know: ['10 פעמים שהתנדבתי', 'מקום אחד שמכירים אותי בו בשם'], one: ['לבחור מקום אחד ולהתקשר אליו', 'לשאול חבר שמתנדב איך מתחילים'], week: ['שעתיים של התנדבות', 'דבר קטן אחד בשביל מישהו אחר']},
   service: {re: /צבא|בשירות|גם בשירות|בבסיס|ביחידה|שחרור|להשתחרר|מילואים/, know: ['12 שבועות שבהם שמרתי על הדבר שלי', '10 מתוך 12 שבועות שזה קרה'], one: ['לבחור את הדבר האחד ששומרים עליו', 'להוריד לטלפון את מה שצריך, כדי לעשות את זה מכל מקום'], week: ['10 דקות ביום, מכל מקום', 'פעם אחת בכל יציאה הביתה']},
   spirit: {re: /תפיל|אמונה|לימוד תורה|רוחני|(^| )ל?רוח( |$)/, know: ['12 שבועות עם זמן קבוע לרוח'], one: ['לבחור יום ושעה קבועים', 'למצוא חברותא או קבוצה'], week: ['חצי שעה של לימוד או שקט', 'ערב אחד בלי מסכים']},
-  family: {re: /משפח|הורים|אמא|אבא|אחים|אחות/, know: ['12 מפגשים או שיחות שקרו', 'ארוחה משפחתית אחת בכל חודש'], one: ['לבחור יום קבוע, ולספר לכולם', 'לשאול כל אחד מה בא לו שנעשה ביחד'], week: ['ביקור או שיחה ארוכה אחת', 'ארוחה אחת שכולם יושבים בה']},
-  couple: {re: /זוגי|דייט|בן הזוג|בת הזוג|אהבה/, know: ['10 ערבים זוגיים שקרו', 'סוף שבוע אחד רק שלנו, שכבר היה'], one: ['לבחור ערב קבוע ולסגור בייביסיטר', 'לכתוב יחד שלושה דברים שבא לנו לעשות'], week: ['ערב זוגי אחד, בלי מסכים', 'שיחה של חצי שעה, בלי סידורים']},
+  family: {re: /משפח|הורים|אמא|אבא|אחים|אחות/, know: ['12 מפגשים או שיחות', 'ארוחה משפחתית אחת בכל חודש'], one: ['לבחור יום קבוע, ולספר לכולם', 'לשאול כל אחד מה בא לו שנעשה ביחד'], week: ['ביקור או שיחה ארוכה אחת', 'ארוחה אחת שכולם יושבים בה']},
+  couple: {re: /זוגי|דייט|בן הזוג|בת הזוג|אהבה/, know: ['10 ערבים זוגיים', 'סוף שבוע אחד רק שלנו, שכבר היה'], one: ['לבחור ערב קבוע ולסגור בייביסיטר', 'לכתוב יחד שלושה דברים שבא לנו לעשות'], week: ['ערב זוגי אחד, בלי מסכים', 'שיחה של חצי שעה, בלי סידורים']},
   kids: {re: /ילד|בן שלי|בת שלי|אחד על אחד/, know: ['12 פעמים של זמן אחד על אחד עם כל ילד', 'ערב קבוע אחד, שכולם מחכים לו'], one: ['לשאול כל ילד מה בא לו שנעשה יחד', 'לבחור יום ושעה, ולספר להם'], week: ['חצי שעה עם כל ילד, רק שנינו', 'ערב אחד של משחק או סרט ביחד']},
   health: {re: /כושר|אימונ|ספורט|לזוז|לרוץ|ריצה|הליכ|ללכת|לצעוד|לישון|שינה|בריא|יוגה|פילאטיס|שחי|גוף|משקל|תזונה/, know: ['36 אימונים ב-12 שבועות', '12 שבועות רצופים, בלי לדלג על אף אחד', 'לרוץ 5 ק״מ בלי לעצור'], one: ['להכין נעליים ובגדים ליד הדלת', 'לקבוע שיעור ניסיון', 'לכתוב לחבר ולקבוע פעם ראשונה יחד'], week: ['3 אימונים', 'הליכה של 30 דקות, פעמיים']},
   money: {re: /כסף|חיסכון|לחסוך|הכנס|הוצא|תקציב|חוב|משכנתא/, know: ['3 חודשים שבהם רשום כל מה שנכנס ויצא', '5,000 ש״ח שנכנסו לחיסכון'], one: ['לפתוח טבלה אחת של הכנסות והוצאות', 'לעבור על הוראות הקבע ולבטל אחת'], week: ['רבע שעה על הכסף', 'לרשום כל מה שיצא השבוע']},
@@ -3630,7 +3623,7 @@ const GB = {
   travel: {re: /טיול|לטוס|חופשה|נסיעה|לנסוע/, know: ['תאריכים סגורים, ומקום לינה ששמור', 'טיול אחד שכבר היה'], one: ['לבחור תאריכים עם מי שנוסע איתי', 'לשמור מקום לינה אחד שאפשר לבטל'], week: ['חצי שעה של תכנון', 'סגירה של דבר אחד: טיסה, לינה או מסלול']},
   work: {re: /עבוד|קריירה|עסק|לקוח|פרויקט|משרה|תפקיד|סטודיו|אתר|להשיק|מכיר|שיווק|פגיש/, know: ['פרויקט אחד גמור, שאפשר להראות', '2 לקוחות חדשים ששילמו', '10 פגישות שהתקיימו'], one: ['לכתוב 10 שמות של אנשים לפנות אליהם', 'לבחור את הדבר האחד שמקדמים, ולכתוב מתי הוא גמור'], week: ['שעתיים רק על זה, בלי הודעות', 'לשלוח 3 פניות']},
   home: {re: /בית|דירה|שיפוץ|חדר|מטבח|גינה|לבנות|מגרש|קרקע|לסדר/, know: ['חדר אחד גמור, עם תמונה של לפני ואחרי', 'הצעת מחיר אחת שבחרנו'], one: ['לצלם את המצב היום ולכתוב מה חסר', 'להתקשר לבעל מקצוע אחד'], week: ['שעה על הפרויקט', 'שיחה אחת שמקדמת את זה']},
-  friends: {re: /חבר|חברה/, know: ['6 מפגשים שקרו', 'קבוצה אחת שנפגשת קבוע'], one: ['לכתוב שמות של 5 אנשים שחסרים לי', 'להציע תאריך אחד, עוד היום'], week: ['הודעה אחת, כדי לקבוע משהו']},
+  friends: {re: /חבר|חברה/, know: ['6 מפגשים', 'קבוצה אחת שנפגשת קבוע'], one: ['לכתוב שמות של 5 אנשים שחסרים לי', 'להציע תאריך אחד, עוד היום'], week: ['הודעה אחת, כדי לקבוע משהו']},
   calm: {re: /שקט|לנוח|מדיטציה|לנשום|לחץ|רוגע/, know: ['60 ימים עם 10 דקות של שקט', '12 ערבים בלי מסך'], one: ['לבחור פינה ושעה קבועה', 'להגיד בבית מתי השקט שלי'], week: ['10 דקות של שקט, כל יום', 'ערב אחד בלי מסך']},
   me: {re: /לעצמי|לבד|פנאי|תחביב/, know: ['12 שעות שהיו רק שלי'], one: ['להגיד בבית מתי השעה שלי', 'לבחור מה עושים בשעה הראשונה'], week: ['שעה אחת רק לי']}
 };
@@ -3642,10 +3635,10 @@ const oneName = x => { if (/^(בן|בת) ה?זוג/.test(x)) return x; const w =
 const nearPeople = () => { const l = String(A.people || '').split(/,|\n| ו(?=[א-ת]{3,})/).map(x => x.trim()).filter(x => x && isName(x) && !NOT_ONE.test(x)).map(oneName); return [...new Set(l)].slice(0, 4); };
 /* the four questions of a goal: one at a time, what was answered folds into a line */
 const ASK = [
-  {k: 'r', once: 0, h: 'איך נדע שזה קרה?', p: 'מספר, או משהו שאפשר להראות ב-27.3.', done: 'נדע שזה קרה', give: i => [...(A.wish2 && [GB0, topicOf(A.wish2)].includes(bankOf(i)) ? [clip(A.wish2, 60)] : []), ...(timesIn(IN['g' + i]) === 7 ? ['70 ימים מתוך 84'] : habit(IN['g' + i]) ? ['10 שבועות מתוך 12 שבהם זה קרה'] : /\d/.test(IN['g' + i] || '') && bankOf(i) === GB.money ? ['הסכום כולו, בחשבון'] : []), ...bankOf(i).know].slice(0, 3), next: 'לצעד הראשון'},
+  {k: 'r', once: 0, h: 'איך נדע שזה הצליח?', p: 'מספר, או משהו שאפשר להראות ב-27.3.', done: 'סימן להצלחה', give: i => [...(A.wish2 && [GB0, topicOf(A.wish2)].includes(bankOf(i)) ? [clip(A.wish2, 60)] : []), ...(timesIn(IN['g' + i]) === 7 ? ['70 ימים מתוך 84'] : habit(IN['g' + i]) ? ['10 שבועות מתוך 12 שבהם זה קרה'] : /\d/.test(IN['g' + i] || '') && bankOf(i) === GB.money ? ['הסכום כולו, בחשבון'] : []), ...bankOf(i).know].slice(0, 3), next: 'לצעד הראשון'},
   {k: 'f', once: 1, h: 'מה עושים קודם, פעם אחת?', p: 'משהו קטן שאפשר לסיים כבר בימים הקרובים.', done: 'הצעד הראשון', give: i => bankOf(i).one.slice(0, 2), next: 'למה שחוזר'},
-  {k: 's', once: 2, h: 'ומה חוזר כל שבוע?', p: 'פעולה שאפשר לסמן: קרה, או לא קרה.', done: 'כל שבוע', give: i => [...(habit(IN['g' + i]) ? [clip(IN['g' + i], 60)] : []), ...bankOf(i).week].slice(0, 3), next: 'למי שמחכה לזה'},
-  {k: 'w', once: 0, h: 'מי מחכה לזה?', p: 'שם של אדם אחד שישאל איך הולך. זה עוזר להתמיד.', done: 'מחכה לזה', give: () => nearPeople()}
+  {k: 's', once: 2, h: 'ומה חוזר כל שבוע?', p: 'פעולה שאפשר לסמן: קרה, או לא קרה.', done: 'כל שבוע', give: i => [...(habit(IN['g' + i]) ? [clip(IN['g' + i], 60)] : []), ...bankOf(i).week].slice(0, 3), next: 'למי מספרים'},
+  {k: 'w', once: 0, h: 'למי מספרים?', p: 'שם של אדם אחד שישאל איך הולך. זה עוזר להתמיד.', done: 'יודעים על זה', give: () => nearPeople()}
 ];
 /* a goal that already says how often: "every morning", "3 times a week" */
 const habit = t => /כל (יום|בוקר|ערב|לילה|שבוע)|פעם ביום|פעמיים|פעמים בשבוע|\d\s*(אימונים|ימים|שיעורים|ריצות|הליכות|מפגשים) /.test(` ${t || ''} `);
@@ -3661,7 +3654,7 @@ function wireGoal(n) {
   const sum = q => { const v = has(q.k, i); return `<button type="button" class="qsum" data-gq="${ASK.indexOf(q)}"><span class="k">${q.done}</span><span class="v">${v ? esc(v) : 'בלי, בינתיים'}${v && q.k === 'f' ? `<i>${firstTxt(i)}, ${firstHour(i)}</i>` : v && q.k === 's' ? `<i>${whenTxt(i)}</i>` : ''}</span></button>`; };
   const paint = focus => {
     hush(); const q = ASK[gq], v = has(q.k, i), give = q.give(i);
-    box.innerHTML = `${IN.route === 'short' && gq === ASK.length - 1 && ['r', 'f', 's'].every(k => has(k, i)) ? '<p class="help qh">ככה זה נראה. לחיצה על שורה משנה אותה.</p>' : ''}${ASK.slice(0, gq).map(sum).join('')}<div class="qnow"><h2>${q.h}</h2><p class="help">${q.p} ${pillOf(q.once)}</p>
+    box.innerHTML = `${IN.route === 'short' && gq === ASK.length - 1 && ['r', 'f', 's'].every(k => has(k, i)) ? '<p class="help qh">זו הצעה מוכנה. לחיצה על שורה משנה אותה.</p>' : ''}${ASK.slice(0, gq).map(sum).join('')}<div class="qnow"><h2>${q.h}</h2><p class="help">${q.p} ${pillOf(q.once)}</p>
       ${q.k === 'w' ? `<input type="text" class="fld" id="w${i}" maxlength="60" value="${esc(v)}" aria-label="${q.h}" autocomplete="off" placeholder="${esc(IN['q' + i] ? 'למשל: ' + IN['q' + i] : '')}">` : `<textarea class="fld" id="${q.k}${i}" rows="1" maxlength="110" aria-label="${q.h}">${esc(v)}</textarea>`}
       ${give.length ? `<div class="signs" role="group" aria-label="הצעות, לחיצה כותבת">${give.map(t => `<button type="button" class="tap" data-give="${esc(t)}" aria-pressed="${v === t}">${esc(t)}</button>`).join('')}</div>` : ''}
       ${q.k === 'f' ? `<div class="whn"><label for="fd${i}">מתי</label>${pickSel('fd' + i, Array.from({length: 15}, (_, k) => [ymdOf(inDays(k)).join('-'), dayName(k)]), firstOf(i).join('-'), 'באיזה יום')}${timeSel('fh' + i, firstHour(i), 'באיזו שעה')}</div>` : ''}
@@ -3684,7 +3677,7 @@ const goalFwd = () => { if (gq >= ASK.length - 1) return false; gq++; wireGoal.p
 const WTONE = [K.almond, '#FFF0A8', '#CDEFDB'];
 function weekHTML() {
   const gs = goals(), art = goalArt(), n = weekTotal(), good = Math.ceil(n * .85), own1 = i => `<span class="wa" style="--c:${WTONE[gs.indexOf(i)]}">${pic(bare(art[i]), 's')}<span>${esc(clip(has('s', i) || IN['g' + i], 34))}<i>${hourOf(i)}</i></span></span>`, set1 = (a, t, id, def) => `<span class="wa pl">${pic(draw(a, 'week'), 's')}<span>${t}</span>${timeSel(id, def, t)}</span>`;
-  return `<div class="head">${H1('ככה נראה', 'שבוע אחד', 'm row')}<p class="v">${n > 1 ? `${n} צעדים בשבוע. ${good === n ? 'כולם קרו?' : `${good} מתוכם קרו?`} זה שבוע מצוין.` : 'צעד אחד בשבוע. קרה? זה שבוע מצוין.'}</p></div>
+  return `<div class="head">${H1('ככה נראה', 'שבוע אחד', 'm row')}<p class="v">${n > 1 ? `${n} צעדים בשבוע. ${G('עשית', 'עשית', 'עשיתם')} ${good === n ? 'את כולם' : `${good} מהם`}? זה שבוע מצוין.` : `צעד אחד בשבוע. ${G('עשית', 'עשית', 'עשיתם')} אותו? זה שבוע מצוין.`}</p></div>
   <div class="wkg">${DAYS.map((d, k) => { const l = gs.filter(i => daysOf(i).includes(k)); return `<div class="wd${l.length || k === 0 || k === 4 ? '' : ' free'}"><b>${d}</b><div>${k === 0 ? set1('zricha', 'תכנון השבוע', 'rt0', '20:00') : ''}${l.map(own1).join('')}${k === 4 ? set1('kalanit', 'הציון של השבוע', 'rt1', '20:30') : ''}${l.length || k === 0 || k === 4 ? '' : '<span class="wfree">פנוי</span>'}</div></div>`; }).join('')}
   <div class="wn">${pic(draw('yareach', 'week'), 's')}<p class="v">כל ערב לפני השינה, <b>לקרוא</b> את החזון. ${vision() ? 'הוא כבר כתוב, אז רק קוראים.' : 'קודם כותבים אותו, פעם אחת, וזה ייכנס ליומן בנפרד.'}</p>${timeSel('rt2', '21:45', 'מתי קוראים את החזון')}</div></div>`;
 }
@@ -3700,13 +3693,13 @@ const leafCal = (marks = [2, 4, 7, 9, 11, 14, 16, 18]) => `${pa('M38 52H162A8 8 
 function lifeGoals() {
   const L = life(), v = ` ${vision()} ${A.wish2 || ''} `, out = [], src = 'מהחזון שלך', add = (goal, k, step, know, first, why) => out.push({goal: gx(goal), k, step, know, first, why});
   if (L.lost || IN.explore || !vision()) add(['לנסות 6 דברים חדשים ולבדוק מה מדליק אותי', 'לנסות 6 דברים חדשים ולבדוק מה מדליק אותי', 'לנסות 6 דברים חדשים ולבדוק מה מדליק אותנו'], 'path', 'ניסוי אחד קטן, שעה', '6 ניסויים שעשיתי, ורשימה של מה נתן לי כוח', 'לכתוב 10 דברים שסקרנו אותי פעם', 'כשעוד לא יודעים מה רוצים');
-  if (L.between || (/עבודה ש|עבודה חדשה|משרה|תפקיד חדש/.test(v) && !/עצמאי/.test(A.work))) add('למצוא עבודה שמתאימה לי', 'job', '5 פניות', '20 פניות שנשלחו ו-5 שיחות שהתקיימו', 'לעדכן קורות חיים ולשלוח לאדם אחד שיקרא', L.between ? 'ממה שממלא לך את הימים' : src);
+  if (L.between || (/עבודה ש|עבודה חדשה|משרה|תפקיד חדש/.test(v) && !/עצמאי/.test(A.work))) add('למצוא עבודה שמתאימה לי', 'job', '5 פניות', '20 פניות שנשלחו ו-5 שיחות שהתקיימו', 'לעדכן קורות חיים ולשלוח לאדם אחד שיקרא', L.between ? 'ממה שעשית השנה' : src);
   if (/טיול|לטוס|טסתי|טסנו|דרום אמריקה|המזרח| חול /.test(v.replace(/["״]/g, ''))) add('לחסוך לטיול ולסגור תאריכים', 'travel', 'להעביר סכום קבוע לחיסכון', 'הסכום שקבעתי, בחשבון, ותאריך יציאה', 'לבדוק כמה עולה הטיול ולחלק ל-12 שבועות', src);
   if (/לימוד|ללמוד|נרשמתי|להירשם|תואר|פסיכומטרי/.test(v)) add('להירשם ללימודים שבחרתי', 'study', 'שעתיים של בירור או תרגול', 'הרשמה אחת שנשלחה', 'לבחור שלושה מסלולים שמעניינים אותי', src);
-  if (/נכד/.test(v) || (L.grand && L.retired)) add('יום קבוע עם הנכדים', 'grand', 'יום אחד עם הנכדים', '12 ימים עם הנכדים שקרו', 'לתאם עם ההורים שלהם יום ושעה', /נכד/.test(v) ? src : 'ממי שאיתך בחיים');
+  if (/נכד/.test(v) || (L.grand && L.retired)) add('יום קבוע עם הנכדים', 'grand', 'יום אחד עם הנכדים', '12 ימים עם הנכדים', 'לתאם עם ההורים שלהם יום ושעה', /נכד/.test(v) ? src : 'ממי שאיתך בחיים');
   if (/הולכת|הולך|ללכת|הליכה|בריא|כושר|גוף חזק|לרוץ/.test(v)) add(/בוקר/.test(v) ? 'ללכת 30 דקות כל בוקר' : 'לזוז 3 פעמים בשבוע', 'health', /בוקר/.test(v) ? 'ללכת 30 דקות כל בוקר' : '3 פעמים של 30 דקות', /בוקר/.test(v) ? '70 ימים מתוך 84' : '12 שבועות רצופים, בלי לדלג על אף אחד', 'להכין נעליים ובגדים ליד הדלת', src);
-  if (L.army || L.service) add('לשמור על דבר אחד שלי גם בשירות', 'service', '10 דקות ביום, מכל מקום', '10 מתוך 12 שבועות שזה קרה', 'לבחור את הדבר האחד ששומרים עליו', 'ממה שממלא לך את הימים');
-  if (L.retired && !L.grand) add('ללמוד דבר אחד חדש', 'study', 'שיעור אחד', '12 שיעורים שעשיתי', 'לבחור חוג או קורס ולהירשם', 'ממה שממלא לך את הימים');
+  if (L.army || L.service) add('לשמור על דבר אחד שלי גם בשירות', 'service', '10 דקות ביום, מכל מקום', '10 מתוך 12 שבועות שזה קרה', 'לבחור את הדבר האחד ששומרים עליו', 'ממה שעשית השנה');
+  if (L.retired && !L.grand) add('ללמוד דבר אחד חדש', 'study', 'שיעור אחד', '12 שיעורים שעשיתי', 'לבחור חוג או קורס ולהירשם', 'ממה שעשית השנה');
   return out.slice(0, 3);
 }
 const visionPh = () => { const L = life(); return gx(L.retired ? ['אני בריא, פעיל, ורואה את הנכדים כל שבוע', 'אני בריאה, פעילה, ורואה את הנכדים כל שבוע', 'אנחנו בריאים, פעילים, ורואים את הנכדים כל שבוע'] : L.army || L.service ? ['השתחררתי, טיילתי, ואני יודע מה אני לומד', 'השתחררתי, טיילתי, ואני יודעת מה אני לומדת', 'השתחררנו, טיילנו, ואנחנו יודעים מה לומדים'] : L.student ? ['סיימתי את השנה, ויש לי עבודה ראשונה בתחום', 'סיימתי את השנה, ויש לי עבודה ראשונה בתחום', 'סיימנו את השנה, ויש לנו עבודה ראשונה בתחום'] : L.between || L.lost ? ['אני קם בבוקר עם סיבה, ויודע לאן אני הולך', 'אני קמה בבוקר עם סיבה, ויודעת לאן אני הולכת', 'אנחנו קמים בבוקר עם סיבה, ויודעים לאן הולכים'] : ['אני קם לעבודה שאני אוהב, ובערב יש לי זמן לבית', 'אני קמה לעבודה שאני אוהבת, ובערב יש לי זמן לבית', 'אנחנו קמים לעבודה שאנחנו אוהבים, ובערב יש זמן לבית']); };
@@ -3722,7 +3715,7 @@ function wireVision(el) {
 }
 /* if this happens, then I do that: chosen now, so that in the hard week there is nothing left to decide */
 function IFS() {
-  const L = life(), who = goals().map(i => has('w', i)).find(Boolean), to = who ? (/^[א-ת]/.test(who) ? 'ל' : 'ל-') + who : 'למי שמחכה לזה';
+  const L = life(), who = goals().map(i => has('w', i)).find(Boolean), to = who ? (/^[א-ת]/.test(who) ? 'ל' : 'ל-') + who : 'לאדם קרוב';
   const by = {
     ideas: ['אם עולה רעיון חדש, אז אני כותב אותו בצד וחוזר לצעד', 'אם עולה רעיון חדש, אז אני כותבת אותו בצד וחוזרת לצעד', 'אם עולה רעיון חדש, אז כותבים אותו בצד וחוזרים לצעד'],
     time: ['אם השבוע עמוס, אז אני עושה את הגרסה של 10 דקות', 'אם השבוע עמוס, אז אני עושה את הגרסה של 10 דקות', 'אם השבוע עמוס, אז עושים את הגרסה של 10 דקות'],
@@ -3816,7 +3809,7 @@ function consent(next) {
   sheet(`<h2>לפני שמתחילים</h2><ul class="cons">
     ${SITE ? '' : row(I.lock, 'מה שכתבת נשאר אצלך', 'התשובות נשמרות רק במכשיר הזה. בלי הרשמה, ואף אחד לא קורא אותן.')}
     ${row(I.mic, 'מיקרופון, כדי לענות בקול', 'רק בלחיצה על הכפתור. הדפדפן הופך את הדיבור לטקסט, ואנחנו לא שומרים הקלטה.')}
-  </ul><div class="nav"><button type="button" class="btn sun wide" id="okAll">מתחילים</button></div>
+  </ul><div class="nav"><button type="button" class="btn sun wide" id="okAll">להתחיל</button></div>
   <p class="small fine">${SITE ? `בלחיצה, ${NAMES ? 'השם והתשובות נשמרים' : 'התשובות נשמרות'} לשיפור החוויה${PAIR?.role === 'b' ? `, ו${PAIR.pn ? esc(PAIR.pn) + pg(' יראה', ' תראה', ' יראו') : 'מי שהזמין אותך יראה'} אותם כששניכם תסיימו` : ''}. מגיל 18 · ` : 'מגיל 18 · '}${legal('terms', 'תנאים')} · ${legal('privacy', 'פרטיות')}</p>`, 'low', () => { asking = null; });
   const ok = all => { asking = null; A.ok = {v: CONSENT, at: new Date().toISOString(), data: all && !!SITE, voice: all}; if (!RUN.id) newRun(); RUN.t0 = Date.now(); save(); closeSheet(); next(); };
   $('#okAll').onclick = () => ok(true);
@@ -3945,46 +3938,46 @@ function sayOf(id) {
     name: A.from ? `הפרח של ${esc(A.from.n)} כבר בשדה. לידו יצמח שלך.` : '',
     year: A.name ? `נעים להכיר, ${esc(clip(A.name, 16))}.` : '',
     people: y[A.year] || '',
-    work: n > 0 ? `${n === 1 ? 'ציפור אחת כבר על הענף' : `${n} ציפורים כבר על הענף`}.` : '',
+    work: n > 0 ? `${n === 1 ? 'כבר יש בציור ציפור אחת, לאדם קרוב' : `כבר יש בציור ${n} ציפורים, אחת לכל אדם קרוב`}.` : '',
     moments: '',
     hard: hv ? `כתבת ״${esc(clip(hv, 40))}״. אפשר לכתוב על זה, או על משהו אחר.` : '',
     proud: A.hard ? 'ועכשיו לצד השני של אותה שנה.' : '',
-    stop: 'עד כאן 2026. מכאן מסתכלים קדימה.', areas: '', wish: 'שאלה אחרונה.'
+    stop: 'סיימנו עם 2026. עכשיו קדימה.', areas: '', wish: 'שאלה אחרונה.'
   }[id];
 }
-const HOWTO = {hard: SITE ? 'גם מילה אחת זה בסדר, ואפשר גם לדלג.' : 'גם מילה אחת זה בסדר. זה נשאר במכשיר שלך.', proud: 'לא עולה כלום? אפשר לחשוב מה מישהו שאוהב אותך היה אומר.', wish: 'משפט אחד, כאילו זה כבר קרה.'};
+const HOWTO = {hard: SITE ? 'מילה אחת מספיקה. אפשר גם לדלג.' : 'מילה אחת מספיקה. זה נשאר במכשיר שלך.', proud: 'לא עולה כלום? מה היה אומר עליך מישהו שאוהב אותך?', wish: 'משפט אחד, כאילו זה כבר קרה.'};
 function qHTML(id) {
   const say = sayOf(id) ? `<p class="say">${sayOf(id)}</p>` : '';
   switch (id) {
     case 'name': return two(`${say}${H1('איך', 'קוראים לך?')}
-      <p class="help">מכל אות בשם יצמח עלה. אפשר גם כינוי.</p>
+      <p class="help" style="padding-inline-end:124px">כל אות מוסיפה עלה לפרח שלך. אפשר גם כינוי.</p>
       <input type="text" class="fld" id="fName" autocomplete="given-name" enterkeyhint="next" value="${esc(A.name)}" maxlength="30" aria-label="השם שלך">
       <p class="help" id="gLab" style="margin:16px 0 10px">איך לפנות אליך?</p>
       <div class="pair" role="group" aria-labelledby="gLab">${[['f', 'את'], ['m', 'אתה'], ['p', 'אתם']].map(x => `<button type="button" class="chip" data-g="${x[0]}" aria-pressed="${A.g === x[0]}">${x[1]}</button>`).join('')}</div>${navHTML()}`);
-    case 'year': return `<form class="qt" id="obForm">${say}${H1('2026 הייתה', G('בשבילך…', 'בשבילך…', 'בשבילכם…'), 'row')}
-      <p class="help">מה שהכי קרוב, בלי לחשוב יותר מדי.</p>
+    case 'year': return `<form class="qt" id="obForm">${say}${H1('איזו שנה', 'הייתה 2026?', 'row')}
+      <p class="help">לבחור את מה שהכי קרוב. בלי לחשוב הרבה.</p>
       <div class="tiles years" role="group" aria-label="איך הייתה 2026">${YEARS.map(y => `<button type="button" class="tile" data-year="${y[0]}" aria-pressed="${A.year === y[0]}">${pic(draw(y[2], 'year'))}<span>${y[1]}</span></button>`).join('')}</div>${navHTML()}</form>`;
     case 'people': return two(`${say}${H1('מי', G('איתך בחיים?', 'איתך בחיים?', 'איתכם בחיים?'))}
       <p class="help">אפשר לבחור כמה, וגם לכתוב שמות.</p>${tapHTML(id)}
       ${write('fPeople', A.people, 'למשל: רוני, שני הקטנים, אמא', 'מי איתך בחיים')}${navHTML()}`);
-    case 'work': return two(`${say}${H1('מה ממלא', G('לך את הימים?', 'לך את הימים?', 'לכם את הימים?'))}
-      <p class="help">עבודה, לימודים, שירות, בית, חיפוש. מה שנכון עכשיו.</p>${tapHTML(id)}
-      ${write('fWork', A.work, G('למשל: מהנדס, מחפש תפקיד חדש', 'למשל: מורה, ובונה עסק קטן בצד', 'למשל: עסק קטן ושני ילדים'), 'מה ממלא את הימים')}${navHTML()}`);
+    case 'work': return two(`${say}${H1(G('מה עשית', 'מה עשית', 'מה עשיתם'), 'רוב השנה?')}
+      <p class="help">עבודה, לימודים, בית, חיפוש. אפשר לבחור כמה.</p>${tapHTML(id)}
+      ${write('fWork', A.work, G('למשל: מהנדס, מחפש תפקיד חדש', 'למשל: מורה, ובונה עסק קטן בצד', 'למשל: עסק קטן ושני ילדים'), 'מה עשית רוב השנה')}${navHTML()}`);
     case 'moments': {
       const l = lines().filter(Boolean), n = Math.min(8, Math.max(4, l.length, mMore)), ph = ['בחורף: עברנו דירה', 'באביב: חתונה של אחותי', 'בקיץ: טיול ביוון', 'בסתיו: עבודה חדשה', 'ומה עוד?', 'משהו קטן שעשה טוב', 'רגע מצחיק', 'ועוד אחד אחרון'];
       return two(`${say}${H1('מה קרה', 'ב-2026?', 'row')}
-      <p class="help">רגעים גדולים או קטנים. כדי להיזכר, אפשר לדפדף בתמונות בטלפון.</p>${tapHTML(id, micBtn())}${LIVE}
+      <p class="help">גם רגעים קטנים נחשבים. קשה להיזכר? לדפדף רגע בתמונות בטלפון.</p>${tapHTML(id, micBtn())}${LIVE}
       <div class="mrows">${Array.from({length: n}, (_, i) => `<div class="mrow"><button type="button" class="mi wait" id="mi${i}" tabindex="-1" aria-label="להחליף ציור"></button><input type="text" class="fld" id="m${i}" data-m="${i}" maxlength="90" enterkeyhint="next" value="${esc(l[i] || '')}" placeholder="${ph[i]}" aria-label="רגע ${i + 1}"></div>`).join('')}</div>${navHTML(n < 8 ? '<button type="button" class="btn" id="more">להוסיף רגע</button>' : '')}`);
     }
     case 'hard': return two(`${say}${H1('מה היה', 'הכי קשה?')}<p class="help">${HOWTO.hard}</p>${tapHTML(id)}${write('fHard', A.hard, '', 'מה היה הכי קשה')}${deepHTML('hard2')}${navHTML()}`);
     case 'proud': return two(`${say}${H1(G('במה אתה', 'במה את', 'במה אתם'), G('הכי גאה?', 'הכי גאה?', 'הכי גאים?'))}<p class="help">${HOWTO.proud}</p>${tapHTML(id)}${write('fProud', A.proud, '', 'במה הכי גאים')}${deepHTML('proud2')}${navHTML()}`);
-    case 'stop': return `<form class="qt" id="obForm">${say}${H1('מה עוצר', G('אותך באמצע?', 'אותך באמצע?', 'אתכם באמצע?'), 'row')}
-      <p class="help">לבחור את מה שקורה הכי הרבה. התוכנית תתחשב בזה.</p>
+    case 'stop': return `<form class="qt" id="obForm">${say}${H1('מה בדרך כלל', G('עוצר אותך?', 'עוצר אותך?', 'עוצר אתכם?'), 'row')}
+      <p class="help">כשמתחילים משהו חדש. לבחור דבר אחד, והתוכנית תיבנה סביבו.</p>
       <div class="tiles years" role="group" aria-label="מה עוצר באמצע">${Object.keys(HALT).map(k => `<button type="button" class="tile" data-stop="${k}" aria-pressed="${A.stop === k}">${pic(draw(HALT[k].art, 'stop', HALT[k].opt))}<span>${stopName(k)}</span></button>`).join('')}</div>${navHTML()}</form>`;
-    case 'areas': return `<form class="qt" id="obForm">${say}${H1('מה הכי', G('חשוב לך?', 'חשוב לך?', 'חשוב לכם?'), 'row')}
-      <p class="help">ל-2027. אפשר לבחור עד 6.</p>
+    case 'areas': return `<form class="qt" id="obForm">${say}${H1(G('מה חשוב לך', 'מה חשוב לך', 'מה חשוב לכם'), 'ב-2027?', 'row')}
+      <p class="help">אפשר לבחור עד 6.</p>
       <div class="tiles areas" role="group" aria-label="תחומים">${AREAS.map(a => `<button type="button" class="tile" data-area="${a.k}" aria-pressed="${A.areas.includes(a.k)}">${pic(draw(a.i, 'area'), 's')}<span>${a.s}</span></button>`).join('')}</div>${navHTML()}</form>`;
-    case 'wish': return two(`${say}${H1('סוף 2027.', 'מה השתנה?')}<p class="help">${HOWTO.wish}</p>${tapHTML(id)}${write('fWish', A.wish, '', 'מה השתנה עד סוף 2027')}${deepHTML('wish2')}${navHTML()}`);
+    case 'wish': return two(`${say}${H1('עכשיו סוף 2027.', 'מה טוב יותר?')}<p class="help">${HOWTO.wish}</p>${tapHTML(id)}${write('fWish', A.wish, '', 'מה השתנה עד סוף 2027')}${deepHTML('wish2')}${navHTML()}`);
   }
 }
 /* the button at the bottom always says what is about to happen */
@@ -4014,17 +4007,17 @@ function runDemo(p) {
 let many = null; function howMany() { const put = () => { const e = $('#many'); if (e && many?.total) e.textContent = `כבר ${Number(many.total).toLocaleString('he-IL')} שדות צמחו כאן${SP[many.symbol] ? `, והכי הרבה היו בשנת ${SP[many.symbol].d}` : ''}. `; }; if (many) return put(); if (SITE?.api) rpc('field_totals', {}).then(d => { many = d || {}; put(); }).catch(() => {}); }
 const footHTML = () => `<p class="small legal">${legal('privacy', 'פרטיות')} ${legal('terms', 'תנאים')} ${legal('accessibility', 'נגישות')}</p>`;
 const introHTML = () => posterHTML(`${H1('איזו שנה', 'הייתה לך?')}
-  <p>${PAIR?.role === 'b' && !built ? `${PAIR.pn ? esc(PAIR.pn) + pg(' מזמין אותך', ' מזמינה אותך', ' מזמין/ה אותך') : 'הוזמנת'} לעשות את זה יחד: כל אחד עונה לבד מהטלפון שלו, ובסוף מגלים יחד מה דומה, מה שונה, ומה כל אחד ראה בשני. 10 שאלות, ויוצאים גם עם תוכנית ל-2027.` : A.from ? `קיבלת את זה באהבה מ${/^[א-ת]/.test(A.from.n) ? '' : '-'}${esc(A.from.n)}. שם יצאה שנת ${SP[A.from.s].d}. עכשיו תורך: 10 שאלות, ויוצאים עם תוכנית ל-2027 שכבר ביומן.` : 'עונים על 10 שאלות, מגלים את שם השנה, ויוצאים עם תוכנית ל-2027 שכבר ביומן.'}</p>
-  <p class="small"><span id="many"></span>15 דקות, בלי הרשמה.${INAPP ? ' כדי לשמור תמונות ולענות בקול, כדאי לפתוח את הדף בדפדפן הרגיל.' : ''}</p>
-  <div class="nav">${built ? '<button type="button" class="btn main" id="obOpen">לשדה שלי</button><button type="button" class="btn" data-wipe>להתחיל מחדש</button>' : `<button type="button" class="btn main" id="obStart">${step || A.name ? 'ממשיכים' : 'מתחילים'}</button>`}</div>${footHTML()}`, '<p class="brand">יוצאים ל-2027</p>', ' low');
+  <p>${PAIR?.role === 'b' && !built ? `${PAIR.pn ? esc(PAIR.pn) + pg(' מזמין אותך', ' מזמינה אותך', ' מזמין/ה אותך') : 'הוזמנת'} לעשות את זה יחד: כל אחד עונה לבד מהטלפון שלו, ובסוף מגלים יחד מה דומה, מה שונה, ומה כל אחד ראה בשני. 10 שאלות, ויוצאים גם עם תוכנית ל-2027.` : A.from ? `קיבלת את זה באהבה מ${/^[א-ת]/.test(A.from.n) ? '' : '-'}${esc(A.from.n)}. שם יצאה שנת ${SP[A.from.s].d}. עכשיו תורך: 10 שאלות על 2026, ותוכנית לשלושה חודשים ביומן.` : '10 שאלות על 2026, ואז מחליטים מה רוצים מ-2027.'}</p>
+  <p class="small"><span id="many"></span>בסוף יש לך תוכנית לשלושה חודשים, ביומן. 15 דקות, בלי הרשמה.${INAPP ? ' כדי לשמור תמונות ולענות בקול, כדאי לפתוח את הדף בדפדפן הרגיל.' : ''}</p>
+  <div class="nav">${built ? '<button type="button" class="btn main" id="obOpen">לשדה שלי</button><button type="button" class="btn" data-wipe>להתחיל מחדש</button>' : `<button type="button" class="btn main" id="obStart">${step || A.name ? 'להמשיך' : 'להתחיל'}</button>`}</div>${footHTML()}`, '<p class="brand">יוצאים ל-2027</p>', ' low');
 /* before the first question: what they will leave with, and how it goes */
 const FAR_SITE = 'https://edenstern.github.io/my2027/', FAR_CLAUDE_TXT = 'את זה עושים באתר: כל אחד מקבל קישור משלו, ובסוף רואים הכול זה לצד זה.';
 const farAway = () => !FAR() && !!DUO?.on && DUO.far === true, siteLink = () => `${FAR_SITE}?s=claude&duo=${encodeURIComponent(DUO?.who || 'other')}`;
 const howSay = () => PAIR || (DUO?.on && DUO.far === true) ? (FAR() ? FAR_TXT : FAR_CLAUDE_TXT) : DUO?.far === false ? ONE_TXT : '';
 const howPaint = () => { const away = farAway(), go = $('#prepGo'), a = $('#prepSite'), ai = document.querySelector('.prep .aib'), t = $('#howTxt'); if (t) t.textContent = howSay(); if (go) go.hidden = away; if (a) { a.hidden = !away; a.href = siteLink(); } if (ai) ai.hidden = away; };
 function duoAsked() { const w = new URLSearchParams(location.search).get('duo'); if (!WHO.some(x => x[0] === w) || PAIR || DUO || A.name || A.year) return; DUO = {on: true, who: w, cur: 0, far: true, B: blankA()}; save(); }
-const prepHTML = () => `<div class="prep"><div class="pwho"><span aria-hidden="true">${pic(draw(DUO?.on || PAIR ? 'zug' : 'shvil', 'prep'))}</span><div>${H1('עוד רגע', 'מתחילים', 'row')}<p>כדאי מקום שקט, כוס של משהו חם, ובלי למהר. אפשר לעצור באמצע, הכול נשמר.</p></div></div>
-  ${PAIR?.role === 'b' ? `<div class="duo"><p class="help">עוברים את זה יחד${PAIR.pn ? ' עם ' + esc(PAIR.pn) : ''}</p><p class="small">כל אחד מהטלפון שלו. כששניכם מסיימים, כל אחד בוחר ציור לשני וכותב לו משפט אחד, ואז רואים הכול זה לצד זה.</p></div>` : `<div class="duo"><p class="help" id="duoLab">עוברים את זה</p><div class="pair" role="group" aria-labelledby="duoLab"><button type="button" class="chip" data-duo="0" aria-pressed="${!DUO?.on && !PAIR}">לבד</button><button type="button" class="chip" data-duo="1" aria-pressed="${!!DUO?.on || !!PAIR}">יחד עם מישהו</button></div>
+const prepHTML = () => `<div class="prep"><div class="pwho"><span aria-hidden="true">${pic(draw(DUO?.on || PAIR ? 'zug' : 'shvil', 'prep'))}</span><div>${H1('רגע לפני', 'שמתחילים', 'row')}<p>כדאי למצוא 15 דקות שקטות. אפשר לעצור באמצע, הכול נשמר.</p></div></div>
+  ${PAIR?.role === 'b' ? `<div class="duo"><p class="help">עוברים את זה יחד${PAIR.pn ? ' עם ' + esc(PAIR.pn) : ''}</p><p class="small">כל אחד מהטלפון שלו. כששניכם מסיימים, כל אחד בוחר ציור לשני וכותב לו משפט אחד, ואז רואים הכול זה לצד זה.</p></div>` : `<div class="duo"><p class="help" id="duoLab">לבד או עם מישהו?</p><div class="pair" role="group" aria-labelledby="duoLab"><button type="button" class="chip" data-duo="0" aria-pressed="${!DUO?.on && !PAIR}">לבד</button><button type="button" class="chip" data-duo="1" aria-pressed="${!!DUO?.on || !!PAIR}">יחד עם מישהו</button></div>
   <div class="whos" id="whos"${DUO?.on || PAIR ? '' : ' hidden'}><p class="help" id="whoLab">עם מי?</p><div class="pair" role="group" aria-labelledby="whoLab">${WHO.map(w => `<button type="button" class="chip" data-who="${w[0]}" aria-pressed="${(PAIR?.who || DUO?.who) === w[0]}">${w[1]}</button>`).join('')}</div>
   <p class="help" id="howLab">נמצאים באותו מקום?</p><div class="pair" role="group" aria-labelledby="howLab"><button type="button" class="chip" data-far="0" aria-pressed="${!PAIR && DUO?.far === false}">כן, בטלפון אחד</button><button type="button" class="chip" data-far="1" aria-pressed="${!!PAIR || DUO?.far === true}">לא, כל אחד מהטלפון שלו</button></div>
   <p class="small" id="howTxt">${howSay()}</p></div></div>`}
@@ -4034,13 +4027,13 @@ const ballPic = () => pic([[62, 126, 34, K.red, 'kalanit'], [136, 132, 34, K.alm
 const duoBtn = w => (DUO?.on && other()?.name ? `<button type="button" class="btn" id="duoSw">${w} של ${esc(clip(other().name, 12))}</button>` : '');
 const revealHTML = () => {
   const m = moments().length, b = folk().length, bits = [m ? (m === 1 ? 'רגע אחד' : `${m}\u00a0רגעים`) : '', b ? (b === 1 ? 'ציפור אחת' : `${b}\u00a0ציפורים`) : '', petSay(), (A.name ? 'פרח אחד שיש רק ' : 'שדה אחד שיש רק ') + G('לך', 'לך', 'לכם')].filter(Boolean); if (bits.length > 1) bits[bits.length - 1] = 'ו' + bits[bits.length - 1];
-  return posterHTML(`${H1('2026', own())}<p>${bits.join(', ')}. לחיצה על ציור מספרת מאיפה הוא צמח.</p>
-  <div class="nav"><button type="button" class="btn main" id="toSym">לגלות את השנה שלי</button>${duoBtn('לשדה')}<button type="button" class="btn ear" id="tune" aria-label="לשמוע אותה, המנגינה של השדה">${I.note}<span>לשמוע אותה</span></button></div>`, '<p class="heard" id="heard" role="status" hidden></p>' + (dawnNow ? `<div class="dark" aria-hidden="true"><svg class="il n" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">${times(26, i => { const r = rng('star' + i); return dot(r() * 400, r() * 250, .8 + r() * 1.5, i % 3 ? K.paper : K.sun); })}</svg><p>לילה אחד מפריד בין מה שהיה למה שיהיה…</p></div>` : ''), ' low');
+  return posterHTML(`${H1('2026', own())}<p>${bits.join(', ')}. לחיצה על ציור מראה מה כתבת.</p>
+  <div class="nav"><button type="button" class="btn main" id="toSym">לגלות את השנה שלי</button>${duoBtn('לשדה')}<button type="button" class="btn ear" id="tune" aria-label="לשמוע אותה, המנגינה של השדה">${I.note}<span>לשמוע אותה</span></button></div>`, '<p class="heard" id="heard" role="status" hidden></p>' + (dawnNow ? `<div class="dark" aria-hidden="true"><svg class="il n" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">${times(26, i => { const r = rng('star' + i); return dot(r() * 400, r() * 250, .8 + r() * 1.5, i % 3 ? K.paper : K.sun); })}</svg><p>רגע, מסכמים את 2026…</p></div>` : ''), ' low');
 };
-const routeHTML = () => `<div class="route"><div>${H1('איך ממשיכים', 'ל-2027?', 'row')}<p class="help">שתי הדרכים מסתיימות ביעדים וביומן. ההבדל: כמה זמן מקדישים ל-2026.</p></div>
-  <div class="rts">${[['short', 'nevet', '10 דקות', 'בוחרים מה ממשיך איתך ומה נשאר ב-2026, ועוברים ליעדים עם הצעות מוכנות.'], ['full', 'har', 'ערב שלם', 'עוברים על כל רגע מהשנה, ומשם בונים את היעדים. מתאים גם לזוג.']].map(r => `<button type="button" class="tile rt2" data-route="${r[0]}">${pic(draw(r[1], 'route'))}<span><b>${r[2]}</b><span>${r[3]}</span></span></button>`).join('')}</div>
+const routeHTML = () => `<div class="route"><div>${H1('כמה זמן', G('יש לך עכשיו?', 'יש לך עכשיו?', 'יש לכם עכשיו?'), 'row')}<p class="help">בשתי הדרכים מסיימים עם יעדים ביומן.</p></div>
+  <div class="rts">${[['short', 'nevet', '10 דקות', 'בוחרים מה לקחת ל-2027, ועוברים ליעדים עם הצעות מוכנות.'], ['full', 'har', 'ערב שלם', 'עוברים על השנה לאט, רגע אחרי רגע. מתאים גם לזוג.']].map(r => `<button type="button" class="tile rt2" data-route="${r[0]}">${pic(draw(r[1], 'route'))}<span><b>${r[2]}</b><span>${r[3]}</span></span></button>`).join('')}</div>
   ${false ? '<label class="aiopt"><input type="checkbox" id="withAI"><span>להתאים לי את השאלות וההצעות עם Claude. ייקח חצי דקה, ייספר בחשבון שלך, והתשובות יישלחו ל-Claude.</span></label>' : ''}
-  <p class="v2">אין זמן עכשיו? הכול נשמר. <a class="lnk" target="_blank" rel="noopener" href="${gcal(evening())}">לקבוע לזה ערב ביומן</a></p><div id="buildBox"></div><p class="err" id="buildErr" role="status"></p></div>`;
+  <p class="v2">לא עכשיו? הכול נשמר. <a class="lnk" target="_blank" rel="noopener" href="${gcal(evening())}">לקבוע לזה ערב ביומן</a></p><div id="buildBox"></div><p class="err" id="buildErr" role="status"></p></div>`;
 /* the next evening that suits a talk: Thursday or Saturday */
 function evening() { const d = new Date(); do d.setDate(d.getDate() + 1); while (![4, 6].includes(d.getDay())); return {title: 'הערב שלנו: מה שותלים ב-2027', date: [d.getFullYear(), d.getMonth() + 1, d.getDate()], t: '20:30', min: 90, desc: `ממשיכים מכאן: ${HOME()}\nכדאי לפתוח באותו מכשיר, השדה נשמר בו.`}; }
 
@@ -4063,9 +4056,9 @@ function paintArt(id, force) {
   }
   const can = it.kind && it.t !== 'sprout' && it.text, tag = $('#tag');
   if (tag.dataset.k !== sig || force) { tag.dataset.k = sig; if (it.t !== 'sprout' && !(it.t === 'name' && !letters(A.name).length) && !(it.t === 'family' && !it.birds.length)) sayTag(); else tag.classList.remove('on'); }
-  const label = it.t === 'sprout' ? 'כאן יצמח משהו מהתשובה שלך' : it.t === 'name' ? petalLine() : it.t === 'family' ? birdLine() : it.t === 'ghost' ? 'עוד לא צמח. הזרע כבר באדמה' : '';
-  tag.innerHTML = (label ? `<span>${label}</span>` : it.cn ? `<span><b>${it.cn[0]}.</b> ${it.cn[1]}</span>` : `<span><b>${SP[it.key].n}.</b> ${SP[it.key].w}<span class="mnl">המשמעות: ${meanOf(it.key)}</span></span>`)
-    + (can && !label && !it.combo ? `<button type="button" class="swap" id="swap">${I.swap}ציור אחר</button>` : '')
+  const label = it.t === 'sprout' ? 'כאן יצמח משהו מהתשובה שלך' : it.t === 'name' ? petalLine() : it.t === 'family' ? birdLine() : it.t === 'ghost' ? 'זה של 2027, אז בינתיים הוא זרע' : '';
+  tag.innerHTML = (label ? `<span>${label}</span>` : it.cn ? `<span><b>${it.cn[0]}.</b> ${it.cn[1]}</span>` : `<span><b>הציור שלך: ${SP[it.key].n}.</b> ${SP[it.key].w}<span class="mnl">מסמל: ${meanOf(it.key)}</span></span>`)
+    + (can && !label && !it.combo ? `<button type="button" class="swap" id="swap">${I.swap}להחליף ציור</button>` : '')
     + (it.t === 'name' && letters(A.name).length ? `<button type="button" class="swap" id="tint">${I.swap}צבע אחר</button>` : '')
     + (it.t === 'family' && it.birds.length ? `<button type="button" class="swap" data-bird="1">חסרה ציפור</button>${it.birds.length > 1 ? '<button type="button" class="swap" data-bird="-1">יש אחת מיותרת</button>' : ''}` : '');
   $('#swap')?.addEventListener('click', () => { const k = swapKey(it.kind, it.text); A.swap[k] = (A.swap[k] || 0) + 1; did('swap'); paintArt(id, true); if (id === 'moments') paintRows(); $('#swap')?.focus(); });
@@ -4107,7 +4100,7 @@ function paintSigns() {
   if (box.dataset.sig !== sig) {
     box.dataset.sig = sig;
     box.innerHTML = list.map(t => `<button type="button" class="tap" data-sign="${esc(t)}">${esc(t)}</button>`).join('') + (mine || SITE ? '' : `<button type="button" class="more" id="signMore">${SIGN_MORE}</button>`);
-    $('#signHelp').textContent = mine ? 'כתבתי אותם לפי מה שכתבת. אחד מספיק, ואפשר לשנות.' : 'הנה כמה שאני מציע. אחד מספיק, ואפשר לשנות במילים שלך.';
+    $('#signHelp').textContent = mine ? 'לפי מה שכתבת. אחד מספיק, ואפשר לשנות.' : 'כמה רעיונות. לבחור אחד, או לכתוב משלך.';
     box.querySelectorAll('[data-sign]').forEach(b => b.addEventListener('click', () => { const on = f.value.trim() === b.dataset.sign; f.value = on ? '' : b.dataset.sign; f.dispatchEvent(new Event('input', {bubbles: true})); markSigns(); }));
     $('#signMore')?.addEventListener('click', e => moreSigns(e.currentTarget, w));
   }
@@ -4318,7 +4311,7 @@ const lot = n => n === 1 ? 'כדור אחד' : `${n} כדורים`;
 function drawHTML() {
   const n = ballsIn().length, y = theYear();
   return `<div class="draw"><div class="dtx">${H1('איזו שנה', 'זו הייתה?')}
-    <p id="dSay" role="status">כל תשובה ${G('שלך', 'שלך', 'שלכם')} נכנסה לגלגל. שלושה כדורים יעלו, ומהם ייצא ציור השנה.</p>
+    <p id="dSay" role="status">עכשיו נבחר ציור אחד לכל השנה, לפי 3 דברים ${G('שכתבת', 'שכתבת', 'שכתבתם')}.</p>
     <ol class="outs">${y.why.map((w, i) => `<li data-o="${i}"><i class="slot"></i><span><b></b><span></span></span></li>`).join('')}</ol></div>
     <div class="dm" id="dm"><svg class="il" viewBox="0 0 400 430" aria-hidden="true">
       ${pa('M92 330C82 366 74 392 60 420M308 330C318 366 326 392 340 420', 'none', 'class="leg"')}${tube(poly([[92, 330], [80, 372], [62, 424]]), 9, 13, K.bark, 6)}${tube(poly([[308, 330], [320, 372], [338, 424]]), 9, 13, K.bark, 6)}
@@ -4371,7 +4364,7 @@ async function runDraw(withSound) {
     if (!here()) return; fill(i, q); note(CHORD[q.c], .2); note(CHORD[q.c] + 2, .15, .07); note(CHORD[q.c] + 4, .15, .14); if (c && SP[q.s.it.key] && !q.s.it.t) speak(c, c._bus, q.s.it.key, c.currentTime + .3, .13);
     talk2(`כדור ${['ראשון', 'שני', 'שלישי'][i]}: ${q.s.say}`); await spin(1.2, 1500);
   }
-  if (!here()) return; talk2('ועכשיו, הכדור החזק'); w.b.forEach((o, i) => { if (o.in) o.e.animate([{opacity: 1}, {opacity: 0}], {duration: 500, delay: i * 40, fill: 'forwards'}); });
+  if (!here()) return; talk2('ועוד אחד, הכי חשוב'); w.b.forEach((o, i) => { if (o.in) o.e.animate([{opacity: 1}, {opacity: 0}], {duration: 500, delay: i * 40, fill: 'forwards'}); });
   const st = $('#strong'); st.hidden = false; st.innerHTML = `<span class="ball big" style="--c:${K.sun}"><b>?</b></span>`; if (c) { [0, 1, 2, 3, 4, 5, 6].forEach(i => note([0, 2, 4, 5, 6, 7, 8][i] - 7, .11 + i * .012, i * (.34 - i * .022))); hs(c, c._bus, c.currentTime + .2, {f: 300, f2: 3200, q: 1.2, d: 1.9, v: .1, a: 1.6}); }
   await spin(12, 2000); if (!here()) return; st.classList.add('pop'); await nap(230); if (here()) opened();
 }
@@ -4385,8 +4378,8 @@ function symbolHTML() {
   const y = theYear(), it = y.it, s = SP[it.key], n = y.why.length;
   return posterHTML(`${H1(G('2026 שלך הייתה', '2026 שלך הייתה', '2026 שלכם הייתה'), 'שנת ' + s.d, s.d.length > 11 ? 'long' : '')}<p class="i1">״${s.i}״</p>
   <p class="small tie">${yearBecause(y)}</p>
-  <button type="button" class="whyb" id="whyOpen">${y.why.map(q => ballHTML(q.s.it, FORCE[q.c].c, 'xs')).join('')}<span>${s.d} ${G('ואני', 'ואני', 'ואנחנו')}</span></button>
-  <div class="nav"><button type="button" class="btn main" id="toPlan">לקרוא מה זה אומר</button><button type="button" class="btn ear" id="tune" aria-label="לשמוע את השנה">${I.note}<span>לשמוע את השנה</span></button><button type="button" class="btn" id="shOpen">${I.share}<span>לשתף</span></button>${duoBtn('לשנה')}</div>`, `<div class="sym">${pic(rooted(it.key, draw(it.key, it.seed, it.opt)))}</div><p class="heard" id="heard" role="status" hidden></p>`, ' low yr');
+  <button type="button" class="whyb" id="whyOpen">${y.why.map(q => ballHTML(q.s.it, FORCE[q.c].c, 'xs')).join('')}<span>למה דווקא ${s.d}?</span></button>
+  <div class="nav"><button type="button" class="btn main" id="toPlan">להמשיך לתובנות</button><button type="button" class="btn ear" id="tune" aria-label="לשמוע את השנה">${I.note}<span>לשמוע את השנה</span></button><button type="button" class="btn" id="shOpen">${I.share}<span>לשתף</span></button>${duoBtn('לשנה')}</div>`, `<div class="sym">${pic(rooted(it.key, draw(it.key, it.seed, it.opt)))}</div><p class="heard" id="heard" role="status" hidden></p>`, ' low yr');
 }
 function paintSymbol(p, again) {
   const W = p.clientWidth, H = p.clientHeight, tall = tallView(), o = {items: [], sky: skyOf(A.year), rings: yearRings(), seed: (A.name || 'x') + 's', hz: tall ? .66 : .56, cx: tall ? .5 : .27, sun: tall ? .92 : 1.1, bare: tall};
@@ -4875,7 +4868,7 @@ async function planPicture(kind) {
   const h = gs.length ? Math.min(wall ? 330 : 360, 1010 / gs.length) : 300;
   for (const i of gs) {
     box1(c, 60, y, W - 120, h - 26, 44, K.paper); const s = Math.min(h - 56, 250); putArt(c, await artImage(art[i], s, 3, bare(art[i])), R - s, y + (h - 26 - s) / 2, s);
-    const x = R - s - 26, w = x - 100; c.font = F(500, 46); const L = wrapLines(c, IN['g' + i], w, 2); c.font = F(400, 34); const M = [...(!wall && has('r', i) ? wrapLines(c, 'נדע שזה קרה: ' + has('r', i), w, 1) : []), ...(has('s', i) ? wrapLines(c, has('s', i), w, 1) : []), ...wrapLines(c, whenTxt(i), w, 1)].slice(0, 3);
+    const x = R - s - 26, w = x - 100; c.font = F(500, 46); const L = wrapLines(c, IN['g' + i], w, 2); c.font = F(400, 34); const M = [...(!wall && has('r', i) ? wrapLines(c, 'סימן להצלחה: ' + has('r', i), w, 1) : []), ...(has('s', i) ? wrapLines(c, has('s', i), w, 1) : []), ...wrapLines(c, whenTxt(i), w, 1)].slice(0, 3);
     let ty = y + (h - 26 - (L.length * 54 + M.length * 44)) / 2 + 40; L.forEach(l => { say1(c, l, x, ty, 500, 46); ty += 54; }); M.forEach(l => { say1(c, l, x, ty, 400, 34); ty += 44; }); y += h;
   }
   if (!wall) { if (vision()) { c.font = F(400, 46); wrapLines(c, `״${vision()}״`, W - 160, 2).forEach((l, i) => say1(c, l, R, 1742 + i * 58, 400, 46)); } say1(c, 'יוצאים ל-2027', R, 1880, 500, 34); }
@@ -4892,7 +4885,7 @@ async function kitPages() {
   { const [cv, c] = page('#FFFFFF'); c.save(); c.beginPath(); c.rect(0, 0, W, 520); c.clip(); c.drawImage(await imageOf(svgFile(W, 640, `0 0 ${W} 640`, 2, fieldScene({W, H: 640, items: A.name ? [{t: 'name', key: 'name', seed: A.name, set: A.fl, text: A.name}] : [], sky: SKIES.winter, seed: A.name + 'w', at: .2, size: 300, bottom: .74}).bg)), 0, 0, W, 640); if (A.name) putArt(c, await artImage({t: 'name', seed: A.name, set: A.fl}, 330, 2), 90, 190, 330); c.restore(); rule(c, 0, W, 520);
     c.fillStyle = K.ink; say1(c, 'החורף', R, 190, 400, 120); pill(c, ownT(14), R + 12, 226, 116, 700, K.sun); say1(c, '3.1 עד 27.3.2027', R, 440, 400, 36);
     let y = 580; const h = gs.length ? Math.min(236, 700 / gs.length) : 0;
-    for (const i of gs) { const s = h - 40; putArt(c, await artImage(art[i], s, 2, bare(art[i])), R - s, y + 8, s); const x = R - s - 30; c.font = F(500, 38); let ty = y + 52; wrapLines(c, IN['g' + i], x - 90, 1).forEach(l => { say1(c, l, x, ty, 500, 38); ty += 46; }); [has('r', i) ? `נדע שזה קרה: ${has('r', i)}` : '', has('f', i) ? `פעם אחת, ${firstTxt(i)}: ${has('f', i)}` : '', `${has('s', i) ? has('s', i) + ', ' : ''}${whenTxt(i)}${has('w', i) ? `. מחכה לזה: ${has('w', i)}` : ''}`].filter(Boolean).forEach(l => { say1(c, clip(l, 62), x, ty, 400, 28); ty += 38; }); y += h; rule(c, 90, R, y - 8); }
+    for (const i of gs) { const s = h - 40; putArt(c, await artImage(art[i], s, 2, bare(art[i])), R - s, y + 8, s); const x = R - s - 30; c.font = F(500, 38); let ty = y + 52; wrapLines(c, IN['g' + i], x - 90, 1).forEach(l => { say1(c, l, x, ty, 500, 38); ty += 46; }); [has('r', i) ? `סימן להצלחה: ${has('r', i)}` : '', has('f', i) ? `פעם אחת, ${firstTxt(i)}: ${has('f', i)}` : '', `${has('s', i) ? has('s', i) + ', ' : ''}${whenTxt(i)}${has('w', i) ? `. יודעים על זה: ${has('w', i)}` : ''}`].filter(Boolean).forEach(l => { say1(c, clip(l, 62), x, ty, 400, 28); ty += 38; }); y += h; rule(c, 90, R, y - 8); }
     if (!gs.length) { say1(c, 'כאן יחכו היעדים שלך.', R, 660, 400, 36); y = 760; }
     y += 46; say1(c, 'חמישה שלבים', R, y, 500, 40); y += 30; const pw = (W - 180) / 13, tone = [K.leaf, K.sky, K.sun, K.peach, K.almond]; let x = R; [2, 4, 5, 1, 1].forEach((n, i) => { box1(c, x - n * pw, y, n * pw, 78, 0, tone[i], 2); c.font = F(500, n > 1 ? 30 : 24); c.textAlign = 'center'; c.fillText(PHASES[i].n, x - n * pw / 2, y + 48, n * pw - 8); c.textAlign = 'right'; x -= n * pw; }); y += 128;
     PHASES.forEach(p => { c.font = F(500, 26); const t = `${p.n}, ${p.w}. `; c.fillText(t, R, y); const w = c.measureText(t).width; say1(c, p.d, R - w - 8, y, 400, 26); y += 40; });
@@ -4928,7 +4921,7 @@ async function signCanvas() {
   for (const [n, i] of gs.entries()) {
     const s = small ? 112 : 150, x = R - s - 24; putArt(c, await artImage(art[i], s, 2, bare(art[i])), R - s, y + 6, s);
     let ty = y + 44; c.font = F(500, small ? 34 : 38); wrapLines(c, `${n + 1}. ${IN['g' + i]}`, x - L, small ? 1 : 2).forEach(l => { say1(c, l, x, ty, 500, small ? 34 : 38); ty += small ? 40 : 46; }); ty += 2;
-    [has('r', i) && ['נדע שזה קרה', has('r', i)], has('f', i) && ['קודם, פעם אחת', `${has('f', i)} (${firstTxt(i)}, ${firstHour(i)})`], has('s', i) && ['כל שבוע', `${has('s', i)} (${whenTxt(i)})`], has('w', i) && ['מחכה לזה', has('w', i)]].filter(Boolean).forEach(([a, b]) => {
+    [has('r', i) && ['סימן להצלחה', has('r', i)], has('f', i) && ['קודם, פעם אחת', `${has('f', i)} (${firstTxt(i)}, ${firstHour(i)})`], has('s', i) && ['כל שבוע', `${has('s', i)} (${whenTxt(i)})`], has('w', i) && ['יודעים על זה', has('w', i)]].filter(Boolean).forEach(([a, b]) => {
       const f = small ? 24 : 26; c.font = F(500, f); const w = c.measureText(a + ': ').width; c.fillText(a + ':', x, ty); c.font = F(400, f); c.fillText(clip(b, 74), x - w - 4, ty, x - w - 4 - L); ty += small ? 31 : 37; });
     y += per; rule(L, R, y - 12, 1.5);
   }
@@ -4939,7 +4932,7 @@ async function signCanvas() {
   const by = H - 344, sw = two ? 320 : 430, sh = 150;
   S.forEach((n, q) => { const x1 = R - q * (sw + 36), x0 = x1 - sw; putSig(c, q, n, x0, by, sw, sh); rule(x0, x1, by + sh + 6); say1(c, n ? (two ? n : 'חתימה: ' + n) : 'חתימה', x1, by + sh + 44, 500, 27); if (!q) say1(c, IN.signedAt ? 'נחתם ב-' + IN.signedAt : 'תאריך:', x1, by + sh + 80, 400, 25); });
   const who = [...new Set(gs.map(i => has('w', i)).filter(Boolean))].slice(0, 2).join(', '), wx = L + (two ? 230 : 360); rule(L, wx, by + sh + 6);
-  say1(c, who ? `מחכה לזה: ${clip(who, 20)}` : 'מי שמחכה לזה', wx, by + sh + 44, 500, 27); say1(c, 'חתימה בעט', wx, by + sh + 80, 400, 25);
+  say1(c, who ? `יודעים על זה: ${clip(who, 20)}` : 'מי שיודע על זה', wx, by + sh + 44, 500, 27); say1(c, 'חתימה בעט', wx, by + sh + 80, 400, 25);
   say1(c, `יוצאים ל-2027${siteName() ? '  ·  ' + siteName() : ''}`, R, H - 54, 400, 23);
   return cv;
 }
@@ -5069,7 +5062,7 @@ function launchSteps() {
   const who = whoList()[0] || {w: '', g: goals().map(i => IN['g' + i])}, l = ONCE.first().filter(e => !over(e)).sort((a, b) => stamp(a.date, a.t).localeCompare(stamp(b.date, b.t))), e = l[0];
   const S = {
     cal: {t: 'הצעד הראשון, ביומן', p: e ? `${clip(e.title, 60)}. ${e.when}` : 'כל צעד מקבל יום ושעה.', b: '<button type="button" class="btn sun" data-calopen>להכניס ליומן</button>'},
-    who: {t: 'מישהו שמחכה לזה', p: who.w ? `הודעה אחת ל${/^[א-ת]/.test(who.w) ? '' : '-'}${who.w}. היא כבר כתובה, נשאר לשלוח.` : 'הודעה אחת למישהו קרוב. היא כבר כתובה, נשאר לבחור למי.', b: `<a class="btn sun" target="_blank" rel="noopener" data-lwho href="https://wa.me/?text=${E(askWho(who))}">לשלוח בוואטסאפ</a>`},
+    who: {t: 'מישהו שיודע על זה', p: who.w ? `הודעה אחת ל${/^[א-ת]/.test(who.w) ? '' : '-'}${who.w}. היא כבר כתובה, נשאר לשלוח.` : 'הודעה אחת למישהו קרוב. היא כבר כתובה, נשאר לבחור למי.', b: `<a class="btn sun" target="_blank" rel="noopener" data-lwho href="https://wa.me/?text=${E(askWho(who))}">לשלוח בוואטסאפ</a>`},
     eye: {t: 'הדף החתום, מול העיניים', p: 'מה שרואים כל יום, זוכרים. על המקרר, או על מסך הנעילה.', b: canSave() ? '<button type="button" class="btn sun" data-lkit="pdf">להדפיס</button><button type="button" class="btn" data-lkit="wall">רקע לטלפון</button>' : '<button type="button" class="btn sun" data-lcopy>להעתיק את התוכנית</button>'}
   };
   return (({alone: ['who', 'cal', 'eye'], finish: ['who', 'cal', 'eye'], perfect: ['who', 'cal', 'eye']})[A.stop] || ['cal', 'who', 'eye']).map(k => Object.assign({k}, S[k]));
@@ -5099,7 +5092,7 @@ const quickGoal = id => { const i = goalAt(+String(id).slice(5) || 0); return IN
 
 /* ================= twelve weeks in twelve seconds: the person's own goals, dates and words, growing ================= */
 const WSKY = ['#21435E', '#5E6FB0', '#A08BE8', '#D2C5F8', '#C6EAF4', '#C6EAF4', '#CDEFDB', '#E2ECB4', '#FCD3E3', '#FFE3A0'];
-const wowStats = () => { const gs = goals(), n = weekTotal() * 12, w = whoList().filter(x => x.w).length; return [n && [n, n === 12 ? 'צעדים, אחד בכל שבוע' : 'צעדים קטנים ב-12 שבועות'], gs.length && [gs.length, gs.length === 1 ? 'יעד אחד ברור' : 'יעדים ברורים'], w ? [w, w === 1 ? 'אדם אחד שמחכה לזה' : 'אנשים שמחכים לזה'] : ifThen() ? [1, 'החלטה מראש לימים קשים'] : 0].filter(Boolean).slice(0, 3); };
+const wowStats = () => { const gs = goals(), n = weekTotal() * 12, w = whoList().filter(x => x.w).length; return [n && [n, n === 12 ? 'צעדים, אחד בכל שבוע' : 'צעדים קטנים ב-12 שבועות'], gs.length && [gs.length, gs.length === 1 ? 'יעד אחד ברור' : 'יעדים ברורים'], w ? [w, w === 1 ? 'אדם אחד שיודע על זה' : 'אנשים שיודעים על זה'] : ifThen() ? [1, 'החלטה מראש לימים קשים'] : 0].filter(Boolean).slice(0, 3); };
 const wowCarry = () => { if (A.aim?.sig === mSig() && A.aim.carry) return A.aim.carry; const p = mItems(A.proud).filter(t => heavy(t) !== 'loss')[0], t = taken()[0]; return p ? `מה שהחזיק ${G('אותך', 'אותך', 'אתכם')} ב-2026, ${mq(p, 40)}, בא ${G('איתך', 'איתך', 'איתכם')}.` : t ? `${mq(t, 40)} בא ${G('איתך', 'איתך', 'איתכם')} לכל הדרך.` : G('כבר עשית את החלק שרוב האנשים דוחים: עצרת והחלטת.', 'כבר עשית את החלק שרוב האנשים דוחים: עצרת והחלטת.', 'כבר עשיתם את החלק שרוב האנשים דוחים: עצרתם והחלטתם.'); };
 function wowPlants() {
   const gs = goals(), art = goalArt(), g = grown(), L = [], P = {1: [50], 2: [31, 69], 3: [24, 52, 79]}[gs.length] || [];
@@ -5222,7 +5215,7 @@ function finalHTML() {
       <p class="k">לאיזה יומן?</p><div class="calk" role="group" aria-label="לאיזה יומן">${calBtns()}</div>
       <details><summary>שסוכן AI יכניס בשבילי</summary><p>הטקסט הזה נותן ל-<a class="lnk" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, ל-<a class="lnk" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> או ל-<a class="lnk" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> את כל התוכנית, ומבקש להראות לפני שיוצרים.</p><div class="nav"><button type="button" class="btn sun" id="agentCopy">להעתיק את הטקסט</button></div><pre dir="rtl" id="agentPre">${esc(agentPrompt())}</pre></details></section>
     ${gs.length || vision() ? signCard() : ''}
-    ${kcard('medura', 'מי מחכה לזה', who.length ? 'הודעה אחת עכשיו, ויש בחוץ מישהו שישאל מה קורה.' : 'יעד שמישהו מחכה לו קורה יותר.', gs.length ? `<div class="stops">${whoList().map(x => `<a class="btn${x.w ? ' sun' : ''}" target="_blank" rel="noopener" data-who href="https://wa.me/?text=${E(askWho(x))}">${x.w ? 'לכתוב ל' + (/^[א-ת]/.test(x.w) ? '' : '-') + esc(x.w) : `הודעה על ״${esc(clip(x.g[0], 20))}״`}</a>`).join('')}</div>` : '')}
+    ${kcard('medura', 'למי מספרים', who.length ? 'הודעה אחת עכשיו, ויש בחוץ מישהו שישאל מה קורה.' : 'יעד שמישהו מחכה לו קורה יותר.', gs.length ? `<div class="stops">${whoList().map(x => `<a class="btn${x.w ? ' sun' : ''}" target="_blank" rel="noopener" data-who href="https://wa.me/?text=${E(askWho(x))}">${x.w ? 'לכתוב ל' + (/^[א-ת]/.test(x.w) ? '' : '-') + esc(x.w) : `הודעה על ״${esc(clip(x.g[0], 20))}״`}</a>`).join('')}</div>` : '')}
     ${kcard('notza', 'מול העיניים', 'מה שרואים כל יום, זוכרים.', `<div class="stops">${canSave() ? '<button type="button" class="btn sun" data-kit="wall">רקע למסך הנעילה</button><button type="button" class="btn" data-kit="plan">תמונה</button>' : ''}<button type="button" class="btn" data-copy>טקסט</button></div>`)}
     ${MAILS ? kcard('yareach', 'הסיכום והדרך, במייל', 'היעדים, הצעד לכל אחד, שלבי החורף ומה עושים כשנתקעים. כדי שיחכה לך ב-3.1.', `<form id="sumForm" novalidate><label class="k" for="sm">המייל שלך</label><input class="fld" type="email" id="sm" autocomplete="email" inputmode="email" dir="ltr" maxlength="120"><label class="aiopt"><input type="checkbox" id="smk"><span>אפשר לשלוח לי גם עדכונים והצעות מ-Eden Stern Studio</span></label><div class="nav"><button type="submit" class="btn sun">לשלוח לי את הסיכום</button></div><p class="err" id="smerr" role="status"></p><p class="small">המייל נשמר רק בשביל זה. ${legal('privacy', 'פרטיות')}</p></form>`) : ''}
   </div>
@@ -5383,7 +5376,7 @@ const CH = ['2026 שלך', 'היום', 'החזון', 'היעדים', 'השבוע
 const val = id => esc(IN[id] || '');
 const ta = (id, label, ph = '', rows = 2) => `<textarea class="fld" id="${id}" rows="${rows}" aria-label="${esc(label)}" placeholder="${esc(ph)}">${val(id)}</textarea>`;
 const size = t => { const l = String(t).length; return l <= 15 ? '' : l <= 30 ? 'm' : 'xs'; };
-const caption = (n, w, k) => `<p class="cap"><b>${esc(n)}.</b> ${esc(w)}${k && meanOf(k) ? `<span class="mnl">המשמעות: ${esc(meanOf(k))}</span>` : ''}</p>`;
+const caption = (n, w, k) => `<p class="cap"><b>${esc(n)}.</b> ${esc(w)}${k && meanOf(k) ? `<span class="mnl">מסמל: ${esc(meanOf(k))}</span>` : ''}</p>`;
 const bare = it => !it.t && !it.combo && TRUNK[it.key] ? draw(it.key, it.seed, it.opt) : it.t === 'family' ? familyBranch(rng(it.seed), it.birds) : itemArt(it);
 const side = (it, cap) => `<div class="sa"><div class="pic">${pic(patchBack(it) + bare(it))}</div>${cap || ''}</div>`;
 const TONES = [K.almond, K.sky, '#FFF0A8', '#CDEFDB', K.peach, K.iris, K.sand];
@@ -5411,8 +5404,8 @@ function paintGc(el) {
 let gMode = 'sc';
 function gMessage() {
   const all = p => D.areas.every(a => IN[p + a.key]), g = gaps()[0];
-  if (gMode === 'sc') return all('sc-') ? 'ככה נראית הגינה היום.' : `לוחצים או גוררים כל פרח לגובה שלו, מ-1 עד 10. בתחושה, בלי לחשוב יותר מדי.`;
-  if (!all('sg-')) return `ועכשיו הקו המקווקו: איפה כל פרח צריך להיות בסוף 2027?`;
+  if (gMode === 'sc') return all('sc-') ? 'ככה נראית הגינה היום.' : `מ-1 עד 10: כמה טוב זה היום? ללחוץ או לגרור כל פרח. לפי תחושת הבטן.`;
+  if (!all('sg-')) return `ועכשיו הקו המקווקו: איפה זה צריך להיות בסוף 2027?`;
   if (!g) return 'הגינה במקום טוב. אפשר לטפח את מה שיש.';
   return `הכי הרבה מקום לצמוח: ${short(g.a)}, מ-${g.v} ל-${g.t}. נחזור לזה כשנבחר יעדים.`;
 }
@@ -5444,7 +5437,7 @@ function vine() {
       else o.push(leaf(x, y, -34 + jit(r, 8), 44 + i * 1.6, 11) + leaf(x + 10, y, 28 + jit(r, 8), 42 + i * 1.6, 11) + (i > 6 ? at(x - 14, y - 4, -20, pa(PT.round(15, 7), K.rose)) : ''));
       o.push(`<text style="font-size:${f1(F1)}px" x="${x}" y="${226 + q * RH}">${i + 1}</text>`);
     }
-    [[0, 2, 'הקמה'], [2, 6, 'שפל צפוי'], [6, 11, 'דחיפה'], [11, 12, 'סיום'], [12, 13, 'סיכום']].forEach(([a, b, t]) => { const s = Math.max(a, from), e = Math.min(b, to); if (s < e) o.push(pa(`M${X(s) + 40} ${238 + q * RH}H${X(e - 1) - 40}`) + (narrow && e - s < 2 && b - a > 2 ? '' : `<text class="p" style="font-size:${f1(F2)}px" x="${(X(s) + X(e - 1)) / 2}" y="${f1(243 + F2 + q * RH)}">${t}</text>`)); });
+    [[0, 2, 'מתחילים'], [2, 6, 'קשה באמצע'], [6, 11, 'דוחפים'], [11, 12, 'סיום'], [12, 13, 'סיכום']].forEach(([a, b, t]) => { const s = Math.max(a, from), e = Math.min(b, to); if (s < e) o.push(pa(`M${X(s) + 40} ${238 + q * RH}H${X(e - 1) - 40}`) + (narrow && e - s < 2 && b - a > 2 ? '' : `<text class="p" style="font-size:${f1(F2)}px" x="${(X(s) + X(e - 1)) / 2}" y="${f1(243 + F2 + q * RH)}">${t}</text>`)); });
   }
   return `<svg class="il vine" style="aspect-ratio:${W}/${rows * RH - 6};${narrow ? 'max-height:none' : ''}" viewBox="0 0 ${W} ${rows * RH - 6}" role="img" aria-label="ענף עם 13 שבועות. שבועות 3 עד 6 שוקעים, ואחריהם הענף עולה עד פריחה בשבוע 13">${o.join('')}</svg>`;
 }
@@ -5464,7 +5457,7 @@ function slides() {
     <div class="st"><div class="sa sm"><div class="pic">${pic(patchBack({key: s.icon || 'lavnit'}) + itemArt({key: s.icon || 'lavnit', opt: s.icon === 'savion' ? 8 : undefined, seed: seedOf(s.title)}))}</div></div><p class="v">${esc(s.ask)}</p><p class="k">${esc(s.question)}</p>${ta('in-' + i, s.question, 'במשפט אחד')}</div>`, {cls: 'two', tm: 3}));
 
   add('bring', 0, '#CDEFDB', bringHTML, {cls: 'up', off: () => !tlItems().length, next: () => 'להמשיך'});
-  add('scores', 1, K.almond, () => `<div class="head"><div>${H1('איפה זה', 'עומד היום?', 'm row')}</div><div class="seg" role="group" aria-label="מה מודדים"><button type="button" data-gm="sc">היום</button><button type="button" data-gm="sg">סוף 2027</button></div></div>${garden()}<div class="gsay"><p class="v" id="gmsg" role="status"></p></div>`, {cls: 'rec', init: wireGarden, tm: 5, next: () => IN.route === 'short' ? 'לחזון' : 'לתחום הראשון'});
+  add('scores', 1, K.almond, () => `<div class="head"><div>${H1('איך זה', 'היום?', 'm row')}</div><div class="seg" role="group" aria-label="מה מודדים"><button type="button" data-gm="sc">היום</button><button type="button" data-gm="sg">סוף 2027</button></div></div>${garden()}<div class="gsay"><p class="v" id="gmsg" role="status"></p></div>`, {cls: 'rec', init: wireGarden, tm: 5, next: () => IN.route === 'short' ? 'לחזון' : 'לתחום הראשון'});
   d.areas.forEach((a, i) => add('ar-' + a.key, 1, AREA[a.key].c, () => {
     const v = IN['sc-' + a.key], t = IN['sg-' + a.key];
     return `<div class="st"><div><p class="eye">תחום ${i + 1} מתוך ${d.areas.length}${v ? ` · היום ${esc(v)}${t ? `, בסוף 2027 ${esc(t)}` : ''}` : ''}</p>${H1('', esc(a.name), size(a.name))}</div><p class="lead">${esc(a.line)}</p></div>${side({key: a.icon, seed: 'area'})}
@@ -5478,20 +5471,20 @@ function slides() {
   }, {cls: 'rec sum', init: wireGarden, next: 'לרגע אחד מהשנה'});
   add('m26', 1, '#FFE97A', () => `<div class="st"><div><p class="eye">רגע לפני ההפסקה</p>${H1('תמונה אחת', 'מכל השנה', 'm')}</div><p class="lead">איזה רגע אחד מהשנה שווה לתלות על הקיר? משפט אחד, ואז קמים לשתות משהו.</p>${ta('m26', 'הרגע אחד של 2026', 'הרגע שלך, במשפט')}</div><div class="sa" id="m26art"></div>`, {cls: 'two', tm: 3, next: 'לחזון', init: el => { const p = () => { const t = IN.m26 || '', it = t.trim() ? {key: chooseFor(t, 'moment'), seed: seedOf(t)} : {t: 'sprout', seed: 'm26'}; if (el.dataset.k === (it.key || 's') + it.seed) return; el.dataset.k = (it.key || 's') + it.seed; $('#m26art').outerHTML = side(it, it.key ? caption(SP[it.key].n, SP[it.key].w, it.key) : '<p class="cap">כאן יצמח הרגע שלך</p>').replace('class="sa"', 'class="sa" id="m26art"'); }; p(); $('#m26').addEventListener('input', () => { IN.m26 = $('#m26').value; p(); }); }});
 
-  add('vision', 2, K.peach, () => `<div class="st"><div><p class="eye">${IN.route === 'short' ? 'ככה זה היום. ולאן הולכים?' : 'אחרי השנה שהייתה, לאן הולכים?'}</p>${H1(G('החזון שלך,', 'החזון שלך,', 'החזון שלכם,'), 'במשפט', 'm')}</div><p class="lead">${A.wish ? `זה מה ${G('שכתבת', 'שכתבת', 'שכתבתם')} על סוף 2027. אפשר לדייק, ואפשר להשאיר.` : 'סוף 2027, בהווה, כאילו זה כבר קרה. לא חייבים לדעת הכול: משפט אחד שמרגיש נכון מספיק.'}</p>
-    <textarea class="fld big2" id="v27" rows="3" maxlength="240" aria-label="החזון לסוף 2027" placeholder="${esc(visionPh())}">${esc(vision())}</textarea>${visionHelp()}${IN.route === 'short' ? '' : `<label class="hr"><span class="k" style="display:block;margin-bottom:8px">ובעוד שנתיים, ב-2029?</span>${ta('v29', '2029 במשפט אחד', '', 1)}</label>`}<p class="cap2">כותבים פעם אחת. אחר כך רק קוראים, כל ערב לפני השינה.</p></div>
+  add('vision', 2, K.peach, () => `<div class="st"><div><p class="eye">${IN.route === 'short' ? 'עכשיו קדימה' : 'אחרי השנה שהייתה'}</p>${H1('איך נראה', 'סוף 2027?', 'm')}</div><p class="lead">${A.wish ? `זה מה ${G('שכתבת', 'שכתבת', 'שכתבתם')} קודם. אפשר לשנות, אפשר להשאיר.` : 'לכתוב כאילו זה כבר קרה. משפט אחד מספיק.'}</p>
+    <textarea class="fld big2" id="v27" rows="3" maxlength="240" aria-label="החזון לסוף 2027" placeholder="${esc(visionPh())}">${esc(vision())}</textarea>${visionHelp()}${IN.route === 'short' ? '' : `<label class="hr"><span class="k" style="display:block;margin-bottom:8px">ובעוד שנתיים, ב-2029?</span>${ta('v29', '2029 במשפט אחד', '', 1)}</label>`}<p class="cap2">כדאי לקרוא את המשפט הזה מדי פעם, לפני השינה.</p></div>
     <div class="sa"><div class="pic">${pic(draw('har', A.name))}</div></div>`, {cls: 'two vis', init: wireVision, tm: IN.route === 'short' ? 0 : 5, next: () => IN.route === 'short' ? 'לבחור יעדים' : 'להמשיך'});
   add('open', 3, '#CDEFDB', () => `<div class="st"><div><p class="eye">לפני שבוחרים</p>${H1('כל מה', 'שפתוח', 'm')}</div><p class="lead">שורה לכל דבר: פרויקטים, החלטות, דברים שמחכים, רעיונות. גדול וקטן, בלי סדר.</p>${ta('open', 'כל מה שפתוח, שורה לכל דבר', '', 8)}</div><div class="sa"><div class="pic" id="openArt"></div><p class="cap" id="openCap" role="status"></p></div>`, {cls: 'two', tm: 10, next: 'למיין', init: () => { const p = () => { const n = openLines().length; $('#openArt').innerHTML = pic(patchBack({key: 'savion'}) + FLORA.savion(rng('open'), Math.max(1, Math.min(8, n)))); $('#openCap').innerHTML = n ? `<b>${n === 1 ? 'זרע אחד' : n + ' זרעים'} באוויר.</b> עכשיו נחליט מי נוחת.` : 'כל שורה היא זרע באוויר.'; }; p(); $('#open').addEventListener('input', () => { IN.open = $('#open').value; p(); }); }});
   add('sort', 3, '#CDEFDB', () => {
     const L = openLines(); if (!L.length) return `${H1('מה', 'נכנס עכשיו?', 'm row')}<p class="lead">עוד אין מה למיין. אפשר לחזור צעד ולכתוב את מה שפתוח, או פשוט להמשיך.</p>`;
     return `<div class="head">${H1('מה', 'נכנס עכשיו?', 'm row')}<p class="v" id="sortN" role="status"></p></div><div class="sortl">${L.map((l, i) => `<div class="so"><p class="t">${esc(l)}</p><div class="seg" role="group" aria-label="${esc(l)}">${[['now', 'בחורף הזה'], ['later', 'אחר כך'], ['free', 'לשחרר']].map(o => `<button type="button" data-so="${i}" data-v="${o[0]}" aria-pressed="${sortOf(l) === o[0]}">${o[1]}</button>`).join('')}</div></div>`).join('')}</div>`;
   }, {cls: 'up', next: 'לבחור יעדים', init: el => { const L = openLines(), n = () => { const e = $('#sortN'); if (e) { const c = L.filter(l => sortOf(l) === 'now').length; e.textContent = c > 3 ? `${c} לחורף הזה. עד 3 זה מספר שמחזיק.` : c ? `${c === 1 ? 'אחד' : c} לחורף הזה` : 'לחיצה אחת לכל שורה'; } }; n(); el.querySelectorAll('[data-so]').forEach(b => b.addEventListener('click', () => { const l = L[+b.dataset.so]; IN.sort = Object.assign({}, IN.sort, {[l]: sortOf(l) === b.dataset.v ? '' : b.dataset.v}); save(); el.querySelectorAll(`[data-so="${b.dataset.so}"]`).forEach(x => x.setAttribute('aria-pressed', sortOf(l) === x.dataset.v)); n(); })); }});
-  add('pick', 3, K.paper, () => `<div class="head"><div>${vision() ? `<p class="eye">החזון: ״${esc(clip(vision(), 70))}״</p>` : ''}${H1(G('מה יקרב אותך', 'מה יקרב אותך', 'מה יקרב אתכם'), 'הכי הרבה?', 'm row')}</div><p class="v" id="pickN" role="status"></p></div>${mirrorScores() ? `<p class="v msc">${esc(mirrorScores())}</p>` : ''}<p class="v">עד 27.3. יעד אחד מספיק, שלושה זה המקסימום.</p><div class="pickl" id="pickl"></div>
+  add('pick', 3, K.paper, () => `<div class="head"><div>${vision() ? `<p class="eye">החזון: ״${esc(clip(vision(), 70))}״</p>` : ''}${H1('מה עושים', 'עד 27.3?', 'm row')}</div><p class="v" id="pickN" role="status"></p></div>${mirrorScores() ? `<p class="v msc">${esc(mirrorScores())}</p>` : ''}<p class="v">לבחור 1 עד 3 דברים. גם אחד זה מצוין.</p><div class="pickl" id="pickl"></div>
     <div class="addrow"><input type="text" class="fld" id="own" maxlength="80" placeholder="או במילים שלך" aria-label="יעד משלך"><button type="button" class="btn" id="ownAdd">לבחור</button>${window.claude && !SITE ? '<button type="button" class="btn sun" id="askAI">עוד הצעות מ-Claude</button>' : ''}</div><p class="note" id="aiNote" role="status"></p>`, {cls: 'up', init: wirePick, skipPg: () => goals().length > 0, next: () => (goals().length > 1 ? 'ליעד הראשון' : goals().length ? 'לדייק את היעד' : 'בלי יעדים כרגע')});
   [0, 1, 2].forEach(n => add('steps' + (n || ''), 3, [K.sky, '#CDEFDB', K.almond][n], () => goalHTML(n), {cls: 'up goal', off: () => goals().length <= n, init: () => wireGoal(n), fwd: goalFwd, bck: goalBck, next: () => gq < ASK.length - 1 ? ASK[gq].next : goals().length > n + 1 ? 'ליעד הבא' : 'להמשיך'}));
   add('week', 4, K.iris, weekHTML, {cls: 'wk', off: () => !goals().length, init: wireWeek, next: 'להמשיך'});
   const st = HALT[A.stop]; add('weeks', 4, K.sand, () => `<div>${H1('ומה אם', 'נתקעים?', 'm row')}</div>${vine()}<div class="rl two2"><div class="hr"><p class="k">${st ? esc(stopName(A.stop)) : 'שבועות 3 עד 6'}</p><p class="v">${st ? st.see : 'השפל מגיע אצל כמעט כולם, והוא לא אומר כלום על היעד.'}</p></div><div class="hr"><p class="k">אז הפעם</p><p class="v">${st ? st.do : 'פספסת פעם אחת? לא מפספסים פעמיים.'}</p></div></div>${ifThenHTML()}`, {cls: 'up', init: wireIfThen, next: 'להמשיך'});
-  add('me27', 5, K.almond, () => { const gs = goals(); return `<div class="st"><div><p class="eye">המכתב ייפתח ביומן בשבת 27.3, בסוף 12 השבועות</p>${H1(G('מכתב ממך,', 'מכתב ממך,', 'מכתב מכם,'), G('אליך', 'אלייך', 'אליכם'), 'm')}</div><p class="lead">מה חשוב לזכור עד אז?</p>${ta('letter', 'מכתב לעצמך', '', 5)}<div class="signs" role="group" aria-label="התחלות של משפט, לחיצה כותבת">${OPENERS().map(t => `<button type="button" class="tap" data-op="${esc(t)}">${esc(t)}…</button>`).join('')}</div></div>
+  add('me27', 5, K.almond, () => { const gs = goals(); return `<div class="st"><div><p class="eye">המכתב ייפתח ביומן בשבת 27.3, בסוף 12 השבועות</p>${H1(G('מכתב ממך,', 'מכתב ממך,', 'מכתב מכם,'), G('אליך', 'אלייך', 'אליכם'), 'm')}</div><p class="lead">${G('מה תרצה לקרוא ביום הזה?', 'מה תרצי לקרוא ביום הזה?', 'מה תרצו לקרוא ביום הזה?')}</p>${ta('letter', 'מכתב לעצמך', '', 5)}<div class="signs" role="group" aria-label="התחלות של משפט, לחיצה כותבת">${OPENERS().map(t => `<button type="button" class="tap" data-op="${esc(t)}">${esc(t)}…</button>`).join('')}</div></div>
     <div class="sa"><div class="pic">${pic(patchBack({key: 'env'}) + envelope())}</div>${gs.length ? `<div class="lset"><p class="k">מה שנסגר היום</p>${gs.map(i => `<p>${esc(clip(has('r', i) || IN['g' + i], 60))}</p>`).join('')}</div>` : ''}</div>`; }, {cls: 'two letter', init: el => el.querySelectorAll('[data-op]').forEach(b => b.addEventListener('click', () => { const f = $('#letter'), v = f.value.trimEnd(); f.value = (v ? v + (/[.!?]$/.test(v) ? '\n' : '.\n') : '') + b.dataset.op + (/ש$/.test(b.dataset.op) ? '' : ' '); f.dispatchEvent(new Event('input', {bubbles: true})); f.focus(); f.setSelectionRange(f.value.length, f.value.length); b.hidden = true; })), next: () => (goals().length || vision() ? 'להמשיך לחתימה' : 'לראות את התוכנית שלי')});
   add('sign', 6, '#FFF0A8', signHTML, {cls: 'up sign', off: () => !goals().length && !vision(), init: wireSign, next: () => (signedAll() ? G('לראות את 2027 שלך', 'לראות את 2027 שלך', 'לראות את 2027 שלכם') : 'להמשיך בלי חתימה')});
   add('wow', 7, K.almond, wowHTML, {cls: 'full wowsl', off: () => !goals().length && !vision(), init: wireWow, next: 'להמשיך'});
@@ -5569,7 +5562,7 @@ const isPg = m => [...m.addedNodes, ...m.removedNodes].every(n => n.nodeType !==
 setTimeout(() => { const ob = new MutationObserver(l => { if (l.some(m => !isPg(m))) fitSoon(); }); ['#stage', '#qbox', '#sheet'].forEach(s => ob.observe($(s), {childList: true, subtree: true})); let w = innerWidth, h = innerHeight; addEventListener('resize', () => { if (typingNow()) return; if (innerWidth !== w || Math.abs(innerHeight - h) > 40) { w = innerWidth; h = innerHeight; fitSoon(160); } }); document.addEventListener('focusout', () => fitSoon(420)); document.fonts?.ready.then(() => fitSoon(60)); }, 0);
 
 /* the last page: one thing on the screen, and a shelf with the rest */
-const SHELF = [['.kcal', 'geut', 'היומן'], ['.ksign', 'zayit', 'הדף החתום'], ['#kWho', 'medura', 'מי מחכה לזה'], ['#kEye', 'notza', 'רקע ותמונה'], ['#kMail', 'yareach', 'סיכום במייל'], ['.track', 'tabaot', 'הציון השבועי'], ['.inv', 'gahlilit', 'להזמין חבר'], ['.rate', 'kalanit', 'איך היה?'], ['.offs', 'shibolet', 'מה הלאה'], ['.ft', 'shorashim', 'על החוויה']];
+const SHELF = [['.kcal', 'geut', 'היומן'], ['.ksign', 'zayit', 'הדף החתום'], ['#kWho', 'medura', 'למי מספרים'], ['#kEye', 'notza', 'רקע ותמונה'], ['#kMail', 'yareach', 'סיכום במייל'], ['.track', 'tabaot', 'הציון השבועי'], ['.inv', 'gahlilit', 'להזמין חבר'], ['.rate', 'kalanit', 'איך היה?'], ['.offs', 'shibolet', 'מה הלאה'], ['.ft', 'shorashim', 'על החוויה']];
 let FS = 'arrive';
 function fitFinal(s) {
   if (!s.querySelector('#shelf')) { const k = s.querySelector('.kit'); if (!k) return; const g = [...k.querySelectorAll('.kgrid > section')].filter(x => !x.matches('.kcal,.ksign')); g.forEach(x => { const t = x.querySelector('h2')?.textContent || ''; x.id = /מחכה/.test(t) ? 'kWho' : /עיניים/.test(t) ? 'kEye' : /במייל/.test(t) ? 'kMail' : ''; });
@@ -5666,7 +5659,7 @@ let PAIR = null, pairT = 0, pairPoll = 0, pairBusy = false;
 const FAR = () => !!SITE?.api;
 const secret = () => { const b = crypto.getRandomValues(new Uint8Array(24)); return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const cleanName = v => [...String(v || '')].filter(c => /[\p{L} '׳״-]/u.test(c)).slice(0, 14).join('').trim();
-const PTXT = [['people', 'האנשים של השנה'], ['work', 'מה ממלא את הימים'], ['moments', 'רגעים מהשנה'], ['hard', 'מה היה הכי קשה'], ['proud', 'במה הכי גאים'], ['wish', 'משאלה ל-2027']];
+const PTXT = [['people', 'האנשים של השנה'], ['work', 'מה עשית רוב השנה'], ['moments', 'רגעים מהשנה'], ['hard', 'מה היה הכי קשה'], ['proud', 'במה הכי גאים'], ['wish', 'משאלה ל-2027']];
 function pairClean(o) {
   if (!o || typeof o !== 'object') return null;
   const t = v => (typeof v === 'string' && v.trim() ? clip(v, 400) : ''), r = {n: cleanName(o.n), g: /^[mf]$/.test(o.g) ? o.g : 'p', year: YEARS.some(y => y[0] === o.year) ? o.year : '', stop: HALT[o.stop] ? o.stop : '', areas: Array.isArray(o.areas) ? o.areas.filter(k => AREA[k]).slice(0, 6) : [], sym: SP[o.sym] ? o.sym : ''};
