@@ -446,6 +446,19 @@ h1:focus,h2:focus{outline:none}
 .cons li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;border-top:var(--ln) solid var(--ink);padding-top:13px}
 .cons .ic{width:26px;height:26px;margin-top:2px}
 .cons b{font-weight:500;font-size:20px}.cons p{font-size:17px;margin-top:1px}
+.perm{list-style:none;padding:0;margin:12px 0 6px;display:grid}
+.perm li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:var(--ln) solid var(--ink);padding:10px 0}
+.perm li>.ic{width:24px;height:24px}
+.perm b{display:block;font-weight:500;font-size:19px;line-height:1.25}
+.perm p{font-size:15px;line-height:1.35;margin:1px 0 0}
+.pbtn{min-height:44px;min-width:92px;padding:0 16px;border:var(--ln) solid var(--ink);border-radius:999px;background:var(--sun);color:var(--ink);font:inherit;font-size:17px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pbtn.ok{background:#CDEFDB;cursor:default}
+.pbtn .ic{width:18px;height:18px}
+.pbtn[disabled]{opacity:.6}
+.pnote{min-height:1.35em;margin:0 0 4px;text-align:center}
+.inapp{display:grid;justify-items:start;gap:8px;border:var(--ln) solid var(--ink);border-radius:18px;padding:10px 14px;margin-top:10px;background:#FFF3B8}
+.inapp p{font-size:15px;margin:0}
+@media (max-height:620px){.perm{margin:6px 0 2px}.perm li{padding:6px 0}.perm b{font-size:17px}.perm p{font-size:14px}.pbtn{min-height:40px}}
 .help3{display:grid;gap:10px;margin-top:20px}.help3 .btn{text-decoration:none;color:inherit}
 #sheet.calm .shin{background:var(--iris)}
 .aiopt{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;font-size:17px;line-height:1.4;margin-top:16px;cursor:pointer}
@@ -793,6 +806,29 @@ body.kb #onb.ask .q{padding-top:10px;padding-bottom:calc(var(--bar) + 20px)}
 .whn{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:14px;font-size:18px;font-weight:500}
 .dys{display:inline-flex;gap:5px}.dys button{width:44px;height:44px;border-radius:99px;border:var(--ln) solid var(--ink);background:transparent;font-size:18px;font-weight:500;padding-bottom:3px}
 .dys button[aria-pressed=true]{background:var(--iris)}
+.sl.ywk,.sl.rds{gap:clamp(8px,1.7vh,18px);grid-template-columns:minmax(0,640px);justify-content:center}
+.ywh{display:grid;gap:4px}.ywh h1,.ywh p{margin:0}
+.ywprefs{display:grid;gap:6px}.ywp{display:flex;align-items:center;gap:8px}.ywp .k{margin:0;min-width:4.7em;font-size:16px}.ywp .seg{flex:1;min-width:0}.ywp .seg button{flex:1;min-height:40px;padding:0 4px 3px;font-size:16px}
+.ywgw{display:grid;gap:3px}.ywg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:var(--ln) solid var(--ink);border-radius:20px;background:var(--paper);overflow:clip}
+.ywc{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:5px 3px 8px;min-height:clamp(74px,14vh,128px);border:0;background:transparent;font:inherit;color:inherit;cursor:pointer}.ywc+.ywc{border-inline-start:var(--ln) solid var(--ink)}
+.ywc b{font-weight:500;font-size:18px;line-height:1.1}.ywc i{font-style:normal;font-size:clamp(11px,3.1vw,14px);line-height:1;padding:4px 0 5px;text-align:center;border-radius:99px;background:var(--c);direction:ltr;font-variant-numeric:tabular-nums}
+.ywc.off{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(30,69,49,.18) 6px 7px)}.ywc.off b{opacity:.45}
+.ywn{margin:0;font-size:13px;text-align:center}
+.ywl{display:grid;gap:6px}
+.ywr{display:flex;align-items:center;gap:10px;width:100%;text-align:start;min-height:48px;padding:3px 14px 5px;border:var(--ln) solid var(--ink);border-radius:18px;background:var(--paper);font:inherit;color:inherit;cursor:pointer}
+.ywr i{width:16px;height:16px;border-radius:99px;background:var(--c);border:var(--ln) solid var(--ink);flex:none}.ywr>span{flex:1;min-width:0;display:grid;line-height:1.2}.ywr b{font-weight:500;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ywr>span>span{font-size:15px}.ywr u{font-size:15px;text-underline-offset:3px;flex:none}
+.ywm{margin:0;font-size:16px;font-weight:500;text-align:center}
+.rdbar{display:flex;border:var(--ln) solid var(--ink);border-radius:99px;overflow:hidden;min-height:28px}
+.rdbar span{flex:var(--n) 1 0;background:var(--c);display:flex;align-items:center;justify-content:center;font-size:13px;white-space:nowrap;overflow:hidden;min-width:0;padding-bottom:2px}.rdbar span+span{border-inline-start:var(--ln) solid var(--ink)}
+.rdl{list-style:none;margin:0;padding:0;border:var(--ln) solid var(--ink);border-radius:20px;background:var(--paper);overflow:clip}
+.rdl li+li{border-top:var(--ln) solid var(--ink)}
+.rdl li>*{display:flex;gap:12px;align-items:center;width:100%;min-height:44px;padding:3px 14px 5px;text-align:start;border:0;background:transparent;font:inherit;color:inherit;line-height:1.2}.rdl button{cursor:pointer}
+.rdl b{font-weight:500;min-width:2.9em;font-size:17px;direction:ltr;text-align:right}
+.rdl li>*>span{flex:1;min-width:0}.rdl strong{font-weight:500;font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rdl span span{font-size:14px;display:block}
+.rdc{display:grid;gap:4px}.rdc .btn{justify-content:center}.rdc .small{margin:0;text-align:center}
+#sheet.wkslot .dys{flex-wrap:wrap}#sheet.wkslot .dys button{width:40px;height:40px}#sheet.wkslot .tim{justify-self:start}
+@media (max-height:700px){.ywh p{font-size:16px}.ywn{display:none}.ywr{min-height:44px}.ywr b{font-size:16px}.ywr>span>span{font-size:14px}.ywp .seg button{min-height:36px;font-size:15px}.rdl li>*{min-height:40px}}
+@media (max-height:620px){.ywh p{display:none}.ywc{min-height:66px}.ywr{min-height:38px}.ywr>span>span{display:none}.ywm{display:none}.rdl span span{display:none}.rdl li>*{min-height:36px}.rdbar{min-height:22px}.sl.goal .gpic{width:56px}.sl.goal .qsum{min-height:0;padding-block:3px}.sl.goal .qsum .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.sl.goal .qsum i{display:none}.sl.goal .qnow .help{display:none}.sl.goal h1.gname{font-size:26px}}
 .cal1{display:flex;gap:8px;align-items:center;font-size:17px;line-height:1.35;min-height:2.7em;margin-top:8px}.cal1 .ic{width:18px;height:18px}
 .big2.fld{font-size:clamp(21px,2.3cqi,32px)!important;line-height:1.3}
 
@@ -1056,7 +1092,8 @@ body.kb .sl{overflow:hidden auto}
 .wk{font-size:19px;font-weight:500;margin:0}.wow h1{margin:0;outline:0}.wtx h1{font-size:clamp(32px,7.6cqw,66px);line-height:1.08;max-width:15em;text-wrap:balance}.ws{font-size:20px;line-height:1.35;margin:0;max-width:26em}
 .wend h1{font-size:clamp(36px,8.4cqw,76px)}.wv{font-size:clamp(19px,2.4cqw,26px);line-height:1.35;margin:0;max-width:28em}.wnm{list-style:none;display:flex;gap:10px;margin:6px 0 0;padding:0;justify-content:center}.wnm li{background:var(--paper);border:var(--ln) solid var(--ink);border-radius:20px;padding:6px 12px 9px;display:grid;max-width:9.6em}.wnm b{font-weight:500;font-size:32px;line-height:1.1}.wnm span{font-size:15px;line-height:1.2}
 .wc{font-size:18px;font-weight:500;line-height:1.38;margin:2px 0 0;max-width:27em;background:var(--sun);border:var(--ln) solid var(--ink);border-radius:18px;padding:7px 15px 9px}#wwR{min-height:44px;text-decoration:underline;text-underline-offset:4px}
-.wbl{position:absolute;inset-inline:16px;top:34%;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.wbl span{background:var(--paper);color:var(--ink);border:var(--ln) solid var(--ink);border-radius:99px;padding:6px 16px 8px;font-size:18px;animation:mirIn .5s both;animation-delay:calc(var(--i)*.14s)}.wbl span.in{background:var(--sun)}.wbl.blow span{animation:wblow 1.7s cubic-bezier(.5,0,.8,.4) both;animation-delay:calc(var(--i)*.12s)}
+.wbl{position:absolute;inset-inline:16px;top:34%;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.wbl span{background:var(--paper);color:var(--ink);border:var(--ln) solid var(--ink);border-radius:99px;padding:6px 16px 8px;font-size:18px;animation:mirIn .5s both;animation-delay:calc(var(--i)*.14s)}.wbl span.in{background:var(--sun)}.wgate{position:absolute;inset-inline:0;top:70px;padding:0 max(20px,6cqw);display:grid;gap:14px;justify-items:center;text-align:center;z-index:4;color:var(--paper)}.wgate[hidden]{display:none}.wgate h1{font-size:clamp(34px,8.4cqw,72px);line-height:1.12}.wgate h1 .pl{color:var(--ink)}.wgate .wplay{color:var(--ink);display:inline-flex;align-items:center;gap:10px;min-width:176px;justify-content:center;font-size:22px;margin-top:8px}.wgate .wplay svg{width:18px;height:18px}.wgate .btn.txt{color:inherit}
+@media (max-height:620px) and (max-aspect-ratio:1/1){.wgate{top:58px;gap:8px}.wgate h1{font-size:clamp(28px,7.4cqw,60px)}.wgate .wplay{margin-top:2px}}.wart{position:absolute;left:50%;top:max(228px,41%);transform:translateX(-50%);width:min(44cqw,27cqh);aspect-ratio:1;border-radius:50%;background:var(--paper);border:var(--ln) solid var(--ink);display:grid;place-items:center;z-index:2}.wart[hidden]{display:none}.wart svg{width:82%;height:82%}.wtx.wsaid h1{font-size:clamp(25px,6cqw,50px);line-height:1.15}.wpg{position:absolute;inset-inline:18px 84px;top:30px;display:flex;gap:4px;justify-content:center;z-index:4}.wpg i{flex:1 1 0;max-width:40px;height:6px;border-radius:9px;background:var(--paper);border:1px solid var(--ink);opacity:.6}.wpg i.was,.wpg i.on{background:var(--sun);opacity:1}.wow.gated .wpg{display:none}@media (min-aspect-ratio:1/1){.wgate{inset-inline:50% 0;top:18%;text-align:start;justify-items:start}.wart{left:75%;top:20%;width:min(30cqw,42cqh)}.wtx{width:auto}}.wbl.blow span{animation:wblow 1.7s cubic-bezier(.5,0,.8,.4) both;animation-delay:calc(var(--i)*.12s)}
 @keyframes wblow{0%{opacity:1;transform:none}30%{transform:translate(12px,-8px) rotate(4deg)}100%{opacity:0;transform:translate(-120vw,-34vh) rotate(-50deg)}}
 @media (min-aspect-ratio:1/1){.wtx,.wend{inset-inline:50% 0;top:12%;text-align:start;justify-items:start}.wpl{right:42%}.wsun{left:30%}.wnm{justify-content:start}.wbl{inset-inline:50% 5%;top:46%;justify-content:flex-start}}
 
@@ -2338,7 +2375,7 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const canTalk = () => !INAPP && (SITE || !window.claude ? !!SR : !!DT);
 let ear = null; /* who is listening now: {part, final, end} */
 function listen(h) {
-  hush(); ear = h;
+  hush(); airplay(false); ear = h;
   if (DT) { DT.start().catch(e => heardEnd(e && e.code === 'not_granted' ? 'no' : 'x')); return; }
   /* phones: one sentence at a time and start again, because long listening repeats words on Android */
   let live = '', last = '', quiet = 0, want = true, r;
@@ -2514,7 +2551,7 @@ const pic = (inner, cls = '') => `<svg class="il${cls ? ' ' + cls : ''}" viewBox
 const H1 = (a, b, cls = '') => `<h1${cls ? ` class="${cls}"` : ''}>${a}${b ? `${a ? (/\brow\b/.test(cls) ? ' ' : ' <br>') : ''}<span class="pl">${b}</span>` : ''}</h1>`;
 const ico = d => `<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const I = {
-  back: ico('M4 10h12M11 5l5 5-5 5'), sndOn: ico('M3 7.6h2.6L9.4 4.4v11.2L5.6 12.4H3ZM12.6 7.2a3.6 3.6 0 0 1 0 5.6M14.8 4.900a6.800 6.800 0 0 1 0 10.200'), sndOff: ico('M3 7.6h2.6L9.4 4.4v11.2L5.6 12.4H3ZM12.800 7.800l4 4M16.800 7.800l-4 4'), swap: ico('M3.500 8.500A6.800 6.800 0 0 1 16 7M16.500 3.500V7.200H12.800M16.500 11.500A6.800 6.800 0 0 1 4 13M3.500 16.500V12.800H7.200'),
+  cal: ico('M3.500 4.500h13v12h-13ZM3.500 8.200h13M7 2.800v3.400M13 2.800v3.400'), back: ico('M4 10h12M11 5l5 5-5 5'), sndOn: ico('M3 7.6h2.6L9.4 4.4v11.2L5.6 12.4H3ZM12.6 7.2a3.6 3.6 0 0 1 0 5.6M14.8 4.900a6.800 6.800 0 0 1 0 10.200'), sndOff: ico('M3 7.6h2.6L9.4 4.4v11.2L5.6 12.4H3ZM12.800 7.800l4 4M16.800 7.800l-4 4'), swap: ico('M3.500 8.500A6.800 6.800 0 0 1 16 7M16.500 3.500V7.200H12.800M16.500 11.500A6.800 6.800 0 0 1 4 13M3.500 16.500V12.800H7.200'),
   mic: ico('M10 2.500a2.600 2.600 0 0 1 2.600 2.600v4.300a2.600 2.600 0 0 1-5.200 0V5.100A2.600 2.600 0 0 1 10 2.500ZM4.800 9.200a5.200 5.200 0 0 0 10.400 0M10 14.400v3.100M7.200 17.500h5.600'),
   note: ico('M7.500 15.200V4.300l8.500-1.600v10.700M7.500 15.200a2.200 2.200 0 1 1-4.400 0a2.200 2.200 0 0 1 4.400 0ZM16 13.400a2.200 2.200 0 1 1-4.400 0a2.200 2.200 0 0 1 4.400 0Z'),
   share: ico('M10 12.500V2.800M6.300 6.300L10 2.600l3.700 3.700M5.600 9.200H4.300v8h11.400v-8h-1.300'), close: ico('M5 5l10 10M15 5L5 15'), lock: ico('M5 9h10v8H5ZM7 9V6.500a3 3 0 0 1 6 0V9M10 12.200v1.800'),
@@ -2888,7 +2925,7 @@ function mirror() {
   /* 8. what was asked for 2027: how much, in which words, and whether it was there before */
   const wq = W.slice(0, 3).map(t => mq(t, 22)).join(' · '), WL = 'מה ש{ביקשת}';
   if (W.some(t => /שקט עם כסף/.test(t)) && H.some(t => /כסף/.test(t))) add('money', 8.3, 'rimon', WL, 'לא יותר כסף,', 'שקט', 'הכסף מופיע {אצלך} פעמיים: כקושי של 2026, וכמשאלה ל-2027. אבל במשאלה לא {כתבת} ״יותר כסף״. {כתבת} ״שקט עם כסף״. זה יעד אחר לגמרי.', '״הכסף״ · ״שקט עם כסף״', 'שקט עם כסף מתחיל בלדעת מספר אחד: כמה נכנס וכמה יוצא.', 'איזה מספר, אם [תדע|תדעי|תדעו] אותו, ירגיע?', {goal: Object.assign({k: 'money'}, goalFor('money'), {know: '3 חודשים שבהם רשום כל מה שנכנס ויצא', first: 'לפתוח טבלה אחת של הכנסות והוצאות'}), gwhy: 'מ״שקט עם כסף״'});
-  if (W.some(t => /עבודה שכיף לקום/.test(t)) && /עצמאי/.test(A.work)) add('boss', 8.1, 'dvora', WL, 'ומי', 'הבוס?', `{ביקשת} ״עבודה שכיף לקום אליה״, וב״מה עשית רוב השנה״ {כתבת} ${mq(mItems(A.work).find(t => /עצמאי/.test(t)), 20)}. כלומר מי שצריך לאשר את השינוי [הוא אתה|היא את|הם אתם].`, '״עבודה שכיף לקום אליה״ · ' + mq(mItems(A.work).find(t => /עצמאי/.test(t)), 20), 'לעצמאים אין מי שיגיד ״מעכשיו עושים אחרת״. צריך לקבוע את זה ביומן.', 'מה בעבודה [היית מוחק|היית מוחקת|הייתם מוחקים] מחר, אילו אפשר?', {goal: {goal: 'לבדוק כיוון אחד שעושה לי טוב בעבודה', k: 'work', step: 'שעתיים רק על זה, בלי הודעות', know: /לקוח|פרויקט|כיוון/.test(A.wish2 || '') ? clip(A.wish2, 60) : 'לקוח או פרויקט אחד מהכיוון החדש', first: 'לכתוב מה בעבודה נותן לי כוח ומה לוקח'}, gwhy: 'מ״עבודה שכיף לקום אליה״'});
+  if (W.some(t => /עבודה שכיף לקום/.test(t)) && /עצמאי/.test(A.work)) add('boss', 8.1, 'dvora', WL, 'ומי', 'הבוס?', `{ביקשת} ״עבודה שכיף לקום אליה״, וב״מה עשית רוב השנה״ {כתבת} ${mq(mItems(A.work).find(t => /עצמאי/.test(t)), 20)}. כלומר מי שצריך לאשר את השינוי [הוא אתה|היא את|הם אתם].`, '״עבודה שכיף לקום אליה״ · ' + mq(mItems(A.work).find(t => /עצמאי/.test(t)), 20), 'לעצמאים אין מי שיגיד ״מעכשיו עושים אחרת״. צריך לקבוע את זה ביומן.', 'מה בעבודה [היית מוחק|היית מוחקת|הייתם מוחקים] מחר, אילו אפשר?', {goal: {goal: 'לבדוק כיוון אחד שעושה לי טוב בעבודה', k: 'work', step: 'שעתיים עבודה רצופה, בלי הודעות', know: /לקוח|פרויקט|כיוון/.test(A.wish2 || '') ? clip(A.wish2, 60) : 'לקוח או פרויקט אחד מהכיוון החדש', first: 'לכתוב מה בעבודה נותן לי כוח ומה לוקח'}, gwhy: 'מ״עבודה שכיף לקום אליה״'});
   if (W.length >= 4) add('wish', 8, 'savion', WL, `${W.length} משאלות,`, 'חורף אחד', `לסוף 2027 {ביקשת} ${W.length} דברים: ${W.slice(0, 5).join(', ')}. זו רשימה של חיים שלמים, לא של שנה אחת.${A.stop === 'ideas' ? ' וב״מה עוצר {אותך}״ {בחרת} ״יותר מדי רעיונות״. רואים את זה גם כאן.' : ''}`, wq, '12 שבועות מספיקים לדבר אחד או שניים. מה שנבחר ראשון קובע את הטון.', 'מה מהרשימה, אם יקרה ראשון, יעזור לכל השאר?', {pick: W.slice(0, 6).map(t => clip(t, 40)), opt: 8, askq: `לסוף 2027 {ביקשת} ${W.length} דברים. מה מהם, אם יקרה ראשון, יעזור לכל השאר?`});
   else if (W.length === 1 && A.wish.length < 44) { const hk = mTh(A.wish).find(k => has('hard', k)); add('wish', 7.8, 'zricha', WL, 'משאלה', 'אחת', `מכל מה שאפשר לבקש לסוף 2027, {ביקשת} דבר אחד: ${mq(A.wish, 40)}.${A.wish2 && ok(A.wish2) ? ` וכבר {כתבת} איך זה מתחיל: ${mq(A.wish2, 64)}.` : ''}${hk ? ' זה גם מה שהיה קשה השנה, אז זו לא משאלה מהאוויר.' : ''}`, [mq(A.wish, 30), A.wish2 && ok(A.wish2) && mq(A.wish2, 34)].filter(Boolean).join(' · '), 'משאלה אחת ברורה שווה יותר מעשר. יש כבר יעד, חסר רק היומן.', 'מה הצעד הראשון, הכי קטן, לכיוון הזה?'); }
   else if (W.length) { const w1 = W.map(t => [t, MIR_W1.find(r => r[0].test(t))]).find(x => x[1]); if (w1) add('wish', 7.2, w1[1][1], WL, clip(w1[0], 16), '', `לסוף 2027 {ביקשת}: ${mq(w1[0], 36)}. ${w1[1][2]}`, mq(w1[0], 36), w1[1][3], w1[1][4]); }
@@ -3315,7 +3352,7 @@ function planText() {
   part('הציונים', (D?.areas || []).filter(a => IN['sc-' + a.key] || IN['sg-' + a.key]).map(a => `${a.name}:${IN['sc-' + a.key] ? ` היום ${IN['sc-' + a.key]}` : ''}${IN['sg-' + a.key] ? ` בסוף 2027 ${IN['sg-' + a.key]}` : ''}`));
   part('מה לוקחים ל-2027', (D?.areas || []).filter(a => IN['ar-' + a.key + '-2']).map(a => `${a.name}: ${IN['ar-' + a.key + '-2']}`)); part('מחכה לאביב', openLines().filter(l => sortOf(l) === 'later'));
   if (stuckLine()) part('אם נתקעים', [stuckLine()]);
-  L.push('כל שבוע: ראשון תכנון, חמישי ציון (85% זה שבוע מצוין). כל ערב לפני השינה קוראים את החזון.'); return L.join('\n');
+  L.push(`כל יום ${DAYS[sesDay()]} ב-${layout().T.plan}: ציון לשבוע שעבר ותכנון לשבוע הקרוב (85% זה שבוע מצוין).`); return L.join('\n');
 }
 /* ================= which year it was: every answer adds forces, and the plant or animal that carries the same ones is the sign =================
    Nothing here is drawn by chance. The same answers always lead to the same year, and every step can be shown. */
@@ -3584,22 +3621,69 @@ const has = (k, i) => String(IN[k + i] || '').trim();
 const timesIn = t => { t = String(t || ''); if (/כל (יום|ערב|בוקר|לילה)|פעם ביום|דקות ביום|מדי יום/.test(t)) return 7; const w = /(?:^|\D)([2-6])\s*(?:פעמים|אימונים|ימים|שיעורים|ריצות|הליכות|מפגשים|פוסטים|ערבים|בקרים)/.exec(t); if (w) return +w[1]; if (/פעמיים|יומיים/.test(t)) return 2; if (/שלוש פעמים|שלושה (אימונים|ימים)/.test(t)) return 3; if (/ארבע פעמים|ארבעה (אימונים|ימים)/.test(t)) return 4; return 1; };
 const SPREAD = {2: [1, 4], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 4, 5, 6]};
 /* the days of the weekly action; until they are chosen they are spread over the week */
-const daysOf = i => { const v = String(IN['d' + i] ?? '').replace(/[^0-6]/g, ''); if (v) return [...new Set(v)].map(Number).sort(); return SPREAD[timesIn(has('s', i) || IN['g' + i])] || [[2], [1], [3]][i]; };
+const sesDay = () => { if (IN.sd !== undefined) return +IN.sd; const off = offDays(); return [0, 1, 4, 6, 2, 3, 5].find(d => !off.includes(d)) ?? 0; };
+const offDays = () => [...new Set(String(IN.off || '').replace(/[^0-6]/g, ''))].map(Number);
+const daysOf = i => { const v = String(IN['d' + i] ?? '').replace(/[^0-6]/g, ''); if (v) return [...new Set(v)].map(Number).sort();
+  const d = SPREAD[timesIn(has('s', i) || IN['g' + i])] || [[2], [1], [3]][i], off = offDays(); if (!off.length) return d;
+  const out = []; d.forEach(x => { const y = [0, 1, -1, 2, -2, 3, -3].map(k => (x + k + 7) % 7).find(z => !off.includes(z) && !out.includes(z)); if (y !== undefined) out.push(y); }); return out.length ? out.sort() : d; };
 const whenTxt = i => { if (!has('g', i)) return ''; const d = daysOf(i); return `${d.length === 7 ? 'כל יום' : 'כל ' + andList(d.map(x => 'יום ' + DAYS[x])).replace(/(, | ו)יום /g, '$1')} ב-${hourOf(i)}`; };
 const minOf = i => { const t = has('s', i) || String(IN['g' + i] || ''), m = /(\d+)\s*דק/.exec(t); if (m) return Math.max(10, Math.min(180, +m[1])); return /שעתיים/.test(t) ? 120 : /שעה וחצי/.test(t) ? 90 : /חצי שעה/.test(t) ? 30 : /רבע שעה/.test(t) ? 15 : /שעה/.test(t) ? 60 : A.stop === 'time' ? 30 : 45; };
-/* until an hour is chosen, the first one that does not meet the planning, the score, the vision or another goal */
-const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
-function hourOf(i) {
-  if (IN['h' + i]) return IN['h' + i]; const busy = [[[0], IN.rt0 || '20:00', 20], [[4], IN.rt1 || '20:30', 10], [SPREAD[7], IN.rt2 || '21:45', 5], ...goals().filter(j => j < i || (j !== i && IN['h' + j])).map(j => [daysOf(j), hourOf(j), minOf(j)])], d = daysOf(i), n = minOf(i);
-  const said = `${has('s', i)} ${IN['g' + i] || ''}`, first = /בוקר|לפני העבודה/.test(said) ? ['07:00', '06:30', '08:00', '09:00'] : /צהריים/.test(said) ? ['13:00', '12:30', '14:00'] : /נכד|ילד/.test(said) ? ['16:30', '17:00', '16:00'] : [];
-  return [...first, '20:00', '18:30', '19:00', '17:30', '21:00', '17:00', '16:00', '07:00', '08:00'].find(t => busy.every(([bd, bt, bn]) => !bd.some(x => d.includes(x)) || mins(t) + n <= mins(bt) || mins(bt) + bn <= mins(t))) || '20:00';
+/* ================= one plan, and no two of its events at the same time =================
+   the app cannot see her calendar, so it asks when she is busy, then puts every event of its own in a free slot */
+const GAP = 15, WSTART = [2027, 1, 3], WEND = [2027, 3, 27], HALFDAY = [2027, 2, 13];
+const mins = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
+const hm = n => `${p2(Math.floor(n / 60))}:${p2(n % 60)}`;
+const dkey = d => d[0] * 10000 + d[1] * 100 + d[2], wdOf = d => new Date(d[0], d[1] - 1, d[2], 12).getDay();
+const CAND = {am: ['07:00', '06:30', '08:00', '06:00'], noon: ['13:00', '12:30', '14:00', '12:00'], eve: ['20:00', '18:30', '19:00', '21:00', '17:30', '19:30', '17:00']};
+const likes = () => (CAND[IN.likes] ? IN.likes : 'eve');
+const wordTimes = i => { const s = `${has('s', i)} ${IN['g' + i] || ''}`; return /בוקר|לפני העבודה/.test(s) ? CAND.am : /צהריים/.test(s) ? CAND.noon : /נכד|ילד/.test(s) ? ['16:30', '17:00', '16:00'] : /בערב|לפני השינה/.test(s) ? CAND.eve : []; };
+const cands = i => [...new Set([...wordTimes(i), ...CAND[likes()], ...CAND.eve, ...TIMES])];
+/* on a work day nothing is put in the hours she said she is busy: after them, or early, before the day starts */
+const outOfWork = (days, t, n) => !IN.busy || !days.some(d => d < 5) || t >= mins(IN.busy) || t + n <= 8 * 60 + 30;
+const clash = (a, t, n) => t < a.t + a.n + GAP && a.t < t + n + GAP;
+const freeWeekly = (P, days, t, n) => !P.some(p => p.days.some(d => days.includes(d)) && clash(p, t, n));
+const nextDay = used => { const off = offDays(); for (const ok of [d => d < 5 && !off.includes(d), d => !off.includes(d), () => true]) for (let n = 2; n < 16; n++) { const x = inDays(n), y = ymdOf(x); if (ok(x.getDay()) && !used.has(dkey(y))) return y; } return ymdOf(inDays(2)); };
+const chosenDay = i => { const v = /^(\d{4})-(\d+)-(\d+)$/.exec(IN['fd' + i] || ''); return v ? [+v[1], +v[2], +v[3]] : null; };
+/* what she fixed by hand comes first; everything else moves around it */
+function layout() {
+  const W = [], O = [], T = {}, moved = [], gs = goals();
+  const near = want => [...TIMES].sort((a, b) => Math.abs(mins(a) - mins(want)) - Math.abs(mins(b) - mins(want)));
+  const pick = (want, list, days, n, free, name) => {
+    if (want && free(mins(want))) return mins(want);
+    const ok = x => free(mins(x)) && mins(x) + n <= 23 * 60, l = want ? near(want) : list;
+    const found = l.find(x => ok(x) && outOfWork(days, mins(x), n)) || l.find(ok) || TIMES.find(x => free(mins(x))) || want || '20:00';
+    if (want && found !== want) moved.push(`${name} עבר ל-${found}, כדי שלא יתנגש.`);
+    return mins(found);
+  };
+  const week = (k, days, want, list, n, name) => { const t = pick(want, list, days, n, x => freeWeekly(W, days, x, n), name); W.push({k, days, t, n}); T[k] = hm(t); };
+  gs.filter(i => IN['h' + i]).forEach(i => week('g' + i, daysOf(i), IN['h' + i], [], minOf(i), goalTag(i)));
+  week('plan', [sesDay()], IN.rt0, ['20:00', '20:30', '21:00', '19:00', '18:30', ...TIMES], 20, 'הציון והתכנון');
+  gs.filter(i => !IN['h' + i]).forEach(i => week('g' + i, daysOf(i), '', cands(i), minOf(i), goalTag(i)));
+  if (IN.readOn) week('read', [0, 1, 2, 3, 4, 5, 6], IN.rt2, ['21:45', '22:00', '22:15', '21:30', '22:30', '21:15', ...TIMES], 5, 'קריאת החזון');
+  /* what happens once: checked against the week that is running on that date, and against the other one-time things */
+  const running = d => { const k = dkey(d), wd = wdOf(d); return W.filter(p => p.days.includes(wd) && k >= dkey(WSTART) && k <= (p.k === 'plan' ? 20270403 : dkey(WEND))); };
+  const once = (k, date, want, list, n, name) => { const t = pick(want, list, [wdOf(date)], n, x => !running(date).some(p => clash(p, x, n)) && !O.some(o => dkey(o.date) === dkey(date) && clash(o, x, n)), name); O.push({k, date, t, n}); T[k] = {date, t: hm(t)}; };
+  const f = gs.filter(i => has('f', i)), used = new Set(f.map(chosenDay).filter(Boolean).map(dkey));
+  f.forEach(i => { let d = chosenDay(i); if (!d) { d = nextDay(used); used.add(dkey(d)); } once('f' + i, d, IN['fh' + i], cands(i), 30, 'הצעד הראשון'); });
+  if (!vision()) once('write', writeDay(), '', CAND.eve, 20, '');
+  once('half', HALFDAY, '', ['20:00', '20:30', '21:00', '19:00', '18:00'], 30, '');
+  once('letter', WEND, '', ['20:00', '21:00', '20:30', '19:00'], 30, '');
+  once('sum', [2027, 4, 1], '', ['20:00', '19:30', '19:00', '18:00'], 90, '');
+  return {W, O, T, moved};
 }
-const firstHour = i => IN['fh' + i] || '20:00';
+/* the hours that are still free for one weekly item: only what was fixed by hand blocks, the rest moves aside */
+function freeTimes(k, days, n) {
+  const P = goals().filter(i => 'g' + i !== k && IN['h' + i]).map(i => ({days: daysOf(i), t: mins(IN['h' + i]), n: minOf(i)}));
+  if (k !== 'plan' && IN.rt0) P.push({days: [sesDay()], t: mins(IN.rt0), n: 20});
+  return TIMES.filter(t => freeWeekly(P, days, mins(t), n) && mins(t) + n <= 23 * 60);
+}
+const hourOf = i => layout().T['g' + i] || IN['h' + i] || '20:00';
+const firstHour = i => (layout().T['f' + i] || {}).t || IN['fh' + i] || '20:00';
 const weekTotal = () => goals().reduce((n, i) => n + daysOf(i).length, 0);
 /* the first step happens once, in the coming days */
 const ymdOf = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()], inDays = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d; };
 const dayName = n => (n === 0 ? 'היום' : n === 1 ? 'מחר' : (d => `${DAYS[d.getDay()]}, ${d.getDate()}.${d.getMonth() + 1}`)(inDays(n)));
-const firstOf = i => { const v = /^(\d{4})-(\d+)-(\d+)$/.exec(IN['fd' + i] || ''); if (v) return [+v[1], +v[2], +v[3]]; let n = 2 + i; while ([5, 6].includes(inDays(n).getDay())) n++; return ymdOf(inDays(n)); };
+const firstOf = i => (layout().T['f' + i] || {}).date || chosenDay(i) || nextDay(new Set());
 const firstTxt = i => { const f = firstOf(i), d = new Date(f[0], f[1] - 1, f[2], 12), n = Math.round((d - inDays(0)) / 864e5); return n === 0 || n === 1 ? dayName(n) : `יום ${DAYS[d.getDay()]}, ${f[2]}.${f[1]}`; };
 
 const goalsTxt = () => goals().map((i, n) => `${n + 1}. ${IN['g' + i]}${has('r', i) ? ` (סימן להצלחה: ${has('r', i)})` : ''}${has('s', i) ? `. כל שבוע: ${has('s', i)}` : ''}`).join('\n');
@@ -3609,25 +3693,33 @@ const aim = i => `היעד עד 27.3: ${IN['g' + i]}${has('r', i) ? `\nסימן 
 const writeDay = () => { const d = new Date(2027, 0, 2), t = inDays(1); return ymdOf(t > d ? t : d); };
 const readDay = () => { if (vision()) return [2027, 1, 3]; const w = writeDay(), d = new Date(w[0], w[1] - 1, w[2] + 1), s = new Date(2027, 0, 3); return ymdOf(d > s ? d : s); };
 /* every event says whether it happens once or comes back, and has a name that never changes */
+/* every event in the calendar says which goal it serves */
+const goalTag = i => { const g = String(IN['g' + i] || '').split('\n')[0].trim(); let t = g.split(/\s*(?:[,:](?!\d)|[;(|–—])\s*|\s+-\s+|\.\s+|\s+(?:כדי|כך ש)\s*/)[0].trim(); if (t.length < 3) t = g; if (t.length > 26) { const w = t.split(/\s+/); t = w.shift(); while (w.length && (t + ' ' + w[0]).length <= 26) t += ' ' + w.shift(); t += '…'; } return t.replace(/[.!?]+$/, ''); };
+const goalTitle = (i, step) => { const s = String(step || '').trim(), g = String(IN['g' + i] || '').trim(), t = goalTag(i); if (!s || s === g) return g; return !t || s.includes('|') || s.startsWith(t.replace(/…$/, '')) ? s : `${t} | ${s}`; };
+const aimAll = i => `${aim(i)}${vision() ? `\nמטרת העל: ״${vision()}״` : ''}`;
+const onceAt = k => (layout().T[k] || {}).t || '20:00';
+const ROAD = [['3.1 עד 16.1', 'מתחילים: אותה שעה, בלי לשנות'], ['17.1 עד 13.2', 'קשה באמצע: גם גרסה קטנה נספרת'], ['14.2 עד 20.3', 'דוחפים: הקצב חוזר'], ['21.3 עד 27.3', 'סיום: רק לסגור']];
+const goalDesc = (i, head) => { const n = daysOf(i).length * 12, w = String(IN['w' + i] || '').trim(); return [head, aimAll(i), `עד 27.3 זה ${n} פעמים. ${Math.ceil(n * .85)} מהן כבר נחשבות הצלחה.`, `הדרך:\n${ROAD.map(r => `${r[0]}, ${r[1]}`).join('\n')}`, stuckLine() ? `ההחלטה מראש: ${stuckLine()}` : 'ביום עמוס: 10 דקות מזה, וזה נספר.', w ? `מי יודע על זה: ${w}` : ''].filter(Boolean).join('\n\n'); };
 const ONCE = {
-  first: () => goals().filter(i => has('f', i)).map(i => ({id: 'f' + i, row: IN['f' + i], when: `${firstTxt(i)}, ${firstHour(i)}`, title: has('f', i), date: firstOf(i), t: firstHour(i), min: 30, desc: `הצעד הראשון, פעם אחת.\n${aim(i)}`})),
-  write: () => (vision() ? [] : [{id: 'write', row: 'לכתוב את החזון', when: `${writeDay()[2]}.${writeDay()[1]}, 20:00`, title: 'לכתוב את החזון, פעם אחת', date: writeDay(), t: '20:00', min: 20, desc: 'משפט אחד על סוף 2027, בהווה, כאילו זה כבר קרה.\nכותבים פעם אחת. ממחר רק קוראים אותו, כל ערב לפני השינה.'}]),
+  first: () => goals().filter(i => has('f', i)).map(i => ({id: 'f' + i, row: IN['f' + i], when: `${firstTxt(i)}, ${firstHour(i)}`, title: goalTitle(i, has('f', i)), goal: 1, date: firstOf(i), t: firstHour(i), min: 30, desc: [`הצעד הראשון, פעם אחת. חצי שעה, ואם זה לוקח פחות, מצוין.`, aimAll(i), has('s', i) ? `ואחרי זה, ${whenTxt(i)}: ${has('s', i)}` : ''].filter(Boolean).join('\n\n')})),
+  write: () => (vision() ? [] : [{id: 'write', row: 'לכתוב את החזון', when: `${writeDay()[2]}.${writeDay()[1]}, ${onceAt('write')}`, title: 'לכתוב את החזון, פעם אחת', date: writeDay(), t: onceAt('write'), min: 20, desc: 'משפט אחד על סוף 2027, בהווה, כאילו זה כבר קרה.\nכותבים פעם אחת, ואחר כך קוראים אותו פעם בשבוע, לפני התכנון.'}]),
   phases: () => PHASES.map((p, k) => ({id: 'ph' + k, part: 'phases', row: 'חמישה שלבי החורף', when: 'שורה למעלה ביומן, לא תופסת זמן', title: `${p.n} | ${p.w}`, date: p.from, to: p.to, desc: p.d + (k === 1 && HALT[A.stop] ? `\n${HALT[A.stop].rule}` : '') + (goalsTxt() ? `\n\nהיעדים שלי:\n${goalsTxt()}` : '')})),
-  half: () => [{id: 'half', row: 'חצי דרך: בודקים את הציון', when: 'ראשון, 7.2, 20:00', title: 'שבוע 6, חצי דרך', date: [2027, 2, 7], t: '20:00', min: 30, desc: `מסתכלים על הציון של ששת השבועות הראשונים.\nמתחת ל-65%? מקטינים את הצעד, לא את היעד.${goalsTxt() ? `\n\nהיעדים שלי:\n${goalsTxt()}` : ''}`}],
-  letter: () => (letterTxt() ? [{id: 'letter', row: 'המכתב נפתח', when: 'שבת, 27.3, 20:00', title: 'מכתב ממני, מתחילת החורף', date: [2027, 3, 27], t: '20:00', min: 30, desc: letterTxt() + (goalsTxt() ? `\n\nככה יצאתי לדרך:\n${goalsTxt()}` : '')}] : []),
-  sum: () => [{id: 'sum', row: 'ערב סיכום החורף', when: 'חמישי, 1.4, 20:00', title: 'ערב סיכום החורף', date: [2027, 4, 1], t: '20:00', min: 90, desc: `מה עבד, מה לא, ובוחרים מה שותלים באביב (מתחיל 4.4).${goalsTxt() ? `\n\nהיעדים שלי:\n${goalsTxt()}` : ''}`}]
+  half: () => [{id: 'half', row: 'חצי דרך: בודקים את הציון', when: `שבת, 13.2, ${onceAt('half')}`, title: 'חצי דרך: 6 שבועות מאחוריי', date: HALFDAY, t: onceAt('half'), min: 30, desc: `${goals().length ? `עד היום היו אמורות לקרות:\n${goals().map(i => `• ${goalTag(i)}: ${daysOf(i).length * 6} מתוך ${daysOf(i).length * 12}`).join('\n')}\n\n` : ''}מתחת ל-65%? מקטינים את הצעד, לא את היעד.\n85% ומעלה? ממשיכים בדיוק ככה.`}],
+  letter: () => (letterTxt() ? [{id: 'letter', row: 'המכתב נפתח', when: `שבת, 27.3, ${onceAt('letter')}`, title: 'מכתב ממני, מתחילת החורף', date: WEND, t: onceAt('letter'), min: 30, desc: letterTxt() + (goalsTxt() ? `\n\nככה יצאתי לדרך:\n${goalsTxt()}` : '')}] : []),
+  sum: () => [{id: 'sum', row: 'ערב סיכום החורף', when: `חמישי, 1.4, ${onceAt('sum')}`, title: 'ערב סיכום החורף', date: [2027, 4, 1], t: onceAt('sum'), min: 90, desc: `מה עבד, מה לא, ובוחרים מה שותלים באביב (מתחיל 4.4).${goalsTxt() ? `\n\nהיעדים שלי:\n${goalsTxt()}` : ''}`}]
 };
 const AGAIN = {
-  week: () => goals().map(i => { const d = daysOf(i); return {id: 'g' + i, row: has('s', i) || IN['g' + i], when: whenTxt(i), title: has('s', i) || IN['g' + i], date: [2027, 1, 3 + d[0]], t: hourOf(i), min: minOf(i), rr: `${d.length === 7 ? 'FREQ=DAILY' : `FREQ=WEEKLY;BYDAY=${d.map(x => BY[x]).join()}`};UNTIL=${GOALEND}`, desc: `${aim(i)}${has('w', i) ? `\nיודעים על זה: ${has('w', i)}` : ''}${stuck()}`}; }),
-  read: () => [{id: 'read', row: 'לקרוא את החזון לפני השינה', when: `כל ערב ב-${IN.rt2 || '21:45'}`, title: 'לקרוא את החזון לפני השינה', date: readDay(), t: IN.rt2 || '21:45', min: 5, now: 1, rr: `FREQ=DAILY;UNTIL=${GOALEND}`, desc: `${vision() ? `״${vision()}״\n\n` : ''}קוראים, מדמיינים דקה, וזהו. לא כותבים שוב.`}],
-  plan: () => [{id: 'plan', row: 'תכנון השבוע', when: `כל יום ראשון ב-${IN.rt0 || '20:00'}`, title: 'תכנון השבוע, 20 דקות', date: [2027, 1, 3], t: IN.rt0 || '20:00', min: 20, rr: `FREQ=WEEKLY;BYDAY=SU;UNTIL=${UNTIL}`, desc: `רק מה ששייך לשבוע הזה. לכל צעד יש שעה.${goals().length ? `\n\nהצעדים:\n${goals().map(i => `${has('s', i) || IN['g' + i]}, ${whenTxt(i)}`).join('\n')}` : ''}`}],
-  score: () => [{id: 'score', row: 'הציון של השבוע', when: `כל יום חמישי ב-${IN.rt1 || '20:30'}`, title: 'הציון של השבוע, 10 דקות', date: [2027, 1, 7], t: IN.rt1 || '20:30', min: 10, rr: `FREQ=WEEKLY;BYDAY=TH;UNTIL=${UNTIL}`, desc: `${weekTotal() ? `כמה מתוך ${weekTotal()} הצעדים קרו השבוע? ` : ''}85% זה שבוע מצוין. מתחת ל-65% שבועיים ברצף? מקטינים את הצעד, לא את היעד.`}]
+  week: () => goals().map(i => { const d = daysOf(i); return {id: 'g' + i, row: has('s', i) || IN['g' + i], when: whenTxt(i), title: goalTitle(i, has('s', i) || IN['g' + i]), goal: 1, date: [2027, 1, 3 + d[0]], t: hourOf(i), min: minOf(i), rr: `${d.length === 7 ? 'FREQ=DAILY' : `FREQ=WEEKLY;BYDAY=${d.map(x => BY[x]).join()}`};UNTIL=${GOALEND}`, desc: goalDesc(i, `כל פעם: ${minOf(i)} דקות.`)}; }),
+  read: () => { const t = layout().T.read || IN.rt2 || '21:45'; return [{id: 'read', row: 'לקרוא את החזון כל ערב, לא חובה', when: `כל ערב ב-${t}`, title: 'לקרוא את החזון לפני השינה', date: readDay(), t, min: 5, now: 1, rr: `FREQ=DAILY;UNTIL=${GOALEND}`, desc: `${vision() ? `״${vision()}״\n\n` : ''}קוראים, מדמיינים דקה, וזהו. לא כותבים שוב.`}]; },
+  /* the score and the plan are one short weekly meeting, as the method does it */
+  plan: () => { const d = sesDay(), t = layout().T.plan || '20:00', n = weekTotal(), gs = goals(); return [{id: 'plan', row: 'ציון ותכנון, פעם בשבוע', when: `כל יום ${DAYS[d]} ב-${t}`, title: 'ציון ותכנון שבועי, 20 דקות', date: [2027, 1, 3 + d], t, min: 20, rr: `FREQ=WEEKLY;BYDAY=${BY[d]};UNTIL=${UNTIL}`, desc: [`1. ציון לשבוע שעבר: ${n ? `כמה מתוך ${n} קרו? ${Math.ceil(n * .85)} ומעלה = שבוע מצוין.` : 'מה קרה ומה לא.'}\nשבועיים ברצף מתחת ל-65%? מקטינים את הצעד, לא את היעד.\n(בפעם הראשונה מדלגים על זה.)`, gs.length ? `2. השבוע הקרוב:\n${gs.map(i => `• ${goalTag(i)}, ${whenTxt(i)}`).join('\n')}` : '2. מה נכנס השבוע, ובאיזו שעה.', vision() ? `3. לקרוא פעם אחת את החזון:\n״${vision()}״` : ''].filter(Boolean).join('\n\n')}]; },
+  score: () => []
 };
 const letterTxt = () => String(IN.letter || '').trim();
 const over = e => !e.rr && new Date(...(e.to ? [e.to[0], e.to[1] - 1, e.to[2]] : [e.date[0], e.date[1] - 1, e.date[2] + 1])) < new Date();
 const onceEv = () => Object.values(ONCE).flatMap(f => f()).filter(e => !over(e)), againEv = () => Object.values(AGAIN).flatMap(f => f());
 const allEv = () => [...onceEv(), ...againEv()], partOf = e => e.part || e.id;
-const calOn = k => (IN.calOff || []).indexOf(k) < 0;
+const calOn = k => (k === 'read' ? !!IN.readOn : (IN.calOff || []).indexOf(k) < 0);
 const planEv = () => allEv().filter(e => calOn(partOf(e)));
 /* every reminder leads back to the field */
 const backTo = () => (SITE ? `\n\nהשדה שלי: ${HOME()}` : '');
@@ -3680,13 +3772,13 @@ const GB = {
   study: {re: /ללמוד|לימוד|קורס|תואר|אנגלית|שפה|לקרוא ספר|תעודה|פסיכומטרי|בגרות|להירשם/, know: ['קורס אחד גמור', '12 שיעורים שעשיתי'], one: ['להירשם לקורס אחד', 'לבחור ספר או מורה, ולקבוע שיעור ראשון'], week: ['שעתיים של לימוד', '2 שיעורים']},
   create: {re: /ליצור|יצירה|לצלם|צילום|לכתוב|לצייר|מוזיקה|לנגן|ציור|תערוכה/, know: ['12 עבודות קטנות גמורות', 'סדרה אחת שהראיתי לאנשים'], one: ['לבחור נושא אחד לסדרה', 'להכין פינה וכלים'], week: ['שעה של יצירה', 'עבודה קטנה אחת, מההתחלה ועד הסוף']},
   travel: {re: /טיול|לטוס|חופשה|נסיעה|לנסוע/, know: ['תאריכים סגורים, ומקום לינה ששמור', 'טיול אחד שכבר היה'], one: ['לבחור תאריכים עם מי שנוסע איתי', 'לשמור מקום לינה אחד שאפשר לבטל'], week: ['חצי שעה של תכנון', 'סגירה של דבר אחד: טיסה, לינה או מסלול']},
-  work: {re: /עבוד|קריירה|עסק|לקוח|פרויקט|משרה|תפקיד|סטודיו|אתר|להשיק|מכיר|שיווק|פגיש/, know: ['פרויקט אחד גמור, שאפשר להראות', '2 לקוחות חדשים ששילמו', '10 פגישות שהתקיימו'], one: ['לכתוב 10 שמות של אנשים לפנות אליהם', 'לבחור את הדבר האחד שמקדמים, ולכתוב מתי הוא גמור'], week: ['שעתיים רק על זה, בלי הודעות', 'לשלוח 3 פניות']},
+  work: {re: /עבוד|קריירה|עסק|לקוח|פרויקט|משרה|תפקיד|סטודיו|אתר|להשיק|מכיר|שיווק|פגיש/, know: ['פרויקט אחד גמור, שאפשר להראות', '2 לקוחות חדשים ששילמו', '10 פגישות שהתקיימו'], one: ['לכתוב 10 שמות של אנשים לפנות אליהם', 'לבחור את הדבר האחד שמקדמים, ולכתוב מתי הוא גמור'], week: ['שעתיים עבודה רצופה, בלי הודעות', 'לשלוח 3 פניות']},
   home: {re: /בית|דירה|שיפוץ|חדר|מטבח|גינה|לבנות|מגרש|קרקע|לסדר/, know: ['חדר אחד גמור, עם תמונה של לפני ואחרי', 'הצעת מחיר אחת שבחרנו'], one: ['לצלם את המצב היום ולכתוב מה חסר', 'להתקשר לבעל מקצוע אחד'], week: ['שעה על הפרויקט', 'שיחה אחת שמקדמת את זה']},
   friends: {re: /חבר|חברה/, know: ['6 מפגשים', 'קבוצה אחת שנפגשת קבוע'], one: ['לכתוב שמות של 5 אנשים שחסרים לי', 'להציע תאריך אחד, עוד היום'], week: ['הודעה אחת, כדי לקבוע משהו']},
   calm: {re: /שקט|לנוח|מדיטציה|לנשום|לחץ|רוגע/, know: ['60 ימים עם 10 דקות של שקט', '12 ערבים בלי מסך'], one: ['לבחור פינה ושעה קבועה', 'להגיד בבית מתי השקט שלי'], week: ['10 דקות של שקט, כל יום', 'ערב אחד בלי מסך']},
   me: {re: /לעצמי|לבד|פנאי|תחביב/, know: ['12 שעות שהיו רק שלי'], one: ['להגיד בבית מתי השעה שלי', 'לבחור מה עושים בשעה הראשונה'], week: ['שעה אחת רק לי']}
 };
-const GB0 = {know: ['10 שבועות מתוך 12 שבהם זה קרה', 'גמור, ומישהו כבר ראה את זה'], one: ['לקבוע לזה יום ושעה, ולהכין מה שצריך', 'לספר על זה לאדם אחד'], week: ['שעה אחת רק על זה', 'צעד קטן אחד, 30 דקות']};
+const GB0 = {know: ['10 שבועות מתוך 12 שבהם זה קרה', 'גמור, ומישהו כבר ראה את זה'], one: ['לקבוע יום ושעה, ולהכין מה שצריך', 'לספר על היעד לאדם אחד'], week: ['שעה אחת מרוכזת, בלי הפרעות', 'צעד קטן אחד, 30 דקות']};
 const bankOf = i => { const t = `${IN['g' + i] || ''} ${IN['s' + i] || ''}`, k = IN['k' + i]; if (k && GB[k]) return GB[k]; const g = String(IN['g' + i] || ''); return Object.values(GB).find(b => b.re.test(g)) || Object.values(GB).find(b => b.re.test(t)) || GB0; };
 const topicOf = t => Object.values(GB).find(b => b.re.test(t));
 const NOT_ONE = /(^| )ה?(הורים|ילדים|ילדות|נכדים|נכדות|אחים|אחיות|משפחה|חברים|חברות|כלב|כלבה|חתול|חתולה|כלבים|כלבות|חתולים|חתולות|תינוקות|שני|שתי|שלוש|שלושה|ארבע|ארבעה|חמש|חמישה|שש|שישה|אנשים|קטנים|גדולים|צוות|חוג|יחידה|כולם|נכד|נכדה|תינוק|תינוקת)( |$)/;
@@ -3716,10 +3808,8 @@ function wireGoal(n) {
     box.innerHTML = `${IN.route === 'short' && gq === ASK.length - 1 && ['r', 'f', 's'].every(k => has(k, i)) ? '<p class="help qh">זו הצעה מוכנה. לחיצה על שורה משנה אותה.</p>' : ''}${ASK.slice(0, gq).map(sum).join('')}<div class="qnow"><h2>${q.h}</h2><p class="help">${q.p} ${pillOf(q.once)}</p>
       ${q.k === 'w' ? `<input type="text" class="fld" id="w${i}" maxlength="60" value="${esc(v)}" aria-label="${q.h}" autocomplete="off" placeholder="${esc(IN['q' + i] ? 'למשל: ' + IN['q' + i] : '')}">` : `<textarea class="fld" id="${q.k}${i}" rows="1" maxlength="110" aria-label="${q.h}">${esc(v)}</textarea>`}
       ${give.length ? `<div class="signs" role="group" aria-label="הצעות, לחיצה כותבת">${give.map(t => `<button type="button" class="tap" data-give="${esc(t)}" aria-pressed="${v === t}">${esc(t)}</button>`).join('')}</div>` : ''}
-      ${q.k === 'f' ? `<div class="whn"><label for="fd${i}">מתי</label>${pickSel('fd' + i, Array.from({length: 15}, (_, k) => [ymdOf(inDays(k)).join('-'), dayName(k)]), firstOf(i).join('-'), 'באיזה יום')}${timeSel('fh' + i, firstHour(i), 'באיזו שעה')}</div>` : ''}
-      ${q.k === 's' ? `<div class="whn"><span class="dys" role="group" aria-label="באילו ימים">${DAYS.map((d, k) => `<button type="button" data-dy="${k}" aria-label="יום ${d}" aria-pressed="false">${'אבגדהוש'[k]}</button>`).join('')}</span>${timeSel('h' + i, hourOf(i), 'באיזו שעה')}</div>` : ''}
       <p class="cal1" id="gsay" role="status"></p></div>`;
-    const f = $('#' + q.k + i), say = () => { const t = has(q.k, i); $('#gsay').innerHTML = q.k === 'f' ? (t ? `${I.check}ייכנס ליומן פעם אחת: ${firstTxt(i)}, ${firstHour(i)}` : '') : q.k === 's' ? (t ? `${I.check}ייכנס ליומן: ${whenTxt(i)}, ל-12 שבועות` : '') : q.k === 'r' && t && !/\d|אחד|אחת|שני|שלוש|גמור|סגור|קרה|קרו|שהיה/.test(t) ? 'אפשר להוסיף מספר? ככה ב-27.3 לא יהיה ספק.' : ''; box.querySelectorAll('[data-give]').forEach(b => b.setAttribute('aria-pressed', b.dataset.give === t)); if (q.k === 's') { const d = daysOf(i), h = $('#h' + i); if (h && !IN['h' + i]) h.value = hourOf(i); box.querySelectorAll('[data-dy]').forEach(b => b.setAttribute('aria-pressed', d.includes(+b.dataset.dy))); } };
+    const f = $('#' + q.k + i), say = () => { const t = has(q.k, i); $('#gsay').innerHTML = q.k === 'f' ? (t ? `${I.check}ייכנס ליומן פעם אחת. את היום והשעה רואים במסך ״השבוע שלך״.` : '') : q.k === 's' ? (t ? `${I.check}${daysOf(i).length === 1 ? 'פעם בשבוע' : daysOf(i).length + ' פעמים בשבוע'}. את השעות נסדר בסוף היעדים, בלי חפיפות.` : '') : q.k === 'r' && t && !/\d|אחד|אחת|שני|שלוש|גמור|סגור|קרה|קרו|שהיה/.test(t) ? 'אפשר להוסיף מספר? ככה ב-27.3 לא יהיה ספק.' : ''; box.querySelectorAll('[data-give]').forEach(b => b.setAttribute('aria-pressed', b.dataset.give === t)); if (q.k === 's') { const d = daysOf(i), h = $('#h' + i); if (h && !IN['h' + i]) h.value = hourOf(i); box.querySelectorAll('[data-dy]').forEach(b => b.setAttribute('aria-pressed', d.includes(+b.dataset.dy))); } };
     f.addEventListener('input', () => { IN[q.k + i] = f.value.replace(/\n/g, ' '); save(); say(); });
     box.querySelectorAll('[data-give]').forEach(b => b.addEventListener('click', () => { const on = f.value.trim() === b.dataset.give; f.value = on ? '' : b.dataset.give; if (q.k === 's') delete IN['d' + i]; f.dispatchEvent(new Event('input', {bubbles: true})); }));
     box.querySelectorAll('select.tim').forEach(e => e.addEventListener('change', () => { IN[e.id] = e.value; save(); say(); }));
@@ -3732,15 +3822,61 @@ function wireGoal(n) {
 }
 const goalFwd = () => { if (gq >= ASK.length - 1) return false; gq++; wireGoal.paint(true); return true; }, goalBck = () => { if (!gq) return false; gq--; wireGoal.paint(true); return true; };
 
-/* one week, as it will look: what comes back has a place, and the vision is read every evening */
-const WTONE = [K.almond, '#FFF0A8', '#CDEFDB'];
+/* ================= her week, before it goes into any calendar: when she is busy, what lands where, nothing on top of anything ================= */
+const WTONE = [K.almond, '#FFF0A8', '#CDEFDB'], DAYL = 'אבגדהוש';
+const daysShort = d => (d.length === 7 ? 'כל יום' : d.map(x => DAYL[x] + '׳').join(', '));
+const weekRows = () => { const gs = goals(), P = layout(); return [...gs.map((i, n) => ({k: 'g' + i, c: WTONE[n], name: goalTag(i), days: daysOf(i), t: P.T['g' + i], n: minOf(i)})), {k: 'plan', c: K.iris, name: 'ציון ותכנון', days: [sesDay()], t: P.T.plan, n: 20}]; };
 function weekHTML() {
-  const gs = goals(), art = goalArt(), n = weekTotal(), good = Math.ceil(n * .85), own1 = i => `<span class="wa" style="--c:${WTONE[gs.indexOf(i)]}">${pic(bare(art[i]), 's')}<span>${esc(clip(has('s', i) || IN['g' + i], 34))}<i>${hourOf(i)}</i></span></span>`, set1 = (a, t, id, def) => `<span class="wa pl">${pic(draw(a, 'week'), 's')}<span>${t}</span>${timeSel(id, def, t)}</span>`;
-  return `<div class="head">${H1('ככה נראה', 'שבוע אחד', 'm row')}<p class="v">${n > 1 ? `${n} צעדים בשבוע. ${G('עשית', 'עשית', 'עשיתם')} ${good === n ? 'את כולם' : `${good} מהם`}? זה שבוע מצוין.` : `צעד אחד בשבוע. ${G('עשית', 'עשית', 'עשיתם')} אותו? זה שבוע מצוין.`}</p></div>
-  <div class="wkg">${DAYS.map((d, k) => { const l = gs.filter(i => daysOf(i).includes(k)); return `<div class="wd${l.length || k === 0 || k === 4 ? '' : ' free'}"><b>${d}</b><div>${k === 0 ? set1('zricha', 'תכנון השבוע', 'rt0', '20:00') : ''}${l.map(own1).join('')}${k === 4 ? set1('kalanit', 'הציון של השבוע', 'rt1', '20:30') : ''}${l.length || k === 0 || k === 4 ? '' : '<span class="wfree">פנוי</span>'}</div></div>`; }).join('')}
-  <div class="wn">${pic(draw('yareach', 'week'), 's')}<p class="v">כל ערב לפני השינה, <b>לקרוא</b> את החזון. ${vision() ? 'הוא כבר כתוב, אז רק קוראים.' : 'קודם כותבים אותו, פעם אחת, וזה ייכנס ליומן בנפרד.'}</p>${timeSel('rt2', '21:45', 'מתי קוראים את החזון')}</div></div>`;
+  const P = layout(), R = weekRows(), off = offDays(), n = weekTotal(), good = Math.ceil(n * .85);
+  const seg = (lab, name, opts, cur) => `<div class="ywp stay"><span class="k">${lab}</span><div class="seg" role="group" aria-label="${lab}">${opts.map(o => `<button type="button" data-${name}="${o[0]}" aria-pressed="${cur === o[0]}">${o[1]}</button>`).join('')}</div></div>`;
+  return `<div class="ywh">${H1('השבוע', G('שלך', 'שלך', 'שלכם'), 'm row')}<p class="v">${G('מתי אתה תפוס?', 'מתי את תפוסה?', 'מתי אתם תפוסים?')} משם זה מסתדר, בלי חפיפות.</p></div>
+  <div class="ywprefs">${seg(G('עסוק עד', 'עסוקה עד', 'עסוקים עד'), 'busy', [['14:00', '14:00'], ['17:00', '17:00'], ['19:00', '19:00'], ['', 'משתנה']], IN.busy || '')}${seg('נוח לי', 'likes', [['am', 'בבוקר'], ['noon', 'בצהריים'], ['eve', 'בערב']], likes())}</div>
+  <div class="ywgw"><div class="ywg">${DAYS.map((d, k) => { const l = R.filter(r => r.days.includes(k)).sort((a, b) => mins(a.t) - mins(b.t)); return `<button type="button" class="ywc${off.includes(k) ? ' off' : ''}" data-off="${k}" aria-pressed="${off.includes(k)}" aria-label="יום ${d}: ${l.map(r => `${esc(r.name)} ב-${r.t}`).join(', ') || 'פנוי'}. לחיצה מסמנת שאין זמן ביום הזה"><b>${DAYL[k]}</b>${l.map(r => `<i style="--c:${r.c}">${r.t}</i>`).join('')}</button>`; }).join('')}</div><p class="ywn">לחיצה על יום: אין לי זמן בו.</p></div>
+  <div class="ywl">${R.map(r => `<button type="button" class="ywr" data-slot="${r.k}" style="--c:${r.c}"><i></i><span><b>${esc(r.name)}</b><span>${daysShort(r.days)} ב-${r.t}, ${r.n} דק׳</span></span><u>לשנות</u></button>`).join('')}</div>
+  <p class="ywm" role="status">${P.moved.length ? esc(P.moved[0]) : n > 1 ? (good === n ? `${n} פעמים בשבוע. את כולן? שבוע מצוין.` : `${n} פעמים בשבוע. ${good} מהן = שבוע מצוין.`) : 'פעם אחת בשבוע. זה מספיק כדי להתחיל.'}</p>`;
 }
-function wireWeek(el) { el.querySelectorAll('select.tim').forEach(s => s.addEventListener('change', () => { IN[s.id] = s.value; save(); })); }
+function wireWeek(el) {
+  const again = () => { el.innerHTML = weekHTML(); wireWeek(el); fitNow(); };
+  el.querySelectorAll('[data-busy]').forEach(b => b.addEventListener('click', () => { IN.busy = b.dataset.busy; save(); did('busy'); again(); }));
+  el.querySelectorAll('[data-likes]').forEach(b => b.addEventListener('click', () => { IN.likes = b.dataset.likes; save(); again(); }));
+  el.querySelectorAll('[data-off]').forEach(b => b.addEventListener('click', () => { const s = new Set(offDays()), k = +b.dataset.off; if (s.has(k)) s.delete(k); else if (s.size < 6) s.add(k); IN.off = [...s].sort().join(''); if (s.has(k)) { goals().forEach(i => { const d = String(IN['d' + i] || ''); if (d.includes(k) && d.length > 1) IN['d' + i] = d.replace(String(k), ''); }); if (IN.sd === k) delete IN.sd; } save(); again(); }));
+  el.querySelectorAll('[data-slot]').forEach(b => b.addEventListener('click', () => slotSheet(b.dataset.slot, again)));
+}
+/* one weekly thing: which days, and only the hours that are still free */
+function slotSheet(k, done) {
+  const isG = k[0] === 'g', i = isG ? +k.slice(1) : -1, n = isG ? minOf(i) : 20; let days = isG ? daysOf(i) : [sesDay()], t = isG ? hourOf(i) : layout().T.plan, touched = 0;
+  const body = () => { const L = freeTimes(k, days, n); if (!L.includes(t)) { t = [...L].sort((a, b) => Math.abs(mins(a) - mins(t)) - Math.abs(mins(b) - mins(t)))[0] || t; touched = 1; } return `<p class="k">${isG ? 'באילו ימים' : 'באיזה יום'}</p><div class="dys" role="group" aria-label="ימים">${DAYS.map((d, x) => `<button type="button" data-d="${x}" aria-label="יום ${d}" aria-pressed="${days.includes(x)}">${DAYL[x]}</button>`).join('')}</div><p class="k">באיזו שעה</p>${pickSel('slotT', L.map(x => [x, x]), t, 'שעה')}<p class="small">${n} דקות בכל פעם. מוצגות רק שעות פנויות.</p>`; };
+  const d = sheet(`<h2>${isG ? esc(goalTag(i)) : 'ציון ותכנון'}</h2><div id="slotB">${body()}</div><div class="nav"><button type="button" class="btn sun" id="slotOk">לשמור</button></div>`, 'low wkslot');
+  const wire = () => { d.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { const x = +b.dataset.d; if (!isG) days = [x]; else { const s = new Set(days); if (s.has(x) && s.size > 1) s.delete(x); else s.add(x); days = [...s].sort(); } $('#slotB').innerHTML = body(); wire(); })); $('#slotT').addEventListener('change', e => { t = e.target.value; touched = 1; }); };
+  wire();
+  $('#slotOk').addEventListener('click', () => { if (isG) { IN['d' + i] = days.join(''); if (touched) IN['h' + i] = t; } else { IN.sd = days[0]; if (touched) IN.rt0 = t; } save(); closeSheet(); done(); });
+}
+/* a first step: its date, and the hours that are free on that date */
+function firstSheet(i, done) {
+  let date = firstOf(i), t = firstHour(i), touched = 0;
+  const free = () => { const P = layout(), k = dkey(date), wd = wdOf(date); return TIMES.filter(x => { const m = mins(x); return m + 30 <= 23 * 60 && !(k >= dkey(WSTART) && k <= dkey(WEND) && P.W.some(p => p.days.includes(wd) && clash(p, m, 30))) && !P.O.some(o => o.k !== 'f' + i && dkey(o.date) === k && clash(o, m, 30)); }); };
+  const body = () => { const L = free(); if (!L.includes(t)) { t = [...L].sort((a, b) => Math.abs(mins(a) - mins(t)) - Math.abs(mins(b) - mins(t)))[0] || t; touched = 1; }
+    const days = Array.from({length: 21}, (_, x) => [ymdOf(inDays(x + 1)).join('-'), dayName(x + 1)]); if (!days.some(o => o[0] === date.join('-'))) days.push([date.join('-'), `${date[2]}.${date[1]}`]);
+    return `<p class="k">באיזה יום</p>${pickSel('firstD', days, date.join('-'), 'יום')}<p class="k">באיזו שעה</p>${pickSel('firstT', L.map(x => [x, x]), t, 'שעה')}<p class="small">חצי שעה. מוצגות רק שעות פנויות.</p>`; };
+  sheet(`<h2>${esc(clip(IN['f' + i], 48))}</h2><div id="slotB">${body()}</div><div class="nav"><button type="button" class="btn sun" id="slotOk">לשמור</button></div>`, 'low wkslot');
+  const wire = () => { $('#firstD').addEventListener('change', e => { date = e.target.value.split('-').map(Number); touched = 1; $('#slotB').innerHTML = body(); wire(); }); $('#firstT').addEventListener('change', e => { t = e.target.value; touched = 1; }); };
+  wire();
+  $('#slotOk').addEventListener('click', () => { if (touched) { IN['fd' + i] = date.join('-'); IN['fh' + i] = t; save(); } closeSheet(); done(); });
+}
+/* the twelve weeks on one screen, with real dates, and one way into the calendar */
+function roadHTML() {
+  const n = weekTotal(), all = n * 12, f = ONCE.first().filter(e => !over(e)).sort((a, b) => stamp(a.date, a.t).localeCompare(stamp(b.date, b.t)));
+  const row = (date, title, sub) => `<li><div><b>${date}</b><span><strong>${title}</strong><span>${sub}</span></span></div></li>`;
+  return `<div class="ywh">${H1('12 השבועות', G('שלך', 'שלך', 'שלכם'), 'm row')}<p class="v">${all > 12 ? `${all} פעמים עד 27.3. ${Math.ceil(all * .85)} מהן כבר נחשבות הצלחה.` : 'מ-3.1 עד 27.3, עם תאריכים.'}</p></div>
+  <div class="rdbar" aria-hidden="true">${[[2, 'מתחילים', K.leaf], [4, 'קשה באמצע', K.sky], [5, 'דוחפים', K.sun], [1, 'סוף', K.peach]].map(p => `<span style="--n:${p[0]};--c:${p[2]}">${p[0] > 1 ? p[1] : ''}</span>`).join('')}</div>
+  <ol class="rdl">${f.map(e => `<li><button type="button" data-first="${e.id.slice(1)}"><b>${e.date[2]}.${e.date[1]}</b><span><strong>${esc(e.row)}</strong><span>צעד ראשון, ${e.t}. לחיצה משנה.</span></span></button></li>`).join('')}
+  ${row('3.1', 'שבוע 1 מתחיל', n > 1 ? `${n} פעמים בשבוע, בשעות קבועות` : 'בשעה קבועה')}${row('13.2', 'חצי דרך', 'בודקים ציון, ומתקנים אם צריך')}${row('27.3', letterTxt() ? 'המכתב שלך נפתח' : 'שבוע 12 נסגר', 'מה שנשתל, נקטף')}${row('1.4', 'ערב סיכום', 'בוחרים מה שותלים באביב')}</ol>
+  <div class="rdc"><button type="button" class="btn sun" data-calopen>להכניס את זה ליומן</button><p class="small">אין חפיפות בין האירועים האלה. את היומן שלך האפליקציה לא רואה.</p></div>`;
+}
+function wireRoad(el) {
+  const again = () => { el.innerHTML = roadHTML(); wireRoad(el); fitNow(); };
+  el.querySelectorAll('[data-first]').forEach(b => b.addEventListener('click', () => firstSheet(+b.dataset.first, again)));
+}
 
 /* the letter grows out of the winter that was just planned */
 const OPENERS = () => ['היום אני במקום שבו', 'בחרתי את זה כי', G('אם לא הכול קרה, תזכור ש', 'אם לא הכול קרה, תזכרי ש', 'אם לא הכול קרה, תזכרו ש'), G('אני כבר גאה שאני', 'אני כבר גאה שאני', 'אנחנו כבר גאים שאנחנו')];
@@ -3873,14 +4009,38 @@ function welcomeBack(go, keep) {
 let asking = null; /* the question waits while someone reads the small print */
 function consent(next) {
   asking = next;
-  const row = (i, b, t) => `<li>${i}<div><b>${b}</b><p>${t}</p></div></li>`;
-  sheet(`<h2>לפני שמתחילים</h2><ul class="cons">
-    ${SITE ? '' : row(I.lock, 'מה שכתבת נשאר אצלך', 'התשובות נשמרות רק במכשיר הזה. בלי הרשמה, ואף אחד לא קורא אותן.')}
-    ${row(I.mic, 'מיקרופון, כדי לענות בקול', 'רק בלחיצה על הכפתור. הדפדפן הופך את הדיבור לטקסט, ואנחנו לא שומרים הקלטה.')}
-  </ul><div class="nav"><button type="button" class="btn sun wide" id="okAll">להתחיל</button></div>
-  <p class="small fine">${SITE ? `בלחיצה, ${NAMES ? 'השם והתשובות נשמרים' : 'התשובות נשמרות'} לשיפור החוויה${PAIR?.role === 'b' ? `, ו${PAIR.pn ? esc(PAIR.pn) + pg(' יראה', ' תראה', ' יראו') : 'מי שהזמין אותך יראה'} אותם כששניכם תסיימו` : ''}. מגיל 18 · ` : 'מגיל 18 · '}${legal('terms', 'תנאים')} · ${legal('privacy', 'פרטיות')}</p>`, 'low', () => { asking = null; });
+  const row = (icon, title, text, btn = '') => `<li>${icon}<div><b>${title}</b><p>${text}</p></div>${btn}</li>`;
+  const ask = (id, t) => `<button type="button" class="pbtn" id="${id}">${t}</button>`;
+  const partner = PAIR?.role === 'b' ? ` ${PAIR.pn ? esc(PAIR.pn) + pg(' יראה', ' תראה', ' יראו') : 'מי שהזמין אותך יראה'} אותן כששניכם תסיימו.` : '';
+  const mic = canTalk();
+  sheet(`<h2>לפני שמתחילים</h2>${INAPP ? `<div class="inapp"><p>פתחת מתוך אפליקציה אחרת, ושם המיקרופון והיומן לא תמיד עובדים. עדיף לפתוח ב-Safari או ב-Chrome.</p><button type="button" class="pbtn" id="pCopy">להעתיק קישור</button></div>` : ''}<ul class="perm">
+    ${row(I.sndOn, 'קול', 'מוזיקה בדרך, ופסקול בסוף.', ask('pSnd', 'להפעיל'))}
+    ${mic ? row(I.mic, 'מיקרופון', 'כדי לענות בדיבור. לא נשמרת הקלטה.', ask('pMic', 'לאשר')) : ''}
+    ${row(I.cal, 'יומן', 'רק בסוף ובלחיצה שלך. אין לנו גישה אליו.')}
+    ${SITE ? row(I.lock, 'שמירת התשובות', `${NAMES ? 'השם והתשובות נשמרים' : 'התשובות נשמרות'} אצלנו, לשיפור החוויה. אפשר למחוק בכל רגע.${partner}`) : row(I.lock, 'התשובות שלך', 'נשמרות במכשיר הזה. בלי הרשמה.')}
+  </ul><p class="small pnote" id="pNote" role="status"></p><div class="nav"><button type="button" class="btn sun wide" id="okAll">לאשר ולהתחיל</button></div>
+  <p class="small fine">מגיל 18 · ${legal('terms', 'תנאים')} · ${legal('privacy', 'פרטיות')}</p>`, 'low', () => { asking = null; });
   const ok = all => { asking = null; A.ok = {v: CONSENT, at: new Date().toISOString(), data: all && !!SITE, voice: all}; if (!RUN.id) newRun(); RUN.t0 = Date.now(); save(); closeSheet(); next(); };
   $('#okAll').onclick = () => ok(true);
+  const note = t => { const e = $('#pNote'); if (e) e.textContent = t; };
+  const done = (btn, t) => { btn.classList.add('ok'); btn.innerHTML = `${I.check}<span>${t}</span>`; };
+  $('#pSnd').onclick = e => { const btn = e.currentTarget, c = sound(); if (!c) return note('בדפדפן הזה אין קול. אפשר להמשיך בלעדיו.'); if (!AMB.isOn()) AMB.set(true);
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => pluck(c, c._bus, f, c.currentTime + .08 + i * .16, .32)); done(btn, 'פועל'); note('לא שמעת? להגביר את העוצמה ולכבות מצב שקט.'); };
+  if (mic) {
+    const btn = $('#pMic');
+    navigator.permissions?.query?.({name: 'microphone'}).then(p => { if (p.state === 'granted' && btn.isConnected) done(btn, 'מאושר'); }).catch(() => {});
+    btn.onclick = async () => { if (btn.classList.contains('ok') || btn.disabled) return; btn.disabled = true; note('עכשיו הדפדפן ישאל. לוחצים על ״אישור״.');
+      try { await askMic(); done(btn, 'מאושר'); note(''); }
+      catch (err) { btn.textContent = 'לנסות שוב'; note(/NotAllowed|Security|not_granted/.test((err && (err.name || err.code)) || '') ? 'המיקרופון חסום. אפשר להקליד, או לאשר אותו בהגדרות הדפדפן.' : 'לא מצאנו מיקרופון פנוי. אפשר להקליד.'); }
+      btn.disabled = false; };
+  }
+  $('#pCopy')?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href.split('#')[0]); note('הקישור הועתק. מדביקים אותו ב-Safari או ב-Chrome.'); } catch (e) { note('אפשר לפתוח דרך התפריט למעלה: ״לפתוח בדפדפן״.'); } });
+}
+/* ask the browser for the microphone and let go of it at once: nothing is recorded here */
+async function askMic() {
+  if (DT) { await DT.start(); await DT.stop().catch(() => {}); return; }
+  airplay(false);
+  const s = await navigator.mediaDevices.getUserMedia({audio: true}); s.getTracks().forEach(t => t.stop());
 }
 
 /* words of real danger: stop everything and show who answers now */
@@ -4987,7 +5147,7 @@ async function kitPages() {
     const cw = 66, x0 = 90, top = 400, tone = [K.leaf, K.leaf, K.sky, K.sky, K.sky, K.sky, K.sun, K.sun, K.sun, K.sun, K.sun, K.peach, K.almond], rows = [...gs.map(i => clip(has('s', i) || IN['g' + i], 34) + (daysOf(i).length > 1 && !/\d|פעמיים|כל יום/.test(has('s', i)) ? `, ${daysOf(i).length} פעמים` : '')), 'הציון (%). 85 ומעלה: מצוין'], rh = gs.length > 2 ? 134 : 150, tx = x0 + cw * 13;
     for (let w = 0; w < 13; w++) { const x = tx - (w + 1) * cw, d = new Date(2027, 0, 3 + w * 7); box1(c, x, top, cw, 96, 0, tone[w], 2); c.textAlign = 'center'; say1(c, String(w + 1), x + cw / 2, top + 44, 500, 32); say1(c, `${d.getDate()}.${d.getMonth() + 1}`, x + cw / 2, top + 78, 400, 21); c.textAlign = 'right'; }
     rows.forEach((t, r) => { const y = top + 96 + r * rh, last = r === rows.length - 1; c.font = F(500, 28); const L = wrapLines(c, t, R - tx - 20, 4); L.forEach((l, i) => say1(c, l, R, y + rh / 2 - (L.length - 1) * 17 + i * 34 + 10, 500, 28)); for (let w = 0; w < 13; w++) { const x = tx - (w + 1) * cw; c.lineWidth = 2; c.strokeStyle = K.ink; c.strokeRect(x, y, cw, rh); if (!last && w < 12) { const n = daysOf(gs[r]).length, q = n > 4 ? 2 : 1, m = Math.ceil(n / q), rr = Math.min(q > 1 ? 11 : 21, (rh - 24) / m / 2 - 4); for (let k = 0; k < n; k++) { c.beginPath(); c.arc(x + cw / 2 + (q > 1 ? (k % 2 ? -14 : 14) : 0), y + rh / 2 + (Math.floor(k / q) - (m - 1) / 2) * (rr * 2 + 8), rr, 0, 7); c.stroke(); } } } });
-    let y = top + 96 + rows.length * rh + 90; say1(c, 'מה עושים כשזה מתקלקל', R, y, 500, 40); y += 24; RULES().forEach(t => { y += 58; say1(c, t, R, y, 400, 31); }); y += 92; say1(c, 'מה חוזר, חוץ מהצעדים', R, y, 500, 40); y += 24; [...AGAIN.plan(), ...AGAIN.score(), ...AGAIN.read()].forEach(e => { y += 58; say1(c, `${e.row}: ${e.when}`, R, y, 400, 30); }); out.push(await jpg(cv)); }
+    let y = top + 96 + rows.length * rh + 90; say1(c, 'מה עושים כשזה מתקלקל', R, y, 500, 40); y += 24; RULES().forEach(t => { y += 58; say1(c, t, R, y, 400, 31); }); y += 92; say1(c, 'מה חוזר, חוץ מהצעדים', R, y, 500, 40); y += 24; [...AGAIN.plan(), ...AGAIN.read().filter(() => IN.readOn)].forEach(e => { y += 58; say1(c, `${e.row}: ${e.when}`, R, y, 400, 30); }); out.push(await jpg(cv)); }
   /* 3: where to */
   { const [cv, c] = page('#FFFFFF'); say1(c, 'לאן', R, 160, 400, 92); pill(c, 'כל זה הולך', R + 10, 186, 74, 800, K.sun); let y = 350; const part = (t, v, n = 5) => { if (!v) return; say1(c, t, R, y, 500, 34); y += 12; c.font = F(400, 31); wrapLines(c, v, W - 180, n).forEach(l => { y += 42; say1(c, l, R, y, 400, 31); }); y += 78; };
     part('החזון שלי, סוף 2027', vision(), 6); part('הסימן הראשון שזה קורה', A.wish2, 2); part('2029, במשפט אחד', IN.v29, 2);
@@ -5084,7 +5244,7 @@ function agentPrompt() {
     'חשוב: יש כאן דברים שקורים פעם אחת, ויש דברים שחוזרים. לא להפוך דבר חד-פעמי לאירוע חוזר.', ''];
   if (once.length) L.push('א. פעם אחת, בלי חזרה:', ...once.map(e => e.to ? `- ״${e.title}״, אירוע של כל היום שמוצג כ״פנוי״, ${d(e.date)} עד ${end(e)}. בתיאור: ${flat1(e.desc.split('\n\nהיעדים שלי')[0])}` : `- ״${e.title}״, ${d(e.date)} ב-${e.t}, ${e.min} דקות. בתיאור${e.id === 'letter' ? ', מילה במילה' : ''}: ${e.id === 'letter' ? e.desc : flat1(e.desc.split('\n\nהיעדים שלי')[0])}`), '');
   if (again.length) L.push('ב. חוזר:', ...again.map(e => `- ״${e.title}״, ${e.when}, ${e.min} דקות, מתחיל ב-${d(e.date)} ונגמר ב-${/20270403/.test(e.rr) ? '3.4.2027' : '27.3.2027'}. בתיאור: ${flat1(e.desc)}`), '');
-  L.push('לכל אירוע עם שעה: תזכורת 10 דקות לפני.', 'אחרי שהכול ביומן: לסכם לי במשפט מה נוצר. אם אפשר לתזמן, לשאול אותי בכל יום חמישי בערב כמה מהצעדים קרו ולחשב את הציון. אם שבועיים ברצף הציון מתחת ל-65%, להציע לי להקטין את הצעד, לא את היעד.');
+  L.push('לכל אירוע עם שעה: תזכורת 10 דקות לפני.', 'אחרי שהכול ביומן: לסכם לי במשפט מה נוצר. אם אפשר לתזמן, לשאול אותי בכל יום ' + DAYS[sesDay()] + ' בערב כמה מהצעדים קרו ולחשב את הציון. אם שבועיים ברצף הציון מתחת ל-65%, להציע לי להקטין את הצעד, לא את היעד.');
   return L.join('\n');
 }
 /* a message to whoever waits for the goal: one short promise */
@@ -5128,7 +5288,7 @@ let gBack = false;
 function calGoogle() {
   const all = planEv().slice().sort((a, b) => gRank(a) - gRank(b)), L = all.filter(e => gRank(e) < 4 || e.id === 'letter'), X = all.filter(e => !L.includes(e)), isIn = e => !!(IN.gdone || {})[e.id], n = () => L.filter(isIn).length;
   const say = () => { const e = $('#gN'); if (e) e.textContent = n() === L.length ? 'מה שחייבים כבר בפנים.' : n() ? `${n()} מתוך ${L.length} בפנים.` : ''; };
-  const li = e => `<li><a class="gr1${isIn(e) ? ' in' : ''}" target="_blank" rel="noopener" data-g="${e.id}" href="${esc(gcal(e))}"><span class="on"></span><span><b>${esc(clip(e.part ? `${e.title.split(' | ')[0]}, שלב בחורף` : e.row, 46))}</b><span>${e.rr ? 'חוזר: ' : ''}${e.when}</span></span><i>${isIn(e) ? 'שוב' : 'להוסיף'}</i></a></li>`;
+  const li = e => `<li><a class="gr1${isIn(e) ? ' in' : ''}" target="_blank" rel="noopener" data-g="${e.id}" href="${esc(gcal(e))}"><span class="on"></span><span><b>${esc(clip(e.part ? `${e.title.split(' | ')[0]}, שלב בחורף` : e.goal ? e.title : e.row, e.goal ? 70 : 46))}</b><span>${e.rr ? 'חוזר: ' : ''}${e.when}</span></span><i>${isIn(e) ? 'שוב' : 'להוסיף'}</i></a></li>`;
   sheet(`<h2>ל-Google Calendar</h2><p>${L.length === 1 ? 'אירוע אחד' : L.length + ' אירועים'}, אחד אחד. לחיצה פותחת את Google עם הכול מלא, ושם רק ״שמירה״. דקה או שתיים.</p><p class="k" id="gN" role="status"></p>
     <ol class="gl">${L.map(li).join('')}</ol>${X.length ? `<details class="gx"><summary>עוד ${X.length}, למי שרוצה: שלבי החורף, חצי הדרך והסיכום</summary><ol class="gl">${X.map(li).join('')}</ol></details>` : ''}
     <p class="small">באירוע שחוזר כדאי לוודא, לפני השמירה, שכתוב שהוא חוזר.${canSave() ? ' במחשב אפשר גם לייבא הכול בבת אחת: <button type="button" class="lnk" data-cal="file">קובץ יומן</button>.' : ''}</p>`, 'calsh');
@@ -5180,7 +5340,7 @@ function launchSteps() {
 }
 function launchHTML() {
   const L = launchSteps(), n = L.filter(s => launchDone(s.k)).length, now = L.find(s => !launchDone(s.k) && !(IN.lzs || {})[s.k]), ahead = Math.round((WK1 - new Date(new Date().setHours(0, 0, 0, 0))) / 864e5) > 0, more = n || Object.keys(IN.lzs || {}).length;
-  const next = ahead ? 'נתראה ביום ראשון, 3.1.' : 'נתראה ביום חמישי, לציון השבועי.';
+  const next = ahead ? 'נתראה ביום ראשון, 3.1.' : `נתראה ביום ${DAYS[sesDay()]}, לציון השבועי.`;
   if (!now) return `<section class="lz all" id="lz" aria-label="סיימת"><h2>${n ? G('זהו. אתה מסודר.', 'זהו. את מסודרת.', 'זהו. אתם מסודרים.') : G('זהו. סיימת.', 'זהו. סיימת.', 'זהו. סיימתם.')}</h2><p class="lzw" role="status">${next} ${n ? G('עד אז, תיהנה מהערב.', 'עד אז, תיהני מהערב.', 'עד אז, תיהנו מהערב.') : 'הכול שמור כאן, ואפשר לחזור מתי שנוח.'}</p></section>`;
   return `<section class="lz" id="lz" aria-label="צעד אחד קטן"><p class="lzk">${n ? 'יופי. עוד אחד, אם בא לך' : more ? 'אולי זה יתאים עכשיו' : 'נשאר רק דבר אחד'}</p><h2>${now.t}</h2><p class="lzw">${esc(now.p)}</p><div class="lzb">${now.b}</div><div class="lzf"><span class="lzdots" role="img" aria-label="${n} מתוך ${L.length} נעשו">${L.map(s => `<b class="${launchDone(s.k) ? 'done' : s === now ? 'now' : ''}"></b>`).join('')}</span><button type="button" class="btn txt" data-lskip="${more ? 'all' : now.k}">${more ? 'מספיק לי להיום' : 'אחר כך'}</button></div></section>`;
 }
@@ -5214,33 +5374,161 @@ function wowPlants() {
   if (g.name) L.push({h: itemArt(g.name), x: gs.length === 2 ? 50 : gs.length === 3 ? 38 : 82, w: 17, y: 3, from: 0, to: 3, k: 'name'});
   tlItems().filter(x => tlOf(x.t) === 1 && x.it).slice(0, 3).forEach((x, n) => L.push({h: itemArt(x.it), x: [10, 91, 66][n], w: 15, y: [4, 6, 1][n], from: 2 + n * 2, to: 6 + n * 2, k: x.it.key})); return L;
 }
+/* ================= the closing piece =================
+   The last screen plays the whole way back. Every stage gets its own few bars, and the words the user wrote come up
+   with them. Always major, in a key taken from the name, and the letters of the name are the theme. */
+const FB = .66;
+const finHz = m => 440 * 2 ** ((m - 69) / 12);
+function finPiano(ctx, out, t, m, v = .2, len) {
+  const f = finHz(m), L = len || Math.max(1.3, 3.2 - (m - 60) * .045), lp = ctx.createBiquadFilter(), g = ctx.createGain(), rel = ctx.createGain();
+  v *= 1.4; lp.type = 'lowpass'; lp.frequency.setValueAtTime(Math.min(7500, f * 7), t); lp.frequency.exponentialRampToValueAtTime(Math.max(320, f * 2), t + L * .7);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.setTargetAtTime(v * .38, t + .012, .2); g.gain.setTargetAtTime(.0001, t + .45, L * .27);
+  rel.gain.setValueAtTime(1, t + L - .2); rel.gain.linearRampToValueAtTime(0, t + L);
+  [[1, 1], [2, .36], [3, .15], [4, .06], [5, .025], [1.0022, .5]].forEach(([h, a]) => { const o = ctx.createOscillator(), ag = ctx.createGain(); o.frequency.value = f * h; ag.gain.value = a; o.connect(ag).connect(lp); o.start(t); o.stop(t + L + .05); });
+  lp.connect(g).connect(rel).connect(out); hs(ctx, out, t, {f: Math.min(3200, f * 4), q: .9, d: .025, v: v * .07});
+}
+function finStrings(ctx, out, t, ms, d, v = .02, bright = 1400) {
+  const f = ctx.createBiquadFilter(), g = ctx.createGain(), a = Math.min(1.1, d * .4); v *= .8;
+  f.type = 'lowpass'; f.frequency.setValueAtTime(bright * .45, t); f.frequency.linearRampToValueAtTime(bright, t + d * .65); f.frequency.linearRampToValueAtTime(bright * .55, t + d + 1);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.setValueAtTime(v, t + d); g.gain.linearRampToValueAtTime(0, t + d + 1.1); f.connect(g).connect(out);
+  ms.forEach((m, i) => [-8, 8].forEach(c => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = finHz(m); o.detune.value = c + (i % 2 ? 2 : -2); o.connect(f); o.start(t); o.stop(t + d + 1.2); }));
+}
+function finChoir(ctx, out, t, ms, d, v = .02) {
+  const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + Math.min(1.2, d * .45)); g.gain.setValueAtTime(v, t + d); g.gain.linearRampToValueAtTime(0, t + d + 1.3); g.connect(out);
+  const form = [[760, 7, 1], [1150, 9, .6], [2700, 12, .18]].map(([f, q, a]) => { const b = ctx.createBiquadFilter(), x = ctx.createGain(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; x.gain.value = a * 3; b.connect(x).connect(g); return b; });
+  ms.forEach((m, i) => [-9, 7].forEach(c => { const o = ctx.createOscillator(), l = ctx.createOscillator(), lg = ctx.createGain(); o.type = 'sawtooth'; o.frequency.value = finHz(m); o.detune.value = c; l.frequency.value = 4.6 + i * .3; lg.gain.value = finHz(m) * .006; l.connect(lg).connect(o.frequency); form.forEach(b => o.connect(b)); [o, l].forEach(n => { n.start(t); n.stop(t + d + 1.4); }); }));
+}
+function finBass(ctx, out, t, m, d, v = .08) {
+  const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .09); g.gain.setValueAtTime(v, t + Math.max(.1, d - .2)); g.gain.linearRampToValueAtTime(0, t + d + .35); g.connect(out);
+  [['sine', 1, 1], ['triangle', 2, .35]].forEach(([w, h, a]) => { const o = ctx.createOscillator(), x = ctx.createGain(); o.type = w; o.frequency.value = finHz(m) * h; x.gain.value = a; o.connect(x).connect(g); o.start(t); o.stop(t + d + .45); });
+}
+function finThump(ctx, out, t, v = .2) { tn(ctx, out, t, {f: 92, f2: 46, d: .17, v, a: .006}); tn(ctx, out, t + .17, {f: 78, f2: 42, d: .2, v: v * .6, a: .006}); }
+const finSwell = (ctx, out, t, d, v) => hs(ctx, out, t, {f: 2600, f2: 9000, q: .6, d, v, a: d * .93, type: 'highpass'});
+const finWind = (ctx, out, t, d) => hs(ctx, out, t, {f: 320, f2: 2500, q: 1.7, d, v: .085, a: d * .55});
+const finBell = (ctx, out, t, m, v) => voiced('glass')(ctx, out, finHz(m), t, v);
+function finBus(ctx) {
+  const input = ctx.createGain(), dry = ctx.createGain(), wet = ctx.createGain(), hall = ctx.createConvolver(), lim = ctx.createDynamicsCompressor(), gain = ctx.createGain(), r = rng('hall'), n = Math.round(ctx.sampleRate * 2.8), b = ctx.createBuffer(2, n, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const x = b.getChannelData(c); for (let i = 0; i < n; i++) x[i] = (r() * 2 - 1) * (1 - i / n) ** 2.8; } hall.buffer = b;
+  dry.gain.value = .85; wet.gain.value = .34; lim.threshold.value = -12; lim.ratio.value = 5; lim.release.value = .35; gain.gain.value = .84;
+  input.connect(dry).connect(lim); input.connect(hall); hall.connect(wet).connect(lim); lim.connect(gain).connect(ctx.destination); return {input, gain};
+}
+/* what is heard and seen, stage by stage. Only what the user really wrote; anything heavy is named and not quoted */
+function finScenes() {
+  const gs = goals(), art = goalArt(), g = grown(), soft = softly(), S = [], add = o => S.push(o), safe = t => !!String(t || '').trim() && !atRisk(t) && !heavy(t);
+  const si = symbolItem(), sk = symbolKey(), nm = clip(A.name || '', 14), V = vision(), on = G('איתך', 'איתך', 'איתכם');
+  add({k: 'year', n: 6, at: 0, eye: 'ככה זה התחיל', t: `${nm ? nm + ', ' : ''}שנת ${SP[sk].d}`, art: draw(si.key, si.seed)});
+  const fam = yearResult().src.find(q => q.it.t === 'family');
+  if (safe(A.people)) add({k: 'people', n: 4, at: .3, eye: G('מי היה איתך', 'מי היה איתך', 'מי היה איתכם'), t: mq(A.people, 46), art: fam ? ballArt(fam.it) : ''});
+  const gm = g.m.filter(Boolean);
+  moments().map((t, i) => ({t, it: gm[i]})).filter(x => safe(x.t)).slice(0, 3).forEach((x, i) => add({k: 'moment', i, n: 4, at: .5 + i * .2, eye: 'רגעים מ-2026', t: mq(x.t, 52), art: x.it ? itemArt(x.it) : ''}));
+  const H = mItems(A.hard);
+  if (soft) add({k: 'soft', n: 5, at: .6, eye: '2026', t: 'הייתה שנה שלמה, עם הכול', art: ''});
+  else if (H.length) { const q = H.find(safe); add({k: 'hard', n: 5, at: 0, eye: 'היה גם קשה', t: q ? mq(q, 52) : 'והיה גם משהו כבד', art: q && g.hard ? itemArt(g.hard) : ''}); }
+  const P = mItems(A.proud).filter(safe)[0];
+  if (P) add({k: 'proud', n: 4, at: 1, eye: 'ומזה יש גאווה', t: mq(P, 52), art: g.proud ? itemArt(g.proud) : ''});
+  const L = soft ? [] : left().slice(0, 4), K2 = taken().slice(0, 4);
+  if (L.length) add({k: 'left', n: 5, at: 1.1, eye: 'נשאר ב-2026', t: 'את זה משאירים מאחור', chips: L, cls: 'go'});
+  if (K2.length) add({k: 'taken', n: 4, at: 1.5, eye: 'עוברים שנה', t: `וזה בא ${on}`, chips: K2, cls: 'in'});
+  if (V && !atRisk(V)) add({k: 'vision', n: 8, at: 2, eye: 'לקראת 2027', t: mq(V, 90), art: ''});
+  gs.forEach((i, n) => add({k: 'goal', i: n, n: 4, at: 2.4, eye: gs.length > 1 ? `יעד ${n + 1} מתוך ${gs.length}` : 'היעד', t: clip(IN['g' + i], 60), s: has('f', i) ? `צעד ראשון: ${clip(has('f', i), 44)}. ${firstTxt(i)}` : `צעד ראשון: ${firstTxt(i)}`, art: art[i] ? itemArt(art[i]) : ''}));
+  if (gs.length) add({k: 'weeks', n: 12, beat: .55, at: 1, cap: {1: [clip(has('f', gs[0]) || 'הצעד הראשון', 60), firstTxt(gs[0])], 4: ['לא כל יום מושלם, וזה בסדר', ifThen() || 'ביום עמוס עושים את הגרסה הקטנה.'], 7: ['חצי דרך', `${weekTotal() * 6} צעדים ${G('מאחוריך', 'מאחוריך', 'מאחוריכם')}`], 10: [clip(has('r', gs[0]) || IN['g' + gs[0]], 60), 'שבוע 12 מתקרב']}});
+  const signed = !!(IN.signedAt && signedAll());
+  if (signed) add({k: 'sign', n: 4, at: 12, eye: 'חתום', t: G('החלטת.', 'החלטת.', 'החלטתם.'), s: [signers().filter(Boolean).join(' ו'), IN.signedAt].filter(Boolean).join(', '), art: ''});
+  add({k: 'end', n: 11, at: 12, signed, soft});
+  return S;
+}
+const finTimes = S => { const T = []; let t = 0; S.forEach(s => { T.push(t); t += s.n * (s.beat || FB); }); return {T, len: t + 1.6}; };
+/* the arrangement. Chords are counted in half steps above the key */
+function finMusic(ctx, out, t0, S) {
+  const R = 48 + [0, 2, 3, 5, -2, -4][hash(A.name) % 6], B = FB, soft = S.some(s => s.soft || s.k === 'soft'), PN = [0, 2, 4, 7, 9];
+  let th = motif().map(d => PN[d % 5] + 12 * Math.floor(d / 5)); while (th.length < 6) th = th.concat(th.map(x => x + (th.length < 4 ? 2 : 0))).slice(0, 6);
+  th = th.map(x => PN.includes(((x % 12) + 12) % 12) ? x : x + 2);
+  const C = {I: [0, 4, 7], Iadd: [0, 4, 7, 14], IV: [5, 9, 12], V: [7, 11, 14], Vs: [7, 12, 14], vi: [9, 12, 16], iii: [4, 7, 11], iv: [5, 8, 12], VB: [11, 14, 19]};
+  const st = (c, t, d, v, br) => finStrings(ctx, out, t, C[c].map(x => R + 12 + x), d, v, br), pf = (x, t, v, len) => finPiano(ctx, out, t, R + 24 + x, v, len), bs = (x, t, d, v) => finBass(ctx, out, t, R - 12 + x, d, v), {T, len} = finTimes(S);
+  S.forEach((s, i) => {
+    const t = t0 + T[i], d = s.n * (s.beat || B);
+    if (s.k === 'year') { st('Iadd', t, d, .007, 800); th.slice(0, 6).forEach((x, j) => pf(x, t + .35 + j * B * .72, .17 - j * .006)); bs(12, t + B * 2, d - B * 2, .03); }
+    else if (s.k === 'people') { st('IV', t, d, .012, 1000); bs(5, t, d, .05); const n = Math.min(6, Math.max(2, birds().length)); for (let j = 0; j < n; j++) pf(C.IV[j % 3] + 12 * Math.floor(j / 3), t + .08 + j * (d - .9) / n, .14); }
+    else if (s.k === 'moment') { const c = ['vi', 'IV', 'I'][s.i % 3]; st(c, t, d, .014, 1100); bs(C[c][0], t, d, .055); [...C[c], C[c][0] + 12].forEach((x, j) => pf(x, t + j * B * .5, .11)); th.slice(s.i * 2, s.i * 2 + 2).forEach((x, j) => pf(x + 12, t + B * 2 + j * B * .8, .13)); }
+    else if (s.k === 'hard') { pf(-15, t + .08, .24, 3.4); st('iv', t + B * 1.4, d - B * 1.9, .01, 650); pf(8, t + B * 2.6, .1, 2.4); pf(5, t + B * 3.8, .07, 2); }
+    else if (s.k === 'soft') { st('I', t, d / 2, .011, 800); st('IV', t + d / 2, d / 2, .011, 800); [0, 1, 2].forEach(j => pf(th[j], t + .3 + j * B, .11)); }
+    else if (s.k === 'proud') { st('V', t, d / 2, .018, 1400); st('I', t + d / 2, d / 2, .024, 1900); bs(7, t, d / 2, .065); bs(0, t + d / 2, d / 2, .08); [0, 4, 7, 12, 16, 19].forEach((x, j) => pf(x, t + j * d / 8, .1 + j * .014)); }
+    else if (s.k === 'left') { st('vi', t, d / 2, .016, 1200); st('iii', t + d / 2, d / 2, .012, 850); bs(9, t, d / 2, .05); bs(4, t + d / 2, d / 2, .045); [16, 14, 12, 11, 9, 7].forEach((x, j) => pf(x, t + .2 + j * d / 8.5, .12 - j * .013)); finWind(ctx, out, t + d * .3, d * .75); }
+    else if (s.k === 'taken') { st('IV', t, d / 2, .016, 1300); st('V', t + d / 2, d / 2, .02, 1700); bs(5, t, d / 2, .06); bs(7, t + d / 2, d / 2, .07); [0, 4, 7, 9, 12, 16].forEach((x, j) => { pf(x, t + j * d / 7, .1 + j * .01); if (j % 2) finBell(ctx, out, t + j * d / 7, R + 36 + x, .045); }); }
+    else if (s.k === 'vision') { /* the theme, in full */
+      ['I', 'VB', 'vi', 'IV'].forEach((c, k) => { const a = t + k * B * 2; st(c, a, B * 2, .019 + k * .003, 1900 + k * 200); bs([0, -1, -3, -7][k] + 12, a, B * 2, .085); [0, 1, 2, 1].forEach((n, j) => pf(C[c][n] - 12, a + j * B * .5, .075)); });
+      [th[0], th[1], th[2], 7, th[3], th[4], 9, th[5]].forEach((x, j) => pf(x + 12, t + j * B, j % 4 ? .15 : .19, 2.4));
+      if (!soft) finChoir(ctx, out, t + B * 4, [R + 24 + 4, R + 24 + 9], B * 4, .011); }
+    else if (s.k === 'goal') { /* every goal adds an instrument */
+      const c = ['I', 'iii', 'IV'][s.i % 3]; st(c, t, d, .018 + s.i * .003, 1800 + s.i * 300); bs(C[c][0], t, d, .08);
+      for (let j = 0; j < 8; j++) pf(C[c][j % 3] + 12 * Math.floor(j / 3), t + j * B * .5, .085, 1.4);
+      if (s.i >= 1) [0, 2].forEach(k => finBell(ctx, out, t + k * B, R + 36 + th[s.i + k], .06));
+      if (s.i >= 2 && !soft) [0, 2].forEach(k => finThump(ctx, out, t + k * B, .17)); }
+    else if (s.k === 'weeks') { const b = s.beat; /* twelve heartbeats */
+      for (let w = 0; w < 12; w++) { const c = ['IV', 'V', 'vi', 'V'][Math.floor(w / 3)], a = t + w * b;
+        if (w % 3 === 0) { st(c, a, b * 3, .014 + w * .0018, 1300 + w * 150); bs(C[c][0], a, b * 3, .07 + w * .004); }
+        if (!soft) finThump(ctx, out, a, .1 + w * .011);
+        pf(C[c][w % 3] + 12 * Math.floor(w / 6), a + .02, .075 + w * .007, 1.5); }
+      if (!soft) finSwell(ctx, out, t + b * 8, b * 4, .1); }
+    else if (s.k === 'sign') { st('I', t, d, .028, 2600); if (!soft) { finChoir(ctx, out, t, [R + 24, R + 28, R + 31], d - .3, .018); finThump(ctx, out, t, .28); }
+      bs(0, t, d, .12); [0, 4, 7, 12, 16].forEach((x, j) => pf(x, t + j * .05, .17)); finBell(ctx, out, t + .1, R + 48, .075); finBell(ctx, out, t + .55, R + 52, .055); }
+    else if (s.k === 'end') { /* home, with the last note left open, because 2027 has not happened yet */
+      let a = t; if (!s.signed) { if (i) { st('V', a, B * 2, .022, 1800); bs(7, a, B * 2, .08); if (!soft) finSwell(ctx, out, a, B * 2, .07); [7, 11, 14].forEach((x, j) => pf(x, a + j * B * .5, .12)); a += B * 2; } }
+      else { st('Vs', a, B * 2, .018, 1700); bs(7, a, B * 2, .07); [7, 12, 14, 19].forEach((x, j) => pf(x, a + j * B * .45, .1)); a += B * 2; }
+      const rest = t + d - a; st('Iadd', a, rest, soft ? .014 : .024, soft ? 1200 : 2200); bs(0, a, rest, .1); if (!soft) { finChoir(ctx, out, a, [R + 24, R + 31, R + 38], rest - 1.2, .012); finBell(ctx, out, a, R + 48, .065); }
+      th.slice(0, 6).forEach((x, j) => pf(x + 12, a + .15 + j * B * .85, .17 - j * .012, 2.6)); pf(26, a + .15 + 6 * B * .85 + .25, .12, 3.6); }
+  });
+  return {T, len};
+}
 function wowHTML() {
-  const n = signers().filter(Boolean).join(' ו'), P = wowPlants(), gs = goals();
-  return `<div class="wow" id="wow"><div class="wst" aria-hidden="true">${times(40, i => `<i style="left:${(i * 37) % 100}%;top:${(i * 23) % 56}%;--z:${1 + i % 3}px"></i>`)}</div><div class="wsun" aria-hidden="true"></div>
+  const n = signers().filter(Boolean).join(' ו'), P = wowPlants();
+  return `<div class="wow gated" id="wow"><div class="wst" aria-hidden="true">${times(40, i => `<i style="left:${(i * 37) % 100}%;top:${(i * 23) % 56}%;--z:${1 + i % 3}px"></i>`)}</div><div class="wsun" aria-hidden="true"></div>
     <svg class="il whl" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">${pa('M-5 96C70 60 130 74 200 98C270 72 340 70 405 92V205H-5Z', K.leaf) + pa('M-5 132C90 104 190 116 260 138C320 126 370 124 405 130V205H-5Z', K.moss)}</svg>
-    <div class="wpl" aria-hidden="true">${P.map((p, i) => `<div class="wp${p.goal ? ' g' : ''}" data-i="${i}" style="left:${p.x}%;bottom:${p.y}%;width:min(${p.w}cqw,${p.w * .95}cqh)">${pic(p.h)}</div>`).join('')}</div><div class="wbl" aria-hidden="true"></div>
-    <div class="wtx"><p class="wk" id="wwK"></p><h1 id="wwT" tabindex="-1"></h1><p class="ws" id="wwS"></p></div>
+    <div class="wpl" aria-hidden="true">${P.map((p, i) => `<div class="wp${p.goal ? ' g' : ''}" data-i="${i}" style="left:${p.x}%;bottom:${p.y}%;width:min(${p.w}cqw,${p.w * .95}cqh)">${pic(p.h)}</div>`).join('')}</div>
+    <div class="wart" aria-hidden="true" hidden></div><div class="wbl" aria-hidden="true"></div>
+    <div class="wgate"><p class="wk">להגביר את הקול</p><h1 tabindex="-1">הפסקול<br><span class="pl">${G('של המסע שלך', 'של המסע שלך', 'של המסע שלכם')}</span></h1>
+      <p class="ws">${G('כל מה שעברת כאן, מ-2026 ועד 2027, בפחות מדקה.', 'כל מה שעברת כאן, מ-2026 ועד 2027, בפחות מדקה.', 'כל מה שעברתם כאן, מ-2026 ועד 2027, בפחות מדקה.')}</p>
+      <button type="button" class="btn sun wplay" id="wwP"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg>לנגן</button><button type="button" class="btn txt" id="wwQ">לצפות בלי קול</button></div>
+    <div class="wtx" hidden><p class="wk" id="wwK"></p><h1 id="wwT"></h1><p class="ws" id="wwS"></p></div>
     <div class="wend" hidden><p class="wk">27.3.2027</p>${H1(n ? esc(clip(n, 22)) + ',' : '', G('תראה לאן הגעת', 'תראי לאן הגעת', 'תראו לאן הגעתם'), 'm')}${vision() ? `<p class="wv">״${esc(clip(vision(), 120))}״</p>` : ''}
-      <ul class="wnm">${wowStats().map(x => `<li><b data-n="${x[0]}">${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul><p class="wc">${esc(wowCarry())}</p><button type="button" class="btn txt" id="wwR">לראות שוב</button></div></div>`;
+      <ul class="wnm">${wowStats().map(x => `<li><b data-n="${x[0]}">${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul><p class="wc">${esc(wowCarry())}</p><button type="button" class="btn txt" id="wwR">לשמוע שוב</button></div>
+    <div class="wpg" aria-hidden="true"></div></div>`;
 }
 function wireWow(el) {
-  const box = el.querySelector('#wow'), P = wowPlants(), tx = box.querySelector('.wtx'), end = box.querySelector('.wend'), K0 = box.querySelector('#wwK'), T = box.querySelector('#wwT'), S0 = box.querySelector('#wwS'), pl = [...box.querySelectorAll('.wp')], sun = box.querySelector('.wsun'), gs = goals(); let run = 0;
-  const set = (k, t, s = '') => { K0.textContent = k; T.textContent = t; S0.textContent = s; if (!calm()) tx.animate([{opacity: 0, transform: 'translateY(10px)'}, {opacity: 1, transform: 'none'}], {duration: 420, easing: 'ease-out'}); };
-  const at1 = w => { const q = Math.min(1, w / 12); box.style.setProperty('--wsky', WSKY[Math.min(WSKY.length - 1, Math.round(q * (WSKY.length - 1)))]); box.classList.toggle('day', w >= 3); sun.style.transform = `translate(-50%, ${f1((1 - q) * 46)}cqh)`; pl.forEach((e, i) => { const p = P[i], v = Math.max(0, Math.min(1, (w - p.from + 1) / (p.to - p.from + 1))); e.style.transform = `translateX(-50%) scale(${f1(v * 100) / 100})`; }); };
-  const finish = () => { run++; at1(12); tx.hidden = true; end.hidden = false; box.classList.add('fin1'); $('#bNext').disabled = false; AMB.fan?.(); falling(box, 34); did('wow');
+  const q = s => el.querySelector(s), box = q('#wow'), P = wowPlants(), tx = q('.wtx'), end = q('.wend'), gate = q('.wgate'), K0 = q('#wwK'), T0 = q('#wwT'), S0 = q('#wwS'), bl = q('.wbl'), art = q('.wart'), bar = q('.wpg'), pl = [...box.querySelectorAll('.wp')], sun = q('.wsun'), S = finScenes();
+  let J = null, blowT = 0;
+  bar.innerHTML = S.map(s => `<i style="flex-grow:${s.n * (s.beat || FB)}"></i>`).join(''); const dots = [...bar.children];
+  const set = (k, t, s = '') => { K0.textContent = k; T0.textContent = t; S0.textContent = s; if (!calm()) tx.animate([{opacity: 0, transform: 'translateY(10px)'}, {opacity: 1, transform: 'none'}], {duration: 480, easing: 'ease-out'}); };
+  const at1 = w => { const k = Math.min(1, w / 12); box.style.setProperty('--wsky', WSKY[Math.min(WSKY.length - 1, Math.round(k * (WSKY.length - 1)))]); box.classList.toggle('day', w >= 3); sun.style.transform = `translate(-50%, ${f1((1 - k) * 46)}cqh)`; pl.forEach((e, i) => { const p = P[i], v = Math.max(0, Math.min(1, (w - p.from + 1) / (p.to - p.from + 1))); e.style.transform = `translateX(-50%) scale(${f1(v * 100) / 100})`; }); };
+  const stop = (fade = .5) => { if (!J) return; const j = J; J = null; clearInterval(j.iv); document.removeEventListener('visibilitychange', j.vis); if (!j.ctx) return; try { j.bus.gain.gain.cancelScheduledValues(j.ctx.currentTime); j.bus.gain.gain.setTargetAtTime(0, j.ctx.currentTime, fade / 3); } catch (e) {} setTimeout(() => { j.ctx.close().catch(() => {}); if (!J) airplay(false); }, fade * 1000 + 150); };
+  let carded = false;
+  const card = () => { if (carded) return; carded = true; at1(12); tx.hidden = true; art.hidden = true; gate.hidden = true; bl.innerHTML = ''; end.hidden = false; box.classList.add('fin1'); box.classList.remove('gated'); dots.forEach(d => { d.className = 'was'; }); $('#bNext').disabled = false; falling(box, 34); did('wow');
     pl.forEach((e, i) => { if (P[i].goal) setTimeout(() => alive(e.querySelector('svg'), P[i].k, 1700), 300 + i * 260); });
-    if (!calm()) end.querySelectorAll('[data-n]').forEach(b => { const n = +b.dataset.n, t0 = performance.now(), f = () => { const q = Math.min(1, (performance.now() - t0) / 1100); b.textContent = Math.round(n * (1 - Math.pow(1 - q, 3))); if (q < 1 && b.isConnected) requestAnimationFrame(f); }; f(); });
+    if (!calm()) { end.animate([{opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'none'}], {duration: 900, easing: 'ease-out'}); end.querySelectorAll('[data-n]').forEach(b => { const n = +b.dataset.n, t0 = performance.now(), f = () => { const k = Math.min(1, (performance.now() - t0) / 1300); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1 && b.isConnected) requestAnimationFrame(f); }; f(); }); }
     const fit = () => { end.style.zoom = ''; for (let z = 1; z > .6 && end.getBoundingClientRect().bottom > box.getBoundingClientRect().top + box.clientHeight * (box.clientWidth < box.clientHeight ? .66 : .97); z -= .04) end.style.zoom = z; }; fit(); end.querySelector('h1')?.focus?.({preventScroll: true}); };
-  const nap1 = ms => new Promise(r => setTimeout(r, ms));
-  const play = async () => {
-    const me = ++run, ok = () => me === run && box.isConnected, bl = box.querySelector('.wbl'), L = left(), K2 = taken(); end.hidden = true; tx.hidden = false; box.classList.remove('fin1'); at1(0); bl.innerHTML = '';
-    const chips = (l, cls) => { bl.innerHTML = l.slice(0, 5).map((t, i) => `<span class="${cls}" style="--i:${i}">${esc(clip(t, 34))}</span>`).join(''); };
-    if (L.length) { set('הלילה, 2026', 'את זה משאירים מאחור'); chips(L, 'go'); await nap1(1100); if (!ok()) return; bl.classList.add('blow'); await nap1(1400); if (!ok()) return; bl.classList.remove('blow'); bl.innerHTML = ''; }
-    if (K2.length) { set('הלילה, 2026', G('וזה בא איתך', 'וזה בא איתך', 'וזה בא איתכם')); chips(K2, 'in'); await nap1(1500); if (!ok()) return; bl.innerHTML = ''; }
-    const f0 = gs.length ? firstTxt(gs[0]) : '', M = {0: [f0 || 'עוד השבוע', gs.length ? has('f', gs[0]) || IN['g' + gs[0]] : 'הצעד הראשון'], 3: ['שבוע 3', 'לא כל יום מושלם, וזה בסדר', ifThen() ? ifThen() : 'ביום עמוס עושים את הגרסה הקטנה.'], 6: ['שבוע 6', 'חצי דרך', `${weekTotal() * 6} צעדים מאחוריך`], 12: ['שבוע 12', gs.length ? has('r', gs[0]) || IN['g' + gs[0]] : 'הגעת']};
-    for (let w = 0; w <= 12; w++) { if (!ok()) return; at1(w); if (M[w]) set(...M[w].map(x => clip(x, 74))); else K0.textContent = `שבוע ${w}`; await nap1(M[w] ? 1350 : 230); } if (ok()) finish();
+  const show = (s, i) => { dots.forEach((d, k) => { d.className = k < i ? 'was' : k === i ? 'on' : ''; }); clearTimeout(blowT); if (s.k === 'end') return card();
+    box.dataset.sc = s.k; bl.innerHTML = ''; bl.classList.remove('blow'); art.hidden = !s.art; box.classList.toggle('hasart', !!s.art); if (s.art) { art.innerHTML = pic(s.art); if (!calm()) art.animate([{opacity: 0, transform: 'translate(-50%, 14px) scale(.72)'}, {opacity: 1, transform: 'translate(-50%, 0) scale(1)'}], {duration: 620, easing: 'cubic-bezier(.2,.8,.3,1)'}); }
+    tx.classList.toggle('wsaid', s.k !== 'year' && s.k !== 'sign'); if (s.k !== 'weeks') { at1(s.at); set(s.eye, s.t, s.s || ''); }
+    if (s.chips) { bl.innerHTML = s.chips.map((t, n) => `<span class="${s.cls}" style="--i:${n}">${esc(clip(t, 34))}</span>`).join(''); if (s.cls === 'go') blowT = setTimeout(() => box.isConnected && bl.classList.add('blow'), 1500); } };
+  const run = (ctx, bus, list, times, len, lead) => {
+    const p0 = performance.now(), c0 = ctx ? ctx.currentTime + lead : 0; let cur = -1, wk = 0, stuck = 0, last = -1;
+    const now = () => (!ctx || stuck > 12 ? (performance.now() - p0) / 1000 - lead : ctx.currentTime - c0);
+    const tick = () => { if (!box.isConnected) return stop(); if (ctx && !document.hidden) { stuck = stuck > 12 ? stuck : ctx.currentTime === last ? stuck + 1 : 0; last = ctx.currentTime; }
+      const t = now(); if (t >= len) return stop(1.2); if (!list.length) return; let i = 0; while (i + 1 < list.length && t >= times[i + 1]) i++;
+      if (i !== cur) { cur = i; wk = 0; show(list[i], i); }
+      const s = list[cur]; if (s.k === 'weeks') { const w = Math.max(1, Math.min(12, 1 + Math.floor((t - times[cur]) / s.beat))); if (w !== wk) { wk = w; at1(w); if (s.cap[w]) set(`שבוע ${w}`, ...s.cap[w]); else K0.textContent = `שבוע ${w}`; } } };
+    const vis = () => { if (!ctx) return; document.hidden ? ctx.suspend().catch(() => {}) : ctx.resume().catch(() => {}); };
+    document.addEventListener('visibilitychange', vis); J = {ctx, bus, vis, iv: setInterval(tick, 60)}; return tick;
   };
-  box.addEventListener('click', e => { if (e.target.closest('button')) return; if (end.hidden) finish(); }); box.querySelector('#wwR').onclick = play; if (calm()) finish(); else play();
+  const open = () => { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { airplay(true); const ctx = new C(); ctx.resume?.().catch(() => {}); return ctx; } catch (e) { return null; } };
+  const play = sound => { stop(.15); carded = false; end.hidden = true; gate.hidden = true; tx.hidden = false; box.classList.remove('fin1', 'gated'); at1(0);
+    const ctx = sound ? open() : null; let bus = null, m = finTimes(S); if (ctx) { bus = finBus(ctx); m = finMusic(ctx, bus.input, ctx.currentTime + .25, S); }
+    AMB.quiet(m.len * 1000 + 3000); run(ctx, bus, S, m.T, m.len, .25)(); };
+  /* a tap during the piece goes straight to the end, and still lands on the last bars */
+  const skip = () => { const heard = !!J?.ctx; stop(.25); card(); if (!heard) return; const ctx = open(); if (!ctx) return; const bus = finBus(ctx), last = [S[S.length - 1]], m = finMusic(ctx, bus.input, ctx.currentTime + .2, last); AMB.quiet(m.len * 1000 + 2000); run(ctx, bus, [], [], m.len, .2); };
+  box.addEventListener('click', e => { if (e.target.closest('button')) return; if (!gate.hidden) play(true); else if (end.hidden) skip(); });
+  q('#wwP').onclick = () => play(true); q('#wwQ').onclick = () => play(false); q('#wwR').onclick = () => play(true);
+  at1(0); gate.querySelector('h1').focus?.({preventScroll: true});
 }
 
 const MEET = {SS: ["sela", "שני סלעים", "שניכם יודעים להחזיק. זה מה שמציל אתכם בימים קשים, וגם מה שמסתיר: כשכל אחד מחזיק, אף אחד לא אומר שכבד לו."], SM: ["nahal", "סלע ונחל", "{a} מחזיק מעמד, {b} מוצא דרך מסביב. בלי הסלע הנחל היה נשפך לכל מקום, ובלי הנחל הסלע היה נשאר יבש."], SC: ["yaar", "היער שחוזר", "{a} נשאר כשהכול רועד, {b} משתנה עם הרעד. ביחד זה יער אחרי שריפה: גזע שעמד, וירוק חדש שיוצא ממנו."], SB: ["har", "מדרגות בהר", "{a} לא נופל, {b} לא עוצר. אתם יכולים לעלות כמעט על כל הר. שווה לבדוק אם שניכם בחרתם באותו הר."], SK: ["medura", "אש בלילה קר", "{a} עומד ברוח, {b} מדליק אור ומקרב. מי שעומד ברוח זמן רב לא תמיד זוכר שמותר להתחמם."], SR: ["etzayit", "עץ זית", "כוח ושורש. מה שביניכם לא נבנה השנה, והוא גם לא נשבר השנה. דברים כאלה קל לשכוח להשקות."], SQ: ["ee", "מפרץ שקט", "{a} סופג את הגלים, {b} יודע מתי להפסיק להילחם בהם. כל אחד מכם מחזיק חצי מהתשובה של השני."], SF: ["selarakefet", "פרח בסלע", "{a} מחזיק את האדמה, {b} פורח מתוכה. שווה לומר בקול מי החזיק כשמישהו פרח."], MM: ["nedida", "נדידה", "שניכם בתנועה. אתם נפגשים הכי טוב בדרך, ופחות טוב כשצריך לשבת ולהחליט."], MC: ["mapal", "מפל", "{a} זז, {b} נהפך למשהו אחר. ביניכם שום דבר לא עומד במקום, וזה מרגש. לפעמים צריך גם גדה."], MB: ["ken", "קן בדרך", "{a} מביא דברים מרחוק, {b} הופך אותם לבית. בלי אחד אין ממה לבנות, ובלי השני אין לאן לחזור."], MK: ["agurim", "ריקוד", "{a} מתחיל לזוז, {b} מושיט יד. רוב הרגעים הטובים שלכם כנראה התחילו ב״בוא״."], MR: ["hasida", "חסידה וקן", "{a} יוצא, {b} נשאר לשמור על המקום. כדי שזה יעבוד, מי שיוצא צריך לספר, ומי שנשאר צריך לבקש לשמוע."], MQ: ["geut", "גאות ושפל", "{a} מתקרב ומתרחק, {b} נותן לזה לקרות. הקצב שלכם שונה, והים עובד בדיוק ככה."], MF: ["dolfin", "קפיצה מעל המים", "{a} נותן תנופה, {b} נותן צבע. אתם מוציאים אחד מהשני החוצה דברים שלבד היו נשארים בפנים."], CC: ["ananim", "עננים", "שניכם השתניתם השנה. האדם שאתם מכירים מלפני שנה כבר לא בדיוק שם. כדאי להכיר מחדש."], CB: ["kurim", "קורים", "{a} פורם, {b} אורג. זה יכול להיות מתיש, וזה גם מה ששומר שלא תישארו באותה צורה."], CK: ["shalechet", "עלים שנוגעים", "{a} עבר שינוי, {b} נשאר קרוב. מי שמשתנה צריך מישהו שלא נבהל מזה."], CR: ["teena", "תאנה", "{a} משיר עלים, {b} הוא מה שמתחת לאדמה. בזכות זה מותר להשתנות בלי ללכת לאיבוד."], CQ: ["golem", "גולם", "{a} באמצע הפיכה, {b} יודע לשתוק ליד. לא כל שינוי צריך עצה. לפעמים מספיק שמישהו יושב שם."], CF: ["midbar", "מדבר פורח", "{a} הוא הגשם שהפתיע, {b} הוא מה שפרח אחריו. משהו אצל אחד מכם נפתח השנה בגלל השני."], BB: ["almog", "שונית", "שניכם בונים. ביחד זה כמעט תמיד מצליח, והסכנה אחת: שכל השיחות יהיו על מה שנשאר לעשות."], BK: ["dvora", "כוורת", "{a} בונה, {b} זוכר בשביל מי. כשהעבודה גדלה, מישהו צריך להזכיר שיש גם דבש."], BR: ["tabaot", "טבעות", "{a} מוסיף עוד שכבה, {b} שומר על הליבה. מה שביניכם גדל לאט, ולכן הוא חזק."], BQ: ["nufar", "אגם ליד הבית", "{a} עושה, {b} עוצר. כל אחד מכם חשוד קצת בעיני השני, וכל אחד צודק בחצי."], BF: ["rimon", "פרי", "{a} עושה עבודה שלא רואים, {b} הוא הרגע שרואים. שווה להגיד תודה על החלק שלא רואים."], KK: ["gahlilit", "גחליליות", "שניכם מחפשים קרבה, וכל אחד מהבהב בדרך שלו. השאלה היא לא אם יש אור, אלא אם רואים אותו."], KR: ["etzim", "שני עצים", "{a} מתקרב, {b} כבר מחובר מלמטה. יש ביניכם שורשים שנוגעים, גם בשבועות שהצמרות רחוקות."], KQ: ["agam", "מים שקטים", "{a} רוצה עוד יחד, {b} צריך גם לבד. זה לא ריחוק. ככה המים נעשים צלולים."], KF: ["zug", "שיר בשניים", "{a} נותן מקום, {b} פורח בו. אל תניחו שהפורח יודע מאיפה הגיעה השמש."], RR: ["shorashim", "שורש אחד", "שניכם מחזיקים בית. מה שביניכם עמוק ולא דורש הוכחות, ולכן קל להפסיק לשאול ״מה שלומך״ ובאמת להקשיב."], RQ: ["maayan", "מעיין", "{a} הוא האדמה, {b} הוא השקט שמתחתיה. ביניכם עוברים דברים גם בלי מילים. השנה אפשר גם עם."], RF: ["kalanit", "מה שצומח מהאדמה", "{a} מחזיק למטה, {b} פורח למעלה. כל פריחה של אחד מכם היא קצת הישג של השני."], QQ: ["arafel", "בוקר עם ערפל", "שניכם בחרתם בשקט. זה מקום נעים להיות בו, ומה שלא נאמר בו יכול לחכות יותר מדי זמן."], QF: ["tal", "טל", "{a} מביא לילה שקט, {b} נוצץ בבוקר. אחד מכם צריך את השקט של השני כדי להיפתח."], FF: ["pnina", "שתי פריחות", "לשניכם משהו יצא החוצה השנה. כששניים פורחים יחד, כדאי לוודא שלכל אחד יש קהל."]};
@@ -5329,7 +5617,7 @@ function finalHTML() {
     ${PAIR && (live || !gs.length) ? `<div class="pend">${pairStep().b}</div>` : ''}<button type="button" class="more" id="kitGo">שהחורף גם יקרה${I.down}</button></div></div>
   <div class="kit" id="kit"><div class="kgrid">
     <section class="card kc kcal"><div class="kh"><span class="ka">${pic(leafCal())}</span><div><h2>הכול ביומן</h2><p id="calSay" role="status"></p></div></div>
-      <div class="twos">${[['פעם אחת', onceEv(), 1], ['חוזר', againEv(), 2]].map(([t, l, o]) => `<div><p class="k">${pillOf(o)}</p>${l.filter((e, i) => l.findIndex(x => partOf(x) === partOf(e)) === i).map(e => `<button type="button" class="cr" data-part="${partOf(e)}" aria-pressed="${calOn(partOf(e))}"><span class="on"></span><span><b>${esc(clip(e.row, 60))}</b><span>${e.when}</span></span></button>`).join('')}</div>`).join('')}</div>
+      <div class="twos">${[['פעם אחת', onceEv(), 1], ['חוזר', againEv(), 2]].map(([t, l, o]) => `<div><p class="k">${pillOf(o)}</p>${l.filter((e, i) => l.findIndex(x => partOf(x) === partOf(e)) === i).map(e => `<button type="button" class="cr" data-part="${partOf(e)}" aria-pressed="${calOn(partOf(e))}"><span class="on"></span><span><b>${esc(clip(e.goal ? e.title : e.row, 70))}</b><span>${e.when}</span></span></button>`).join('')}</div>`).join('')}</div>
       <p class="k">לאיזה יומן?</p><div class="calk" role="group" aria-label="לאיזה יומן">${calBtns()}</div>
       <details><summary>שסוכן AI יכניס בשבילי</summary><p>הטקסט הזה נותן ל-<a class="lnk" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, ל-<a class="lnk" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> או ל-<a class="lnk" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> את כל התוכנית, ומבקש להראות לפני שיוצרים.</p><div class="nav"><button type="button" class="btn sun" id="agentCopy">להעתיק את הטקסט</button></div><pre dir="rtl" id="agentPre">${esc(agentPrompt())}</pre></details></section>
     ${gs.length || vision() ? signCard() : ''}
@@ -5337,7 +5625,7 @@ function finalHTML() {
     ${kcard('notza', 'מול העיניים', 'מה שרואים כל יום, זוכרים.', `<div class="stops">${canSave() ? '<button type="button" class="btn sun" data-kit="wall">רקע למסך הנעילה</button><button type="button" class="btn" data-kit="plan">תמונה</button>' : ''}<button type="button" class="btn" data-copy>טקסט</button></div>`)}
     ${MAILS ? kcard('yareach', 'הסיכום והדרך, במייל', 'היעדים, הצעד לכל אחד, שלבי החורף ומה עושים כשנתקעים. כדי שיחכה לך ב-3.1.', `<form id="sumForm" novalidate><label class="k" for="sm">המייל שלך</label><input class="fld" type="email" id="sm" autocomplete="email" inputmode="email" dir="ltr" maxlength="120"><label class="aiopt"><input type="checkbox" id="smk"><span>אפשר לשלוח לי גם עדכונים והצעות מ-Eden Stern Studio</span></label><div class="nav"><button type="submit" class="btn sun">לשלוח לי את הסיכום</button></div><p class="err" id="smerr" role="status"></p><p class="small">המייל נשמר רק בשביל זה. ${legal('privacy', 'פרטיות')}</p></form>`) : ''}
   </div>
-  ${gs.length ? `<section class="track"><h2>הציון של השבוע</h2><p>בכל יום חמישי חוזרים לכאן וסופרים. 85% ומעלה, והשבוע פורח.</p><div class="trk">${Array.from({length: 13}, (_, i) => `<button type="button" data-wk="${i + 1}" class="${live && w === i + 1 ? 'now' : ''}"></button>`).join('')}</div><div id="wkBox" class="wkb"></div></section>` : ''}
+  ${gs.length ? `<section class="track"><h2>הציון של השבוע</h2><p>בכל יום ${DAYS[sesDay()]} חוזרים לכאן וסופרים את השבוע שעבר. 85% ומעלה, והשבוע פורח.</p><div class="trk">${Array.from({length: 13}, (_, i) => `<button type="button" data-wk="${i + 1}" class="${live && w === i + 1 ? 'now' : ''}"></button>`).join('')}</div><div id="wkBox" class="wkb"></div></section>` : ''}
   ${PAIR ? '' : `<section class="inv"><div class="ka2">${pic(draw(symbolItem().key, symbolItem().seed))}</div><div><h2>ומי עוד צריך לדעת איזו שנה הייתה לו?</h2><p>ההזמנה מגיעה עם הפרח שלך, והוא נשתל גם בשדה החדש.</p><div class="nav"><button type="button" class="btn main" id="invite">להזמין ולשתף</button></div></div></section>`}
   <section class="rate"><h2>איך יצאת מזה?</h2><div class="rts5" role="group" aria-label="דירוג מ-1 עד 5">${RATE.map((t, i) => `<button type="button" data-rate="${i + 1}" aria-pressed="${RUN.rating === i + 1}"><span>${rateArt(i + 1)}</span>${t}</button>`).join('')}</div><div id="rateMore" hidden></div></section>
   ${offersOn().length ? `<section class="offs"><h2>ומה הלאה</h2><div class="three">${offersOn().map(o => `<div class="off"><span class="ka">${pic(draw(o[4], 'offer'), 's')}</span><h3>${o[1]}</h3><p>${o[2]}</p><button type="button" class="btn" data-offer="${o[0]}"${SITE?.api ? '' : ' disabled'}>${SITE?.api ? o[3] : 'ייפתח באתר'}</button></div>`).join('')}</div></section>` : ''}
@@ -5351,7 +5639,7 @@ async function saveKit(kind) {
 function wireFinal(el) {
   RUN.done = true; track(); paintPoster(el.querySelector('.poster'), {items: [], sky: SKIES.winter, seed: A.name + 'w', hz: tallView() ? .46 : .5, sun: tallView() ? .8 : 1.12}); wireCal(el); setTimeout(() => falling(el.querySelector('.hero')), 900);
   const calSay = () => { const n = planEv(), o = n.filter(e => !e.rr).length, e = $('#calSay'); if (e) e.textContent = n.length ? `${o} ${o === 1 ? 'אירוע קורה' : 'אירועים קורים'} פעם אחת, ${n.length - o} ${n.length - o === 1 ? 'חוזר' : 'חוזרים'}. לחיצה על שורה משאירה אותה בחוץ.` : 'עוד לא נבחר מה להכניס.'; const p = $('#agentPre'); if (p) p.textContent = agentPrompt(); }; calSay();
-  el.querySelectorAll('[data-part]').forEach(b => b.addEventListener('click', () => { const l = new Set(IN.calOff || []), k = b.dataset.part; l.has(k) ? l.delete(k) : l.add(k); IN.calOff = [...l]; b.setAttribute('aria-pressed', calOn(k)); save(); calSay(); }));
+  el.querySelectorAll('[data-part]').forEach(b => b.addEventListener('click', () => { const l = new Set(IN.calOff || []), k = b.dataset.part; if (k === 'read') IN.readOn = IN.readOn ? 0 : 1; else l.has(k) ? l.delete(k) : l.add(k); IN.calOff = [...l]; b.setAttribute('aria-pressed', calOn(k)); save(); calSay(); }));
   { const fs = $('.fsym svg'); if (fs && !calm()) setTimeout(() => fs.isConnected && alive(fs, symbolItem().key, 1900), 700); }
   $('#kitGo').addEventListener('click', () => $('#kit').scrollIntoView({behavior: calm() ? 'auto' : 'smooth'}));
   $('#agentCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(agentPrompt()); mark('exported', 'agent'); toast('הפרומפט הועתק. עכשיו מדביקים אותו אצל העוזר שלך.'); } catch (e) { toast('ההעתקה לא עבדה. אפשר לפתוח את הטקסט למטה ולהעתיק ממנו.'); } });
@@ -5373,7 +5661,7 @@ function wireScore(el) {
     const d = doneIn(wkOpen), p = pct(wkOpen); box.innerHTML = `<p>שבוע ${wkOpen}: כמה מתוך ${t} הצעדים קרו?</p><div class="stp"><button type="button" class="round" data-st="-1" aria-label="פחות" ${d ? '' : 'disabled'}>−</button><output>${d === null ? '?' : d}</output><button type="button" class="round" data-st="1" aria-label="עוד" ${d === t ? 'disabled' : ''}>+</button><p>${p === null ? '' : `<b>${p}%</b> ${p >= 85 ? 'שבוע מצוין.' : p >= 65 ? 'שבוע טוב. עוד קצת.' : 'קורה. אם גם בשבוע הבא ככה, מקטינים את הצעד, לא את היעד.'}`}</p></div>`;
     box.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => { const v = Math.max(0, Math.min(t, (d ?? (b.dataset.st > 0 ? 0 : 1)) + +b.dataset.st)); IN.wk = Object.assign({}, IN.wk, {[wkOpen]: v}); did('week'); save(); const s = b.dataset.st; paint(); box.querySelector(`[data-st="${s}"]:not(:disabled)`)?.focus({preventScroll: true}); }));
   };
-  all.forEach(b => b.addEventListener('click', () => { const n = +b.dataset.wk; wkOpen = wkOpen === n ? 0 : n; paint(); })); const w = weekNow(); wkOpen = w >= 1 && w <= 13 ? w : 0; paint();
+  all.forEach(b => b.addEventListener('click', () => { const n = +b.dataset.wk; wkOpen = wkOpen === n ? 0 : n; paint(); })); const w = weekNow(); wkOpen = w >= 2 && w <= 13 && doneIn(w - 1) === null ? w - 1 : w >= 1 && w <= 13 ? w : 0; paint();
 }
 const AGES = [['18-24', '18 עד 24'], ['25-34', '25 עד 34'], ['35-44', '35 עד 44'], ['45-54', '45 עד 54'], ['55', '55 ומעלה']];
 function rate(n, quiet) {
@@ -5385,7 +5673,7 @@ function rate(n, quiet) {
 /* the summary that goes by email: the plan, then the way there */
 function mailBlocks() {
   const B = planText().split(/\n\s*\n/).map(b => b.split('\n').map(l => l.trim()).filter(Boolean)).filter(b => b.length && b[0] !== 'אם נתקעים' && !(b.length === 1 && /^כל שבוע:/.test(b[0])));
-  B.push(['שלבי החורף', ...PHASES.map(p => `${p.w}, ${p.n}: ${p.d}`)], ['כשנתקעים', ...RULES()], ['מה חוזר, חוץ מהצעדים', ...[...AGAIN.plan(), ...AGAIN.score(), ...AGAIN.read()].map(e => `${e.row}: ${e.when}`)]);
+  B.push(['שלבי החורף', ...PHASES.map(p => `${p.w}, ${p.n}: ${p.d}`)], ['כשנתקעים', ...RULES()], ['מה חוזר, חוץ מהצעדים', ...[...AGAIN.plan(), ...AGAIN.read().filter(() => IN.readOn)].map(e => `${e.row}: ${e.when}`)]);
   return B.slice(0, 14).map(b => b.slice(0, 14));
 }
 function wireSum(el) {
@@ -5599,16 +5887,17 @@ function slides() {
   }, {cls: 'up', next: 'לבחור יעדים', init: el => { const L = openLines(), n = () => { const e = $('#sortN'); if (e) { const c = L.filter(l => sortOf(l) === 'now').length; e.textContent = c > 3 ? `${c} לחורף הזה. עד 3 זה מספר שמחזיק.` : c ? `${c === 1 ? 'אחד' : c} לחורף הזה` : 'לחיצה אחת לכל שורה'; } }; n(); el.querySelectorAll('[data-so]').forEach(b => b.addEventListener('click', () => { const l = L[+b.dataset.so]; IN.sort = Object.assign({}, IN.sort, {[l]: sortOf(l) === b.dataset.v ? '' : b.dataset.v}); save(); el.querySelectorAll(`[data-so="${b.dataset.so}"]`).forEach(x => x.setAttribute('aria-pressed', sortOf(l) === x.dataset.v)); n(); })); }});
   add('pick', 3, K.paper, () => `<div class="head"><div>${vision() ? `<p class="eye">החזון: ״${esc(clip(vision(), 70))}״</p>` : ''}${H1('מה עושים', 'עד 27.3?', 'm row')}</div><p class="v" id="pickN" role="status"></p></div>${mirrorScores() ? `<p class="v msc">${esc(mirrorScores())}</p>` : ''}<p class="v">לבחור 1 עד 3 דברים. גם אחד זה מצוין.</p><div class="pickl" id="pickl"></div>
     <div class="addrow"><input type="text" class="fld" id="own" maxlength="80" placeholder="או במילים שלך" aria-label="יעד משלך"><button type="button" class="btn" id="ownAdd">לבחור</button>${window.claude && !SITE ? '<button type="button" class="btn sun" id="askAI">עוד הצעות מ-Claude</button>' : ''}</div><p class="note" id="aiNote" role="status"></p>`, {cls: 'up', init: wirePick, skipPg: () => goals().length > 0, next: () => (goals().length > 1 ? 'ליעד הראשון' : goals().length ? 'לדייק את היעד' : 'בלי יעדים כרגע')});
-  [0, 1, 2].forEach(n => add('steps' + (n || ''), 3, [K.sky, '#CDEFDB', K.almond][n], () => goalHTML(n), {cls: 'up goal', off: () => goals().length <= n, init: () => wireGoal(n), fwd: goalFwd, bck: goalBck, next: () => gq < ASK.length - 1 ? ASK[gq].next : goals().length > n + 1 ? 'ליעד הבא' : 'להמשיך'}));
-  add('week', 4, K.iris, weekHTML, {cls: 'wk', off: () => !goals().length, init: wireWeek, next: 'להמשיך'});
+  [0, 1, 2].forEach(n => add('steps' + (n || ''), 3, [K.sky, '#CDEFDB', K.almond][n], () => goalHTML(n), {cls: 'up goal', off: () => goals().length <= n, init: () => wireGoal(n), fwd: goalFwd, bck: goalBck, next: () => gq < ASK.length - 1 ? ASK[gq].next : goals().length > n + 1 ? 'ליעד הבא' : 'לשבוע שלי'}));
+  add('week', 4, K.iris, weekHTML, {cls: 'up ywk', off: () => !goals().length, init: wireWeek, next: 'להמשיך'});
   const st = HALT[A.stop]; add('weeks', 4, K.sand, () => `<div>${H1('ומה אם', 'נתקעים?', 'm row')}</div>${vine()}<div class="rl two2"><div class="hr"><p class="k">${st ? esc(stopName(A.stop)) : 'שבועות 3 עד 6'}</p><p class="v">${st ? st.see : 'השפל מגיע אצל כמעט כולם, והוא לא אומר כלום על היעד.'}</p></div><div class="hr"><p class="k">אז הפעם</p><p class="v">${st ? st.do : 'פספסת פעם אחת? לא מפספסים פעמיים.'}</p></div></div>${ifThenHTML()}`, {cls: 'up', init: wireIfThen, next: 'להמשיך'});
   add('me27', 5, K.almond, () => { const gs = goals(); return `<div class="st"><div><p class="eye">המכתב ייפתח ביומן בשבת 27.3, בסוף 12 השבועות</p>${H1(G('מכתב ממך,', 'מכתב ממך,', 'מכתב מכם,'), G('אליך', 'אלייך', 'אליכם'), 'm')}</div><p class="lead">${G('מה תרצה לקרוא ביום הזה?', 'מה תרצי לקרוא ביום הזה?', 'מה תרצו לקרוא ביום הזה?')}</p>${ta('letter', 'מכתב לעצמך', '', 5)}<div class="signs" role="group" aria-label="התחלות של משפט, לחיצה כותבת">${OPENERS().map(t => `<button type="button" class="tap" data-op="${esc(t)}">${esc(t)}…</button>`).join('')}</div></div>
     <div class="sa"><div class="pic">${pic(patchBack({key: 'env'}) + envelope())}</div>${gs.length ? `<div class="lset"><p class="k">סימנים להצלחה</p>${gs.map(i => `<p>${esc(clip(has('r', i) || IN['g' + i], 60))}</p>`).join('')}</div>` : ''}</div>`; }, {cls: 'two letter', init: el => el.querySelectorAll('[data-op]').forEach(b => b.addEventListener('click', () => { const f = $('#letter'), v = f.value.trimEnd(); f.value = (v ? v + (/[.!?]$/.test(v) ? '\n' : '.\n') : '') + b.dataset.op + (/ש$/.test(b.dataset.op) ? '' : ' '); f.dispatchEvent(new Event('input', {bubbles: true})); f.focus(); f.setSelectionRange(f.value.length, f.value.length); b.hidden = true; })), next: () => (goals().length || vision() ? 'להמשיך לחתימה' : 'לראות את התוכנית שלי')});
-  add('sign', 6, '#FFF0A8', signHTML, {cls: 'up sign', off: () => !goals().length && !vision(), init: wireSign, next: () => (signedAll() ? G('לראות את 2027 שלך', 'לראות את 2027 שלך', 'לראות את 2027 שלכם') : 'להמשיך בלי חתימה')});
+  add('sign', 6, '#FFF0A8', signHTML, {cls: 'up sign', off: () => !goals().length && !vision(), init: wireSign, next: () => (signedAll() ? 'ליומן שלי' : 'להמשיך בלי חתימה')});
+  add('road', 6, K.sky, roadHTML, {cls: 'up rds', off: () => !goals().length, init: wireRoad, next: () => G('לראות את 2027 שלך', 'לראות את 2027 שלך', 'לראות את 2027 שלכם')});
   add('wow', 7, K.almond, wowHTML, {cls: 'full wowsl', off: () => !goals().length && !vision(), init: wireWow, next: 'להמשיך'});
   add('final', 7, SKIES.winter.sky, () => finalHTML(), {cls: 'full end', init: wireFinal});
   /* the short way keeps what turns a talk into a plan */
-  const SHORT = ['bring', 'scores', 'vision', 'pick', 'steps', 'steps1', 'steps2', 'weeks', 'me27', 'sign', 'wow', 'final'];
+  const SHORT = ['bring', 'scores', 'vision', 'pick', 'steps', 'steps1', 'steps2', 'week', 'weeks', 'me27', 'sign', 'road', 'wow', 'final'];
   return IN.route === 'short' ? S.filter(x => SHORT.includes(x.id)).map(x => Object.assign(x, {tm: 0})) : S;
 }
 async function copyPlan() {
@@ -5730,7 +6019,7 @@ function micUp(root) {
 }
 const goTo = id => { const i = SL.findIndex(s => s.id === id); if (i >= 0) show(i, i < idx); };
 function openDeck() {
-  if (!D) return; if (IN.route === 'short' && cur === 'week') cur = 'weeks'; P1(); GJ = DUO?.on ? 'p' : null; ALL = slides(); SL = ALL.filter(x => !x.off?.()); const i = SL.findIndex(s => s.id === cur);
+  if (!D) return; P1(); GJ = DUO?.on ? 'p' : null; ALL = slides(); SL = ALL.filter(x => !x.off?.()); const i = SL.findIndex(s => s.id === cur);
   $('#onb').hidden = true; $('#deck').hidden = false; scrollTo(0, 0); show(i < 0 ? 0 : i);
 }
 function timer(b) {
