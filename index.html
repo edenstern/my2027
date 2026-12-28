@@ -242,7 +242,7 @@ input.fld{border-radius:99px;height:58px;padding-block:4px 8px}
 .pk[aria-pressed=true]{background:var(--sun)}
 .pk[aria-pressed=true] .on{background:var(--ink)}
 .pk[aria-pressed=true] .on::after{content:'';width:12px;height:7px;border:solid var(--paper);border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
-.pk:disabled{opacity:.4;cursor:default}
+.pk:disabled{opacity:.4;cursor:default}.pk .on[data-r]:not([data-r=""])::after{content:attr(data-r);border:0;width:auto;height:auto;transform:none;color:var(--paper);font-size:17px;font-weight:700;line-height:1}.pk.aside[aria-pressed=true]{background:rgba(255,235,64,.3)}.pk.aside[aria-pressed=true] .on{background:var(--paper)}.pk.aside .on[data-r]:not([data-r=""])::after{color:var(--ink);font-size:13px;font-weight:500}.alsol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}.alsol li{border:var(--ln) solid var(--ink);border-radius:99px;padding:4px 12px;font-size:clamp(15px,2.4cqi,18px);background:var(--paper)}
 .addrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .addrow .fld{flex:1 1 240px}
 .sortl{display:flex;flex-direction:column;border-bottom:var(--ln) solid var(--ink)}
@@ -271,7 +271,7 @@ input.fld{border-radius:99px;height:58px;padding-block:4px 8px}
 .four.rt{grid-template-columns:repeat(3,minmax(0,1fr))}
 .four.rt .card .il{width:min(100%,24cqb)}
 .gsay{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;min-height:58px;align-content:flex-start}
-#toast{position:fixed;z-index:70;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(92vw,560px);margin:0;background:var(--paper);color:var(--ink);border:var(--ln) solid var(--ink);border-radius:26px;padding:11px 24px 15px;font-size:18px;line-height:1.3;text-align:center;animation:fade .35s both}
+#toast{position:fixed;z-index:70;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(92vw,560px);margin:0;background:var(--paper);color:var(--ink);border:var(--ln) solid var(--ink);border-radius:26px;padding:11px 24px 15px;font-size:18px;line-height:1.3;text-align:center;animation:toastin .35s both}@keyframes toastin{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}.haspill #deck.endp .fin .fh{padding-top:44px}
 /* winter poster */
 .fin{position:absolute;inset:66px 0 72px;overflow:hidden auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);grid-template-rows:auto auto 1fr auto;grid-template-areas:'h m' 'h a' 'h .' 'g g';gap:0 40px;padding:clamp(4px,1.4cqb,18px) max(16px,min(5cqi,84px)) clamp(4px,1cqb,14px)}
 .fin h1{font-size:clamp(42px,min(7.4cqi,14cqb),128px)}
@@ -582,6 +582,66 @@ button.mi{border-radius:99px;display:block}
 .sl.end .hero>.poster{position:absolute;inset:0;height:auto}
 .sl.end .fin{position:relative;inset:auto;overflow:visible;z-index:5;padding-top:clamp(20px,5.4cqb,64px);padding-bottom:86px}
 #kitGo.btn.txt{position:relative;z-index:2;background:var(--paper)!important;border-radius:999px;padding:0 18px!important;min-height:44px;width:max-content!important;align-self:center!important;margin-inline:auto!important}
+.onw{position:fixed;inset:0;overflow:hidden;color:var(--paper);display:flex;justify-content:center}
+.onsky{position:absolute;inset:0;background:linear-gradient(#1D1B45 0%,#2B2559 34%,#7C5B9E 58%,#F0A08E 76%,#FFD9A0 88%)}
+.onsky i{position:absolute;border-radius:50%;background:var(--paper);opacity:.75;animation:ontw 3s ease-in-out var(--d) infinite}
+.onsun{position:absolute;left:50%;bottom:-8vmin;width:min(78vw,430px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle,#FFF7B0 0 34%,rgba(255,239,69,.55) 48%,rgba(255,239,69,0) 70%);animation:onrise 2.6s cubic-bezier(.2,.8,.3,1) both}
+.onhill{position:absolute;left:-20%;right:-20%;border-radius:50% 50% 0 0}
+.onhill.a{bottom:-13vh;height:24vh;background:#6CC093}.onhill.b{bottom:-17vh;height:23vh;left:-40%;right:10%;background:#2F6B4C}
+.onin{position:relative;z-index:1;width:min(100%,560px);height:100%;box-sizing:border-box;padding:calc(env(safe-area-inset-top) + 62px) 20px calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:6px}
+.onyr{display:flex;direction:ltr;font-size:min(31vw,16vh,176px);line-height:1;flex:none;font-weight:500;letter-spacing:-.02em;color:var(--sun);text-shadow:0 0 34px rgba(255,239,69,.45)}
+.onyr .roll{display:block;height:1em;overflow:hidden}
+.onyr .roll b{display:flex;flex-direction:column;font-weight:inherit;animation:onroll 1.5s cubic-bezier(.7,0,.2,1) .7s both}
+.onyr .roll i{font-style:normal;height:1em;display:block}
+.onw h1{font-size:min(8vw,4.4vh,44px);margin:0;line-height:1.14;color:var(--paper);animation:onup .7s ease-out 1.5s both;flex:none}
+.onw h1 .pl{color:var(--ink)}
+.onlead{margin:0;font-size:min(4.3vw,2.3vh,20px);line-height:1.35;animation:onup .7s ease-out 1.8s both;flex:none}
+.onfl{display:flex;gap:22px;justify-content:center;align-items:flex-end;flex:none;animation:onup .8s ease-out 2.1s both}
+.onfl figure{margin:0;display:grid;justify-items:center}
+.onfl svg{width:min(30vw,12vh,150px);height:auto}
+.onfl figcaption{font-size:min(3.6vw,1.9vh,16px);line-height:1.3;background:var(--paper);color:var(--ink);border-radius:99px;padding:1px 11px 3px}
+.onsteps{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:min(.8vh,7px);flex:none}
+.onsteps li{display:flex;align-items:center;gap:9px;background:var(--paper);color:var(--ink);border:var(--ln) solid var(--ink);border-radius:99px;padding:min(.45vh,5px) 7px;text-align:start;font-size:min(4vw,2vh,18px);line-height:1.2;animation:onup .6s ease-out calc(2.4s + var(--i) * .3s) both}
+.onsteps em{font-style:normal;flex:none;width:1.5em;height:1.5em;border-radius:50%;background:var(--sun);border:var(--ln) solid var(--ink);display:grid;place-items:center;font-weight:500}
+.onsteps b{font-weight:600;flex:none}
+.onq{margin:0;color:var(--ink);background:var(--sun);border-radius:16px;padding:min(.7vh,7px) 12px;font-size:min(4vw,2vh,18px);line-height:1.25;animation:onup .6s ease-out 3.4s both;flex:none}
+.onq small{display:block;font-size:min(2.9vw,1.5vh,12px);opacity:.85;margin-top:2px}
+.onw .nav{width:100%;margin:0;animation:onup .5s ease-out 1.6s both;flex:none}
+.onw .btn.sun{width:100%;border-color:var(--ink);color:var(--ink);font-size:21px;min-height:min(54px,7.6vh)}
+.poster .ptx.low.yr .nav #duoSw.main{order:9;flex:1 0 100%}
+@media (max-width:380px),(max-height:620px){.poster .ptx.low.yr .nav #duoSw:not(.main){display:none}}
+@media (max-width:820px){.poster .heard{left:64px;right:64px}}
+.half{margin:0;font-size:16px;font-weight:500}
+.tipn{margin:0;background:var(--sun);border:var(--ln) solid var(--ink);border-radius:18px;padding:8px 14px 10px;font-size:19px;line-height:1.36;text-align:start}
+.tipn b{display:block;font-size:14px;font-weight:600}
+@media (max-height:620px){.onfl svg{width:min(16vw,8vh)}.onyr{font-size:min(26vw,12vh)}.onlead{display:none}.onin{padding-top:52px;gap:4px}.tipn{font-size:17px}}
+@media (min-width:900px) and (min-height:600px){.onin{width:min(100%,620px)}}
+@keyframes onroll{to{transform:translateY(-1em)}}
+@keyframes onrise{from{transform:translate(-50%,55%);opacity:.2}to{transform:translate(-50%,0);opacity:1}}
+@keyframes onup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ontw{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.onw *{animation-duration:.01s!important;animation-delay:0s!important}}
+.dr{position:fixed;inset:0;z-index:4;overflow:hidden;background:linear-gradient(180deg,#14163A 0%,#2B2559 55%,#4B3A77 100%);color:#FFF9E8}
+.drsky{position:absolute;inset:0}.drsky i{position:absolute;border-radius:50%;background:#FFF9E8;opacity:.7;animation:drtw 4s ease-in-out var(--d) infinite}
+.drdawn{position:absolute;inset:0;background:linear-gradient(180deg,#3B2F6E 0%,#8B5E9E 45%,#F2A08C 75%,#FFE9A8 100%);opacity:0}
+.dr.closed .drdawn{animation:drdawn 40s ease-in forwards}.dr.awake .drdawn{opacity:1;animation:none;transition:opacity 1.4s}
+.drin{position:relative;height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(10px,3vh,28px);padding:76px 26px 24px}
+.drwho{margin:0;font-size:15px;opacity:.75}
+.dr h1{margin:0;font-size:clamp(34px,9vw,52px);line-height:1.1;color:#FFF9E8}
+.drq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(8px,2.2vh,18px);font-size:clamp(20px,5.6vw,27px);line-height:1.3}
+.drq li{opacity:0;animation:drin 1.6s ease forwards;animation-delay:calc(.9s + var(--i) * 1.9s)}
+.drgo{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;opacity:0;animation:drin 1.4s ease 2.6s forwards}.drgo p{margin:0;font-size:16px;opacity:.85}
+.drskip{background:none;border:0;color:inherit;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer;opacity:.8}
+.dr.closed .drin{justify-content:space-between;padding-bottom:36px}.drorb{width:min(52vw,34vh,260px);aspect-ratio:1;border-radius:50%;margin-top:auto;background:radial-gradient(circle,#FFF4C2 0%,#FFD98A 34%,rgba(255,190,140,.35) 58%,transparent 72%);animation:drbreath 10s ease-in-out infinite}
+.drsay{margin:auto 0 0;font-size:clamp(24px,7vw,34px);min-height:1.4em}.dr.closed .drskip{opacity:0;animation:drin 1s ease 7s forwards}.dr.awake .drskip{visibility:hidden}.dr.awake .drsay{color:#2B2559;text-shadow:0 0 24px #FFF4C2}
+.drw{grid-column:1/-1;width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px;min-height:0}
+.drw-h h1{margin:0;font-size:clamp(34px,9vw,50px);line-height:1.1}.drw-h p{margin:4px 0 0;font-size:18px}
+.drw .comp{display:flex;flex-direction:column}.drw textarea.fld{height:clamp(150px,38vh,340px);font-size:19px;line-height:1.55}
+@media (max-height:620px){.drq{font-size:19px;gap:6px}.drin{padding-top:60px;gap:8px}.dr h1{font-size:32px}.drw textarea.fld{height:130px}}
+@keyframes drin{to{opacity:1}}@keyframes drtw{0%,100%{opacity:.25}50%{opacity:.9}}@keyframes drdawn{0%,35%{opacity:0}100%{opacity:.75}}
+@keyframes drbreath{0%,100%{transform:scale(.62);opacity:.55}42%{transform:scale(1);opacity:.95}}
+@media (prefers-reduced-motion:reduce){.drsky i,.drorb{animation:none}.drq li,.drgo,.dr.closed .drskip{animation:none;opacity:1}}
+.trk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 8px}.trk span{font-size:15px}.trk button{min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:inherit;font:inherit;font-size:16px;cursor:pointer}.trk button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .more{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;font-size:18px;background:var(--paper);border:var(--ln) solid var(--ink);border-radius:99px;padding:1px 20px 4px;justify-self:center;grid-column:1/-1;margin:4px auto 0}
 .more .ic{animation:nod 1.3s ease-in-out infinite alternate}
 @keyframes nod{to{transform:translateY(4px)}}
@@ -907,12 +967,53 @@ body.kb #onb.ask .q{padding-top:10px;padding-bottom:calc(var(--bar) + 20px)}
 @keyframes pairglow{50%{box-shadow:0 0 0 7px rgba(255,239,69,.55)}}
 @media(prefers-reduced-motion:reduce){#pairPill.glow{animation:none}}
 #pairPill[hidden]{display:none}
+.gsst{margin:0 0 6px;padding:10px 14px;border:var(--ln) solid var(--ink);border-radius:18px;background:#fff;font-size:18px;line-height:1.4}.gsst b{display:block}.gsw .gsplain{border:0;background:none;padding:0}.wnav .btn.main{color:var(--paper)}
+.sealw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4cqb,22px);height:100%;text-align:center}.sealw h1,.sealw p{margin:0}.seals{display:flex;justify-content:center;gap:clamp(12px,5cqi,34px)}.seals figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}.env2{width:min(38cqi,26cqb);min-width:96px}.env2 .il,.lxe .il{display:block;width:100%;height:auto}.seals figcaption b{display:block;font-size:19px}.seals figcaption span{font-size:16px}
+.lx{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}.lx h2{margin:0}.lxk,.lxn{margin:0}.lxk{padding:0 48px;font-size:16px}.lxe{width:min(58vw,220px)}.lxe.gone{width:min(26vw,90px)}.lxt{width:100%;max-height:46dvh;overflow:auto;background:#fff;border:var(--ln) solid var(--ink);border-radius:22px;padding:14px 18px 16px;text-align:start}.lxt[hidden]{display:none}.lxbody{margin:0;font-size:20px;line-height:1.55;white-space:pre-wrap}.lxg{margin:12px 0 0;padding-inline-start:20px;font-size:16px}.lxnav{flex-direction:column;align-items:center;gap:6px;width:100%}.wis{margin:0;text-align:center;max-width:36ch;align-self:center}.wis blockquote{margin:0;font-size:clamp(16px,4.2cqi,19px);line-height:1.35;font-weight:700}.wis figcaption{font-size:13px;margin-top:2px}.wis figcaption span{display:block;font-size:15px}.onw .wis{color:var(--ink);background:rgba(255,253,244,.92);border-radius:18px;padding:5px 16px 7px}@media(max-height:620px){.cycs .wis figcaption span{display:none}.cycs .wis blockquote{font-size:15px}.cycs .cyc svg{max-height:34cqb}.cycs .cyc-cap{margin:6px 0}}.track .wis{margin-top:8px}.gsw{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:clamp(8px,2cqb,18px);height:100%}.gsw h1{margin:0}.gsw p{margin:0;max-width:32ch}.gsw .gsart{flex:0 1 auto;width:min(48cqi,30cqb);min-width:96px}.gsw .gsart svg{display:block;width:100%;height:auto}
 .invb{margin-top:16px}.invb .chs{display:grid;gap:10px}.invb .btn{text-decoration:none;color:inherit}
 .duoart{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 10px}.duoart .il{width:130px;height:130px}.wnav{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:6px}.wnav .btn,a.tellb{display:flex;align-items:center;justify-content:center;text-align:center;color:inherit;text-decoration:none}.duoart .q{flex:none;padding:0;margin:0;max-width:none}.wsm{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0}.wsm .lnk{background:none;border:0;min-height:40px}.tellb{margin:14px auto 0;max-width:360px}@media(max-height:720px){.pairs .duoart .il{width:88px;height:88px}.pairs .duoart .q{width:74px;height:74px;font-size:36px}}.duoart .q{display:grid;place-items:center;width:110px;height:110px;border:var(--ln) dashed var(--ink);border-radius:50%;font-size:54px}
 .gcount{margin:0 0 6px}.gtiles{margin-top:6px}.gtiles .tile{min-height:0}.gtiles .tile .il{width:72%;height:auto}
 .gtiles .tile.hit{background:var(--sun);box-shadow:0 0 0 5px rgba(255,239,69,.6)}
 .gtiles .tile.miss{opacity:.55;text-decoration:line-through}
 .gtiles .tile:disabled{cursor:default;color:var(--ink)}
+.sl.ptm{align-content:safe center}
+.ptl{width:100%;max-width:720px;margin:6px auto 0}
+.ptl[hidden],.gar[hidden],[data-hd][hidden]{display:none!important}
+.ptl .phead{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 8px;font-weight:500;font-size:19px}
+.ptl .pdots{display:inline-flex;gap:6px}
+.ptl .pdots i{width:18px;height:18px;border-radius:50%;border:var(--ln) solid var(--ink)}
+.ptl .pdots i.f{background:var(--sun)}
+.ptl .ptr{display:grid;grid-template-columns:40px minmax(0,1fr) auto 44px 44px;align-items:center;gap:10px;min-height:56px;border-top:var(--ln) solid var(--ink)}
+.ptl .ptr:last-child{border-bottom:var(--ln) solid var(--ink)}
+.ptl .pi{width:38px;height:38px;display:block}
+.ptl .ptr b{font-weight:500;font-size:20px;line-height:1.1}
+.ptl .pv{font-size:16px;white-space:nowrap}
+.ptl .ptr.on .pv{background:var(--sun);border:var(--ln) solid var(--ink);border-radius:99px;padding:2px 10px;font-weight:500}
+.ptl .ptr button{width:44px;height:44px;padding:0;border-radius:50%;border:var(--ln) solid var(--ink);background:var(--paper);color:var(--ink);font:500 24px/1 inherit;cursor:pointer}
+.ptl .ptr button[data-d="1"]:not(:disabled){background:var(--ink);color:var(--paper)}
+.ptl .ptr button:disabled{opacity:.28;cursor:default}
+@media (max-height:760px){.ptl .phead{margin-bottom:4px;font-size:17px}.ptl .pdots i{width:14px;height:14px}.ptl .ptr{min-height:46px;grid-template-columns:30px minmax(0,1fr) auto 38px 38px;gap:8px}.ptl .pi{width:28px;height:28px}.ptl .ptr b{font-size:17px}.ptl .ptr button{width:38px;height:38px;font-size:21px}}
+@media (max-height:620px){.sl.ptm .head{grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.sl.ptm .head h1{font-size:25px}.sl.ptm .seg button{min-height:36px;padding:0 10px 3px;font-size:15px}.ptl{margin-top:2px}.ptl .phead{font-size:15px;margin-bottom:2px}.ptl .ptr{min-height:42px;grid-template-columns:26px minmax(0,1fr) auto 34px 34px;gap:6px}.ptl .pi{width:24px;height:24px}.ptl .ptr b{font-size:16px}.ptl .pv{font-size:14px}.ptl .ptr button{width:34px;height:34px;font-size:19px}.sl.ptm .gsay{margin-top:6px}.sl.ptm .gsay .v{font-size:15px;line-height:1.25}}
+
+.cyc{display:block;width:100%;max-width:900px;margin:8px auto 0;padding:6px 0 2px;background:var(--paper);border:var(--ln) solid var(--ink);border-radius:22px;cursor:pointer;color:var(--ink)}
+.cyc svg{display:block;margin:0 auto;max-width:100%;height:auto;direction:rtl;overflow:visible}
+.cyc text{fill:var(--ink);stroke:none;font:500 15px var(--f);text-anchor:middle}
+.cyc .yl{font-size:14px}
+.cyc .ax{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cyc .gl{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 7;opacity:.3}
+.cyc .cl{fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round}
+.cyc .under{fill:var(--sun);opacity:.55;stroke:none}
+.cyc .band{fill:#F9C9D8;opacity:0;transition:opacity .6s}
+.cyc .band.on{opacity:.75}
+.cyc .tg{opacity:0;transition:opacity .45s}
+.cyc .tg.on{opacity:1}
+.cyc .dot{fill:var(--sun);stroke:var(--ink);stroke-width:3;transition:opacity .35s}
+.cyc .fl{transform:scale(0);transition:transform .7s cubic-bezier(.2,1.6,.4,1)}
+.cyc .fl.on{transform:scale(1)}
+.cyc-cap{max-width:30em;min-height:3.9em;margin:14px auto 0;text-align:center;font-size:21px;font-weight:500;line-height:1.3}
+.cyc-src{margin:2px 0 0;text-align:center;font-size:13px}
+@media (max-height:620px){.cyc-cap{font-size:17px;margin-top:8px}.cyc-src{font-size:11px}}
+
 .gsay{min-height:1.5em;margin-top:14px;font-size:20px;font-weight:500}
 .score b{font-size:40px;font-weight:500}.score{border-top:var(--ln) solid var(--ink);padding-top:12px}
 .cmps{list-style:none;padding:0;display:grid;gap:12px;margin-top:16px}
@@ -1130,7 +1231,7 @@ body.kb .sl{overflow:hidden auto}
 .wend,.wtx{z-index:3}.wow .fallw{z-index:1!important}.chsl{flex-basis:100%;margin:0}@media(max-width:760px){#sheet.share .prev{width:min(44vw,25vh)}#sheet.share .shc{gap:10px}}.wire{margin-inline-end:calc(max(12px,3vw) + 50px)}#deck:has(.sl.wowsl) .wire{visibility:hidden}
 .pwho{display:grid;grid-template-columns:clamp(110px,26vw,210px) minmax(0,1fr);gap:clamp(14px,3vw,34px);align-items:center}.pwho .il{width:100%;height:auto;aspect-ratio:1;display:block}.pwho p{font-size:clamp(19px,2.2vw,24px);line-height:1.38;margin:6px 0 0}
 @media(max-width:560px){#onb.ask .tiles.years{grid-template-columns:repeat(2,minmax(0,1fr))}#onb.ask .tiles.years .tile{flex-direction:row;justify-content:flex-start;text-align:start;min-width:0}#onb.ask .tiles.years .tile .il{width:54px;flex:none}#onb.ask .tiles.years:has(.tile:nth-child(7)) .tile{min-height:58px;padding:4px 10px;font-size:16px;line-height:1.12}#onb.ask .tiles.years:has(.tile:nth-child(7)) .tile .il{width:46px}}
-@media (min-aspect-ratio:1/1){.wpl{left:52%;right:3%}.wsun{left:75%}.wend h1{font-size:clamp(34px,4.5cqw,64px)}.wend h1 .m,.wend h1 mark{white-space:nowrap}.wend{padding-inline-start:0}}
+@media (min-aspect-ratio:1/1){.wpl{left:52%;right:3%}.wsun{left:75%}.wend h1{font-size:clamp(34px,4.5cqw,64px)}.wend h1 .m,.wend h1 mark{white-space:nowrap}.wend{padding-inline-start:0}}\n.wend{gap:clamp(10px,2.2cqh,20px)}.wend .wk{font-size:16px;opacity:.7}.wend h1{font-size:clamp(34px,7.4cqw,66px);line-height:1.08}.wv{font-size:clamp(17px,2cqw,21px);max-width:24em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.wnm{gap:clamp(8px,2cqw,14px);margin:4px 0}.wnm li{min-width:88px;justify-items:center;padding:8px 10px 10px}.wnm b{font-weight:700;font-size:32px}.wc{background:none;border:0;padding:0;font-size:17px;max-width:22em}.wow.fin1 .wsun{opacity:.4}@media (min-aspect-ratio:1/1){.wend h1{font-size:clamp(34px,4.4cqw,60px)}}@media (min-aspect-ratio:1/1) and (max-height:720px){.wgate{top:8%;gap:8px}.wgate h1{font-size:clamp(30px,4.4cqw,50px);line-height:1.14}.wgate .ws{font-size:17px}.wgate .wplay{margin-top:2px;font-size:19px}}
 
 .cbox a.btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .ptx.yr .nav .btn:not(.main){background:var(--paper)}
@@ -2323,6 +2424,8 @@ const counting = () => !!SITE?.api && A.ok?.data === true && !RUN.off;
 function newRun() { RUN = {id: uid(), t0: Date.now(), code: uid().slice(0, 8), steps: {}, used: {}, shared: [], exported: [], source: cameFrom.source, campaign: cameFrom.campaign}; pSeq = []; pKey = ''; pAt = 0; }
 function track(o) { if (o) Object.assign(RUN, o); save(); if (!counting()) return; clearTimeout(sendT); sendT = setTimeout(sendRun, 1600); }
 const did = k => { RUN.used[k] = (RUN.used[k] || 0) + 1; track(); };
+/* one experiment at a time. a: the opening film first. b: straight to who is with you. Kept on the device, counted only with consent */
+const abPick = () => { if (!SITE) return 'a'; if (IN.ab !== 'a' && IN.ab !== 'b') { IN.ab = Math.random() < .5 ? 'a' : 'b'; save(); } if (!RUN.used['ab_' + IN.ab]) did('ab_' + IN.ab); return IN.ab; };
 const mark = (list, k) => { if (!RUN[list].includes(k)) RUN[list].push(k); track(); };
 
 /* ================= where people linger and where they lose patience =================
@@ -2334,7 +2437,7 @@ function pulseStop() { if (!pAt || !pKey) return; const now = Date.now(), end = 
 function pulseGo(k) { if (k === pKey && pAt) return; pulseStop(); if (k !== pKey) { const was = pSeq.lastIndexOf(k); if (was >= 0) { bump('b', pKey); pSeq = pSeq.slice(0, was); } pSeq.push(k); bump('v', k); } pKey = k; pAt = document.hidden ? 0 : Date.now(); pLast = pAt; pTaps = []; }
 ['pointerdown', 'keydown', 'input', 'scroll'].forEach(n => addEventListener(n, () => { const now = Date.now(); if (!document.hidden && pKey && (!pAt || now - pLast > 9e4)) { pulseStop(); pAt = now; } pLast = now; }, {capture: true, passive: true}));
 /* four quick taps in the same place, on something that is not meant to be tapped again and again */
-document.addEventListener('click', e => { if (e.target.closest('[data-cn], [data-bird], #swap, #tint, .stp, .gc, [data-gm], .plant, .flA')) return; const now = Date.now(); pTaps = pTaps.filter(p => now - p[0] < 1700 && Math.hypot(p[1] - e.clientX, p[2] - e.clientY) < 40); pTaps.push([now, e.clientX, e.clientY]); if (pTaps.length === 4) { bump('r', pKey); pTaps = []; } if (e.target.closest('.btn.skip, #flSkip, #rdSkip')) bump('k', pKey); }, true);
+document.addEventListener('click', e => { if (e.target.closest('[data-cn], [data-bird], #swap, #tint, .stp, .gc, [data-gm], .plant, .flA, .ptl button')) return; const now = Date.now(); pTaps = pTaps.filter(p => now - p[0] < 1700 && Math.hypot(p[1] - e.clientX, p[2] - e.clientY) < 40); pTaps.push([now, e.clientX, e.clientY]); if (pTaps.length === 4) { bump('r', pKey); pTaps = []; } if (e.target.closest('.btn.skip, #flSkip, #rdSkip')) bump('k', pKey); }, true);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pulseStop(); bump('x', pKey); if (counting()) sendRun(true); } else if (pKey) { pAt = pLast = Date.now(); } });
 addEventListener('pagehide', () => { pulseStop(); if (counting()) sendRun(true); });
 
@@ -2602,13 +2705,13 @@ let D = null;        // built deck content
 let IN = {};         // everything written or chosen inside the deck
 let step = 0, cur = 'field', built = false, usedAI = false;
 let hold = 0; /* while the welcome-back question is open, the saved time stays old, so a reload asks again */
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({A, D, IN, step, cur, built, usedAI, RUN, DUO, PAIR, sv: 3, at: hold || Date.now()})); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({A, D, IN, step, cur, built, usedAI, RUN, DUO, PAIR, sv: 4, at: hold || Date.now()})); } catch (e) {} };
 function load(o) {
   if (!o || !o.A) return;
   A = Object.assign(A, o.A); if ((o.sv | 0) < 3 && (o.A.name || o.A.year)) A.vy = 0; if ((o.sv | 0) < 3 && o.DUO?.B) o.DUO.B.vy = 0; A.swap = A.swap || {}; if (o.RUN && o.RUN.id) RUN = o.RUN; if (!A.stop && /yes|some/.test(A.relate || '')) A.stop = 'ideas'; if (!HALT[A.stop]) A.stop = ''; A.areas = (A.areas || []).filter(k => AREA[k]); A.bird = A.bird | 0;
   DUO = o.DUO && o.DUO.B ? Object.assign({on: true, who: 'other', cur: 0}, o.DUO, {B: Object.assign(blankA(), o.DUO.B)}) : null; if (DUO) { DUO.B.swap = DUO.B.swap || {}; DUO.B.areas = (DUO.B.areas || []).filter(k => AREA[k]); }
   PAIR = o.PAIR && /^[0-9a-f-]{36}$/i.test(o.PAIR.id || '') && /^[A-Za-z0-9_-]{20,64}$/.test(o.PAIR.sec || '') ? o.PAIR : null; if (PAIR?.got) PAIR.got = pairClean(PAIR.got);
-  IN = o.IN || {}; step = Math.max(0, Math.min(STEPS.length - 1, (o.step | 0) + (!o.sv && o.step ? 1 : 0) + ((o.sv | 0) < 3 && (o.step | 0) >= 1 ? 1 : 0))); usedAI = !!o.usedAI;
+  IN = o.IN || {}; step = Math.max(0, Math.min(STEPS.length - 1, (o.step | 0) + (!o.sv && o.step ? 1 : 0) + ((o.sv | 0) < 3 && (o.step | 0) >= 1 ? 1 : 0) + ((o.sv | 0) < 4 && (o.step | 0) >= 16 ? 1 : 0))); usedAI = !!o.usedAI;
   D = o.D ? upgrade(o.D) : null; built = !!o.built && !!D; cur = typeof o.cur === 'string' ? o.cur : 'field'; if (built && !IN.route && !['field', 'x'].includes(cur)) IN.route = 'full';
   cur = {recap: IN.route === 'short' ? 'vision' : 'recap', stop: 'weeks', rhythm: 'week', map: 'scores', seasons: 'pick', rules: 'pick'}[cur] || cur; if (IN.me27 && !IN.letter) IN.letter = IN.me27;
 }
@@ -2926,7 +3029,7 @@ function mirror() {
   const wq = W.slice(0, 3).map(t => mq(t, 22)).join(' · '), WL = 'מה ש{ביקשת}';
   if (W.some(t => /שקט עם כסף/.test(t)) && H.some(t => /כסף/.test(t))) add('money', 8.3, 'rimon', WL, 'לא יותר כסף,', 'שקט', 'הכסף מופיע {אצלך} פעמיים: כקושי של 2026, וכמשאלה ל-2027. אבל במשאלה לא {כתבת} ״יותר כסף״. {כתבת} ״שקט עם כסף״. זה יעד אחר לגמרי.', '״הכסף״ · ״שקט עם כסף״', 'שקט עם כסף מתחיל בלדעת מספר אחד: כמה נכנס וכמה יוצא.', 'איזה מספר, אם [תדע|תדעי|תדעו] אותו, ירגיע?', {goal: Object.assign({k: 'money'}, goalFor('money'), {know: '3 חודשים שבהם רשום כל מה שנכנס ויצא', first: 'לפתוח טבלה אחת של הכנסות והוצאות'}), gwhy: 'מ״שקט עם כסף״'});
   if (W.some(t => /עבודה שכיף לקום/.test(t)) && /עצמאי/.test(A.work)) add('boss', 8.1, 'dvora', WL, 'ומי', 'הבוס?', `{ביקשת} ״עבודה שכיף לקום אליה״, וב״מה עשית רוב השנה״ {כתבת} ${mq(mItems(A.work).find(t => /עצמאי/.test(t)), 20)}. כלומר מי שצריך לאשר את השינוי [הוא אתה|היא את|הם אתם].`, '״עבודה שכיף לקום אליה״ · ' + mq(mItems(A.work).find(t => /עצמאי/.test(t)), 20), 'לעצמאים אין מי שיגיד ״מעכשיו עושים אחרת״. צריך לקבוע את זה ביומן.', 'מה בעבודה [היית מוחק|היית מוחקת|הייתם מוחקים] מחר, אילו אפשר?', {goal: {goal: 'לבדוק כיוון אחד שעושה לי טוב בעבודה', k: 'work', step: 'שעתיים עבודה רצופה, בלי הודעות', know: /לקוח|פרויקט|כיוון/.test(A.wish2 || '') ? clip(A.wish2, 60) : 'לקוח או פרויקט אחד מהכיוון החדש', first: 'לכתוב מה בעבודה נותן לי כוח ומה לוקח'}, gwhy: 'מ״עבודה שכיף לקום אליה״'});
-  if (W.length >= 4) add('wish', 8, 'savion', WL, `${W.length} משאלות,`, 'חורף אחד', `לסוף 2027 {ביקשת} ${W.length} דברים: ${W.slice(0, 5).join(', ')}. זו רשימה של חיים שלמים, לא של שנה אחת.${A.stop === 'ideas' ? ' וב״מה עוצר {אותך}״ {בחרת} ״יותר מדי רעיונות״. רואים את זה גם כאן.' : ''}`, wq, '12 שבועות מספיקים לדבר אחד או שניים. מה שנבחר ראשון קובע את הטון.', 'מה מהרשימה, אם יקרה ראשון, יעזור לכל השאר?', {pick: W.slice(0, 6).map(t => clip(t, 40)), opt: 8, askq: `לסוף 2027 {ביקשת} ${W.length} דברים. מה מהם, אם יקרה ראשון, יעזור לכל השאר?`});
+  if (W.length >= 4 && A.wish.length < 120) add('wish', 8, 'savion', WL, `${W.length} משאלות,`, 'חורף אחד', `לסוף 2027 {ביקשת} ${W.length} דברים: ${W.slice(0, 5).join(', ')}. זו רשימה של חיים שלמים, לא של שנה אחת.${A.stop === 'ideas' ? ' וב״מה עוצר {אותך}״ {בחרת} ״יותר מדי רעיונות״. רואים את זה גם כאן.' : ''}`, wq, '12 שבועות מספיקים לדבר אחד או שניים. מה שנבחר ראשון קובע את הטון.', 'מה מהרשימה, אם יקרה ראשון, יעזור לכל השאר?', {pick: W.slice(0, 6).map(t => clip(t, 40)), opt: 8, askq: `לסוף 2027 {ביקשת} ${W.length} דברים. מה מהם, אם יקרה ראשון, יעזור לכל השאר?`});
   else if (W.length === 1 && A.wish.length < 44) { const hk = mTh(A.wish).find(k => has('hard', k)); add('wish', 7.8, 'zricha', WL, 'משאלה', 'אחת', `מכל מה שאפשר לבקש לסוף 2027, {ביקשת} דבר אחד: ${mq(A.wish, 40)}.${A.wish2 && ok(A.wish2) ? ` וכבר {כתבת} איך זה מתחיל: ${mq(A.wish2, 64)}.` : ''}${hk ? ' זה גם מה שהיה קשה השנה, אז זו לא משאלה מהאוויר.' : ''}`, [mq(A.wish, 30), A.wish2 && ok(A.wish2) && mq(A.wish2, 34)].filter(Boolean).join(' · '), 'משאלה אחת ברורה שווה יותר מעשר. יש כבר יעד, חסר רק היומן.', 'מה הצעד הראשון, הכי קטן, לכיוון הזה?'); }
   else if (W.length) { const w1 = W.map(t => [t, MIR_W1.find(r => r[0].test(t))]).find(x => x[1]); if (w1) add('wish', 7.2, w1[1][1], WL, clip(w1[0], 16), '', `לסוף 2027 {ביקשת}: ${mq(w1[0], 36)}. ${w1[1][2]}`, mq(w1[0], 36), w1[1][3], w1[1][4]); }
   const wNew = W.length < 4 && W.find(t => { const th = mTh(t).filter(k => MIR_N[k]); return th.length && !th.some(k => ['moments', 'proud', 'work', 'people', 'hard'].some(q => has(q, k))); });
@@ -3007,15 +3110,15 @@ function mirrorGoals(part) {
   }
 }
 /* a suggestion that was picked comes with everything filled in, so the goal screen opens as a summary */
-const fillGoal = g => { const b = (g.k && GB[g.k]) || topicOf(g.goal || '') || GB0; return Object.assign(g, {know: g.know || b.know[0], first: g.first || b.one[0], step: g.step || b.week[0]}); };
+const fillGoal = g => { const b = (g.k && GB[g.k]) || topicOf(g.goal || '') || GB0, k = Object.keys(TR).find(x => GB[x] === b), t = k && (TR[k].find(x => x[1].test(g.goal || '')) || TR[k].find(x => x[1].test(A.wish || '')) || TR[k][0]); return Object.assign(g, {know: g.know || b.know[0], first: g.first || (t ? t[2][0] : b.one[0]), step: g.step || (t ? t[3][0] : b.week[0])}); };
 
 /* ---- the step after the year sign ---- */
 function mirrorHTML() {
   if (AION()) aiRead(); if (AIP?.sig === mSig()) return `<div class="mir reading"><div class="rdp">${pic(draw('yanshuf', 'read'))}</div><div>${H1('Claude קורא', G('אותך', 'אותך', 'אתכם'), 'row')}</div><p class="help" id="rdSay" role="status">מה כתבת על האנשים שלך…</p><div class="nav"><button type="button" class="btn txt" id="rdSkip">להמשיך בלי לחכות</button></div></div>`;
-  const L = mirror(), pg = Math.min(IN.mpage | 0, Math.max(0, Math.ceil(L.length / 3) - 1)), show = L.slice(pg * 3, pg * 3 + 3), ask = mirrorAsk(), nx = DUO?.on && other()?.name ? 'לסיכום המשותף' : 'להמשיך', go = `<div class="nav">${duoBtn('המראה')}<button type="button" class="btn main" id="mirGo" data-end="${nx}">${show.length ? 'להמשיך' : nx}</button></div>`;
+  const L = mirror(), pg = Math.min(IN.mpage | 0, Math.max(0, Math.ceil(L.length / 3) - 1)), show = L.slice(pg * 3, pg * 3 + 3), ask = mirrorAsk(), pairOn = !!(DUO?.on && other()?.name), first = pairOn && !other().mseen && !A.mseen, nx = first ? `עכשיו התובנות של ${clip(other().name, 12)}` : pairOn ? 'לסיכום המשותף' : 'להמשיך', go = `<div class="nav">${first ? '' : duoBtn('התובנות')}<button type="button" class="btn main" id="mirGo" data-end="${nx}">${show.length ? 'להמשיך' : nx}</button></div>`;
   if (!show.length) return `<div class="mir"><div>${H1('קראתי', 'הכול', 'row')}</div><p class="help">${mSay('כל מה ש{כתבת} נשמר. לא על כל דבר צריך להגיד משהו.')}</p>${go}</div>`;
   return `<div class="mir st8"><div class="mrt"><i class="mrd">${show.map(() => '<b></b>').join('')}<b></b></i><p class="eye">מה ראינו בתשובות</p></div>
-    ${show.map((c, i) => `<section class="mrp" data-k0="${c.icon}"><div class="mri">${pic(patchBack({key: c.icon}) + itemArt({key: c.icon, opt: c.opt, seed: seedOf(c.id)}))}</div><h1 class="mrl">${esc(c.lab)}</h1><p class="mrs">${esc(c.see)}</p>${c.heard ? `<p class="mrh"><b>${mSay('מהתשובות {שלך}')}:</b> ${esc(c.heard)}</p>` : ''}${i === show.length - 1 ? `<div class="mrf"><p class="k" id="mfitL">זה מדויק?</p><div class="pair" role="group" aria-labelledby="mfitL">${[['yes', 'כן'], ['mid', 'בערך'], ['no', 'לא']].map(x => `<button type="button" class="chip" data-mfit="${x[0]}" aria-pressed="${IN.mfit === x[0]}">${x[1]}</button>`).join('')}</div><p class="small" id="mfitSay" role="status"></p></div>` : ''}</section>`).join('')}
+    ${show.map((c, i) => `<section class="mrp" data-k0="${c.icon}"><div class="mri">${pic(patchBack({key: c.icon}) + itemArt({key: c.icon, opt: c.opt, seed: seedOf(c.id)}))}</div><h1 class="mrl">${esc(c.lab)}</h1><p class="mrs">${esc(c.see)}</p><p class="tipn"><b>לפעם הבאה</b>${esc(mSay(tipFor(c)))}</p>${i === show.length - 1 ? `<div class="mrf"><p class="k" id="mfitL">זה מדויק?</p><div class="pair" role="group" aria-labelledby="mfitL">${[['yes', 'כן'], ['mid', 'בערך'], ['no', 'לא']].map(x => `<button type="button" class="chip" data-mfit="${x[0]}" aria-pressed="${IN.mfit === x[0]}">${x[1]}</button>`).join('')}</div><p class="small" id="mfitSay" role="status"></p></div>` : ''}</section>`).join('')}
     <section class="mrp mrq2"><p class="eye">שאלה לקחת ל-2027</p><h1 class="mrl">${esc(ask ? ask.q : '')}</h1>${ask?.pick ? `<div class="signs" role="group" aria-label="${mSay('התשובות {שלך}. לחיצה בוחרת אחת')}">${ask.pick.map(t => `<button type="button" class="tap" data-mf="${esc(t)}" aria-pressed="${IN.mfocus === t}">${esc(t)}</button>`).join('')}</div>` : ''}<p class="small" id="mfSay" role="status">${ask?.pick ? (IN.mfocus ? '' : 'לוחצים על תשובה אחת, וממנה יתחיל היעד הראשון.') : 'לא צריך לענות עכשיו, רק לחשוב.'}</p>
       <p class="small mrn">${A.aim?.sig === mSig() ? 'Claude קרא רק את מה שכתבת. זה לא אבחון.' : 'נכתב כאן במכשיר, לפי מה שכתבת. זה לא אבחון.'}</p></section>${go}</div>`;
 }
@@ -3029,7 +3132,7 @@ window.__mir = () => { if (!$('.mrp') || mrI >= $$('.mrp').length - 1) return fa
 function wireMirror() {
   if ($('.reading')) { const L = ['ועל מה שמילא את הימים…', 'מה היה קשה, ומה ענית אחר כך…', 'מה חוזר ביותר מתשובה אחת…', 'ומה לא כתבת…', 'עוד רגע, מחפש את השאלה הנכונה…']; let i = 0; const t = setInterval(() => { const e = $('#rdSay'); if (!e) return clearInterval(t); e.textContent = L[i++ % L.length]; alive($('.rdp svg'), 'yanshuf'); }, 3400); $('#rdSkip').onclick = () => { A.aix = mSig(); AIP = null; renderOnb('swap'); }; return; }
   mrShow(0);
-  $('#mirGo')?.addEventListener('click', () => { if (window.__mir()) return; if (DUO?.on && other()?.name) return bondOpen(() => go(step + 1)); go(step + 1); });
+  $('#mirGo')?.addEventListener('click', () => { if (window.__mir()) return; if (DUO?.on && other()?.name) { if (!other().mseen && !A.mseen) { A.mseen = 1; swapP(); save(); return renderOnb('swap'); } A.mseen = 1; P1(); return bondOpen(() => go(step + 1)); } go(step + 1); });
   $$('[data-mf]').forEach(b => b.addEventListener('click', () => { IN.mfocus = IN.mfocus === b.dataset.mf ? '' : b.dataset.mf; save(); did('mirror_pick'); $$('[data-mf]').forEach(x => x.setAttribute('aria-pressed', x.dataset.mf === IN.mfocus)); $('#mfSay').textContent = IN.mfocus ? 'מזה יתחיל היעד הראשון.' : 'לוחצים על תשובה אחת, וממנה יתחיל היעד הראשון.'; }));
   $$('[data-mfit]').forEach(b => b.addEventListener('click', () => {
     const v = b.dataset.mfit, more = mirror().length > ((IN.mpage | 0) + 1) * 3; IN.mfit = v; did('mirror_' + v); save();
@@ -3141,7 +3244,7 @@ const aiPick = () => `<div class="duo aib"><p class="help" id="aiLab">מי קו�
 const aiSite = () => `<div class="duo aib"><p class="help">יש לך חשבון ב-Claude?</p><a class="tile aisl" href="https://claude.ai/artifact/TPkThct5wZ7Xtj7Lyc9irm" target="_blank" rel="noopener">${pic(draw('yanshuf', 'ai'), 's')}<span><b>לעשות את זה שם</b><span>התובנות יהיו אישיות יותר. לא חובה.</span></span></a></div>`;
 /* ================= what comes along to 2027, and what stays ================= */
 const tlItems = () => { const g = grown(), L = [...moments().slice(0, 5).map((t, i) => ({t, it: g.m.filter(Boolean)[i]})), ...mItems(A.hard).slice(0, 2).map(t => ({t, it: g.hard})), ...mItems(A.proud).slice(0, 2).map(t => ({t, it: g.proud, up: 1}))]; const seen = new Set(); return L.filter(x => x.t && heavy(x.t) !== 'loss' && !atRisk(x.t) && !seen.has(x.t) && seen.add(x.t)); };
-const tlOf = t => (IN.tl || {})[t] || 0, tlPut = (t, v) => { IN.tl = Object.assign({}, IN.tl); if (IN.tl[t] === v) delete IN.tl[t]; else IN.tl[t] = v; save(); };
+const tlOf = () => 0, tlPut = (t, v) => { IN.tl = Object.assign({}, IN.tl); if (IN.tl[t] === v) delete IN.tl[t]; else IN.tl[t] = v; save(); };
 const taken = () => tlItems().filter(x => tlOf(x.t) === 1).map(x => x.t), left = () => tlItems().filter(x => tlOf(x.t) === -1).map(x => x.t);
 const tlBtns = t => `<span class="tlb" role="group" aria-label="${esc(clip(t, 40))}"><button type="button" data-tl="1" data-tt="${esc(t)}" aria-pressed="${tlOf(t) === 1}">${G('בא איתי', 'בא איתי', 'בא איתנו')}</button><button type="button" data-tl="-1" data-tt="${esc(t)}" aria-pressed="${tlOf(t) === -1}">נשאר ב-2026</button></span>`;
 const tlSay = () => { const a = taken().length, b = left().length; return a || b ? [a && (a === 1 ? 'דבר אחד בא איתך' : `${a} דברים באים איתך`), b && (b === 1 ? 'דבר אחד נשאר מאחור' : `${b} נשארים מאחור`)].filter(Boolean).join(', ') + '.' : 'בכל שורה לבחור: בא איתך, או נשאר.'; };
@@ -3334,14 +3437,41 @@ const sortOf = l => (IN.sort || {})[l] || '';
 const gaps = () => (D?.areas || []).map(a => ({a, v: +IN['sc-' + a.key] || 0, t: +IN['sg-' + a.key] || 0})).filter(x => x.v && x.t && x.t > x.v).sort((x, y) => (y.t - y.v) - (x.t - x.v));
 const short = a => AREA[a.key] ? AREA[a.key].s : a.name;
 const goals = () => [0, 1, 2].filter(i => String(IN['g' + i] || '').trim());
+/* what matters and is not one of the three: kept in sight, without tasks */
+const alsoList = () => {
+  const lead = new Set(goals().map(i => norm(IN['g' + i]))), keys = new Set(goals().map(i => IN['k' + i]).filter(Boolean)), out = [], seen = new Set();
+  const add = (t, k) => { t = clip(String(t || '').trim(), 60); const id = norm(t); if (!t || seen.has(id) || lead.has(id)) return; seen.add(id); if (k) keys.add(k); out.push(t); };
+  (IN.also || []).forEach(x => add(x.goal, x.k));
+  openLines().filter(l => sortOf(l) === 'now').forEach(l => add(l));
+  gaps().forEach(x => { if (!keys.has(x.a.key)) add(`${short(x.a)}: מ-${x.v} ל-${x.t}`, x.a.key); });
+  return out.slice(0, 8);
+};
+const alsoSay = () => { const n = alsoList().length; return !n ? '' : n === 1 ? 'עוד דבר אחד ב״גם זה חשוב לי״: תזכורת בחודש. ' : `עוד ${n} דברים ב״גם זה חשוב לי״: תזכורת אחת בחודש. `; };
 function goalArt() { const used = [], out = {}; goals().forEach(i => { const t = IN['g' + i], k = chooseFor(t, 'goal', used); used.push(k); out[i] = {key: k, seed: seedOf(t), text: t}; }); return out; }
+/* what was hard is the one thing worth doing something about: it comes back as a goal that can be picked */
+const HARDG = [
+  [/לעצמי|זמן לי|רגע לי|בלי רגע|אין (לי )?רגע/, ['רגע קבוע רק לעצמי', 'me', 'חצי שעה, פעמיים בשבוע', '20 חצאי שעה שקרו', 'לבחור מה עושים בחצי השעה הזאת']],
+  [/עומס|עמוס|לחץ|לחוץ|לחוצה|מוצף|מוצפת|להספיק|שחיקה/, ['להוריד עומס: דבר אחד פחות בשבוע', 'calm', 'לבטל, להעביר או לדחות דבר אחד', '12 דברים שירדו מהרשימה', 'לכתוב את כל מה שעליי ולסמן מה לא חייב להיות אצלי']],
+  [/שינה|לישון|עייפ|ישנתי|לילות/, ['לישון טוב יותר', 'health', 'שעת כיבוי קבועה, 4 לילות בשבוע', '8 שבועות מתוך 12 שזה קרה', 'לקבוע שעה שבה הטלפון יוצא מהחדר']],
+  [/כסף|הוצאות|פרנסה|חוב|יקר/, ['לדעת לאן הכסף הולך', 'money', 'רבע שעה בשבוע על ההוצאות', '12 בדיקות שבועיות', 'לעבור על החודש האחרון ולסמן 3 הוצאות']],
+  [/זוגיות|בן הזוג|בת הזוג|בעלי|אשתי|ריב|מריב|מתח בבית/, ['זמן קבוע לשנינו', 'couple', 'ערב אחד בשבוע בלי מסכים', '10 ערבים מתוך 12', 'לקבוע יחד את הערב']],
+  [/לבד|בדידות|חברים/, ['קשר קבוע אחד, שלא להיות עם זה לבד', 'friends', 'הודעה או פגישה אחת בשבוע', '12 פעמים שזה קרה', 'לכתוב לאדם אחד ולקבוע']],
+  [/עבודה|בוס|לקוחות|עסק/, ['להחזיר שליטה בעבודה', 'work', 'שעה בשבוע על מה שחשוב ולא דחוף', '12 שעות כאלה', 'לבחור דבר אחד שיוריד הכי הרבה לחץ']]
+];
+function hardGoals() {
+  const out = [];
+  mItems(A.hard).filter(t => heavy(t) !== 'loss' && !atRisk(t)).slice(0, 4).forEach(t => { const h = HARDG.find(x => x[0].test(norm(t))); if (h) { const [goal, k, step, know, first] = h[1]; out.push({goal, k, step, know, first, why: `מהקושי ${G('שכתבת', 'שכתבת', 'שכתבתם')}: ${mq(t, 30)}`}); } });
+  return out;
+}
 function suggestions() {
   const out = [], seen = new Set();
   const seenK = new Set(), add = (goal, step, who, src, k, know, first) => { goal = clip(goal, 80); const id = norm(goal); if (!goal || seen.has(id) || (k && seenK.has(k))) return; seen.add(id); if (k) seenK.add(k); out.push(fillGoal({goal, step: step || '', who: who || '', src, k: k || '', know: know || '', first: first || ''})); };
   [...(IN.ai || []), ...(A.aim?.sig === mSig() ? A.aim.goals : [])].forEach(g => add(g.goal, g.step, g.who, g.why || 'ממה שכתבת היום', g.k, g.know, g.first));
   openLines().filter(l => sortOf(l) === 'now').slice(0, 3).forEach(l => add(l, '', '', 'מהרשימה שלך'));
+  hardGoals().forEach(g => add(g.goal, g.step, '', g.why, g.k, g.know, g.first));
+  gaps().slice(0, 3).forEach(x => { const g = goalFor(x.a.key); add(g.goal, g.step, g.who, `${short(x.a)}: כאן ${G('שמת', 'שמת', 'שמתם')} נקודות, מ-${x.v} ל-${x.t}`, x.a.key); });
   mirrorGoals(1).forEach(g => add(g.goal, g.step, g.who || '', g.why, g.k, g.know, g.first)); lifeGoals().forEach(g => add(g.goal, g.step, '', g.why, g.k, g.know, g.first)); mirrorGoals(2).forEach(g => add(g.goal, g.step, g.who || '', g.why, g.k, g.know, g.first));
-  gaps().slice(0, 2).forEach(x => { const g = goalFor(x.a.key); add(g.goal, g.step, g.who, `${short(x.a)}: היום ${x.v}, בסוף 2027 ${x.t}`, x.a.key); });
+  
   (D?.goals || []).forEach(g => add(g.goal, g.step, g.who, g.why || 'הצעה', g.k, g.know, g.first));
   return out.slice(0, 6);
 }
@@ -3350,7 +3480,7 @@ function planText() {
   part('החזון', [vision()]); if (IN.v29) part('2029', [IN.v29]);
   gs.forEach((i, n) => part(`יעד ${n + 1}: ${IN['g' + i]}`, [has('r', i) && `סימן להצלחה: ${has('r', i)}`, has('f', i) && `פעם אחת: ${has('f', i)} (${firstTxt(i)})`, has('s', i) && `כל שבוע: ${has('s', i)} (${whenTxt(i)})`, has('w', i) && `יודעים על זה: ${has('w', i)}`]));
   part('הציונים', (D?.areas || []).filter(a => IN['sc-' + a.key] || IN['sg-' + a.key]).map(a => `${a.name}:${IN['sc-' + a.key] ? ` היום ${IN['sc-' + a.key]}` : ''}${IN['sg-' + a.key] ? ` בסוף 2027 ${IN['sg-' + a.key]}` : ''}`));
-  part('מה לוקחים ל-2027', (D?.areas || []).filter(a => IN['ar-' + a.key + '-2']).map(a => `${a.name}: ${IN['ar-' + a.key + '-2']}`)); part('מחכה לאביב', openLines().filter(l => sortOf(l) === 'later'));
+  part('מה לוקחים ל-2027', (D?.areas || []).filter(a => IN['ar-' + a.key + '-2']).map(a => `${a.name}: ${IN['ar-' + a.key + '-2']}`)); part('גם זה חשוב לי', alsoList().map(t => `• ${t}`)); part('מחכה לאביב', openLines().filter(l => sortOf(l) === 'later'));
   if (stuckLine()) part('אם נתקעים', [stuckLine()]);
   L.push(`כל יום ${DAYS[sesDay()]} ב-${layout().T.plan}: ציון לשבוע שעבר ותכנון לשבוע הקרוב (85% זה שבוע מצוין).`); return L.join('\n');
 }
@@ -3696,7 +3826,7 @@ const readDay = () => { if (vision()) return [2027, 1, 3]; const w = writeDay(),
 /* every event in the calendar says which goal it serves */
 const goalTag = i => { const g = String(IN['g' + i] || '').split('\n')[0].trim(); let t = g.split(/\s*(?:[,:](?!\d)|[;(|–—])\s*|\s+-\s+|\.\s+|\s+(?:כדי|כך ש)\s*/)[0].trim(); if (t.length < 3) t = g; if (t.length > 26) { const w = t.split(/\s+/); t = w.shift(); while (w.length && (t + ' ' + w[0]).length <= 26) t += ' ' + w.shift(); t += '…'; } return t.replace(/[.!?]+$/, ''); };
 const goalTitle = (i, step) => { const s = String(step || '').trim(), g = String(IN['g' + i] || '').trim(), t = goalTag(i); if (!s || s === g) return g; return !t || s.includes('|') || s.startsWith(t.replace(/…$/, '')) ? s : `${t} | ${s}`; };
-const aimAll = i => `${aim(i)}${vision() ? `\nמטרת העל: ״${vision()}״` : ''}`;
+const aimAll = i => `${aim(i)}${calVision() ? `\nמטרת העל: ״${calVision()}״` : ''}`;
 const onceAt = k => (layout().T[k] || {}).t || '20:00';
 const ROAD = [['3.1 עד 16.1', 'מתחילים: אותה שעה, בלי לשנות'], ['17.1 עד 13.2', 'קשה באמצע: גם גרסה קטנה נספרת'], ['14.2 עד 20.3', 'דוחפים: הקצב חוזר'], ['21.3 עד 27.3', 'סיום: רק לסגור']];
 const goalDesc = (i, head) => { const n = daysOf(i).length * 12, w = String(IN['w' + i] || '').trim(); return [head, aimAll(i), `עד 27.3 זה ${n} פעמים. ${Math.ceil(n * .85)} מהן כבר נחשבות הצלחה.`, `הדרך:\n${ROAD.map(r => `${r[0]}, ${r[1]}`).join('\n')}`, stuckLine() ? `ההחלטה מראש: ${stuckLine()}` : 'ביום עמוס: 10 דקות מזה, וזה נספר.', w ? `מי יודע על זה: ${w}` : ''].filter(Boolean).join('\n\n'); };
@@ -3705,17 +3835,30 @@ const ONCE = {
   write: () => (vision() ? [] : [{id: 'write', row: 'לכתוב את החזון', when: `${writeDay()[2]}.${writeDay()[1]}, ${onceAt('write')}`, title: 'לכתוב את החזון, פעם אחת', date: writeDay(), t: onceAt('write'), min: 20, desc: 'משפט אחד על סוף 2027, בהווה, כאילו זה כבר קרה.\nכותבים פעם אחת, ואחר כך קוראים אותו פעם בשבוע, לפני התכנון.'}]),
   phases: () => PHASES.map((p, k) => ({id: 'ph' + k, part: 'phases', row: 'חמישה שלבי החורף', when: 'שורה למעלה ביומן, לא תופסת זמן', title: `${p.n} | ${p.w}`, date: p.from, to: p.to, desc: p.d + (k === 1 && HALT[A.stop] ? `\n${HALT[A.stop].rule}` : '') + (goalsTxt() ? `\n\nהיעדים שלי:\n${goalsTxt()}` : '')})),
   half: () => [{id: 'half', row: 'חצי דרך: בודקים את הציון', when: `שבת, 13.2, ${onceAt('half')}`, title: 'חצי דרך: 6 שבועות מאחוריי', date: HALFDAY, t: onceAt('half'), min: 30, desc: `${goals().length ? `עד היום היו אמורות לקרות:\n${goals().map(i => `• ${goalTag(i)}: ${daysOf(i).length * 6} מתוך ${daysOf(i).length * 12}`).join('\n')}\n\n` : ''}מתחת ל-65%? מקטינים את הצעד, לא את היעד.\n85% ומעלה? ממשיכים בדיוק ככה.`}],
-  letter: () => (letterTxt() ? [{id: 'letter', row: 'המכתב נפתח', when: `שבת, 27.3, ${onceAt('letter')}`, title: 'מכתב ממני, מתחילת החורף', date: WEND, t: onceAt('letter'), min: 30, desc: letterTxt() + (goalsTxt() ? `\n\nככה יצאתי לדרך:\n${goalsTxt()}` : '')}] : []),
-  sum: () => [{id: 'sum', row: 'ערב סיכום החורף', when: `חמישי, 1.4, ${onceAt('sum')}`, title: 'ערב סיכום החורף', date: [2027, 4, 1], t: onceAt('sum'), min: 90, desc: `מה עבד, מה לא, ובוחרים מה שותלים באביב (מתחיל 4.4).${goalsTxt() ? `\n\nהיעדים שלי:\n${goalsTxt()}` : ''}`}]
+  letter: () => (letterTxt() ? [{id: 'letter', row: 'המכתב הראשון נפתח', when: `שבת, 27.3, ${onceAt('letter')}`, title: 'מכתב ממני מחכה לי', date: WEND, t: onceAt('letter'), min: 20, long: 1, desc: `כתבתי לעצמי בתחילת הדרך. לפתוח:\n${letterLink('q')}`}] : []),
+  letter27: () => (yearTxt() ? [{id: 'letter27', row: 'המכתב השני: סוף 2027', when: 'שישי, 31.12.2027, 11:00', title: 'מכתב מתחילת 2027 מחכה לי', date: [2027, 12, 31], t: '11:00', min: 20, long: 1, desc: `מה שדמיינתי שיקרה השנה. לפתוח:\n${letterLink('y')}`}] : []),
+  sum: () => [{id: 'sum', row: 'ערב סיכום החורף', when: `חמישי, 1.4, ${onceAt('sum')}`, title: 'ערב סיכום החורף', date: [2027, 4, 1], t: onceAt('sum'), min: 90, desc: `מה עבד, מה לא, ובוחרים מה שותלים באביב (מתחיל 4.4).${alsoList().length ? `\n\nגם זה חשוב לי, ואפשר לבחור ממנו לאביב:\n${alsoList().map(t => `• ${t}`).join('\n')}` : ''}${goalsTxt() ? `\n\nהיעדים שלי:\n${goalsTxt()}` : ''}`}]
 };
 const AGAIN = {
   week: () => goals().map(i => { const d = daysOf(i); return {id: 'g' + i, row: has('s', i) || IN['g' + i], when: whenTxt(i), title: goalTitle(i, has('s', i) || IN['g' + i]), goal: 1, date: [2027, 1, 3 + d[0]], t: hourOf(i), min: minOf(i), rr: `${d.length === 7 ? 'FREQ=DAILY' : `FREQ=WEEKLY;BYDAY=${d.map(x => BY[x]).join()}`};UNTIL=${GOALEND}`, desc: goalDesc(i, `כל פעם: ${minOf(i)} דקות.`)}; }),
-  read: () => { const t = layout().T.read || IN.rt2 || '21:45'; return [{id: 'read', row: 'לקרוא את החזון כל ערב, לא חובה', when: `כל ערב ב-${t}`, title: 'לקרוא את החזון לפני השינה', date: readDay(), t, min: 5, now: 1, rr: `FREQ=DAILY;UNTIL=${GOALEND}`, desc: `${vision() ? `״${vision()}״\n\n` : ''}קוראים, מדמיינים דקה, וזהו. לא כותבים שוב.`}]; },
+  read: () => { const t = layout().T.read || IN.rt2 || '21:45'; return [{id: 'read', row: 'לקרוא את החזון כל ערב, לא חובה', when: `כל ערב ב-${t}`, title: 'לקרוא את החזון לפני השינה', date: readDay(), t, min: 5, now: 1, rr: `FREQ=DAILY;UNTIL=${GOALEND}`, desc: `${calVision() ? `״${calVision()}״\n\n` : vision() ? `החזון שלי שמור באפליקציה:\n${HOME()}\n\n` : ''}קוראים, מדמיינים דקה, וזהו. לא כותבים שוב.`}]; },
   /* the score and the plan are one short weekly meeting, as the method does it */
-  plan: () => { const d = sesDay(), t = layout().T.plan || '20:00', n = weekTotal(), gs = goals(); return [{id: 'plan', row: 'ציון ותכנון, פעם בשבוע', when: `כל יום ${DAYS[d]} ב-${t}`, title: 'ציון ותכנון שבועי, 20 דקות', date: [2027, 1, 3 + d], t, min: 20, rr: `FREQ=WEEKLY;BYDAY=${BY[d]};UNTIL=${UNTIL}`, desc: [`1. ציון לשבוע שעבר: ${n ? `כמה מתוך ${n} קרו? ${Math.ceil(n * .85)} ומעלה = שבוע מצוין.` : 'מה קרה ומה לא.'}\nשבועיים ברצף מתחת ל-65%? מקטינים את הצעד, לא את היעד.\n(בפעם הראשונה מדלגים על זה.)`, gs.length ? `2. השבוע הקרוב:\n${gs.map(i => `• ${goalTag(i)}, ${whenTxt(i)}`).join('\n')}` : '2. מה נכנס השבוע, ובאיזו שעה.', vision() ? `3. לקרוא פעם אחת את החזון:\n״${vision()}״` : ''].filter(Boolean).join('\n\n')}]; },
-  score: () => []
+  plan: () => { const d = sesDay(), t = layout().T.plan || '20:00', n = weekTotal(), gs = goals(); return [{id: 'plan', row: 'ציון ותכנון, פעם בשבוע', when: `כל יום ${DAYS[d]} ב-${t}`, title: 'ציון ותכנון שבועי, 20 דקות', date: [2027, 1, 3 + d], t, min: 20, rr: `FREQ=WEEKLY;BYDAY=${BY[d]};UNTIL=${UNTIL}`, desc: [`1. ציון לשבוע שעבר: ${n ? `כמה מתוך ${n} קרו? ${Math.ceil(n * .85)} ומעלה = שבוע מצוין.` : 'מה קרה ומה לא.'}\nשבועיים ברצף מתחת ל-65%? מקטינים את הצעד, לא את היעד.\n(בפעם הראשונה מדלגים על זה.)`, gs.length ? `2. השבוע הקרוב:\n${gs.map(i => `• ${goalTag(i)}, ${whenTxt(i)}`).join('\n')}` : '2. מה נכנס השבוע, ובאיזו שעה.', calVision() ? `3. לקרוא פעם אחת את החזון:\n״${calVision()}״` : vision() ? '3. לקרוא פעם אחת את החזון, באפליקציה.' : ''].filter(Boolean).concat('״אם אתה מאמין שיכולים לקלקל, תאמין שיכולים לתקן.״ (רבי נחמן)').join('\n\n')}]; },
+  score: () => [],
+  /* the things that are not one of the three: a line at the top of one day a month, so they are seen and take no time */
+  rest: () => (alsoList().length ? [{id: 'rest', row: 'מה עם השאר? פעם בחודש', when: 'בשישי האחרון בחודש, בלי לתפוס זמן', title: 'מה עם השאר?', date: [2027, 1, 29], to: [2027, 1, 30], rr: 'FREQ=MONTHLY;BYDAY=-1FR;UNTIL=20270327', desc: `גם זה חשוב לי:\n${alsoList().map(t => `• ${t}`).join('\n')}\n\nלא משימות. רק להסתכל: משהו מזה מתחיל לדחוף? באביב אפשר להחליף בו אחד מהמובילים.`}] : [])
 };
 const letterTxt = () => String(IN.letter || '').trim();
+/* ================= two letters to yourself. The words stay in the app; the calendar holds only a link that carries them, so they open on any phone ================= */
+/* two on one phone: both imagined end-2027s are sealed, each under its name */
+const yearTxt = () => { const a = String(A.wish || '').trim(), B = DUO?.on ? other() : null, b = String(B?.wish || '').trim(); return b ? [a && `${clip(A.name, 14)}: ${a}`, `${clip(B.name, 14)}: ${b}`].filter(Boolean).join('\n\n') : a; };
+const LDAY = {q: [2027, 3, 27], y: [2027, 12, 31]};
+const lname = k => (k === 'q' ? 'לסוף הרבעון' : 'לסוף 2027'), ldate = k => (k === 'q' ? '27.3' : '31.12.2027');
+const isDue = k => Date.now() >= new Date(LDAY[k][0], LDAY[k][1] - 1, LDAY[k][2]).getTime();
+const myLetter = k => { const x = k === 'q' ? letterTxt() : yearTxt(); return x ? {t: k, x: clip(x, 1200), n: clip(A.name || '', 14), w: IN.sealed || today(), s: symbolKey(), g: k === 'q' ? goals().map(i => clip(String(IN['g' + i] || ''), 60)) : []} : null; };
+const letterLink = k => (SITE ? `${HOME()}#m=${enc(myLetter(k))}` : HOME());
+/* a long text is a letter, and a letter is not written into the calendar */
+const calVision = () => { const v = vision(); return v.length <= 100 ? v : ''; };
 const over = e => !e.rr && new Date(...(e.to ? [e.to[0], e.to[1] - 1, e.to[2]] : [e.date[0], e.date[1] - 1, e.date[2] + 1])) < new Date();
 const onceEv = () => Object.values(ONCE).flatMap(f => f()).filter(e => !over(e)), againEv = () => Object.values(AGAIN).flatMap(f => f());
 const allEv = () => [...onceEv(), ...againEv()], partOf = e => e.part || e.id;
@@ -3728,7 +3871,7 @@ function stamp(date, t, addMin) {
   return `${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}T${p2(d.getHours())}${p2(d.getMinutes())}00`;
 }
 const ymd = d => stamp(d, '12:00').slice(0, 8);
-const gcal = e => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.title)}&dates=${e.to ? `${ymd(e.date)}/${ymd(e.to)}` : `${stamp(e.date, e.t)}/${stamp(e.date, e.t, e.min)}`}&details=${encodeURIComponent(clip2(e.desc, 900) + (backTo() || '\n\nמתוך: יוצאים ל-2027'))}${e.rr ? `&recur=${encodeURIComponent('RRULE:' + e.rr)}` : ''}`;
+const gcal = e => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.title)}&dates=${e.to ? `${ymd(e.date)}/${ymd(e.to)}` : `${stamp(e.date, e.t)}/${stamp(e.date, e.t, e.min)}`}&details=${encodeURIComponent(e.long ? e.desc : clip2(e.desc, 900) + (backTo() || '\n\nמתוך: יוצאים ל-2027'))}${e.rr ? `&recur=${encodeURIComponent('RRULE:' + e.rr)}` : ''}`;
 const clip2 = (t, n) => (t.length > n ? t.slice(0, n - 1) + '…' : t);
 const icsEsc = v => String(v).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 /* calendar files allow 75 bytes in a line; longer lines go on after a space */
@@ -3737,7 +3880,7 @@ function ics(evs) {
   const now = new Date(), ds = `${now.getUTCFullYear()}${p2(now.getUTCMonth() + 1)}${p2(now.getUTCDate())}T${p2(now.getUTCHours())}${p2(now.getUTCMinutes())}00Z`, L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//yotzim2027//HE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:החורף 2027'];
   evs.forEach(e => {
     /* the same event keeps its id, so adding the file again updates it and does not double it */
-    L.push('BEGIN:VEVENT', `UID:y2027-${(RUN.id || 'me').slice(0, 8)}-${e.id}@yotzim2027`, `DTSTAMP:${ds}`, ...(e.to ? [`DTSTART;VALUE=DATE:${ymd(e.date)}`, `DTEND;VALUE=DATE:${ymd(e.to)}`, 'TRANSP:TRANSPARENT'] : [`DTSTART:${stamp(e.date, e.t)}`, `DTEND:${stamp(e.date, e.t, e.min)}`]), `SUMMARY:${icsEsc(e.title)}`, `DESCRIPTION:${icsEsc(e.desc + backTo())}`);
+    L.push('BEGIN:VEVENT', `UID:y2027-${(RUN.id || 'me').slice(0, 8)}-${e.id}@yotzim2027`, `DTSTAMP:${ds}`, ...(e.to ? [`DTSTART;VALUE=DATE:${ymd(e.date)}`, `DTEND;VALUE=DATE:${ymd(e.to)}`, 'TRANSP:TRANSPARENT'] : [`DTSTART:${stamp(e.date, e.t)}`, `DTEND:${stamp(e.date, e.t, e.min)}`]), `SUMMARY:${icsEsc(e.title)}`, `DESCRIPTION:${icsEsc(e.desc + (e.long ? '' : backTo()))}`);
     if (e.rr) L.push('RRULE:' + e.rr); if (!e.to) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(e.title)}`, `TRIGGER:${e.now ? 'PT0M' : '-PT10M'}`, 'END:VALARM'); L.push('END:VEVENT');
   });
   L.push('END:VCALENDAR'); return L.map(fold).join('\r\n') + '\r\n';
@@ -3784,11 +3927,43 @@ const topicOf = t => Object.values(GB).find(b => b.re.test(t));
 const NOT_ONE = /(^| )ה?(הורים|ילדים|ילדות|נכדים|נכדות|אחים|אחיות|משפחה|חברים|חברות|כלב|כלבה|חתול|חתולה|כלבים|כלבות|חתולים|חתולות|תינוקות|שני|שתי|שלוש|שלושה|ארבע|ארבעה|חמש|חמישה|שש|שישה|אנשים|קטנים|גדולים|צוות|חוג|יחידה|כולם|נכד|נכדה|תינוק|תינוקת)( |$)/;
 const oneName = x => { if (/^(בן|בת) ה?זוג/.test(x)) return x; const w = x.split(' ').filter(p => !/^(אחי|אחותי|בעלי|אשתי|שלי|חבר|חברה|הבן|הבת|בן|בת|זוגי|סבתא|סבא|דוד|דודה)$/.test(p)); return w.length === 1 && x.split(' ').length > 1 && !/^(אמא|אבא)$/.test(x) ? w[0] : x; };
 const nearPeople = () => { const l = String(A.people || '').split(/,|\n| ו(?=[א-ת]{3,})/).map(x => x.trim()).filter(x => x && isName(x) && !NOT_ONE.test(x)).map(oneName); return [...new Set(l)].slice(0, 4); };
+/* a goal opens in a few directions: each has its own first step and weekly action. A new topic or direction is one more line here */
+const TR = {
+  health: [['תנועה', /כושר|אימונ|ספורט|לרוץ|ריצ|הליכ|ללכת|יוגה|פילאטיס|שחי/, ['לקבוע ביומן שני זמנים לאימון', 'לקבוע שיעור ניסיון'], ['3 אימונים של 30 דקות', 'הליכה של 30 דקות, פעמיים']],
+    ['אוכל', /תזונה|אוכל|תפריט|לאכול|בישול|לבשל/, ['להכין תפריט פשוט ל-5 ארוחות ערב', 'לכתוב רשימת קניות קבועה'], ['קנייה אחת לפי התפריט', 'לבשל פעם אחת לשלושה ימים']],
+    ['שינה', /שינה|לישון|ישנ/, ['לבחור שעת כניסה למיטה ולשים תזכורת', 'להוציא את הטלפון מחדר השינה'], ['5 לילות במיטה בשעה שקבעתי', '3 ערבים בלי מסך לפני השינה']]],
+  money: [['לראות', /לעקוב|לדעת|סדר/, ['לפתוח טבלה אחת של הכנסות והוצאות', 'לעבור על פירוט האשראי של החודש'], ['15 דקות לרשום מה יצא', 'לבדוק את היתרה ביום קבוע']],
+    ['לצמצם', /הוצא|חוב|מינוס/, ['לבטל מנוי אחד שלא בשימוש', 'לבחור קטגוריה אחת ולשים לה תקרה'], ['לתכנן ארוחות לפני הקנייה', 'לעבור על ההוצאות מול התקרה']],
+    ['להכניס', /הכנס|להרוויח|משכורת|העלאה|רווח/, ['להגדיר שירות אחד ומחיר', 'לכתוב 3 דרכים להרוויח עוד ולבחור אחת'], ['פנייה אחת ללקוח אפשרי', 'שעתיים על מקור ההכנסה החדש']],
+    ['לחסוך', /חיסכון|לחסוך/, ['להחליט על סכום חודשי ולהגדיר העברה קבועה'], ['5 דקות לבדוק שעומדים בזה']]],
+  work: [['לקוחות', /לקוח|פרויקט|פניות|מכיר/, ['לכתוב 10 שמות של אנשים לפנות אליהם', 'לנסח הודעת פנייה אחת'], ['3 פניות חדשות', 'לחזור למי שלא ענה']],
+    ['ההצעה', /עסק|להשיק|מוצר|שירות|אפליקציה/, ['לכתוב בדף אחד מה מוכרים, למי ובכמה', 'להפוך עבודה אחת לדוגמה שאפשר להראות'], ['שעתיים שמורות רק לזה', 'שיחה אחת עם לקוח, רק להקשיב']],
+    ['נראות', /אינסטגרם|שיווק|פוסט|תוכן|אתר|סטודיו|תיק/, ['להכין 4 פוסטים מראש', 'לעדכן את דף ההצגה והפרופיל'], ['פוסט אחד שמראה עבודה', '3 תגובות אמיתיות אצל אחרים']],
+    ['סדר', /עומס|סדר|איזון|שעות|משרה|תפקיד/, ['לרשום את כל הפתוחים ולבחור 3', 'לקבוע ביומן שעה קבועה לדבר הגדול'], ['30 דקות תכנון בתחילת השבוע', 'שני בלוקים של עבודה בלי טלפון']]],
+  couple: [['זמן', /ערב|דייט|זמן/, ['לבחור ערב קבוע ולרשום ביומן', 'לכתוב יחד שלושה דברים שבא לנו לעשות'], ['ערב זוגי אחד, בלי מסכים']],
+    ['שיחה', /לדבר|שיחה|תקשורת|להקשיב/, ['לקבוע שיחה ראשונה: מה עובד ומה חסר'], ['20 דקות של שיחה בלי סידורים']],
+    ['העומס', /עומס|מטלות|בית|חלוקה/, ['לכתוב את כל המטלות ולחלק מחדש'], ['10 דקות לתאם את השבוע']]],
+  family: [['מפגשים', /ביקור|מפגש|לבקר/, ['לבחור יום קבוע, ולספר לכולם'], ['ביקור או שיחה ארוכה אחת']],
+    ['ארוחה', /ארוחה|שולחן/, ['לקבוע ארוחה משפחתית קרובה'], ['ארוחה אחת שכולם יושבים בה']],
+    ['קשר', /קשר|קרוב|להתקרב/, ['לבחור אדם אחד שרוצים להתקרב אליו'], ['הודעה או שיחה אחת אליו']]],
+  kids: [['אחד על אחד', /אחד על אחד|זמן/, ['לשאול כל ילד מה בא לו לעשות יחד'], ['חצי שעה עם כל ילד, בלי טלפון']],
+    ['שגרה', /שגרה|בוקר|ערב|סדר|לישון/, ['לבנות עם הילדים סדר ערב על דף'], ['3 ערבים לפי הסדר החדש']],
+    ['רגעים', /כיף|משחק|טיול|זיכרון/, ['לבחור טקס קטן קבוע'], ['ערב משחק או סרט ביחד']]],
+  home: [['לברר', /לקנות|לבנות|מגרש|קרקע|דירה|משכנתא|בית/, ['להתקשר ליועץ או לבעל מקצוע אחד'], ['שיחה אחת שמקדמת את זה']],
+    ['תקציב', /תקציב|כסף|מחיר/, ['לכתוב במספר כמה אפשר להוציא'], ['חצי שעה על המספרים']],
+    ['לסדר', /לסדר|סדר|חדר|מטבח|שיפוץ|גינה/, ['לבחור חדר אחד ולצלם אותו לפני'], ['מגירה או פינה אחת']]],
+  study: [['להתחיל', /קורס|תואר|להירשם|תעודה/, ['להירשם לקורס אחד'], ['2 שיעורים']], ['לתרגל', /שפה|אנגלית|לתרגל|בחינה|פסיכומטרי/, ['לקבוע שעה ומקום קבועים ללימוד'], ['3 תרגולים של 30 דקות']], ['לקרוא', /ספר|לקרוא/, ['לבחור ספר אחד'], ['20 עמודים']]],
+  create: [['ליצור', /לצלם|צילום|לצייר|לכתוב|לנגן|ציור|מוזיקה/, ['לבחור נושא אחד לסדרה', 'להכין פינה וכלים'], ['עבודה קטנה אחת, עד הסוף']], ['להראות', /תערוכה|לשתף|לפרסם|להראות|למכור/, ['לבחור מקום אחד להציג בו'], ['להראות דבר אחד לאדם אחד']], ['ללמוד', /ללמוד|קורס|מורה/, ['לבחור מורה או קורס'], ['שעה של תרגול']]]
+};
+const trKey = i => { const b = bankOf(i); return Object.keys(TR).find(k => GB[k] === b) || ''; };
+const trPick = (i, k = trKey(i)) => { const L = TR[k]; if (!L) return -1; if (IN['t' + i] !== undefined && L[+IN['t' + i]]) return +IN['t' + i]; const g = String(IN['g' + i] || ''), all = `${g} ${A.wish || ''}`; let n = L.findIndex(t => t[1].test(g)); if (n < 0) n = L.findIndex(t => t[1].test(all)); return Math.max(0, n); };
+const trBank = i => { const k = trKey(i), n = trPick(i, k); return n < 0 ? null : {one: TR[k][n][2], week: TR[k][n][3]}; };
+const trRow = i => { const k = trKey(i); if (!k) return ''; const n = trPick(i, k); return `<div class="trk" role="group" aria-label="באיזה כיוון"><span>כיוון:</span>${TR[k].map((t, x) => `<button type="button" data-trk="${x}" aria-pressed="${x === n}">${t[0]}</button>`).join('')}</div>`; };
 /* the four questions of a goal: one at a time, what was answered folds into a line */
 const ASK = [
   {k: 'r', once: 0, h: 'איך נדע שזה הצליח?', p: 'מספר, או משהו שאפשר להראות ב-27.3.', done: 'סימן להצלחה', give: i => [...(A.wish2 && [GB0, topicOf(A.wish2)].includes(bankOf(i)) ? [clip(A.wish2, 60)] : []), ...(timesIn(IN['g' + i]) === 7 ? ['70 ימים מתוך 84'] : habit(IN['g' + i]) ? ['10 שבועות מתוך 12 שבהם זה קרה'] : /\d/.test(IN['g' + i] || '') && bankOf(i) === GB.money ? ['הסכום כולו, בחשבון'] : []), ...bankOf(i).know].slice(0, 3), next: 'לצעד הראשון'},
-  {k: 'f', once: 1, h: 'מה עושים קודם, פעם אחת?', p: 'משהו קטן שאפשר לסיים כבר בימים הקרובים.', done: 'הצעד הראשון', give: i => bankOf(i).one.slice(0, 2), next: 'למה שחוזר'},
-  {k: 's', once: 2, h: 'ומה חוזר כל שבוע?', p: 'פעולה שאפשר לסמן: קרה, או לא קרה.', done: 'כל שבוע', give: i => [...(habit(IN['g' + i]) ? [clip(IN['g' + i], 60)] : []), ...bankOf(i).week].slice(0, 3), next: 'למי מספרים'},
+  {k: 'f', once: 1, h: 'מה עושים קודם, פעם אחת?', p: 'משהו קטן שאפשר לסיים כבר בימים הקרובים.', done: 'הצעד הראשון', give: i => (trBank(i) || bankOf(i)).one.slice(0, 2), next: 'למה שחוזר'},
+  {k: 's', once: 2, h: 'ומה חוזר כל שבוע?', p: 'פעולה שאפשר לסמן: קרה, או לא קרה.', done: 'כל שבוע', give: i => [...(habit(IN['g' + i]) ? [clip(IN['g' + i], 60)] : []), ...(trBank(i) || bankOf(i)).week].slice(0, 3), next: 'למי מספרים'},
   {k: 'w', once: 0, h: 'למי מספרים?', p: 'שם של אדם אחד שישאל איך הולך. זה עוזר להתמיד.', done: 'יודעים על זה', give: () => nearPeople()}
 ];
 /* a goal that already says how often: "every morning", "3 times a week" */
@@ -3807,10 +3982,11 @@ function wireGoal(n) {
     hush(); const q = ASK[gq], v = has(q.k, i), give = q.give(i);
     box.innerHTML = `${IN.route === 'short' && gq === ASK.length - 1 && ['r', 'f', 's'].every(k => has(k, i)) ? '<p class="help qh">זו הצעה מוכנה. לחיצה על שורה משנה אותה.</p>' : ''}${ASK.slice(0, gq).map(sum).join('')}<div class="qnow"><h2>${q.h}</h2><p class="help">${q.p} ${pillOf(q.once)}</p>
       ${q.k === 'w' ? `<input type="text" class="fld" id="w${i}" maxlength="60" value="${esc(v)}" aria-label="${q.h}" autocomplete="off" placeholder="${esc(IN['q' + i] ? 'למשל: ' + IN['q' + i] : '')}">` : `<textarea class="fld" id="${q.k}${i}" rows="1" maxlength="110" aria-label="${q.h}">${esc(v)}</textarea>`}
-      ${give.length ? `<div class="signs" role="group" aria-label="הצעות, לחיצה כותבת">${give.map(t => `<button type="button" class="tap" data-give="${esc(t)}" aria-pressed="${v === t}">${esc(t)}</button>`).join('')}</div>` : ''}
+      ${q.k === 'f' || q.k === 's' ? trRow(i) : ''}${give.length ? `<div class="signs" role="group" aria-label="הצעות, לחיצה כותבת">${give.map(t => `<button type="button" class="tap" data-give="${esc(t)}" aria-pressed="${v === t}">${esc(t)}</button>`).join('')}</div>` : ''}
       <p class="cal1" id="gsay" role="status"></p></div>`;
     const f = $('#' + q.k + i), say = () => { const t = has(q.k, i); $('#gsay').innerHTML = q.k === 'f' ? (t ? `${I.check}ייכנס ליומן פעם אחת. את היום והשעה רואים במסך ״השבוע שלך״.` : '') : q.k === 's' ? (t ? `${I.check}${daysOf(i).length === 1 ? 'פעם בשבוע' : daysOf(i).length + ' פעמים בשבוע'}. את השעות נסדר בסוף היעדים, בלי חפיפות.` : '') : q.k === 'r' && t && !/\d|אחד|אחת|שני|שלוש|גמור|סגור|קרה|קרו|שהיה/.test(t) ? 'אפשר להוסיף מספר? ככה ב-27.3 לא יהיה ספק.' : ''; box.querySelectorAll('[data-give]').forEach(b => b.setAttribute('aria-pressed', b.dataset.give === t)); if (q.k === 's') { const d = daysOf(i), h = $('#h' + i); if (h && !IN['h' + i]) h.value = hourOf(i); box.querySelectorAll('[data-dy]').forEach(b => b.setAttribute('aria-pressed', d.includes(+b.dataset.dy))); } };
     f.addEventListener('input', () => { IN[q.k + i] = f.value.replace(/\n/g, ' '); save(); say(); });
+    box.querySelectorAll('[data-trk]').forEach(b => b.addEventListener('click', () => { IN['t' + i] = +b.dataset.trk; save(); did('track'); paint(false); }));
     box.querySelectorAll('[data-give]').forEach(b => b.addEventListener('click', () => { const on = f.value.trim() === b.dataset.give; f.value = on ? '' : b.dataset.give; if (q.k === 's') delete IN['d' + i]; f.dispatchEvent(new Event('input', {bubbles: true})); }));
     box.querySelectorAll('select.tim').forEach(e => e.addEventListener('change', () => { IN[e.id] = e.value; save(); say(); }));
     box.querySelectorAll('[data-dy]').forEach(b => b.addEventListener('click', () => { const s = new Set(daysOf(i)), k = +b.dataset.dy; if (s.has(k) && s.size > 1) s.delete(k); else s.add(k); IN['d' + i] = [...s].sort().join(''); save(); say(); }));
@@ -3871,7 +4047,7 @@ function roadHTML() {
   <div class="rdbar" aria-hidden="true">${[[2, 'מתחילים', K.leaf], [4, 'קשה באמצע', K.sky], [5, 'דוחפים', K.sun], [1, 'סוף', K.peach]].map(p => `<span style="--n:${p[0]};--c:${p[2]}">${p[0] > 1 ? p[1] : ''}</span>`).join('')}</div>
   <ol class="rdl">${f.map(e => `<li><button type="button" data-first="${e.id.slice(1)}"><b>${e.date[2]}.${e.date[1]}</b><span><strong>${esc(e.row)}</strong><span>צעד ראשון, ${e.t}. לחיצה משנה.</span></span></button></li>`).join('')}
   ${row('3.1', 'שבוע 1 מתחיל', n > 1 ? `${n} פעמים בשבוע, בשעות קבועות` : 'בשעה קבועה')}${row('13.2', 'חצי דרך', 'בודקים ציון, ומתקנים אם צריך')}${row('27.3', letterTxt() ? 'המכתב שלך נפתח' : 'שבוע 12 נסגר', 'מה שנשתל, נקטף')}${row('1.4', 'ערב סיכום', 'בוחרים מה שותלים באביב')}</ol>
-  <div class="rdc"><button type="button" class="btn sun" data-calopen>להכניס את זה ליומן</button><p class="small">אין חפיפות בין האירועים האלה. את היומן שלך האפליקציה לא רואה.</p></div>`;
+  <div class="rdc"><button type="button" class="btn sun" data-calopen>להכניס את זה ליומן</button><p class="small">${esc(alsoSay())}אין חפיפות בין האירועים האלה. את היומן שלך האפליקציה לא רואה.</p></div>`;
 }
 function wireRoad(el) {
   const again = () => { el.innerHTML = roadHTML(); wireRoad(el); fitNow(); };
@@ -3929,15 +4105,9 @@ function IFS() {
   all.push(['אם פספסתי פעם אחת, אז אני לא מפספס פעמיים', 'אם פספסתי פעם אחת, אז אני לא מפספסת פעמיים', 'אם פספסנו פעם אחת, אז לא מפספסים פעמיים'], by.time, by.start);
   return [...new Set(all.map(gx))].slice(0, 3);
 }
-const ifThen = () => String(IN.ift ?? IFS()[0] ?? '').replace(/\s+/g, ' ').trim();
+const ifThen = () => String(IN.ift || '').replace(/\s+/g, ' ').trim();
 const stuckLine = () => ifThen() || (HALT[A.stop] ? HALT[A.stop].rule : '');
-const ifThenHTML = () => `<div class="hr ift"><p class="k">${G('ההחלטה שלי, מראש', 'ההחלטה שלי, מראש', 'ההחלטה שלנו, מראש')}</p><textarea class="fld" id="ift" rows="1" maxlength="140" aria-label="אם זה קורה, אז מה עושים">${esc(ifThen())}</textarea><div class="signs" role="group" aria-label="הצעות, לחיצה כותבת">${IFS().map(t => `<button type="button" class="tap" data-if="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>`;
-function wireIfThen(el) {
-  const f = el.querySelector('#ift'); if (!f) return; if (IN.ift === undefined) { IN.ift = f.value; save(); }
-  const on = () => el.querySelectorAll('[data-if]').forEach(b => b.setAttribute('aria-pressed', b.dataset.if === f.value.trim()));
-  el.querySelectorAll('[data-if]').forEach(b => b.addEventListener('click', () => { f.value = b.dataset.if; f.dispatchEvent(new Event('input', {bubbles: true})); }));
-  f.addEventListener('input', on); on();
-}
+/* the if-then field left with its page. stuckLine() keeps any rule already written */
 /* a page with a signature on it, for the list of what goes home */
 const signArt = () => `${pa('M52 28H148A8 8 0 0 1 156 36V164A8 8 0 0 1 148 172H52A8 8 0 0 1 44 164V36A8 8 0 0 1 52 28Z', K.paper)}${pa('M64 58H136M64 80H136M64 102H114')}${pa('M62 146C72 122 80 152 90 136S104 126 110 142S124 150 134 132')}${at(132, 56, 0, petals(6, 13, 6, [K.red], 'round') + ci(0, 0, 4, K.sun))}`;
 
@@ -4053,9 +4223,9 @@ function care(next) {
 }
 
 /* ================= the questions ================= */
-const STEPS = ['intro', 'path', 'prep', 'name', 'year', 'people', 'work', 'moments', 'hard', 'proud', 'stop', 'areas', 'wish', 'reveal', 'symbol', 'mirror', 'route'];
+const STEPS = ['intro', 'path', 'prep', 'name', 'year', 'people', 'work', 'moments', 'hard', 'proud', 'stop', 'areas', 'wish', 'reveal', 'symbol', 'onward', 'mirror', 'route'];
 const QS = STEPS.slice(3, 13);
-const BG = {path: K.sky, mirror: K.iris, intro: K.sky, prep: '#CDEFDB', name: K.almond, year: K.sand, people: K.sky, work: '#FFF0A8', moments: '#CDEFDB', hard: K.iris, proud: '#FFE97A', stop: K.peach, areas: K.sky, wish: K.almond};
+const BG = {path: K.sky, onward: '#2B2559', mirror: K.iris, intro: K.sky, prep: '#CDEFDB', name: K.almond, year: K.sand, people: K.sky, work: '#FFF0A8', moments: '#CDEFDB', hard: K.iris, proud: '#FFE97A', stop: K.peach, areas: K.sky, wish: K.almond};
 let mRow = 0, mMore = 4, lastArt = '', dawnNow = false, rvT = 0;
 
 const phone = () => innerWidth <= 820, tallView = () => innerWidth < innerHeight, tallFit = () => tallView() ? {hz: .47, sun: .72, bottom: .84} : {};
@@ -4207,6 +4377,50 @@ function qHTML(id) {
       <div class="tiles areas" role="group" aria-label="תחומים">${AREAS.map(a => `<button type="button" class="tile" data-area="${a.k}" aria-pressed="${A.areas.includes(a.k)}">${pic(draw(a.i, 'area'), 's')}<span>${a.s}</span></button>`).join('')}</div>${navHTML()}</form>`;
     case 'wish': return two(`${say}${H1('עכשיו סוף 2027.', 'מה טוב יותר?')}<p class="help">${HOWTO.wish}</p>${tapHTML(id)}${write('fWish', A.wish, '', 'מה השתנה עד סוף 2027')}${deepHTML('wish2')}${navHTML()}`);
   }
+}
+/* ================= the quiet moment: eyes closed at the end of 2027, then a letter from there ================= */
+const DREAM_S = 40;
+let qm = null, drPhase = '';
+const drStop = (keepSound) => { if (!qm) return; qm.t.forEach(clearTimeout); if (!keepSound) { try { qm.g.gain.setTargetAtTime(0, qm.c.currentTime, .5); } catch (e) {} } try { qm.lock?.release?.(); } catch (e) {} qm = null; };
+/* its own slow piece: four long chords that open, a few far bells, and one clear bell that calls back */
+function drPlay(secs) {
+  if (!AMB.isOn()) return null; const c = sound(); if (!c) return null; AMB.quiet((secs + 9) * 1000);
+  const t0 = c.currentTime + .1, g = c.createGain(), lp = c.createBiquadFilter(), hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  g.gain.value = 1; lp.type = 'lowpass'; lp.frequency.setValueAtTime(420, t0); lp.frequency.linearRampToValueAtTime(1500, t0 + secs); g.connect(c._bus || c.destination); lp.connect(g);
+  const CH = [[50, 57, 62, 66, 69], [43, 55, 59, 62, 66], [47, 54, 59, 62, 66], [45, 57, 61, 64, 69], [50, 57, 62, 66, 69, 74]], L = secs / CH.length;
+  CH.forEach((ch, i) => { const a = t0 + i * L, v = c.createGain(); v.gain.setValueAtTime(0, a); v.gain.linearRampToValueAtTime(.05 + i * .006, a + L * .45); v.gain.linearRampToValueAtTime(0, a + L * 1.45); v.connect(lp);
+    ch.forEach((m, k) => [-3, 3].forEach(d => { const o = c.createOscillator(), og = c.createGain(); o.type = k < 2 ? 'sine' : 'triangle'; o.frequency.value = hz(m); o.detune.value = d; og.gain.value = k < 2 ? .6 : .34; o.connect(og); og.connect(v); o.start(a); o.stop(a + L * 1.5); })); });
+  const bell = (m, at, vol, len) => [[1, 1], [2.0, .28], [3.0, .1]].forEach(([k, a]) => { const o = c.createOscillator(), v = c.createGain(); o.type = 'sine'; o.frequency.value = hz(m) * k; v.gain.setValueAtTime(0, at); v.gain.linearRampToValueAtTime(vol * a, at + .02); v.gain.exponentialRampToValueAtTime(.0001, at + len); o.connect(v); v.connect(g); o.start(at); o.stop(at + len + .1); });
+  [[.22, 78], [.38, 81], [.52, 74], [.64, 85], [.74, 81], [.83, 86], [.9, 90]].forEach(([p, m]) => bell(m, t0 + secs * p, .022, 3.6));
+  return {c, g, ring: () => { const n = c.currentTime + .05; [0, 1.1, 2.2].forEach((d, i) => bell(74 + [0, 4, 7][i], n + d, .16 - i * .02, 3.2)); }};
+}
+const drName = () => (DUO?.on && A.name ? `<p class="drwho">התור של ${esc(clip(A.name, 12))}</p>` : '');
+function dreamHTML() {
+  if (!drPhase) drPhase = String(A.wish || '').trim() ? 'write' : 'ask';
+  const stars = times(26, i => { const r = rng('dr' + i); return `<i style="left:${f1(r() * 100)}%;top:${f1(r() * 62)}%;--d:${f1(r() * 4)}s;width:${2 + (i % 3)}px;height:${2 + (i % 3)}px"></i>`; });
+  if (drPhase === 'write') return `<form class="drw" id="obForm" autocomplete="off"><div class="drw-h"><h1>${G('מה ראית?', 'מה ראית?', 'מה ראיתם?')}</h1><p>לספר כאילו כבר קרה. המכתב ייפתח ב-31.12.2027.</p></div>
+    ${write('fWish', A.wish, G('אני בסוף 2027, ו…', 'אני בסוף 2027, ו…', 'אנחנו בסוף 2027, ו…'), 'מה קרה בשנת 2027')}${navHTML('<button type="button" class="btn txt" id="drAgain">לעצום עוד רגע</button>')}</form>`;
+  const sky = `<div class="drsky" aria-hidden="true">${stars}<span class="drdawn"></span></div>`;
+  if (drPhase === 'closed') return `<div class="dr closed">${sky}<div class="drin"><span class="drorb" aria-hidden="true"></span><p class="drsay" id="drSay" role="status"></p><button type="button" class="drskip" id="drOpen">לפקוח</button></div></div>`;
+  const Q = ['עכשיו סוף 2027.', G('איפה אתה נמצא?', 'איפה את נמצאת?', 'איפה אתם נמצאים?'), 'מה קרה השנה?', G('במה אתה גאה?', 'במה את גאה?', 'במה אתם גאים?')], off = !AMB.isOn();
+  return `<div class="dr ask">${sky}<div class="drin">${drName()}<h1>רגע של שקט.</h1>
+    <ul class="drq">${Q.map((q, i) => `<li style="--i:${i}">${q}</li>`).join('')}</ul>
+    <div class="drgo"><p>לעצום עיניים. פעמון יקרא לפקוח.</p><button type="button" class="btn sun wide" id="drStart">${off ? 'להדליק צליל ולעצום עיניים' : 'לעצום עיניים'}</button><button type="button" class="drskip" id="drSkip">לכתוב בלי לעצום</button></div></div></div>`;
+}
+function wireDream() {
+  const to = p => { drPhase = p; renderOnb('swap'); };
+  const open = () => { if (!qm || qm.done) return; qm.done = 1; qm.t.forEach(clearTimeout); qm.snd?.ring(); try { navigator.vibrate?.(220); } catch (e) {}
+    $('.dr')?.classList.add('awake'); const s = $('#drSay'); if (s) s.textContent = 'לפקוח עיניים.'; qm.t = [setTimeout(() => { drStop(true); if (STEPS[step] === 'wish') to('write'); }, 2600)]; };
+  $('#drStart')?.addEventListener('click', () => {
+    if (!AMB.isOn()) document.querySelector('.snd')?.click();
+    drStop(); const snd = drPlay(DREAM_S); qm = {t: [], done: 0, c: snd?.c, g: snd?.g, snd};
+    navigator.wakeLock?.request?.('screen').then(l => { if (qm) qm.lock = l; else l.release(); }).catch(() => {});
+    did('dream_start'); to('closed'); qm.t.push(setTimeout(open, DREAM_S * 1000));
+  });
+  $('#drOpen')?.addEventListener('click', () => { if (qm) { try { qm.g?.gain.setTargetAtTime(.25, qm.c.currentTime, .4); } catch (e) {} open(); } else to('write'); });
+  $('#drSkip')?.addEventListener('click', () => { did('dream_skip'); to('write'); });
+  $('#drAgain')?.addEventListener('click', () => { collect(); save(); to('ask'); });
+  const f = $('.drw textarea'); if (f) { f.maxLength = 1500; f.rows = 6; const m = $('#mic span'); if (m) m.textContent = 'לספר בקול'; }
 }
 /* the button at the bottom always says what is about to happen */
 function paintCta(id) {
@@ -4383,7 +4597,7 @@ function renderStrip(fresh) {
 
 const LEFT = [5, 5, 4, 4, 3, 3, 2, 2, 1, 1];
 function renderOnb(dir) {
-  GJ = null; hush(); clearTimeout(demoT); clearTimeout(rvT); const id = STEPS[step], q = QS.includes(id), onb = $('#onb'), spin = id === 'symbol' && !drawnNow(), poster = ['intro', 'reveal', 'symbol'].includes(id) && !spin; hushSong(); stopWheel();
+  GJ = null; hush(); clearTimeout(demoT); clearTimeout(rvT); if (STEPS[step] !== 'wish') { drPhase = ''; drStop(); } const id = STEPS[step], q = QS.includes(id), onb = $('#onb'), spin = id === 'symbol' && !drawnNow(), poster = ['intro', 'reveal', 'symbol'].includes(id) && !spin; hushSong(); stopWheel();
   document.body.style.setProperty('--bg', id === 'route' ? K.paper : ['reveal', 'symbol'].includes(id) ? skyOf(A.year).sky : BG[id]);
   onb.classList.toggle('ask', q); $('#strip').hidden = !q; lastArt = ''; $('#toast').hidden = true;
   $('#top').innerHTML = `${step ? `<button type="button" class="round" id="obBack" aria-label="חזרה">${I.back}</button>` : ''}${q ? `<span class="cnt">${QS.indexOf(id) + 1} מתוך ${QS.length}, ${DUO?.on ? (A.name ? `התור של ${esc(clip(A.name, 12))}` : DUO.cur ? 'התור השני' : 'התור הראשון') : LEFT[QS.indexOf(id)] === 1 ? 'עוד דקה' : `עוד ${LEFT[QS.indexOf(id)]} דקות`}</span>` : ''}`;
@@ -4395,6 +4609,8 @@ function renderOnb(dir) {
     if (id === 'symbol') paintSymbol(p, dir === 'swap'); else paintPoster(p, id === 'intro' ? {items: A.from ? [{t: 'name', key: 'name', seed: A.from.n, set: A.from.f, text: A.from.n, lab: '', guest: 1}, ...demoItems().slice(0, 5)] : demoItems(), sky: SKIES.build, seed: 'intro', ...tallFit()} : {items: [...fieldItems(), ...(DUO?.on && other()?.name ? [{t: 'name', key: 'name', seed: other().name, set: other().fl, text: other().name, lab: '', guest: 1}] : [])], sky: skyOf(A.year), rings: yearRings(), seed: A.name || 'x', ...tallFit()});
     if (id === 'intro') { runDemo(p); howMany(); } dawnNow = false;
   } else if (spin) { box.className = 'full'; box.innerHTML = drawHTML(); wireDraw(); }
+  else if (id === 'onward') { box.className = 'full'; box.innerHTML = onwardHTML(); }
+  else if (id === 'wish') { box.className = 'q drq9'; box.innerHTML = dreamHTML(); $('#strip').hidden = true; if (drPhase !== 'write') $('#top .cnt')?.remove(); }
   else if (id === 'route' || id === 'prep' || id === 'mirror' || id === 'path') { box.className = 'rwrap'; box.innerHTML = id === 'path' ? (IN.film ? pathHTML() : filmHTML()) : id === 'prep' ? prepHTML() : id === 'mirror' ? mirrorHTML() : routeHTML(); }
   else {
     box.className = 'q' + (['year', 'areas', 'stop'].includes(id) ? ' wide' : '') + (id === 'moments' ? ' keep' : '');
@@ -4433,14 +4649,107 @@ let moving = false;
 function forward(from) { if (moving) return; moving = true; hush(); const id = STEPS[step]; document.activeElement?.blur?.(); plantThen(from, id, () => { setTimeout(() => { moving = false; }, 420); if (!turn(id)) go(step + 1, 'grew'); if (id === 'name' && PAIR) pairPush(); }); }
 function turn(id) {
   if (!DUO?.on || !QS.includes(id)) return false;
-  if (!DUO.cur) { swapP(); go(step, 'turn'); handoff(); return true; }
+  /* a session that was already half way keeps the old order, so no answer is skipped */
+  if (DUO.r === undefined) DUO.r = id === 'name' && !DUO.cur ? 1 : 0;
+  if (DUO.r && !ROUND_END.includes(id)) return false;
+  drPhase = ''; if (!DUO.cur) { swapP(); go(DUO.r ? roundStart(id) : step, 'turn'); handoff(); return true; }
   swapP(); go(step + 1, 'grew'); if (id !== 'wish') handoff(); return true;
 }
+/* ================= the chapter break: 2026 is summed up, now 2027 ================= */
+/* each one's year, for a couple on one phone */
+const yearName = () => SP[theYear().it.key]?.d || '';
+const yearTag = () => ({nm: A.name, d: yearName(), it: theYear().it});
+function yearsOfAll() {
+  const L = [yearTag()];
+  if (DUO?.on && other()?.name) { swapP(); try { L.push(yearTag()); } finally { swapP(); } if (DUO.cur) L.reverse(); }
+  return L;
+}
+/* from The 12 Week Year (Moran and Lennington): a clear picture, few goals, an action every week */
+const STEPS12 = [['לראות', 'תמונה ברורה של סוף 2027.'], ['לבחור', 'עד 3 דברים ל-12 שבועות.'], ['לעשות', 'צעד קטן ביומן, כל שבוע.']];
+function onwardHTML() {
+  const Y = yearsOfAll(), two = Y.length > 1;
+  const sky = times(34, i => { const r = rng('on' + i); return `<i style="left:${f1(r() * 100)}%;top:${f1(r() * 46)}%;--d:${f1(r() * 3)}s;width:${2 + (i % 3)}px;height:${2 + (i % 3)}px"></i>`; });
+  return `<div class="onw${two ? ' two' : ''}"><div class="onsky" aria-hidden="true">${sky}<span class="onsun"></span><span class="onhill a"></span><span class="onhill b"></span></div>
+    <div class="onin">
+      <div class="onyr" role="img" aria-label="מ-2026 ל-2027"><span>2</span><span>0</span><span>2</span><span class="roll"><b><i>6</i><i>7</i></b></span></div>
+      <h1><span>2026 סוכמה.</span> <span class="pl">עכשיו מתחיל.</span></h1>
+      <p class="onlead">מכאן בוחרים מה משתנה, ומה חשוב לשמור.</p>
+      <div class="onfl">${Y.map(y => `<figure>${pic(rooted(y.it.key, draw(y.it.key, y.it.seed, y.it.opt)))}<figcaption>${two ? esc(clip(y.nm, 10)) + ' · ' : ''}שנת ${esc(y.d)}</figcaption></figure>`).join('')}</div>
+      <ol class="onsteps">${STEPS12.map((s, i) => `<li style="--i:${i}"><em>${i + 1}</em><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol>
+      <p class="onq">שנה שלמה מרגישה רחוקה. 12 שבועות מתחילים היום.<small>לפי <bdi>The 12 Week Year</bdi>, מאת <bdi>Moran</bdi> ו-<bdi>Lennington</bdi></small></p>
+      ${wis('now')}<div class="nav"><button type="button" class="btn sun wide" id="onwardGo">יוצאים ל-2027</button></div>
+    </div></div>`;
+}
+function wireOnward() {
+  $('#onwardGo')?.addEventListener('click', () => go(step + 1));
+  if (actx && loud && AMB.isOn() && !calm()) { const t = actx.currentTime + .05, {deg} = tuning(); pad(actx, actx._bus, [-7, -3, 0, 4].map(deg), t, 4.2, .07); [0, 2, 4, 7, 9, 11, 14].forEach((d, i) => pluck(actx, actx._bus, deg(d), t + .5 + i * .17, .12)); }
+}
+
+/* ================= every insight ends with one thing to do next time ================= */
+const TIP = {
+  'rec': 'לתת לזה מקום קבוע: שעה אחת בשבוע, ביום קבוע.',
+  'year.agam': 'פעם בשבוע לרשום דבר טוב אחד, בזמן שהוא עוד טרי.',
+  'year.seara': 'לכתוב עכשיו מה עזר בסערה, ולשמור לפעם הבאה.',
+  'year.ken': 'כשמסיימים משהו, לקבוע ביומן ערב אחד ליהנות ממנו.',
+  'year.parpar': 'לבחור הרגל אחד שנשאר קבוע, גם כשהכול זז.',
+  'year.gal': 'לבחור רגע אחד מהשנה, ולקבוע לו תאריך גם ב-2027.',
+  'year.zer': 'בכל עונה להחליט על דבר אחד שקודם לכל.',
+  'hard.geshem': 'כשהכול נערם: לכתוב רשימה, לסמן אחד, ולהתחיל ממנו.',
+  'alone': 'לבקש דבר קטן אחד, מאדם אחד, עם תאריך.',
+  'proud.sabres': 'בכל שישי לרשום דבר אחד שהחזקת בו, גם אם לא רואים אותו.',
+  'proud.kipod': 'לפני כל ״כן״ חדש, לקחת יום אחד לחשוב.',
+  'proud.nemalim': 'להחליט מראש ממי מבקשים, לפני שזה דחוף.',
+  'proud.etzayit': 'לקבוע שעה בשבוע שבה לא מטפלים באף אחד אחר.',
+  'proud.snuniyot': 'כשעוצרים, לקבוע מיד את היום שחוזרים בו.',
+  'proud.yael': 'לקבוע גם נקודת עצירה: מתי מותר לנוח.',
+  'proud.rimon': 'לפני שמתחילים, לכתוב איך נראה ״גמור״.',
+  'proud.gozal': 'לרשום רגע אחד כזה בכל שבוע, כדי שלא יישכח.',
+  'proud.marva': 'אחרי נתינה גדולה, לקבוע ביומן משהו שממלא אותך.',
+  'proud.limon': 'לכתוב מה עזר לשמור, ולעשות את זה גם בימים רגועים.',
+  'proud.alon': 'ללמד מישהו דבר אחד ממה שלמדת. ככה זה נשאר.',
+  'proud.nevet': 'לקבוע כבר עכשיו את הצעד השני, עם תאריך.',
+  'proud.lavnit': 'בסוף כל שבוע לכתוב דבר אחד שהלך טוב.',
+  'proud.hamanit': 'לשמור את המשפט הזה בטלפון, ולפתוח אותו כשקשה.',
+  'redeem': 'כשמשהו כואב, לשאול: מה אפשר לבנות מזה?',
+  'money': 'לפתוח טבלה אחת, ולעדכן אותה 10 דקות בכל שבוע.',
+  'boss': 'לקבוע ביומן שעה שבועית לעבוד על העבודה עצמה.',
+  'wish.savion': 'לבחור אחת ל-12 שבועות, ואת השאר לכתוב ב״אחר כך״.',
+  'wish.zricha': 'לקבוע את הצעד הראשון ביומן עוד היום.',
+  'wish': 'להפוך את זה לפעולה אחת שאפשר לסמן ב-✓.',
+  'new': 'לנסות פעם אחת, שעה אחת, לפני שמחליטים.',
+  'avoid': 'לתרגם כל ״פחות״ ל״כן״ אחד, עם יום ושעה.',
+  'nowish': 'לנסות דבר חדש אחד בחודש, ולשים לב מה מושך.',
+  'others': 'לקבוע שעה אחת בשבוע רק לעצמך, ולסמן אותה ביומן.',
+  'work.dvora': 'לקבוע שעת סיום אחת לשתי המשרות.',
+  'work.hilazon': 'להחליט מה נכנס למקום שהתפנה, לפני שהוא מתמלא.',
+  'work.tabaot': 'להשאיר יום אחד בשבוע בלי שום התחייבות.',
+  'work.shvil': 'לקבוע עוגן בוקר: שעה קבועה, ואחריה לצאת מהבית.',
+  'work.sabres': 'לבחור דבר שנכנס ב-10 דקות, ולעשות אותו כל יום.',
+  'work.alon': 'לשים קודם ביומן את שעות הלימוד, ואז את המשמרות.',
+  'people': 'לבחור אדם אחד שישאל איך הולך, ולקבוע איתו תאריך.'
+};
+/* what was missing, or what was heavy: the tip follows the words that were written */
+const TIPW = {
+  need: [[/מורה|מנטור|ליווי|הדרכה|יועצ|מאמן|מדריך|קורס/, 'לכתוב 3 שמות של מי שכבר עשה את זה, ולבקש מאחד חצי שעה.'], [/זמן|שעה|פנאי/, 'לחסום את השעה ביומן מראש, לפני שמשהו אחר תופס אותה.'], [/כסף|תקציב|משכורת|הלוואה/, 'לכתוב כמה צריך ועד מתי, ואז לבדוק מאיפה זה מגיע.'], [/שינה|מנוחה|לנוח|שקט/, 'לקבוע מנוחה ביומן כמו פגישה, ולא לבטל.'], [/חופש|נופש|טיול/, 'לסגור תאריך עכשיו, גם לפני שיודעים לאן.'], [/ביטחון|אומץ/, 'לעשות גרסה קטנה של זה, ולרשום מה קרה באמת.'], [/מסגרת|סדר|תכנון|תוכנית/, 'לקבוע 20 דקות בתחילת כל שבוע לתכנן.'], [/עזרה|תמיכה|מישהו|לבד/, 'ביום שזה עולה, לבקש מאדם אחד דבר אחד ברור.']],
+  hard: [[/כסף|חוב|פרנסה/, 'לקבוע 15 דקות בשבוע להסתכל על הכסף, לפני שזה מצטבר.'], [/בריאות|כאב|גוף|מחלה|פציעה/, 'לרשום סימן מוקדם אחד, ולקבוע תור כשהוא מופיע.'], [/עומס|זמן|לחץ/, 'לפני ״כן״ חדש, לבדוק מה יוצא כדי לפנות לו מקום.'], [/בדידות|לבד/, 'לבחור מראש אדם אחד, ולהתקשר אליו כשזה מתחיל.'], [/עבודה|בוס|קריירה/, 'להחליט מראש על שעת סיום, ולשים עליה תזכורת.'], [/זוגיות|בית|ריב|יחסים/, 'לקבוע ערב קבוע לדבר, לפני שזה מצטבר.'], [/שינה|עייפ/, 'לקבוע שעה לכיבוי מסכים, ולהתחיל ב-3 לילות בשבוע.']]
+};
+function tipFor(c) {
+  if (c.tip) return c.tip;
+  if (c.id === 'stop') return HALT[A.stop]?.do || '';
+  const said = String(c.heard || '') + ' ' + String(c.title || '');
+  if (c.id === 'need') return (TIPW.need.find(r => r[0].test(said)) || [0, 'כשברור מה חסר, לבקש את זה באותו שבוע, מאדם אחד.'])[1];
+  if (c.id === 'hard' && c.icon !== 'geshem') return (TIPW.hard.find(r => r[0].test(said)) || [0, 'בפעם הבאה, לספר על זה לאדם אחד כבר בשבוע הראשון.'])[1];
+  return TIP[c.id + '.' + c.icon] || TIP[c.id] || 'לבחור צעד קטן אחד, ולקבוע לו יום.';
+}
+/* couples pass the phone in rounds: a few questions each, not one at a time */
+const ROUND_END = ['work', 'hard', 'stop', 'wish'];
+const roundStart = id => { const i = QS.indexOf(id); let j = i; while (j > 0 && !ROUND_END.includes(QS[j - 1])) j--; return STEPS.indexOf(QS[j]); };
+
 /* passing the phone: the next person says they are here, and the second one also says yes to saving, once */
 function handoff() {
   const first = !A.ok, who = WHO.find(w => w[0] === DUO.who) || WHO[6], nm = A.name ? esc(clip(A.name, 16)) : '';
-  const t = first ? `<h2>מעבירים את הטלפון ${who[2]}</h2><p>אותן שאלות, בתורות. כל אחד עונה בשבילו, ובסוף לכל אחד יוצאת שנה משלו.</p>`
-    : `<h2>${nm ? `תורך, ${nm}` : 'התור עובר'}</h2><p>אותה שאלה, הפעם ${G('בשבילך', 'בשבילך', 'בשבילכם')}.</p>`;
+  const t = first ? `<h2>מעבירים את הטלפון ${who[2]}</h2><p>כמה שאלות כל אחד, ואז מחליפים. בסוף לכל אחד יוצאת שנה משלו.</p>`
+    : `<h2>${nm ? `תורך, ${nm}` : 'התור עובר'}</h2><p>כמה שאלות, ואז מעבירים בחזרה.</p>`;
   sheet(`${t}<div class="nav"><button type="button" class="btn sun wide" id="hereGo">${first ? 'מתחילים' : 'אני כאן'}</button></div>${first ? `<p class="small fine">${SITE ? `בלחיצה, ${NAMES ? 'השם והתשובות שלך נשמרים' : 'התשובות שלך נשמרות'} לשיפור החוויה. מגיל 18 · ` : 'מגיל 18 · '}${legal('terms', 'תנאים')} · ${legal('privacy', 'פרטיות')}</p>` : ''}`, 'low', () => { if (!A.ok) { swapP(); go(step); } });
   $('#hereGo').onclick = () => { if (!A.ok) A.ok = {v: CONSENT, at: new Date().toISOString(), data: !!SITE, voice: true}; save(); const d = $('#sheet'); d.onclose = null; closeSheet(); $('#sheet').innerHTML = ''; };
 }
@@ -4485,9 +4794,9 @@ function wireOnb(id, dir) {
     if (id === 'name' && !A.g) return say('איך לפנות אליך? לוחצים על אחת האפשרויות.');
     const t = id === 'moments' ? A.moments : A[id] + ' ' + (A[id + '2'] || ''), on = () => forward(id === 'year' ? $(`[data-year="${A.year}"] .il`) : id === 'stop' ? $(`[data-stop="${A.stop}"] .il`) : $('#art')?.offsetWidth ? $('#art') : null);
     if (typeof t === 'string' && atRisk(t) && !RUN.cared) { RUN.cared = 1; return care(on); }
-    if (deepStep(id)) return; on();
+    if (!(DUO?.on && (id === 'hard' || id === 'proud')) && deepStep(id)) return; on();
   });
-  $('#obStart')?.addEventListener('click', () => { const n = () => go(1); A.ok && A.ok.v === CONSENT ? n() : consent(n); });
+  $('#obStart')?.addEventListener('click', () => { const n = () => go(abPick() === 'b' ? STEPS.indexOf('prep') : 1); A.ok && A.ok.v === CONSENT ? n() : consent(n); });
   $('#prepNext')?.addEventListener('click', () => go(step + 1)); if ($('#opn')) wireFilm(); else { clearTimeout(flT); document.body.classList.remove('inFilm'); }
   $('#flAgain')?.addEventListener('click', () => { IN.film = 0; renderOnb('swap'); });
   $$('[data-cl]').forEach(b => b.addEventListener('click', async () => {
@@ -4498,7 +4807,9 @@ function wireOnb(id, dir) {
   $$('[data-far]').forEach(b => b.addEventListener('click', () => { const far = b.dataset.far === '1'; if (!DUO) DUO = {on: true, who: PAIR?.who || '', cur: 0, B: blankA()}; DUO.on = true; DUO.far = far; if (!far && PAIR?.role === 'a') PAIR = null; $$('[data-far]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#prepErr').textContent = ''; howPaint(); save(); }));
   $$('[data-duo]').forEach(b => b.addEventListener('click', () => { const on = b.dataset.duo === '1'; P1(); if (PAIR?.role === 'a') { if (!DUO) DUO = {on: true, who: PAIR.who, cur: 0, far: true, B: blankA()}; PAIR = null; } if (on && !DUO) DUO = {on: true, who: '', cur: 0, B: blankA()}; if (DUO) DUO.on = on; if (!on) DUO = DUO && (DUO.B.name || DUO.B.year) ? Object.assign(DUO, {on: false}) : null; $$('[data-duo]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#whos').hidden = !on; { const h = document.querySelector('.pwho > span'); if (h) h.innerHTML = pic(draw(on ? 'zug' : 'shvil', 'prep')); } if ($('#howTxt')) { $$('[data-far]').forEach(x => x.setAttribute('aria-pressed', String(!!DUO && DUO.far !== undefined && (x.dataset.far === '1') === DUO.far))); howPaint(); } $('#prepErr').textContent = ''; save(); }));
   $$('[data-who]').forEach(b => b.addEventListener('click', () => { if (!DUO) DUO = {on: true, who: '', cur: 0, far: PAIR ? true : undefined, B: blankA()}; DUO.who = b.dataset.who; if (PAIR?.role === 'a') PAIR.who = b.dataset.who; $$('[data-who]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#prepErr').textContent = ''; howPaint(); save(); }));
-  $('#obBack')?.addEventListener('click', () => { collect(); if ($('#qbox').classList.contains('dp')) { save(); return renderOnb('swap'); } if (id === 'reveal' || id === 'symbol') { P1(); return go(STEPS.indexOf('wish')); } if (id === 'mirror' && $('.mrp') && mrI > 0) return mrShow(mrI - 1); if (DUO?.on && QS.includes(id) && DUO.cur) { swapP(); return go(step); } if (DUO?.on && QS.includes(id) && step > STEPS.indexOf('name')) { swapP(); return go(step - 1); } P1(); go(step - 1); });
+  $('#obBack')?.addEventListener('click', () => { collect(); if ($('#qbox').classList.contains('dp')) { save(); return renderOnb('swap'); } if (id === 'reveal' || id === 'symbol') { P1(); return go(STEPS.indexOf('wish')); } if (id === 'mirror' && $('.mrp') && mrI > 0) return mrShow(mrI - 1); if (DUO?.on && QS.includes(id) && DUO.r) { const s = roundStart(id); if (step > s) return go(step - 1); if (DUO.cur) { swapP(); let z = step; while (!ROUND_END.includes(STEPS[z])) z++; return go(z); } if (step > STEPS.indexOf('name')) { swapP(); return go(step - 1); } } else { if (DUO?.on && QS.includes(id) && DUO.cur) { swapP(); return go(step); } if (DUO?.on && QS.includes(id) && step > STEPS.indexOf('name')) { swapP(); return go(step - 1); } } P1(); go(step - 1); });
+  if (id === 'onward') wireOnward();
+  if (id === 'wish') wireDream();
   $('#obOpen')?.addEventListener('click', () => (IN.route ? openDeck() : go(STEPS.indexOf('reveal'))));
   $('#toSym')?.addEventListener('click', () => go(step + 1)); $('#duoSw')?.addEventListener('click', () => { swapP(); save(); renderOnb('swap'); }); $('#tune')?.addEventListener('click', e => sing(e.currentTarget, $('.poster')));
   $$('[data-g]').forEach(b => b.addEventListener('click', () => { A.g = b.dataset.g; $$('[data-g]').forEach(x => x.setAttribute('aria-pressed', x.dataset.g === A.g)); say(''); save(); }));
@@ -4510,7 +4821,7 @@ function wireOnb(id, dir) {
   choose('year', 'year'); choose('stop', 'stop');
   $$('[data-area]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.area, i = A.areas.indexOf(k); if (i >= 0) A.areas.splice(i, 1); else if (A.areas.length < 6) A.areas.push(k); else return say('נבחרו כבר 6. כדי להחליף, קודם מורידים אחד.'); say(''); $$('[data-area]').forEach(x => x.setAttribute('aria-pressed', A.areas.includes(x.dataset.area))); paintCta(id); save(); }));
   if (id === 'symbol' && $('#shOpen')) wireSymbol(dir); if (id === 'reveal') wireRise(); if (id === 'mirror') wireMirror();
-  $$('[data-route]').forEach(b => b.addEventListener('click', () => { IN.route = b.dataset.route; cur = IN.route === 'short' ? 'bring' : 'hello'; save(); if (AION() && IN.route === 'full') build(); else openDeck(); }));
+  $$('[data-route]').forEach(b => b.addEventListener('click', () => { IN.route = b.dataset.route; cur = IN.route === 'short' ? 'scores' : 'hello'; save(); if (AION() && IN.route === 'full') build(); else openDeck(); }));
 }
 
 /* ================= tailoring with Claude: only inside Claude, only when it was ticked ================= */
@@ -4627,11 +4938,11 @@ function wireDraw() {
 
 /* the page of the year */
 function symbolHTML() {
-  const y = theYear(), it = y.it, s = SP[it.key], n = y.why.length;
+  const y = theYear(), it = y.it, s = SP[it.key], n = y.why.length, unseen = !!(DUO?.on && other()?.name && !other().drawn && !softly());
   return posterHTML(`${H1(G('2026 שלך הייתה', '2026 שלך הייתה', '2026 שלכם הייתה'), 'שנת ' + s.d, s.d.length > 11 ? 'long' : '')}<p class="i1">״${s.i}״</p>
   <p class="small tie">${yearBecause(y)}</p>
   <button type="button" class="whyb" id="whyOpen">${y.why.map(q => ballHTML(q.s.it, FORCE[q.c].c, 'xs')).join('')}<span>למה דווקא ${s.d}?</span></button>
-  <div class="nav"><button type="button" class="btn main" id="toPlan">להמשיך לתובנות</button><button type="button" class="btn ear" id="tune" aria-label="לשמוע את השנה">${I.note}<span>לשמוע את השנה</span></button><button type="button" class="btn" id="shOpen">${I.share}<span>לשתף</span></button>${duoBtn('לשנה')}</div>`, `<div class="sym">${pic(rooted(it.key, draw(it.key, it.seed, it.opt)))}</div><p class="heard" id="heard" role="status" hidden></p>`, ' low yr');
+  <p class="half">${unseen ? 'עוד שנה אחת מחכה.' : 'זה החצי הראשון. עכשיו 2027.'}</p><div class="nav">${unseen ? `<button type="button" class="btn main" id="duoSw">עכשיו השנה של ${esc(clip(other().name, 12))}</button>` : '<button type="button" class="btn main" id="toPlan">להמשיך ל-2027</button>'}<button type="button" class="btn ear" id="tune" aria-label="לשמוע את השנה">${I.note}<span>לשמוע את השנה</span></button><button type="button" class="btn" id="shOpen">${I.share}<span>לשתף</span></button>${unseen ? '' : duoBtn('לשנה')}</div>`, `<div class="sym">${pic(rooted(it.key, draw(it.key, it.seed, it.opt)))}</div><p class="heard" id="heard" role="status" hidden></p>`, ' low yr');
 }
 function paintSymbol(p, again) {
   const W = p.clientWidth, H = p.clientHeight, tall = tallView(), o = {items: [], sky: skyOf(A.year), rings: yearRings(), seed: (A.name || 'x') + 's', hz: tall ? .66 : .56, cx: tall ? .5 : .27, sun: tall ? .92 : 1.1, bare: tall};
@@ -4639,7 +4950,7 @@ function paintSymbol(p, again) {
   Object.assign(e.style, {width: f1(w) + 'px', height: f1(w) + 'px', left: f1((tall ? W * .5 : W * .27) - w / 2) + 'px', top: f1(foot - w * .94) + 'px'}); if (!again && !softly()) falling(p, 16);
 }
 function wireSymbol(dir) {
-  $('#shOpen').addEventListener('click', () => shareSheet()); $('#toPlan').addEventListener('click', () => go(step + 1)); $('#whyOpen').addEventListener('click', whySheet);
+  $('#shOpen').addEventListener('click', () => shareSheet()); $('#toPlan')?.addEventListener('click', () => go(step + 1)); $('#whyOpen').addEventListener('click', whySheet);
   if (dir === 'drawn' && loud && actx) { const t = actx.currentTime + .05, {deg} = tuning(); pad(actx, actx._bus, [-7, 0, 2, 4, 7].map(deg), t, 2.8, .08); [0, 2, 4, 7, 9].forEach((d, i) => pluck(actx, actx._bus, deg(d), t + i * .055, .16)); speak(actx, actx._bus, symbolKey(), t + .55, .36); hear(`${SP[symbolKey()].n}. ${voiceOf(symbolKey())[1]}`, 4200); }
 }
 let hearT = 0; function hear(text, ms) { const e = $('#heard'); clearTimeout(hearT); if (!e) return; e.textContent = text; e.hidden = !text; if (ms) hearT = setTimeout(() => { if (e.isConnected) e.hidden = true; }, ms); }
@@ -4787,7 +5098,7 @@ const AMB = (() => {
   }
   /* a signature gets the whole chord, climbing two octaves, and a last note that stays */
   function fan() { if (!on || !started || !ctx) return; const t = ctx.currentTime + .03, a = ARPS[cur]; for (let i = 0; i < 8; i++) chime(a[i % 4] + 12 + (i > 3 ? 12 : 0), t + i * .085, .066 - i * .004, 2.2, i % 2 ? .32 : -.32); [0, 2, 3].forEach((k, j) => chime(a[k] + 24, t + .82 + j * .03, .05, 3.4, (j - 1) * .4)); }
-  return {mount, fan, isOn: () => on, quiet: ms => { quietUntil = Math.max(quietUntil, Date.now() + ms); level(); }};
+  return {mount, fan, isOn: () => on, chime: (m, v = .05) => { if (on && started && ctx && !hushed()) chime(m, ctx.currentTime + .02, v, 1.6, 0); }, quiet: ms => { quietUntil = Math.max(quietUntil, Date.now() + ms); level(); }};
 })();
 
 AMB.mount();
@@ -5152,7 +5463,7 @@ async function kitPages() {
   { const [cv, c] = page('#FFFFFF'); say1(c, 'לאן', R, 160, 400, 92); pill(c, 'כל זה הולך', R + 10, 186, 74, 800, K.sun); let y = 350; const part = (t, v, n = 5) => { if (!v) return; say1(c, t, R, y, 500, 34); y += 12; c.font = F(400, 31); wrapLines(c, v, W - 180, n).forEach(l => { y += 42; say1(c, l, R, y, 400, 31); }); y += 78; };
     part('החזון שלי, סוף 2027', vision(), 6); part('הסימן הראשון שזה קורה', A.wish2, 2); part('2029, במשפט אחד', IN.v29, 2);
     const sc = (D?.areas || []).filter(a => IN['sc-' + a.key]); if (sc.length) { say1(c, 'הציונים: היום, ובסוף 2027', R, y, 500, 34); y += 30; sc.forEach(a => { const v = +IN['sc-' + a.key], t = +IN['sg-' + a.key] || 0; y += 52; say1(c, short(a), R, y, 400, 30); for (let n = 1; n <= 10; n++) { c.beginPath(); c.arc(R - 270 - n * 50, y - 10, 15, 0, 7); c.lineWidth = 2; c.strokeStyle = K.ink; if (n <= v) { c.fillStyle = K.moss; c.fill(); } else if (n <= t) { c.fillStyle = K.sun; c.fill(); } c.stroke(); } c.fillStyle = K.ink; }); y += 78; }
-    part('מה לוקחים ל-2027', (D?.areas || []).filter(a => IN['ar-' + a.key + '-2']).map(a => `${short(a)}: ${IN['ar-' + a.key + '-2']}`).join('. '), 5); part('מחכה לאביב, 4.4', openLines().filter(l => sortOf(l) === 'later').join(', '), 4);
+    part('מה לוקחים ל-2027', (D?.areas || []).filter(a => IN['ar-' + a.key + '-2']).map(a => `${short(a)}: ${IN['ar-' + a.key + '-2']}`).join('. '), 5); part('גם זה חשוב לי', alsoList().join(', '), 3); part('מחכה לאביב, 4.4', openLines().filter(l => sortOf(l) === 'later').join(', '), 4);
     if (y < H - 420) { const s = 300, im = await artImage(symbolItem(), s, 2, bare(symbolItem())); putArt(c, im, W / 2 - s / 2, H - 400, s); } out.push(await jpg(cv)); }
   return out;
 }
@@ -5242,8 +5553,8 @@ function agentPrompt() {
   const L = ['אני רוצה להכניס ליומן שלי את תוכנית החורף שלי, מ-3.1.2027 עד 3.4.2027. אזור זמן: Asia/Jerusalem.', '',
     'לפני שיוצרים משהו: להראות לי רשימה קצרה של מה שייכנס, לבדוק אם יש התנגשות עם מה שכבר ביומן ולהציע שעה אחרת, ולחכות לאישור שלי. לא להזמין אף אחד ולא לשנות אירועים קיימים. אם אפשר, ליצור יומן נפרד בשם ״החורף 2027״.', '',
     'חשוב: יש כאן דברים שקורים פעם אחת, ויש דברים שחוזרים. לא להפוך דבר חד-פעמי לאירוע חוזר.', ''];
-  if (once.length) L.push('א. פעם אחת, בלי חזרה:', ...once.map(e => e.to ? `- ״${e.title}״, אירוע של כל היום שמוצג כ״פנוי״, ${d(e.date)} עד ${end(e)}. בתיאור: ${flat1(e.desc.split('\n\nהיעדים שלי')[0])}` : `- ״${e.title}״, ${d(e.date)} ב-${e.t}, ${e.min} דקות. בתיאור${e.id === 'letter' ? ', מילה במילה' : ''}: ${e.id === 'letter' ? e.desc : flat1(e.desc.split('\n\nהיעדים שלי')[0])}`), '');
-  if (again.length) L.push('ב. חוזר:', ...again.map(e => `- ״${e.title}״, ${e.when}, ${e.min} דקות, מתחיל ב-${d(e.date)} ונגמר ב-${/20270403/.test(e.rr) ? '3.4.2027' : '27.3.2027'}. בתיאור: ${flat1(e.desc)}`), '');
+  if (once.length) L.push('א. פעם אחת, בלי חזרה:', ...once.map(e => e.to ? `- ״${e.title}״, אירוע של כל היום שמוצג כ״פנוי״, ${d(e.date)} עד ${end(e)}. בתיאור: ${flat1(e.desc.split('\n\nהיעדים שלי')[0])}` : `- ״${e.title}״, ${d(e.date)} ב-${e.t}, ${e.min} דקות. בתיאור${e.long ? ', מילה במילה' : ''}: ${e.long ? e.desc : flat1(e.desc.split('\n\nהיעדים שלי')[0])}`), '');
+  if (again.length) L.push('ב. חוזר:', ...again.map(e => `- ״${e.title}״, ${e.to ? 'אירוע של כל היום שמוצג כ״פנוי״, בשישי האחרון של כל חודש' : `${e.when}, ${e.min} דקות`}, מתחיל ב-${d(e.date)} ונגמר ב-${/20270403/.test(e.rr) ? '3.4.2027' : '27.3.2027'}. בתיאור: ${flat1(e.desc)}`), '');
   L.push('לכל אירוע עם שעה: תזכורת 10 דקות לפני.', 'אחרי שהכול ביומן: לסכם לי במשפט מה נוצר. אם אפשר לתזמן, לשאול אותי בכל יום ' + DAYS[sesDay()] + ' בערב כמה מהצעדים קרו ולחשב את הציון. אם שבועיים ברצף הציון מתחת ל-65%, להציע לי להקטין את הצעד, לא את היעד.');
   return L.join('\n');
 }
@@ -5286,11 +5597,11 @@ function calSheet(kind) {
 }
 let gBack = false;
 function calGoogle() {
-  const all = planEv().slice().sort((a, b) => gRank(a) - gRank(b)), L = all.filter(e => gRank(e) < 4 || e.id === 'letter'), X = all.filter(e => !L.includes(e)), isIn = e => !!(IN.gdone || {})[e.id], n = () => L.filter(isIn).length;
+  const all = planEv().slice().sort((a, b) => gRank(a) - gRank(b)), L = all.filter(e => gRank(e) < 4 || e.long), X = all.filter(e => !L.includes(e)), isIn = e => !!(IN.gdone || {})[e.id], n = () => L.filter(isIn).length;
   const say = () => { const e = $('#gN'); if (e) e.textContent = n() === L.length ? 'מה שחייבים כבר בפנים.' : n() ? `${n()} מתוך ${L.length} בפנים.` : ''; };
   const li = e => `<li><a class="gr1${isIn(e) ? ' in' : ''}" target="_blank" rel="noopener" data-g="${e.id}" href="${esc(gcal(e))}"><span class="on"></span><span><b>${esc(clip(e.part ? `${e.title.split(' | ')[0]}, שלב בחורף` : e.goal ? e.title : e.row, e.goal ? 70 : 46))}</b><span>${e.rr ? 'חוזר: ' : ''}${e.when}</span></span><i>${isIn(e) ? 'שוב' : 'להוסיף'}</i></a></li>`;
   sheet(`<h2>ל-Google Calendar</h2><p>${L.length === 1 ? 'אירוע אחד' : L.length + ' אירועים'}, אחד אחד. לחיצה פותחת את Google עם הכול מלא, ושם רק ״שמירה״. דקה או שתיים.</p><p class="k" id="gN" role="status"></p>
-    <ol class="gl">${L.map(li).join('')}</ol>${X.length ? `<details class="gx"><summary>עוד ${X.length}, למי שרוצה: שלבי החורף, חצי הדרך והסיכום</summary><ol class="gl">${X.map(li).join('')}</ol></details>` : ''}
+    <ol class="gl">${L.map(li).join('')}</ol>${X.length ? `<details class="gx"><summary>עוד ${X.length}, למי שרוצה: שלבי החורף, חצי הדרך והסיכום${X.some(e => e.id === 'rest') ? ', ומה עם השאר' : ''}</summary><ol class="gl">${X.map(li).join('')}</ol></details>` : ''}
     <p class="small">באירוע שחוזר כדאי לוודא, לפני השמירה, שכתוב שהוא חוזר.${canSave() ? ' במחשב אפשר גם לייבא הכול בבת אחת: <button type="button" class="lnk" data-cal="file">קובץ יומן</button>.' : ''}</p>`, 'calsh');
   say();
   $$('[data-g]').forEach(a => a.addEventListener('click', () => { IN.gdone = Object.assign({}, IN.gdone, {[a.dataset.g]: 1}); save(); mark('exported', 'google'); setTimeout(() => { if (!a.isConnected) return; a.classList.add('in'); a.querySelector('i').textContent = 'שוב'; say(); }, 500); }));
@@ -5314,18 +5625,21 @@ const OFFERS = [
 const offersOn = () => OFFERS.filter(o => !SITE || (SITE.offers || {})[o[0]] !== false);
 
 /* ================= the launch: three things, in the order that fits what stops this person, and each one shows when it is done ================= */
-const launchDone = k => !!(IN.lz || {})[k];
+/* the letter step in a pair is done only when the letter exists, whatever else was already sent */
+const launchDone = k => !(k === 'who' && PAIR && !PAIR.gift?.done) && !!(IN.lz || {})[k];
 /* in a pair, "someone who knows" is the partner: one step, whatever stage the two are at */
 function pairStep() {
   const n = PAIR.got?.n || PAIR.pn, to = n ? toN(clip(n, 14)) : '', wa = (t, k, label) => `<a class="btn sun" id="pEnd" data-k="${k}" target="_blank" rel="noopener" href="${waHref(t)}">${label}</a>`, btn = (k, label) => `<button type="button" class="btn sun" id="pEnd" data-k="${k}">${label}</button>`;
   if (PAIR.role === 'a' && !PAIR.joined) return {t: 'ההזמנה', p: PAIR.sent ? 'נשלחה. כשהצד השני יסיים, הסיכום נפתח כאן.' : 'ההודעה כבר כתובה, עם פנייה אישית. נשאר לשלוח.', b: btn('inv', PAIR.sent ? 'לשלוח שוב' : 'לשלוח את ההזמנה')};
-  if (!PAIR.gift?.done) return {t: 'המכתב', p: 'כמה מילים: מי הצד השני היה בשבילך השנה.', b: btn('open', 'לכתוב את המכתב')};
+  if (!PAIR.gift?.done) return {t: 'המכתב', p: PAIR.got?.gift ? `המכתב ${pg('שלו', 'שלה', 'שלהם')} כבר כאן, ונפתח כשהמכתב שלך נשלח.` : 'שלושה מסכים קצרים: מי הצד השני היה בשבילך השנה.', b: btn('open', 'לכתוב ולשלוח')};
+  if (PAIR.gift.err && !PAIR.got?.gift) return {t: 'המכתב עוד לא נשלח', p: 'הוא שמור כאן, ואפשר לשלוח שוב.', b: btn('resend', 'לשלוח שוב')};
   if (PAIR.got?.gift) return PAIR.second && !PAIR.told ? {t: 'שני המכתבים פתוחים', p: 'נשאר לספר, ולקרוא יחד.', b: wa(toldText(true), 'pair-done', to ? `לספר ${esc(to)}` : 'לשלוח הודעה')} : {t: 'שני המכתבים פתוחים', p: 'אפשר לקרוא אותם עכשיו.', b: btn('open', 'לפתוח את המכתבים')};
+  if (PAIR.got) return {t: `מחכים למכתב ${pg('ממנו', 'ממנה', 'מהם')}`, p: 'תזכורת קטנה, עם קישור ישר לכתיבה.', b: wa(remindText(), 'pair-nudge', 'לשלוח תזכורת')};
   return PAIR.role === 'a' ? {t: 'מחכים לצד השני', p: 'תזכורת קטנה, בלי לחץ.', b: wa(nudgeText(), 'pair-nudge', 'לשלוח תזכורת')} : {t: 'לספר שסיימת', p: 'המכתב שלך מחכה, ונפתח כשגם הצד השני מסיים.', b: wa(toldText(false), 'pair-told', to ? `לספר ${esc(to)}` : 'לשלוח הודעה')};
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('#pEnd'); if (!b || !PAIR) return; const k = b.dataset.k;
-  if (k === 'inv') return void inviteSheet(); if (k === 'open') return void pairSheet();
+  if (k === 'inv') return void inviteSheet(); if (k === 'open') return void pairSheet(); if (k === 'resend') return void resendGift();
   PAIR.sent = 1; if (k === 'pair-done') PAIR.told = 1; mark('shared', k); save(); setTimeout(() => launchSet('who'), 900);
 });
 function launchSteps() {
@@ -5340,7 +5654,7 @@ function launchSteps() {
 }
 function launchHTML() {
   const L = launchSteps(), n = L.filter(s => launchDone(s.k)).length, now = L.find(s => !launchDone(s.k) && !(IN.lzs || {})[s.k]), ahead = Math.round((WK1 - new Date(new Date().setHours(0, 0, 0, 0))) / 864e5) > 0, more = n || Object.keys(IN.lzs || {}).length;
-  const next = ahead ? 'נתראה ביום ראשון, 3.1.' : `נתראה ביום ${DAYS[sesDay()]}, לציון השבועי.`;
+  const next = ahead ? 'מתחילים ביום ראשון, 3.1.' : 'הציון השבועי מחכה ביומן.';
   if (!now) return `<section class="lz all" id="lz" aria-label="סיימת"><h2>${n ? G('זהו. אתה מסודר.', 'זהו. את מסודרת.', 'זהו. אתם מסודרים.') : G('זהו. סיימת.', 'זהו. סיימת.', 'זהו. סיימתם.')}</h2><p class="lzw" role="status">${next} ${n ? G('עד אז, תיהנה מהערב.', 'עד אז, תיהני מהערב.', 'עד אז, תיהנו מהערב.') : 'הכול שמור כאן, ואפשר לחזור מתי שנוח.'}</p></section>`;
   return `<section class="lz" id="lz" aria-label="צעד אחד קטן"><p class="lzk">${n ? 'יופי. עוד אחד, אם בא לך' : more ? 'אולי זה יתאים עכשיו' : 'נשאר רק דבר אחד'}</p><h2>${now.t}</h2><p class="lzw">${esc(now.p)}</p><div class="lzb">${now.b}</div><div class="lzf"><span class="lzdots" role="img" aria-label="${n} מתוך ${L.length} נעשו">${L.map(s => `<b class="${launchDone(s.k) ? 'done' : s === now ? 'now' : ''}"></b>`).join('')}</span><button type="button" class="btn txt" data-lskip="${more ? 'all' : now.k}">${more ? 'מספיק לי להיום' : 'אחר כך'}</button></div></section>`;
 }
@@ -5366,13 +5680,13 @@ const quickGoal = id => { const i = goalAt(+String(id).slice(5) || 0); return IN
 
 /* ================= twelve weeks in twelve seconds: the person's own goals, dates and words, growing ================= */
 const WSKY = ['#21435E', '#5E6FB0', '#A08BE8', '#D2C5F8', '#C6EAF4', '#C6EAF4', '#CDEFDB', '#E2ECB4', '#FCD3E3', '#FFE3A0'];
-const wowStats = () => { const gs = goals(), n = weekTotal() * 12, w = whoList().filter(x => x.w).length; return [n && [n, n === 12 ? 'צעדים, אחד בכל שבוע' : 'צעדים קטנים ב-12 שבועות'], gs.length && [gs.length, gs.length === 1 ? 'יעד אחד ברור' : 'יעדים ברורים'], w ? [w, w === 1 ? 'אדם אחד שיודע על זה' : 'אנשים שיודעים על זה'] : ifThen() ? [1, 'החלטה מראש לימים קשים'] : 0].filter(Boolean).slice(0, 3); };
-const wowCarry = () => { if (A.aim?.sig === mSig() && A.aim.carry) return A.aim.carry; const p = mItems(A.proud).filter(t => heavy(t) !== 'loss')[0], t = taken()[0]; return p ? `מה שהחזיק ${G('אותך', 'אותך', 'אתכם')} ב-2026, ${mq(p, 40)}, בא ${G('איתך', 'איתך', 'איתכם')}.` : t ? `${mq(t, 40)} בא ${G('איתך', 'איתך', 'איתכם')} לכל הדרך.` : G('כבר עשית את החלק שרוב האנשים דוחים: עצרת והחלטת.', 'כבר עשית את החלק שרוב האנשים דוחים: עצרת והחלטת.', 'כבר עשיתם את החלק שרוב האנשים דוחים: עצרתם והחלטתם.'); };
+const wowStats = () => { const gs = goals(), n = weekTotal() * 12, L = typeof myLetter === 'function' ? ['q', 'y'].filter(myLetter).length : 0, s = [[12, 'שבועות'], n && [n, 'צעדים'], gs.length && [gs.length, gs.length === 1 ? 'יעד' : 'יעדים'], L && [L, L === 1 ? 'מכתב' : 'מכתבים']].filter(Boolean).slice(0, 3); return s.length > 1 ? s : []; };
+const wowCarry = () => { if (A.aim?.sig === mSig() && A.aim.carry) return clip(A.aim.carry, 80); const p = mItems(A.proud).filter(t => heavy(t) !== 'loss')[0], t = taken()[0]; return p ? `מ-2026 בא ${G('איתך', 'איתך', 'איתכם')}: ${mq(p, 30)}.` : t ? `${mq(t, 30)} בא ${G('איתך', 'איתך', 'איתכם')} לכל הדרך.` : G('עצרת והחלטת. זה החלק שרוב האנשים דוחים.', 'עצרת והחלטת. זה החלק שרוב האנשים דוחים.', 'עצרתם והחלטתם. זה החלק שרוב האנשים דוחים.'); };
 function wowPlants() {
   const gs = goals(), art = goalArt(), g = grown(), L = [], P = {1: [50], 2: [31, 69], 3: [24, 52, 79]}[gs.length] || [];
   gs.forEach((i, n) => L.push({h: itemArt(art[i]), x: P[n], w: gs.length === 1 ? 46 : gs.length === 2 ? 36 : 29, y: n % 2 ? 7 : 11, k: art[i].key, goal: 1, from: 1 + n, to: 11}));
   if (g.name) L.push({h: itemArt(g.name), x: gs.length === 2 ? 50 : gs.length === 3 ? 38 : 82, w: 17, y: 3, from: 0, to: 3, k: 'name'});
-  tlItems().filter(x => tlOf(x.t) === 1 && x.it).slice(0, 3).forEach((x, n) => L.push({h: itemArt(x.it), x: [10, 91, 66][n], w: 15, y: [4, 6, 1][n], from: 2 + n * 2, to: 6 + n * 2, k: x.it.key})); return L;
+  tlItems().filter(x => x.it && !mItems(A.hard).includes(x.t)).slice(0, 3).forEach((x, n) => L.push({h: itemArt(x.it), x: [10, 91, 66][n], w: 15, y: [4, 6, 1][n], from: 2 + n * 2, to: 6 + n * 2, k: x.it.key})); return L;
 }
 /* ================= the closing piece =================
    The last screen plays the whole way back. Every stage gets its own few bars, and the words the user wrote come up
@@ -5490,8 +5804,8 @@ function wowHTML() {
       <p class="ws">${G('כל מה שעברת כאן, מ-2026 ועד 2027, בפחות מדקה.', 'כל מה שעברת כאן, מ-2026 ועד 2027, בפחות מדקה.', 'כל מה שעברתם כאן, מ-2026 ועד 2027, בפחות מדקה.')}</p>
       <button type="button" class="btn sun wplay" id="wwP"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg>לנגן</button><button type="button" class="btn txt" id="wwQ">לצפות בלי קול</button></div>
     <div class="wtx" hidden><p class="wk" id="wwK"></p><h1 id="wwT"></h1><p class="ws" id="wwS"></p></div>
-    <div class="wend" hidden><p class="wk">27.3.2027</p>${H1(n ? esc(clip(n, 22)) + ',' : '', G('תראה לאן הגעת', 'תראי לאן הגעת', 'תראו לאן הגעתם'), 'm')}${vision() ? `<p class="wv">״${esc(clip(vision(), 120))}״</p>` : ''}
-      <ul class="wnm">${wowStats().map(x => `<li><b data-n="${x[0]}">${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul><p class="wc">${esc(wowCarry())}</p><button type="button" class="btn txt" id="wwR">לשמוע שוב</button></div>
+    <div class="wend" hidden><p class="wk">27.3.2027</p>${H1(n ? esc(clip(n, 22)) + ',' : '', G('תראה לאן הגעת', 'תראי לאן הגעת', 'תראו לאן הגעתם'), 'm')}${vision() ? `<p class="wv">״${esc(clip(vision(), 90))}״</p>` : ''}
+      ${wowStats().length ? `<ul class="wnm">${wowStats().map(x => `<li><b data-n="${x[0]}">${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>` : ''}<p class="wc">${esc(wowCarry())}</p><button type="button" class="btn txt" id="wwR">לשמוע שוב</button></div>
     <div class="wpg" aria-hidden="true"></div></div>`;
 }
 function wireWow(el) {
@@ -5502,7 +5816,7 @@ function wireWow(el) {
   const at1 = w => { const k = Math.min(1, w / 12); box.style.setProperty('--wsky', WSKY[Math.min(WSKY.length - 1, Math.round(k * (WSKY.length - 1)))]); box.classList.toggle('day', w >= 3); sun.style.transform = `translate(-50%, ${f1((1 - k) * 46)}cqh)`; pl.forEach((e, i) => { const p = P[i], v = Math.max(0, Math.min(1, (w - p.from + 1) / (p.to - p.from + 1))); e.style.transform = `translateX(-50%) scale(${f1(v * 100) / 100})`; }); };
   const stop = (fade = .5) => { if (!J) return; const j = J; J = null; clearInterval(j.iv); document.removeEventListener('visibilitychange', j.vis); if (!j.ctx) return; try { j.bus.gain.gain.cancelScheduledValues(j.ctx.currentTime); j.bus.gain.gain.setTargetAtTime(0, j.ctx.currentTime, fade / 3); } catch (e) {} setTimeout(() => { j.ctx.close().catch(() => {}); if (!J) airplay(false); }, fade * 1000 + 150); };
   let carded = false;
-  const card = () => { if (carded) return; carded = true; at1(12); tx.hidden = true; art.hidden = true; gate.hidden = true; bl.innerHTML = ''; end.hidden = false; box.classList.add('fin1'); box.classList.remove('gated'); dots.forEach(d => { d.className = 'was'; }); $('#bNext').disabled = false; falling(box, 34); did('wow');
+  const card = () => { if (carded) return; carded = true; at1(12); tx.hidden = true; art.hidden = true; gate.hidden = true; bl.innerHTML = ''; end.hidden = false; box.classList.add('fin1'); box.classList.remove('gated'); dots.forEach(d => { d.className = 'was'; }); $('#bNext').disabled = false; falling(box, 14); did('wow');
     pl.forEach((e, i) => { if (P[i].goal) setTimeout(() => alive(e.querySelector('svg'), P[i].k, 1700), 300 + i * 260); });
     if (!calm()) { end.animate([{opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'none'}], {duration: 900, easing: 'ease-out'}); end.querySelectorAll('[data-n]').forEach(b => { const n = +b.dataset.n, t0 = performance.now(), f = () => { const k = Math.min(1, (performance.now() - t0) / 1300); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1 && b.isConnected) requestAnimationFrame(f); }; f(); }); }
     const fit = () => { end.style.zoom = ''; for (let z = 1; z > .6 && end.getBoundingClientRect().bottom > box.getBoundingClientRect().top + box.clientHeight * (box.clientWidth < box.clientHeight ? .66 : .97); z -= .04) end.style.zoom = z; }; fit(); end.querySelector('h1')?.focus?.({preventScroll: true}); };
@@ -5571,7 +5885,8 @@ function fem(t, ga, gb) { return t.replace(/\{a\}[^,{]*/, c => (ga === 'f' ? fem
 let bnd = null;
 function bondOpen(after, o, who, letter = '', gfAt = -1) {
   P1(); const O2 = o || Object.assign({}, other()); if (o) O2.moments = String(o.moments || '').replace(/, /g, '\n'); if (o) O2.name = o.n; const B = bondData(O2, who || DUO?.who || PAIR?.who), {X, Y, nm} = B; did('bond');
-  const own2 = (P, tone) => `<div class="bo" style="--c:${tone}"><span class="bof">${P.flower ? pic(itemArt(P.flower)) : ''}</span><div><b>${esc(nm(P))}</b><p>${FORCE[P.f].w}.</p>${P.proud ? `<p class="mrh">״${esc(clip(P.proud, 46))}״</p>` : ''}</div></div>`;
+  const mine = yearName(), theirs = o ? (SP[o.sym]?.d || '') : DUO?.B ? (() => { swapP(); try { return yearName(); } finally { swapP(); } })() : '';
+  const own2 = (P, tone) => `<div class="bo" style="--c:${tone}"><span class="bof">${P.flower ? pic(itemArt(P.flower)) : ''}</span><div><b>${esc(nm(P))}${(P === X ? mine : theirs) ? ` · שנת ${esc(P === X ? mine : theirs)}` : ''}</b><p>${FORCE[P.f].w}.</p>${P.proud ? `<p class="mrh">״${esc(clip(P.proud, 46))}״</p>` : ''}</div></div>`;
   const one = !o, GG = one ? twoG() : [], both2 = one && GG.every(g => g.done), nameA = nm(X), nameB = nm(Y);
   const J = IN.bond || {}, pages = [
     letter && `<section class="bpg">${letter}</section>`,
@@ -5616,16 +5931,17 @@ function finalHTML() {
     ${gs.length ? `<div class="acts"><button type="button" class="btn" data-pledge>${IN.signedAt && signedAll() ? G('לשתף שחתמתי', 'לשתף שחתמתי', 'לשתף שחתמנו') : 'לשתף'}</button></div>` : ''}
     ${PAIR && (live || !gs.length) ? `<div class="pend">${pairStep().b}</div>` : ''}<button type="button" class="more" id="kitGo">שהחורף גם יקרה${I.down}</button></div></div>
   <div class="kit" id="kit"><div class="kgrid">
+    ${['q', 'y'].some(myLetter) ? `<section class="card kc klet"><div class="kh"><span class="ka">${pic(patchBack({key: 'env'}) + envelope(), 's')}</span><div><h2>המכתבים שלך</h2><p>מה כתבת, ומתי זה נפתח.</p></div></div><div class="stops">${['q', 'y'].filter(myLetter).map(k => `<button type="button" class="btn" data-letter="${k}">${lname(k)}, ${ldate(k)}</button>`).join('')}</div></section>` : ''}
     <section class="card kc kcal"><div class="kh"><span class="ka">${pic(leafCal())}</span><div><h2>הכול ביומן</h2><p id="calSay" role="status"></p></div></div>
       <div class="twos">${[['פעם אחת', onceEv(), 1], ['חוזר', againEv(), 2]].map(([t, l, o]) => `<div><p class="k">${pillOf(o)}</p>${l.filter((e, i) => l.findIndex(x => partOf(x) === partOf(e)) === i).map(e => `<button type="button" class="cr" data-part="${partOf(e)}" aria-pressed="${calOn(partOf(e))}"><span class="on"></span><span><b>${esc(clip(e.goal ? e.title : e.row, 70))}</b><span>${e.when}</span></span></button>`).join('')}</div>`).join('')}</div>
       <p class="k">לאיזה יומן?</p><div class="calk" role="group" aria-label="לאיזה יומן">${calBtns()}</div>
       <details><summary>שסוכן AI יכניס בשבילי</summary><p>הטקסט הזה נותן ל-<a class="lnk" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, ל-<a class="lnk" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> או ל-<a class="lnk" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> את כל התוכנית, ומבקש להראות לפני שיוצרים.</p><div class="nav"><button type="button" class="btn sun" id="agentCopy">להעתיק את הטקסט</button></div><pre dir="rtl" id="agentPre">${esc(agentPrompt())}</pre></details></section>
     ${gs.length || vision() ? signCard() : ''}
+    ${alsoList().length ? kcard('nevet', 'גם זה חשוב לי', 'בלי משימות. פעם בחודש מסתכלים, ובאביב אפשר להחליף.', `<ul class="alsol">${alsoList().map(t => `<li>${esc(t)}</li>`).join('')}</ul>`) : ''}
     ${kcard('medura', 'למי מספרים', who.length ? 'הודעה אחת עכשיו, ויש בחוץ מישהו שישאל מה קורה.' : 'יעד שמישהו מחכה לו קורה יותר.', gs.length ? `<div class="stops">${whoList().map(x => `<a class="btn${x.w ? ' sun' : ''}" target="_blank" rel="noopener" data-who href="https://wa.me/?text=${E(askWho(x))}">${x.w ? 'לכתוב ' + esc(toWho(x.w)) : `הודעה על ״${esc(clip(x.g[0], 20))}״`}</a>`).join('')}</div>` : '')}
     ${kcard('notza', 'מול העיניים', 'מה שרואים כל יום, זוכרים.', `<div class="stops">${canSave() ? '<button type="button" class="btn sun" data-kit="wall">רקע למסך הנעילה</button><button type="button" class="btn" data-kit="plan">תמונה</button>' : ''}<button type="button" class="btn" data-copy>טקסט</button></div>`)}
     ${MAILS ? kcard('yareach', 'הסיכום והדרך, במייל', 'היעדים, הצעד לכל אחד, שלבי החורף ומה עושים כשנתקעים. כדי שיחכה לך ב-3.1.', `<form id="sumForm" novalidate><label class="k" for="sm">המייל שלך</label><input class="fld" type="email" id="sm" autocomplete="email" inputmode="email" dir="ltr" maxlength="120"><label class="aiopt"><input type="checkbox" id="smk"><span>אפשר לשלוח לי גם עדכונים והצעות מ-Eden Stern Studio</span></label><div class="nav"><button type="submit" class="btn sun">לשלוח לי את הסיכום</button></div><p class="err" id="smerr" role="status"></p><p class="small">המייל נשמר רק בשביל זה. ${legal('privacy', 'פרטיות')}</p></form>`) : ''}
   </div>
-  ${gs.length ? `<section class="track"><h2>הציון של השבוע</h2><p>בכל יום ${DAYS[sesDay()]} חוזרים לכאן וסופרים את השבוע שעבר. 85% ומעלה, והשבוע פורח.</p><div class="trk">${Array.from({length: 13}, (_, i) => `<button type="button" data-wk="${i + 1}" class="${live && w === i + 1 ? 'now' : ''}"></button>`).join('')}</div><div id="wkBox" class="wkb"></div></section>` : ''}
   ${PAIR ? '' : `<section class="inv"><div class="ka2">${pic(draw(symbolItem().key, symbolItem().seed))}</div><div><h2>ומי עוד צריך לדעת איזו שנה הייתה לו?</h2><p>ההזמנה מגיעה עם הפרח שלך, והוא נשתל גם בשדה החדש.</p><div class="nav"><button type="button" class="btn main" id="invite">להזמין ולשתף</button></div></div></section>`}
   <section class="rate"><h2>איך יצאת מזה?</h2><div class="rts5" role="group" aria-label="דירוג מ-1 עד 5">${RATE.map((t, i) => `<button type="button" data-rate="${i + 1}" aria-pressed="${RUN.rating === i + 1}"><span>${rateArt(i + 1)}</span>${t}</button>`).join('')}</div><div id="rateMore" hidden></div></section>
   ${offersOn().length ? `<section class="offs"><h2>ומה הלאה</h2><div class="three">${offersOn().map(o => `<div class="off"><span class="ka">${pic(draw(o[4], 'offer'), 's')}</span><h3>${o[1]}</h3><p>${o[2]}</p><button type="button" class="btn" data-offer="${o[0]}"${SITE?.api ? '' : ' disabled'}>${SITE?.api ? o[3] : 'ייפתח באתר'}</button></div>`).join('')}</div></section>` : ''}
@@ -5647,7 +5963,7 @@ function wireFinal(el) {
   el.querySelectorAll('[data-who]').forEach(a => a.addEventListener('click', () => mark('exported', 'partner')));
   wireScore(el);
   $('#invite')?.addEventListener('click', () => shareSheet()); el.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => rate(+b.dataset.rate))); if (RUN.rating) rate(RUN.rating, true);
-  el.querySelectorAll('[data-offer]').forEach(b => b.addEventListener('click', () => offer(b.dataset.offer))); wireSum(el);
+  el.querySelectorAll('[data-letter]').forEach(b => b.addEventListener('click', () => openLetter(myLetter(b.dataset.letter)))); el.querySelectorAll('[data-offer]').forEach(b => b.addEventListener('click', () => offer(b.dataset.offer))); wireSum(el);
 }
 /* a score for every week: how many of the planned actions happened. The first version kept only yes or no */
 const doneIn = n => { const v = (IN.wk || {})[n]; return v === true ? weekTotal() : typeof v === 'number' ? Math.min(v, weekTotal()) : null; }, pct = n => { const d = doneIn(n), t = weekTotal(); return d === null || !t ? null : Math.round(d / t * 100); };
@@ -5658,7 +5974,7 @@ function wireScore(el) {
   const all = [...el.querySelectorAll('[data-wk]')], paint = () => {
     all.forEach(face); if (!wkOpen) { box.innerHTML = ''; return; }
     if (wkOpen === 13) { box.innerHTML = '<p>שבוע 13 הוא בלי צעדים. מסכמים מה עבד, קוראים את המכתב, ובוחרים מה שותלים באביב.</p>'; return; }
-    const d = doneIn(wkOpen), p = pct(wkOpen); box.innerHTML = `<p>שבוע ${wkOpen}: כמה מתוך ${t} הצעדים קרו?</p><div class="stp"><button type="button" class="round" data-st="-1" aria-label="פחות" ${d ? '' : 'disabled'}>−</button><output>${d === null ? '?' : d}</output><button type="button" class="round" data-st="1" aria-label="עוד" ${d === t ? 'disabled' : ''}>+</button><p>${p === null ? '' : `<b>${p}%</b> ${p >= 85 ? 'שבוע מצוין.' : p >= 65 ? 'שבוע טוב. עוד קצת.' : 'קורה. אם גם בשבוע הבא ככה, מקטינים את הצעד, לא את היעד.'}`}</p></div>`;
+    const d = doneIn(wkOpen), p = pct(wkOpen); box.innerHTML = `<p>שבוע ${wkOpen}: כמה מתוך ${t} הצעדים קרו?</p><div class="stp"><button type="button" class="round" data-st="-1" aria-label="פחות" ${d ? '' : 'disabled'}>−</button><output>${d === null ? '?' : d}</output><button type="button" class="round" data-st="1" aria-label="עוד" ${d === t ? 'disabled' : ''}>+</button><p>${p === null ? '' : `<b>${p}%</b> ${p >= 85 ? 'שבוע מצוין.' : p >= 65 ? 'שבוע טוב. עוד קצת.' : 'קורה. אם גם בשבוע הבא ככה, מקטינים את הצעד, לא את היעד.'}`}</p></div>${p !== null && p < 65 ? wis('fix') : ''}`;
     box.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => { const v = Math.max(0, Math.min(t, (d ?? (b.dataset.st > 0 ? 0 : 1)) + +b.dataset.st)); IN.wk = Object.assign({}, IN.wk, {[wkOpen]: v}); did('week'); save(); const s = b.dataset.st; paint(); box.querySelector(`[data-st="${s}"]:not(:disabled)`)?.focus({preventScroll: true}); }));
   };
   all.forEach(b => b.addEventListener('click', () => { const n = +b.dataset.wk; wkOpen = wkOpen === n ? 0 : n; paint(); })); const w = weekNow(); wkOpen = w >= 2 && w <= 13 && doneIn(w - 1) === null ? w - 1 : w >= 1 && w <= 13 ? w : 0; paint();
@@ -5808,44 +6124,88 @@ function paintGc(el) {
   const nv = el.querySelector('.num.v'), nt = el.querySelector('.num.t'); if (nv) nv.textContent = v; if (nt) nt.textContent = t;
 }
 let gMode = 'sc';
+/* today is a score. the year is a budget: five points, so something has to be chosen */
+const PTS = 5;
+const ptsOf = k => { const v = +IN['sc-' + k] || 0, t = +IN['sg-' + k] || 0; return v && t > v ? t - v : 0; };
+const ptsUsed = () => D.areas.reduce((s, a) => s + ptsOf(a.key), 0);
+function givePoint(k, d) {
+  const v = +IN['sc-' + k] || 0; if (!v) return; const p = ptsOf(k);
+  if (d > 0 && (ptsUsed() >= PTS || v + p >= 10)) return;
+  const n = Math.max(0, p + d); if (n) IN['sg-' + k] = String(v + n); else delete IN['sg-' + k]; save();
+}
+const budHTML = () => { const left = Math.max(0, PTS - ptsUsed());
+  return `<p class="phead"><span class="pdots" aria-hidden="true">${times(PTS, i => `<i class="${i < left ? 'f' : ''}"></i>`)}</span><span>${left ? `${left === PTS ? '5 נקודות' : left === 1 ? 'נקודה אחת' : left + ' נקודות'} לחלק` : 'הכול מחולק'}</span></p>` + D.areas.map((a, i) => { const v = +IN['sc-' + a.key] || 0, p = ptsOf(a.key);
+    return `<div class="ptr${p ? ' on' : ''}"><span class="pi">${headArt(i)}</span><b>${esc(short(a))}</b><span class="pv">${!v ? 'אין ציון' : p ? `מ-${v} ל-${v + p}` : `היום ${v}`}</span><button type="button" data-bk="${a.key}" data-d="-1" aria-label="${esc(`להוריד נקודה: ${short(a)}`)}" ${p ? '' : 'disabled'}>−</button><button type="button" data-bk="${a.key}" data-d="1" aria-label="${esc(`להוסיף נקודה: ${short(a)}`)}" ${v && left && v + p < 10 ? '' : 'disabled'}>+</button></div>`; }).join(''); };
 function gMessage() {
-  const all = p => D.areas.every(a => IN[p + a.key]), g = gaps()[0];
-  if (gMode === 'sc') return all('sc-') ? 'ככה נראית הגינה היום.' : `מ-1 עד 10: כמה טוב זה היום? ללחוץ או לגרור כל פרח. לפי תחושת הבטן.`;
-  if (!all('sg-')) return `ועכשיו הקו המקווקו: איפה זה צריך להיות בסוף 2027?`;
-  if (!g) return 'הגינה במקום טוב. אפשר לטפח את מה שיש.';
-  return `הכי הרבה מקום לצמוח: ${short(g.a)}, מ-${g.v} ל-${g.t}. נחזור לזה כשנבחר יעדים.`;
+  const all = D.areas.every(a => IN['sc-' + a.key]);
+  if (gMode === 'sc') return all ? 'ככה זה היום. עכשיו: איפה להשקיע?' : `1 קשה מאוד, 5 סביר, 10 אין מה לשפר. ${G('לוחץ', 'לוחצת', 'לוחצים')} על כל פרח, לפי הבטן.`;
+  if (!all) return 'קודם ציון להיום לכל תחום.';
+  const used = ptsUsed(), g = gaps()[0];
+  if (!used) return 'כולנו רוצים 10 בהכול. לכן יש רק 5 נקודות. איפה הן ישנו הכי הרבה?';
+  if (used < PTS) return 'נקודה אחת זה שינוי שמרגישים ביום-יום.';
+  return `מוביל: ${short(g.a)}. השאר נשארים איתך, בקצב רגוע.`;
 }
 function plantGoal(s) { const i = [0, 1, 2].find(k => !String(IN['g' + k] || '').trim()); if (i === undefined) return false; IN['g' + i] = s.goal; IN['s' + i] = s.step || ''; IN['w' + i] = isName(String(s.who || '')) ? s.who : ''; IN['q' + i] = IN['w' + i] ? '' : s.who || ''; IN['k' + i] = s.k || ''; IN['r' + i] = s.know || ''; IN['f' + i] = s.first || ''; delete IN['d' + i]; delete IN['h' + i]; delete IN['fd' + i]; delete IN['fh' + i]; save(); return true; }
 function wireGarden(root) {
   const cols = [...root.querySelectorAll('.gc')]; cols.forEach(paintGc); const gar = root.querySelector('.gar'); if (!gar || gar.classList.contains('ro')) return;
-  const msg = root.querySelector('#gmsg'), say = () => { msg.textContent = gMessage(); root.querySelectorAll('[data-gm]').forEach(b => b.setAttribute('aria-pressed', b.dataset.gm === gMode)); };
-  const set = (el, n) => { IN[gMode + '-' + el.dataset.k] = String(Math.max(1, Math.min(10, n))); paintGc(el); save(); say(); };
-  const settle = () => { if (gMode === 'sc' && D.areas.every(a => IN['sc-' + a.key]) && !D.areas.some(a => IN['sg-' + a.key])) setTimeout(() => { if (gMode === 'sc') { gMode = 'sg'; cols.forEach(paintGc); say(); } }, 700); };
+  const bud = root.querySelector('.ptl'), msg = root.querySelector('#gmsg'), say = () => { msg.textContent = gMessage(); root.querySelectorAll('[data-gm]').forEach(b => b.setAttribute('aria-pressed', b.dataset.gm === gMode)); };
+  const mode = () => { const y = gMode === 'sg'; gar.hidden = y; bud.hidden = !y; root.classList.toggle('ptm', y); $('#deck').classList.toggle('rec', !y); root.querySelectorAll('[data-hd]').forEach(e => { e.hidden = e.dataset.hd !== gMode; }); if (y) bud.innerHTML = budHTML(); else cols.forEach(paintGc); say(); };
+  bud.addEventListener('click', e => { const b = e.target.closest('[data-bk]'); if (!b) return; const k = b.dataset.bk, d = +b.dataset.d; givePoint(k, d); did('points'); bud.innerHTML = budHTML(); say(); (bud.querySelector(`[data-bk="${k}"][data-d="${d}"]:not([disabled])`) || bud.querySelector(`[data-bk="${k}"]:not([disabled])`))?.focus({preventScroll: true}); });
+  /* a new score for today keeps the points that were already given */
+  const set = (el, n) => { const k = el.dataset.k, p = ptsOf(k), v = Math.max(1, Math.min(10, n)); IN['sc-' + k] = String(v); if (p && v < 10) IN['sg-' + k] = String(Math.min(10, v + p)); else delete IN['sg-' + k]; paintGc(el); save(); say(); };
+  const settle = () => { if (gMode === 'sc' && D.areas.every(a => IN['sc-' + a.key]) && !ptsUsed()) setTimeout(() => { if (gMode === 'sc' && bud.isConnected) { gMode = 'sg'; mode(); } }, 900); };
   let live = null; const at = (el, y) => { const r = el.querySelector('.gr').getBoundingClientRect(); return Math.round((r.bottom - y) / r.height * 10); };
   gar.addEventListener('pointerdown', e => { const el = e.target.closest('.gc'); if (!el) return; live = el; gar.setPointerCapture(e.pointerId); set(el, at(el, e.clientY)); el.focus({preventScroll: true}); });
   gar.addEventListener('pointermove', e => { if (live) set(live, at(live, e.clientY)); });
   ['pointerup', 'pointercancel'].forEach(n => gar.addEventListener(n, () => { if (live) { live = null; settle(); } }));
-  cols.forEach(el => el.addEventListener('keydown', e => { const d = {ArrowUp: 1, ArrowDown: -1}[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); set(el, (+IN[gMode + '-' + el.dataset.k] || (d > 0 ? 4 : 6)) + d); settle(); }));
-  root.querySelectorAll('[data-gm]').forEach(b => b.addEventListener('click', () => { gMode = b.dataset.gm; cols.forEach(paintGc); say(); })); say();
+  cols.forEach(el => el.addEventListener('keydown', e => { const d = {ArrowUp: 1, ArrowDown: -1}[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); set(el, (+IN['sc-' + el.dataset.k] || (d > 0 ? 4 : 6)) + d); settle(); }));
+  root.querySelectorAll('[data-gm]').forEach(b => b.addEventListener('click', () => { gMode = b.dataset.gm; mode(); })); mode();
 }
 
-function vine() {
-  const w = $('.stage').clientWidth, narrow = w < 700, per = narrow ? 7 : 13, W = per * 100, rows = narrow ? 2 : 1, px = W / (w * .91), F1 = Math.max(25, 16.5 * px), F2 = Math.max(23, 15.5 * px), RH = 250 + F2 * 1.9, sag = [0, 4, 20, 34, 33, 20, 4, -8, -18, -26, -32, -38, -44], r = rng('vine'), o = [];
-  for (let q = 0; q < rows; q++) {
-    const from = q * per, to = Math.min(13, from + per), P = [], X = i => W - (i - from + .5) * 100, Y = i => 118 + sag[i] + q * RH;
-    P.push([W + 6, Y(from) - 6]); for (let i = from; i < to; i++) P.push([X(i), Y(i)]); P.push([X(to - 1) - (to === 13 ? 8 : 56), Y(to - 1) - 4]);
-    o.push(tube(poly(P), 9, to === 13 ? 4 : 6, K.bark, 16));
-    for (let i = from; i < to; i++) {
-      const x = X(i), y = Y(i), dip = i >= 2 && i <= 5;
-      if (i === 12) o.push(at(x, y, 0, almondFlower(38, r)));
-      else if (i === 5 || i === 9) o.push(leaf(x, y, dip ? 150 : -40, 34, 9) + at(x, y, 0, daisy(25, r, [K.sun])));
-      else if (dip) o.push(leaf(x - 4, y, 152, 40, 10, K.olive, K.leaf) + leaf(x + 14, y, 202, 36, 9, K.olive, K.leaf));
-      else o.push(leaf(x, y, -34 + jit(r, 8), 44 + i * 1.6, 11) + leaf(x + 10, y, 28 + jit(r, 8), 42 + i * 1.6, 11) + (i > 6 ? at(x - 14, y - 4, -20, pa(PT.round(15, 7), K.rose)) : ''));
-      o.push(`<text style="font-size:${f1(F1)}px" x="${x}" y="${226 + q * RH}">${i + 1}</text>`);
-    }
-    [[0, 2, 'מתחילים'], [2, 6, 'קשה באמצע'], [6, 11, 'דוחפים'], [11, 12, 'סיום'], [12, 13, 'סיכום']].forEach(([a, b, t]) => { const s = Math.max(a, from), e = Math.min(b, to); if (s < e) o.push(pa(`M${X(s) + 40} ${238 + q * RH}H${X(e - 1) - 40}`) + (narrow && e - s < 2 && b - a > 2 ? '' : `<text class="p" style="font-size:${f1(F2)}px" x="${(X(s) + X(e - 1)) / 2}" y="${f1(243 + F2 + q * RH)}">${t}</text>`)); });
-  }
-  return `<svg class="il vine" style="aspect-ratio:${W}/${rows * RH - 6};${narrow ? 'max-height:none' : ''}" viewBox="0 0 ${W} ${rows * RH - 6}" role="img" aria-label="ענף עם 13 שבועות. שבועות 3 עד 6 שוקעים, ואחריהם הענף עולה עד פריחה בשבוע 13">${o.join('')}</svg>`;
+/* twelve weeks as one line: the emotional cycle of change from The 12 Week Year (after Kelley and Conner). right to left, like the rest of the app */
+const CYC = [[1, .8], [2, .86], [3, .62], [4, .36], [5, .22], [6, .24], [7, .34], [8, .5], [9, .62], [10, .72], [11, .83], [12, .94]];
+const cycBeats = () => { const st = HALT[A.stop], tip = A.stop === 'perfect' && st ? st.do : stuckLine() || 'פספסת פעם אחת? לא מפספסים פעמיים.'; return [
+  {w: 1.6, tag: 'התלהבות', at: [1.9, 1.03], m: 74, say: 'בהתחלה הכול נראה אפשרי.'},
+  {w: 3.3, tag: 'קשה יותר', at: [4.5, .7], m: 69, say: 'אחר כך מגלים כמה זה דורש.'},
+  {w: 5.4, tag: 'השפל', at: [5.4, .04], m: 62, hold: 2600, say: `כאן הרבה עוצרים. ${tip}`},
+  {w: 8.4, tag: 'זה זז', at: [9, .4], m: 69, say: G('ממשיך בכל זאת? מתחילים לראות תזוזה.', 'ממשיכה בכל זאת? מתחילים לראות תזוזה.', 'ממשיכים בכל זאת? מתחילים לראות תזוזה.')},
+  {w: 12, tag: 'הגעת', at: [11.5, 1.08], m: 78, say: 'ובשבוע 12 יש מה להראות.'}]; };
+function wireCycle(el, done) {
+  const box = el.querySelector('.cyc'), cap = el.querySelector('.cyc-cap'); if (!box) return; cancelAnimationFrame(box._raf);
+  const beats = cycBeats(), W = Math.max(290, Math.min(900, Math.round(box.clientWidth) - 4 || 340)), H = Math.round(Math.max(200, Math.min(350, ($('.stage').clientHeight || 500) * .48)));
+  const axis = H - 34, xr = W - 54, xl = 30, X = w => f1(xr - (w - 1) / 11 * (xr - xl)), Y = v => f1(12 + (1.14 - v) / 1.16 * (axis - 12));
+  const P = CYC.map(([w, v]) => [X(w), Y(v)]), at = i => P[Math.max(0, Math.min(P.length - 1, i))];
+  const d = 'M' + P[0].join(' ') + P.slice(1).map((p, i) => { const a = at(i - 1), b = at(i), e = at(i + 2); return `C${f1(b[0] + (p[0] - a[0]) / 6)} ${f1(b[1] + (p[1] - a[1]) / 6)} ${f1(p[0] - (e[0] - b[0]) / 6)} ${f1(p[1] - (e[1] - b[1]) / 6)} ${p[0]} ${p[1]}`; }).join('');
+  const txt = (x, y, t, cls = '') => `<text x="${x}" y="${y}"${cls ? ` class="${cls}"` : ''}>${t}</text>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><defs><clipPath id="cycClip"><rect x="${xr + 8}" y="0" width="0" height="${axis}"/></clipPath></defs>
+    <rect class="band" x="${X(6.7)}" y="12" width="${f1(X(3.9) - X(6.7))}" height="${axis - 12}" rx="10"/>
+    ${[.33, .7].map(v => `<path class="gl" d="M${xl - 14} ${Y(v)}H${W - 34}"/>`).join('')}
+    <path class="under" clip-path="url(#cycClip)" d="${d}L${P[P.length - 1][0]} ${axis}L${P[0][0]} ${axis}Z"/>
+    <path class="ax" d="M${W - 34} ${axis}V10M${W - 39} 17L${W - 34} 9L${W - 29} 17M${W - 34} ${axis}H8M15 ${axis - 5}L7 ${axis}L15 ${axis + 5}"/>
+    ${[1, 4, 8, 12].map(w => `<path class="ax" d="M${X(w)} ${axis}v6"/>` + txt(X(w), axis + 23, w === 1 || w === 12 ? `שבוע ${w}` : w)).join('')}
+    <text class="yl" transform="translate(${W - 13} ${f1(axis / 2 + 6)}) rotate(-90)">אנרגיה</text>
+    <path class="cl" d="${d}"/>
+    ${beats.map(b => txt(X(b.at[0]), Y(b.at[1]), b.tag, 'tg')).join('')}
+    <g transform="translate(${P[P.length - 1].join(' ')})"><g class="fl">${almondFlower(21, rng('cycle'))}</g></g>
+    <circle class="dot" cx="${P[0][0]}" cy="${P[0][1]}" r="9"/></svg>`;
+  const path = box.querySelector('.cl'), dot = box.querySelector('.dot'), clip = box.querySelector('clipPath rect'), band = box.querySelector('.band'), flower = box.querySelector('.fl'), tags = [...box.querySelectorAll('.tg')], L = path.getTotalLength();
+  const lenAt = x => { let a = 0, b = L; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; if (path.getPointAtLength(m).x > x) a = m; else b = m; } return (a + b) / 2; };
+  const stops = beats.map((b, i) => i === beats.length - 1 ? L : lenAt(+X(b.w)));
+  path.style.strokeDasharray = L;
+  const paint = len => { const p = path.getPointAtLength(len); path.style.strokeDashoffset = L - len; dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); clip.setAttribute('x', p.x); clip.setAttribute('width', Math.max(0, xr + 8 - p.x)); };
+  const arrive = i => { tags[i].classList.add('on'); if (i === 2) band.classList.add('on'); if (i === beats.length - 1) { flower.classList.add('on'); dot.style.opacity = 0; } };
+  const finish = () => { cancelAnimationFrame(box._raf); paint(L); beats.forEach((_, i) => arrive(i)); cap.textContent = beats[2].say; box.dataset.done = '1'; };
+  box.onclick = () => { if (box.dataset.done) wireCycle(el); else finish(); };
+  delete box.dataset.done; if (done || calm()) return finish();
+  let i = 0, from = 0, t0 = 0, held = false; const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  paint(0); cap.textContent = beats[0].say;
+  const frame = t => {
+    if (!box.isConnected) return; if (!t0) t0 = t + 350; const b = beats[i], dur = held ? b.hold || 1000 : 400 + (stops[i] - from) / L * 3200, k = Math.max(0, Math.min(1, (t - t0) / dur));
+    if (!held) { paint(from + (stops[i] - from) * ease(k)); if (k === 1) { arrive(i); AMB.chime?.(b.m); if (i === beats.length - 1) { box.dataset.done = '1'; return; } held = true; t0 = t; } }
+    else if (k === 1) { held = false; from = stops[i]; i++; t0 = t; cap.textContent = beats[i].say; }
+    box._raf = requestAnimationFrame(frame);
+  };
+  box._raf = requestAnimationFrame(frame);
 }
 
 function slides() {
@@ -5857,13 +6217,12 @@ function slides() {
   d.story.forEach((s, i) => {
     const it = rows[s.from] && rows[s.from].key === s.icon ? rows[s.from] : {key: s.icon, seed: rows[s.from] ? rows[s.from].seed : seedOf(s.title)};
     if (rows[s.from]) Object.assign(it, rows[s.from]); const sp = SP[it.key] || SP.kalanit, hard = s.from === 'hard' || !!heavy(rows[s.from] ? rows[s.from].text : s.title);
-    add('st' + i, 0, hard ? K.iris : TONES[i % TONES.length], () => `<div class="st"><div><p class="eye">${esc(s.eyebrow)}</p>${H1(esc(s.title), esc(s.highlight), size(s.title.length > s.highlight.length ? s.title : s.highlight))}</div><p class="lead">${esc(s.sub)}</p>${ta('st-' + i, s.sub, 'לא חובה. כאן, או במחברת')}${tlItems().some(x => x.t === (rows[s.from]?.text || s.title)) ? tlBtns(rows[s.from]?.text || s.title) : ''}</div>${side(it, caption(sp.n, s.grew || sp.w, s.icon))}`, {cls: 'two', tm: 1, next: i < d.story.length - 1 ? 'לרגע הבא' : ''});
+    add('st' + i, 0, hard ? K.iris : TONES[i % TONES.length], () => `<div class="st"><div><p class="eye">${esc(s.eyebrow)}</p>${H1(esc(s.title), esc(s.highlight), size(s.title.length > s.highlight.length ? s.title : s.highlight))}</div><p class="lead">${esc(s.sub)}</p>${ta('st-' + i, s.sub, 'לא חובה. כאן, או במחברת')}</div>${side(it, caption(sp.n, s.grew || sp.w, s.icon))}`, {cls: 'two', tm: 1, next: i < d.story.length - 1 ? 'לרגע הבא' : ''});
   });
   d.insights.forEach((s, i) => add('in' + i, 0, i % 2 ? K.peach : '#FFE97A', () => `<div class="st"><div><p class="eye">מבט מהצד</p>${H1(esc(s.title), esc(s.highlight), size(s.title) || 'm')}</div><div class="hr"><p class="k">מה ששמעתי</p><p class="v">${esc(s.heard)}</p></div><div class="hr"><p class="k">מה שרואים מכאן</p><p class="v">${esc(s.see)}</p></div></div>
     <div class="st"><div class="sa sm"><div class="pic">${pic(patchBack({key: s.icon || 'lavnit'}) + itemArt({key: s.icon || 'lavnit', opt: s.icon === 'savion' ? 8 : undefined, seed: seedOf(s.title)}))}</div></div><p class="v">${esc(s.ask)}</p><p class="k">${esc(s.question)}</p>${ta('in-' + i, s.question, 'במשפט אחד')}</div>`, {cls: 'two', tm: 3}));
 
-  add('bring', 0, '#CDEFDB', bringHTML, {cls: 'up', off: () => !tlItems().length, next: () => 'להמשיך'});
-  add('scores', 1, K.almond, () => `<div class="head"><div>${H1('איך זה', 'היום?', 'm row')}</div><div class="seg" role="group" aria-label="מה מודדים"><button type="button" data-gm="sc">היום</button><button type="button" data-gm="sg">סוף 2027</button></div></div>${garden()}<div class="gsay"><p class="v" id="gmsg" role="status"></p></div>`, {cls: 'rec', init: wireGarden, tm: 5, next: () => IN.route === 'short' ? 'לחזון' : 'לתחום הראשון'});
+  add('scores', 1, K.almond, () => `<div class="head"><div><div data-hd="sc">${H1('איך זה', 'היום?', 'm row')}</div><div data-hd="sg" hidden>${H1('איפה', 'להשקיע?', 'm row')}</div></div><div class="seg" role="group" aria-label="מה מודדים"><button type="button" data-gm="sc">היום</button><button type="button" data-gm="sg">להשקיע</button></div></div>${garden()}<div class="ptl" hidden></div><div class="gsay"><p class="v" id="gmsg" role="status"></p></div>`, {cls: 'rec', init: wireGarden, tm: 5, next: () => IN.route === 'short' ? 'לחזון' : 'לתחום הראשון'});
   d.areas.forEach((a, i) => add('ar-' + a.key, 1, AREA[a.key].c, () => {
     const v = IN['sc-' + a.key], t = IN['sg-' + a.key];
     return `<div class="st"><div><p class="eye">תחום ${i + 1} מתוך ${d.areas.length}${v ? ` · היום ${esc(v)}${t ? `, בסוף 2027 ${esc(t)}` : ''}` : ''}</p>${H1('', esc(a.name), size(a.name))}</div><p class="lead">${esc(a.line)}</p></div>${side({key: a.icon, seed: 'area'})}
@@ -5884,20 +6243,22 @@ function slides() {
   add('sort', 3, '#CDEFDB', () => {
     const L = openLines(); if (!L.length) return `${H1('מה', 'נכנס עכשיו?', 'm row')}<p class="lead">עוד אין מה למיין. אפשר לחזור צעד ולכתוב את מה שפתוח, או פשוט להמשיך.</p>`;
     return `<div class="head">${H1('מה', 'נכנס עכשיו?', 'm row')}<p class="v" id="sortN" role="status"></p></div><div class="sortl">${L.map((l, i) => `<div class="so"><p class="t">${esc(l)}</p><div class="seg" role="group" aria-label="${esc(l)}">${[['now', 'בחורף הזה'], ['later', 'אחר כך'], ['free', 'לשחרר']].map(o => `<button type="button" data-so="${i}" data-v="${o[0]}" aria-pressed="${sortOf(l) === o[0]}">${o[1]}</button>`).join('')}</div></div>`).join('')}</div>`;
-  }, {cls: 'up', next: 'לבחור יעדים', init: el => { const L = openLines(), n = () => { const e = $('#sortN'); if (e) { const c = L.filter(l => sortOf(l) === 'now').length; e.textContent = c > 3 ? `${c} לחורף הזה. עד 3 זה מספר שמחזיק.` : c ? `${c === 1 ? 'אחד' : c} לחורף הזה` : 'לחיצה אחת לכל שורה'; } }; n(); el.querySelectorAll('[data-so]').forEach(b => b.addEventListener('click', () => { const l = L[+b.dataset.so]; IN.sort = Object.assign({}, IN.sort, {[l]: sortOf(l) === b.dataset.v ? '' : b.dataset.v}); save(); el.querySelectorAll(`[data-so="${b.dataset.so}"]`).forEach(x => x.setAttribute('aria-pressed', sortOf(l) === x.dataset.v)); n(); })); }});
-  add('pick', 3, K.paper, () => `<div class="head"><div>${vision() ? `<p class="eye">החזון: ״${esc(clip(vision(), 70))}״</p>` : ''}${H1('מה עושים', 'עד 27.3?', 'm row')}</div><p class="v" id="pickN" role="status"></p></div>${mirrorScores() ? `<p class="v msc">${esc(mirrorScores())}</p>` : ''}<p class="v">לבחור 1 עד 3 דברים. גם אחד זה מצוין.</p><div class="pickl" id="pickl"></div>
+  }, {cls: 'up', next: 'לבחור יעדים', init: el => { const L = openLines(), n = () => { const e = $('#sortN'); if (e) { const c = L.filter(l => sortOf(l) === 'now').length; e.textContent = c > 3 ? `${c} לחורף הזה. 3 יובילו, והשאר נשמרים.` : c ? `${c === 1 ? 'אחד' : c} לחורף הזה` : 'לחיצה אחת לכל שורה'; } }; n(); el.querySelectorAll('[data-so]').forEach(b => b.addEventListener('click', () => { const l = L[+b.dataset.so]; IN.sort = Object.assign({}, IN.sort, {[l]: sortOf(l) === b.dataset.v ? '' : b.dataset.v}); save(); el.querySelectorAll(`[data-so="${b.dataset.so}"]`).forEach(x => x.setAttribute('aria-pressed', sortOf(l) === x.dataset.v)); n(); })); }});
+  add('pick', 3, K.paper, () => `<div class="head"><div>${vision() ? `<p class="eye">החזון: ״${esc(clip(vision(), 70))}״</p>` : ''}${H1('מה עושים', 'עד 27.3?', 'm row')}</div><p class="v" id="pickN" role="status"></p></div>${mirrorScores() ? `<p class="v msc">${esc(mirrorScores())}</p>` : ''}<p class="v">עד 3 מובילים. כל השאר נשמר ב״גם זה חשוב לי״.</p><div class="pickl" id="pickl"></div>
     <div class="addrow"><input type="text" class="fld" id="own" maxlength="80" placeholder="או במילים שלך" aria-label="יעד משלך"><button type="button" class="btn" id="ownAdd">לבחור</button>${window.claude && !SITE ? '<button type="button" class="btn sun" id="askAI">עוד הצעות מ-Claude</button>' : ''}</div><p class="note" id="aiNote" role="status"></p>`, {cls: 'up', init: wirePick, skipPg: () => goals().length > 0, next: () => (goals().length > 1 ? 'ליעד הראשון' : goals().length ? 'לדייק את היעד' : 'בלי יעדים כרגע')});
   [0, 1, 2].forEach(n => add('steps' + (n || ''), 3, [K.sky, '#CDEFDB', K.almond][n], () => goalHTML(n), {cls: 'up goal', off: () => goals().length <= n, init: () => wireGoal(n), fwd: goalFwd, bck: goalBck, next: () => gq < ASK.length - 1 ? ASK[gq].next : goals().length > n + 1 ? 'ליעד הבא' : 'לשבוע שלי'}));
   add('week', 4, K.iris, weekHTML, {cls: 'up ywk', off: () => !goals().length, init: wireWeek, next: 'להמשיך'});
-  const st = HALT[A.stop]; add('weeks', 4, K.sand, () => `<div>${H1('ומה אם', 'נתקעים?', 'm row')}</div>${vine()}<div class="rl two2"><div class="hr"><p class="k">${st ? esc(stopName(A.stop)) : 'שבועות 3 עד 6'}</p><p class="v">${st ? st.see : 'השפל מגיע אצל כמעט כולם, והוא לא אומר כלום על היעד.'}</p></div><div class="hr"><p class="k">אז הפעם</p><p class="v">${st ? st.do : 'פספסת פעם אחת? לא מפספסים פעמיים.'}</p></div></div>${ifThenHTML()}`, {cls: 'up', init: wireIfThen, next: 'להמשיך'});
-  add('me27', 5, K.almond, () => { const gs = goals(); return `<div class="st"><div><p class="eye">המכתב ייפתח ביומן בשבת 27.3, בסוף 12 השבועות</p>${H1(G('מכתב ממך,', 'מכתב ממך,', 'מכתב מכם,'), G('אליך', 'אלייך', 'אליכם'), 'm')}</div><p class="lead">${G('מה תרצה לקרוא ביום הזה?', 'מה תרצי לקרוא ביום הזה?', 'מה תרצו לקרוא ביום הזה?')}</p>${ta('letter', 'מכתב לעצמך', '', 5)}<div class="signs" role="group" aria-label="התחלות של משפט, לחיצה כותבת">${OPENERS().map(t => `<button type="button" class="tap" data-op="${esc(t)}">${esc(t)}…</button>`).join('')}</div></div>
+  const st = HALT[A.stop]; add('weeks', 4, K.sand, () => `<div>${H1('ככה נראים', '12 שבועות', 'm row')}</div><button type="button" class="cyc" aria-label="גרף של 12 שבועות: האנרגיה מתחילה גבוה, יורדת לשפל באמצע הדרך, ועולה עד שבוע 12. לחיצה מריצה שוב"></button><p class="cyc-cap" role="status"></p>${wis('many')}<p class="cyc-src">לפי ״מעגל השינוי״ בספר The 12 Week Year</p>`, {cls: 'up cycs', init: wireCycle, next: 'להמשיך'});
+  add('me27', 5, K.almond, () => { const gs = goals(); return `<div class="st"><div><p class="eye">${yearTxt() ? 'מכתב ראשון מתוך שניים. ' : ''}נפתח ב-27.3, בסוף 12 השבועות</p>${H1(G('מכתב ממך,', 'מכתב ממך,', 'מכתב מכם,'), G('אליך', 'אלייך', 'אליכם'), 'm')}</div><p class="lead">${G('מה תרצה לקרוא ביום הזה?', 'מה תרצי לקרוא ביום הזה?', 'מה תרצו לקרוא ביום הזה?')}</p>${ta('letter', 'מכתב לעצמך', '', 5)}<div class="signs" role="group" aria-label="התחלות של משפט, לחיצה כותבת">${OPENERS().map(t => `<button type="button" class="tap" data-op="${esc(t)}">${esc(t)}…</button>`).join('')}</div></div>
     <div class="sa"><div class="pic">${pic(patchBack({key: 'env'}) + envelope())}</div>${gs.length ? `<div class="lset"><p class="k">סימנים להצלחה</p>${gs.map(i => `<p>${esc(clip(has('r', i) || IN['g' + i], 60))}</p>`).join('')}</div>` : ''}</div>`; }, {cls: 'two letter', init: el => el.querySelectorAll('[data-op]').forEach(b => b.addEventListener('click', () => { const f = $('#letter'), v = f.value.trimEnd(); f.value = (v ? v + (/[.!?]$/.test(v) ? '\n' : '.\n') : '') + b.dataset.op + (/ש$/.test(b.dataset.op) ? '' : ' '); f.dispatchEvent(new Event('input', {bubbles: true})); f.focus(); f.setSelectionRange(f.value.length, f.value.length); b.hidden = true; })), next: () => (goals().length || vision() ? 'להמשיך לחתימה' : 'לראות את התוכנית שלי')});
   add('sign', 6, '#FFF0A8', signHTML, {cls: 'up sign', off: () => !goals().length && !vision(), init: wireSign, next: () => (signedAll() ? 'ליומן שלי' : 'להמשיך בלי חתימה')});
   add('road', 6, K.sky, roadHTML, {cls: 'up rds', off: () => !goals().length, init: wireRoad, next: () => G('לראות את 2027 שלך', 'לראות את 2027 שלך', 'לראות את 2027 שלכם')});
   add('wow', 7, K.almond, wowHTML, {cls: 'full wowsl', off: () => !goals().length && !vision(), init: wireWow, next: 'להמשיך'});
+  add('seal', 7, '#FFF0A8', sealHTML, {cls: 'up seals', off: () => !letterTxt() && !yearTxt(), init: wireSeal, next: 'להמשיך'});
+  add('gift', 7, K.almond, giftSlide, {cls: 'up gsl', off: () => !PAIR || !!PAIR.gift?.done, init: wireGiftSlide, fwd: () => (PAIR && !PAIR.gift?.done ? (giftCard(), true) : false), next: () => (PAIR?.gift?.done ? 'להמשיך' : 'לכתוב את המכתב')});
   add('final', 7, SKIES.winter.sky, () => finalHTML(), {cls: 'full end', init: wireFinal});
   /* the short way keeps what turns a talk into a plan */
-  const SHORT = ['bring', 'scores', 'vision', 'pick', 'steps', 'steps1', 'steps2', 'week', 'weeks', 'me27', 'sign', 'road', 'wow', 'final'];
+  const SHORT = ['scores', 'vision', 'pick', 'steps', 'steps1', 'steps2', 'week', 'weeks', 'me27', 'sign', 'road', 'wow', 'seal', 'gift', 'final'];
   return IN.route === 'short' ? S.filter(x => SHORT.includes(x.id)).map(x => Object.assign(x, {tm: 0})) : S;
 }
 async function copyPlan() {
@@ -5908,15 +6269,30 @@ async function copyPlan() {
 function wirePick() {
   const box = $('#pickl'), SG = () => suggestions(), at = t => [0, 1, 2].find(i => norm(IN['g' + i]) === norm(t));
   const compact = () => { const F9 = ['g', 's', 'w', 'k', 'r', 'f', 'd', 'h', 'fd', 'fh', 'q'], L = goals().map(i => F9.map(k => IN[k + i])); [0, 1, 2].forEach(i => F9.forEach((k, j) => { IN[k + i] = L[i] ? L[i][j] : j > 5 ? undefined : ''; })); };
+  const also = () => IN.also || [], inAlso = t => also().findIndex(x => norm(x.goal) === norm(t));
+  const keep = s => { IN.also = [...also().filter(x => norm(x.goal) !== norm(s.goal)), {goal: s.goal, step: s.step || '', who: s.who || '', k: s.k || '', know: s.know || '', first: s.first || '', src: s.src || 'שלך'}].slice(-12); };
+  const drop = t => { IN.also = also().filter(x => norm(x.goal) !== norm(t)); };
+  /* one tap does the plain thing: in front if there is room, kept aside if not, out if it is already aside and there is no room */
+  const tap = s => {
+    const i = at(s.goal);
+    if (i !== undefined) { IN['g' + i] = ''; compact(); return ''; }
+    if (goals().length < 3) { drop(s.goal); plantGoal(s); return 'lead'; }
+    if (inAlso(s.goal) >= 0) { drop(s.goal); return ''; }
+    keep(s); return 'also';
+  };
+  let told = 0;
   const draw1 = () => {
-    const L = SG(); goals().forEach(i => { if (!L.some(s => norm(s.goal) === norm(IN['g' + i]))) L.unshift({goal: IN['g' + i], step: IN['s' + i], who: IN['w' + i], know: IN['r' + i], first: IN['f' + i], src: 'שלך'}); });
+    const L = SG();
+    [...also()].reverse().forEach(x => { if (!L.some(s => norm(s.goal) === norm(x.goal))) L.unshift(x); });
+    [...goals()].reverse().forEach(i => { if (!L.some(s => norm(s.goal) === norm(IN['g' + i]))) L.unshift({goal: IN['g' + i], step: IN['s' + i], who: IN['w' + i], know: IN['r' + i], first: IN['f' + i], src: 'שלך'}); });
     const n = goals().length, used = [];
-    box.innerHTML = L.map((s, i) => { const on = at(s.goal) !== undefined, k = chooseFor(s.goal, 'goal', used); used.push(k); return `<button type="button" class="pk" data-p="${i}" aria-pressed="${on}" ${!on && n >= 3 ? 'disabled' : ''}>${pic(draw(k, seedOf(s.goal)), 's')}<span><span class="g">${esc(s.goal)}</span><br><span class="w">${esc(s.src || '')}</span></span><span class="on"></span></button>`; }).join('');
-    $('#pickN').textContent = n === 0 ? '' : n === 3 ? 'נבחרו שלושה' : n === 1 ? 'נבחר אחד' : 'נבחרו שניים';
-    box.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { const s = L[+b.dataset.p], i = at(s.goal); if (i !== undefined) { IN['g' + i] = ''; compact(); } else plantGoal(s); save(); draw1(); reSlides(); paintNext(); }));
+    box.innerHTML = L.map((s, i) => { const g = at(s.goal), aside = g === undefined && inAlso(s.goal) >= 0, k = chooseFor(s.goal, 'goal', used); used.push(k); const rank = g !== undefined ? String(goals().indexOf(g) + 1) : aside ? 'גם' : ''; return `<button type="button" class="pk${aside ? ' aside' : ''}" data-p="${i}" aria-pressed="${!!rank}">${pic(draw(k, seedOf(s.goal)), 's')}<span><span class="g">${esc(s.goal)}</span><br><span class="w">${esc(aside ? 'גם זה חשוב לי' : s.src || '')}</span></span><span class="on" data-r="${rank}"></span></button>`; }).join('');
+    const m = also().length;
+    $('#pickN').textContent = n === 0 ? (m ? `${m} שגם חשובים` : '') : (n === 3 ? '3 מובילים' : n === 1 ? 'מוביל אחד' : 'שני מובילים') + (m ? `, ועוד ${m} שגם חשובים` : '');
+    box.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { const r = tap(L[+b.dataset.p]); if (r === 'also' && !told) { told = 1; toast('נשמר ב״גם זה חשוב לי״. בלי משימות, תזכורת אחת בחודש.'); } save(); draw1(); reSlides(); paintNext(); }));
   };
   draw1();
-  const own = () => { const v = $('#own').value.trim(); if (!v || goals().length >= 3) { if (v) $('#aiNote').textContent = 'כבר נבחרו שלושה. כדי להוסיף, קודם מוציאים אחד.'; return; } plantGoal({goal: v}); $('#own').value = ''; save(); draw1(); reSlides(); paintNext(); };
+  const own = () => { const v = $('#own').value.trim(); if (!v) return; const full = goals().length >= 3; if (at(v) === undefined && inAlso(v) < 0) tap({goal: v, src: 'שלך'}); $('#own').value = ''; save(); draw1(); reSlides(); paintNext(); $('#aiNote').textContent = full && inAlso(v) >= 0 ? 'נוסף ל״גם זה חשוב לי״.' : ''; };
   $('#ownAdd').addEventListener('click', own); $('#own').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); own(); } });
   $('#askAI')?.addEventListener('click', async e => {
     const b = e.currentTarget, n = $('#aiNote'); b.disabled = true; n.textContent = 'קוראים את מה שכתבת היום…';
@@ -5969,10 +6345,10 @@ const isPg = m => [...m.addedNodes, ...m.removedNodes].every(n => n.nodeType !==
 setTimeout(() => { const ob = new MutationObserver(l => { if (l.some(m => !isPg(m))) fitSoon(); }); ['#stage', '#qbox', '#sheet'].forEach(s => ob.observe($(s), {childList: true, subtree: true})); let w = innerWidth, h = innerHeight; addEventListener('resize', () => { if (typingNow()) return; if (innerWidth !== w || Math.abs(innerHeight - h) > 40) { w = innerWidth; h = innerHeight; fitSoon(160); } }); document.addEventListener('focusout', () => fitSoon(420)); document.fonts?.ready.then(() => fitSoon(60)); }, 0);
 
 /* the last page: one thing on the screen, and a shelf with the rest */
-const SHELF = [['.kcal', 'geut', 'היומן'], ['.ksign', 'zayit', 'הדף החתום'], ['#kWho', 'medura', 'למי מספרים'], ['#kEye', 'notza', 'רקע ותמונה'], ['#kMail', 'yareach', 'סיכום במייל'], ['.track', 'tabaot', 'הציון השבועי'], ['.inv', 'gahlilit', 'להזמין חבר'], ['.rate', 'kalanit', 'איך היה?'], ['.offs', 'shibolet', 'מה הלאה'], ['.ft', 'shorashim', 'על החוויה']];
+const SHELF = [['.kcal', 'geut', 'היומן'], ['.klet', 'nevet', 'המכתבים שלך'], ['.ksign', 'zayit', 'הדף החתום'], ['#kWho', 'medura', 'למי מספרים'], ['#kEye', 'notza', 'רקע ותמונה'], ['#kMail', 'yareach', 'סיכום במייל'], ['.track', 'tabaot', 'הציון השבועי'], ['.inv', 'gahlilit', 'להזמין חבר'], ['.rate', 'kalanit', 'איך היה?'], ['.offs', 'shibolet', 'מה הלאה'], ['.ft', 'shorashim', 'על החוויה']];
 let FS = 'arrive';
 function fitFinal(s) {
-  if (!s.querySelector('#shelf')) { const k = s.querySelector('.kit'); if (!k) return; const g = [...k.querySelectorAll('.kgrid > section')].filter(x => !x.matches('.kcal,.ksign')); g.forEach(x => { const t = x.querySelector('h2')?.textContent || ''; x.id = /מחכה/.test(t) ? 'kWho' : /עיניים/.test(t) ? 'kEye' : /במייל/.test(t) ? 'kMail' : ''; });
+  if (!s.querySelector('#shelf')) { const k = s.querySelector('.kit'); if (!k) return; const g = [...k.querySelectorAll('.kgrid > section')].filter(x => !x.matches('.kcal,.ksign')); g.forEach(x => { const t = x.querySelector('h2')?.textContent || ''; x.id = /מחכה|מספרים/.test(t) ? 'kWho' : /עיניים/.test(t) ? 'kEye' : /במייל/.test(t) ? 'kMail' : ''; });
     const box = document.createElement('div'); box.id = 'shelf'; box.innerHTML = `<div>${H1('כל מה', G('שיוצא איתך', 'שיוצא איתך', 'שיוצא איתכם'), 'm row')}</div><div class="shelf">${SHELF.filter(x => s.querySelector(x[0])).map(x => `<button type="button" class="tile" data-shelf="${x[0]}">${pic(draw(x[1], 'shelf'), 's')}<span>${x[2]}</span></button>`).join('')}</div>`; k.prepend(box); const bk = document.createElement('button'); bk.type = 'button'; bk.id = 'shBack'; bk.className = 'btn txt'; bk.textContent = 'לכל הכלים'; bk.onclick = () => { FS = 'shelf'; fitNow(); }; k.prepend(bk);
     const go2 = s.querySelector('#kitGo'); if (go2) { const n = go2.cloneNode(false); n.textContent = 'לכל הכלים שלך'; n.className = 'btn txt'; go2.replaceWith(n); n.onclick = () => { FS = 'shelf'; fitNow(); }; } }
   const k = s.querySelector('.kit'), hero = s.querySelector('.hero'), arr = FS === 'arrive'; offPg(hero, !arr); offPg(k, arr); s.scrollTop = 0;
@@ -6044,7 +6420,7 @@ document.addEventListener('keydown', e => {
 let tx = null; $('#stage').addEventListener('touchstart', e => { tx = e.touches.length === 1 && !e.target.closest('.gar, input, textarea, .seg, .dys, select') ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, {passive: true});
 $('#stage').addEventListener('touchend', e => { if (!tx) return; const dx = e.changedTouches[0].clientX - tx[0], dy = e.changedTouches[0].clientY - tx[1]; tx = null; if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) return; dx > 0 ? idx < SL.length - 1 && fwd() : bck(); }, {passive: true});
 document.addEventListener('click', () => $$('.tip').forEach(t => { t.hidden = true; }));
-let rs; const resized = () => { clearTimeout(rs); rs = setTimeout(() => { painted.forEach((o, b) => b.isConnected ? paintPoster(b, o, false) : painted.delete(b)); if (!$('#onb').hidden && QS.includes(STEPS[step])) renderStrip(); if (!$('#deck').hidden && cur === 'weeks') { const v = $('.vine'); if (v) v.outerHTML = vine(); } }, 160); };
+let rs; const resized = () => { clearTimeout(rs); rs = setTimeout(() => { painted.forEach((o, b) => b.isConnected ? paintPoster(b, o, false) : painted.delete(b)); if (!$('#onb').hidden && QS.includes(STEPS[step])) renderStrip(); if (!$('#deck').hidden && cur === 'weeks') { const s = $('#stage .sl'); if (s) wireCycle(s, true); } }, 160); };
 const seen = new ResizeObserver(resized); seen.observe(document.body);
 document.fonts?.ready.then(resized);
 /* saving and dictation arrive a moment later inside Claude; what is on the screen then learns about them */
@@ -6066,7 +6442,7 @@ let PAIR = null, pairT = 0, pairPoll = 0, pairBusy = false;
 const FAR = () => !!SITE?.api;
 const secret = () => { const b = crypto.getRandomValues(new Uint8Array(24)); return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const cleanName = v => [...String(v || '')].filter(c => /[\p{L} '׳״-]/u.test(c)).slice(0, 14).join('').trim();
-const PTXT = [['people', 'האנשים של השנה'], ['work', 'מה עשית רוב השנה'], ['moments', 'רגעים מהשנה'], ['hard', 'מה היה הכי קשה'], ['proud', 'במה הכי גאים'], ['wish', 'משאלה ל-2027']];
+const PTXT = [['people', 'האנשים של השנה'], ['work', 'מה עשית רוב השנה'], ['moments', 'רגעים מהשנה'], ['hard', 'מה היה הכי קשה'], ['proud', 'במה הכי גאים']];
 function pairClean(o) {
   if (!o || typeof o !== 'object') return null;
   const t = v => (typeof v === 'string' && v.trim() ? clip(v, 400) : ''), r = {n: cleanName(o.n), g: /^[mf]$/.test(o.g) ? o.g : 'p', year: YEARS.some(y => y[0] === o.year) ? o.year : '', stop: HALT[o.stop] ? o.stop : '', areas: Array.isArray(o.areas) ? o.areas.filter(k => AREA[k]).slice(0, 6) : [], sym: SP[o.sym] ? o.sym : ''};
@@ -6102,7 +6478,8 @@ function pairMine() {
 function pairTake(st) {
   if (!st || !PAIR) return;
   PAIR.pn = cleanName(st.partner_name) || PAIR.pn; PAIR.joined = !!st.partner_joined; PAIR.pd = !!st.partner_done; PAIR.md = !!st.me_done;
-  const p = pairClean(st.partner); if (p) { const fresh = p.gift && !PAIR.got?.gift; PAIR.got = p; if (fresh && !$('#sheet').open) toast(`${pnm()} ${pg('השאיר', 'השאירה', 'השאירו')} לך משהו. הוא נפתח כששניכם מסיימים.`); }
+  const was = JSON.stringify([PAIR.joined, !!PAIR.got, !!PAIR.got?.gift]); setTimeout(() => { if (PAIR && was !== JSON.stringify([PAIR.joined, !!PAIR.got, !!PAIR.got?.gift])) giftShow(); }, 0);
+  const p = pairClean(st.partner); if (p) { const fresh = p.gift && !PAIR.got?.gift; PAIR.got = p; if (fresh && !$('#sheet').open) toast(`${pnm()} ${pg('השאיר', 'השאירה', 'השאירו')} לך משהו. ${PAIR.gift?.done ? 'אפשר לפתוח, בכפתור למעלה.' : 'הוא נפתח כשהמכתב שלך נשלח.'}`); }
   save(); pairUi();
   if (p?.gift && PAIR.gift?.done && $('#sheet').open && $('#pChk')) pairSheet();
 }
@@ -6114,19 +6491,40 @@ async function pairOpen() {
 }
 function pairPush(now) {
   if (!PAIR || !A.ok?.data) return; clearTimeout(pairT);
-  pairT = setTimeout(async () => { pairT = 0; if (PAIR.role === 'a' && !(await pairOpen())) return; rpc('pair_save', {pair_id: PAIR.id, secret: PAIR.sec, name: A.name || null, data: pairMine(), done: !!built}).then(st => { if (PAIR?.justGave) { PAIR.justGave = 0; if (st?.partner?.gift) PAIR.second = true; } pairTake(st); }).catch(() => {}); }, now ? 0 : 1200);
+  pairT = setTimeout(async () => {
+    pairT = 0; if (!PAIR) return; const id = PAIR.id, data = pairMine(), told = ok => { if (!data.gift || PAIR?.id !== id || !PAIR.gift?.done) return; PAIR.gift.sent = ok ? 1 : 0; PAIR.gift.err = ok ? 0 : 1; save(); pairUi(); giftShow(); };
+    if (PAIR.role === 'a' && !(await pairOpen())) return told(false);
+    if (PAIR?.id !== id) return;
+    rpc('pair_save', {pair_id: id, secret: PAIR.sec, name: A.name || null, data, done: !!built}).then(st => { if (!st) return told(false); if (PAIR?.justGave) { PAIR.justGave = 0; if (st.partner?.gift) PAIR.second = true; } pairTake(st); told(true); }).catch(() => told(false));
+  }, now ? 0 : 1200);
 }
+/* the letter to the other side: whether it got there is said out loud, never assumed */
+const toName = () => PAIR?.got?.n || PAIR?.pn || pairHello();
+function giftLine() {
+  const g = PAIR?.gift; if (!g?.done) return '';
+  if (g.err) return '<b>המכתב עוד לא נשלח.</b> הוא שמור כאן. <button type="button" class="lnk gsre">לשלוח שוב</button>';
+  if (!g.sent) return 'שולחים את המכתב…';
+  return `<b>✓ המכתב שלך נשלח.</b> ${PAIR.got?.gift ? 'שני המכתבים כאן.' : `הוא נפתח ${pg('אצלו', 'אצלה', 'אצלם')} כשגם המכתב ${pg('שלו', 'שלה', 'שלהם')} נשלח.`}`;
+}
+function giftShow() {
+  $$('.gsst').forEach(s => { s.innerHTML = giftLine(); s.querySelector('.gsre')?.addEventListener('click', resendGift); });
+  const z = $('#lz'); if (z) z.outerHTML = launchHTML();
+  const pd = $('.pend'); if (pd && PAIR) pd.innerHTML = pairStep().b;
+  if (cur === 'gift' && !$('#deck').hidden) paintNext();
+}
+function resendGift() { if (!PAIR?.gift) return; PAIR.gift.err = 0; PAIR.gift.sent = 0; save(); giftShow(); pairUi(); pairPush(true); }
+const remindText = () => `${hiPair()}${PAIR.gift?.sent ? 'המכתב שלי אליך כבר נשלח' : 'כתבתי לך מכתב'} 💌\nנשאר המכתב שלך, שתי דקות. לפתוח באותו טלפון שבו ענית:\n${backLink()}`;
 const pairCheck = () => { if (!PAIR || pairBusy || (PAIR.role === 'a' && !PAIR.open)) return Promise.resolve(); pairBusy = true; return rpc('pair_state', {pair_id: PAIR.id, secret: PAIR.sec}).then(pairTake).catch(() => {}).finally(() => { pairBusy = false; }); };
 function pairWatch() { clearInterval(pairPoll); pairPoll = 0; if (PAIR && built && !(PAIR.got && PAIR.got.gift)) pairPoll = setInterval(() => { if (!document.hidden) pairCheck(); }, 15000); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && PAIR && built) pairCheck(); });
 /* the small button that stays on top once the questions are done */
 function pairUi() {
-  let b = $('#pairPill'); const on = !!(PAIR && built);
+  let b = $('#pairPill'); const on = !!(PAIR && built); document.body.classList.toggle('haspill', on);
   if (!on) { if (b) b.hidden = true; return; }
   if (!b) { b = Object.assign(document.createElement('button'), {type: 'button', id: 'pairPill'}); b.addEventListener('click', () => pairSheet()); document.body.append(b); }
   const given = !!PAIR.gift?.done, ready = !!(PAIR.got?.gift && given), fresh = ready && !PAIR.seen;
-  b.hidden = false; b.classList.toggle('glow', fresh);
-  b.innerHTML = `<span class="pd${ready ? ' on' : ''}" aria-hidden="true"></span><span>${ready ? (fresh ? `המכתב של ${esc(clip(pnm(), 12))} מחכה. לפתוח` : 'השנה של שנינו') : !given ? `מכתב ${toN(esc(clip(gnm(), 16)))}` : (PAIR?.pn || PAIR?.got?.n ? `מחכים ל${esc(clip(pnm(), 14))}` : 'מחכים לצד השני')}</span>`;
+  b.hidden = false; b.classList.toggle('glow', fresh || !!PAIR.gift?.err || (!given && !!PAIR.got?.gift));
+  b.innerHTML = `<span class="pd${ready ? ' on' : ''}" aria-hidden="true"></span><span>${ready ? (fresh ? `המכתב של ${esc(clip(pnm(), 12))} מחכה. לפתוח` : 'השנה של שנינו') : !given ? (PAIR.got?.gift ? `המכתב של ${esc(clip(pnm(), 12))} מחכה` : `מכתב ${toN(esc(clip(gnm(), 16)))}`) : PAIR.gift.err ? 'המכתב עוד לא נשלח' : (PAIR?.pn || PAIR?.got?.n ? `מחכים ל${esc(clip(pnm(), 14))}` : 'מחכים לצד השני')}</span>`;
   pairWatch();
 }
 /* the invite: a link of their own, sent from the phone */
@@ -6153,7 +6551,7 @@ async function inviteSheet() {
   $('#invCp').onclick = async () => { try { await navigator.clipboard.writeText(pairText()); $('#invNote').textContent = 'הועתק, עם הפנייה והקישור. אפשר להדביק בכל צ׳אט.'; sent(); } catch (e) { $('#invNote').textContent = pairLink(); } };
 }
 /* what they give: a sign chosen for the other, and one sentence of what they saw this year, sealed until both are done */
-const gnm = () => PAIR?.got?.n || PAIR?.pn || (PAIR?.role === 'a' ? 'מי שהזמנת' : 'מי שהזמין אותך');
+const gnm = () => PAIR?.got?.n || PAIR?.pn || PAIR?.hello || (PAIR?.role === 'a' ? ({mom: 'אמא', dad: 'אבא'}[PAIR.who] || 'מי שהזמנת') : 'מי שהזמין אותך');
 /* nothing here can send a message by itself: whoever finishes second tells the first, in one tap, with a link that opens the summary */
 let pairNow = 0, pairLost = '';
 const backLink = id => `${HOME()}?s=pair#b=${id || PAIR.id}`;
@@ -6168,7 +6566,7 @@ function waitEv() {
 function waitNav(given, n) {
   if (!given) return '<div class="nav"><button type="button" class="btn" id="pChk">לבדוק שוב</button></div>';
   const a = PAIR.role === 'a', cal = 'תזכורת לי ביומן, בעוד 3 ימים';
-  return `<div class="wnav"><a class="btn sun" id="pTell" target="_blank" rel="noopener" href="${waHref(a ? nudgeText() : toldText(false))}">${a ? 'לשלוח תזכורת בוואטסאפ' : `לספר ${toN(n)} שסיימתי`}</a>${IOS ? `<button type="button" class="btn" id="pCal">${cal}</button>` : `<a class="btn" id="pCal" target="_blank" rel="noopener" href="${esc(gcal(waitEv()))}">${cal}</a>`}<p class="wsm"><button type="button" class="lnk" id="pChk">לבדוק שוב</button>${a ? '<button type="button" class="lnk" id="pInv">להעתיק קישור</button>' : ''}<button type="button" class="lnk" id="pEdit">לשנות את המכתב</button></p></div>`;
+  return `<div class="wnav"><a class="btn sun" id="pTell" target="_blank" rel="noopener" href="${waHref(PAIR.got ? remindText() : a ? nudgeText() : toldText(false))}">${a || PAIR.got ? 'לשלוח תזכורת בוואטסאפ' : `לספר ${toN(n)} שסיימתי`}</a>${IOS ? `<button type="button" class="btn" id="pCal">${cal}</button>` : `<a class="btn" id="pCal" target="_blank" rel="noopener" href="${esc(gcal(waitEv()))}">${cal}</a>`}<p class="wsm"><button type="button" class="lnk" id="pChk">לבדוק שוב</button>${a ? '<button type="button" class="lnk" id="pInv">להעתיק קישור</button>' : ''}<button type="button" class="lnk" id="pEdit">לשנות את המכתב</button></p></div>`;
 }
 function wireWait() {
   $('#pTell')?.addEventListener('click', () => { PAIR.sent = 1; mark('shared', PAIR.role === 'a' ? 'pair-nudge' : 'pair-told'); save(); });
@@ -6177,6 +6575,58 @@ function wireWait() {
     try { await saveFile('תזכורת.ics', new Blob([ics([waitEv()])], {type: 'text/calendar;charset=utf-8'})); toast('הקובץ ירד. לפתוח אותו, ואז ״הוספה״.'); } catch (e) { if (!(e && e.code === 'declined')) toast('הקובץ לא ירד. אפשר להעתיק את הקישור ולשמור אותו.'); }
   });
 }
+/* sealing: both envelopes close in front of the writer */
+let chx = null;
+function chime(f = 880) { if (!AMB.isOn()) return; try { chx = chx || new (window.AudioContext || window.webkitAudioContext)(); const t = chx.currentTime, o = chx.createOscillator(), g = chx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.1, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + 1.4); o.connect(g); g.connect(chx.destination); o.start(t); o.stop(t + 1.5); } catch (e) {} }
+const envPic = open => pic(patchBack({key: 'env'}) + envelope(open));
+function sealHTML() {
+  const L = ['q', 'y'].filter(myLetter);
+  return `<div class="sealw">${H1(L.length > 1 ? G('שני מכתבים ממך,', 'שני מכתבים ממך,', 'שני מכתבים מכם,') : G('מכתב ממך,', 'מכתב ממך,', 'מכתב מכם,'), G('אליך', 'אלייך', 'אליכם'), 'm')}
+    <div class="seals">${L.map(k => `<figure><div class="env2">${envPic(1)}</div><figcaption><b>${lname(k)}</b><span>${ldate(k)}</span></figcaption></figure>`).join('')}</div>
+    <p class="lead">נשמרים כאן. ביומן יהיה רק קישור, בלי המילים.</p>${wis('finish')}</div>`;
+}
+function wireSeal(el) {
+  if (!IN.sealed) { IN.sealed = today(); save(); }
+  [...el.querySelectorAll('.env2')].forEach((e, i) => setTimeout(() => { if (!e.isConnected) return; e.innerHTML = envPic(0); e.animate?.([{transform: 'none'}, {transform: 'scale(1.1)', offset: .4}, {transform: 'none'}], {duration: 520, easing: 'ease-out'}); chime(i ? 1175 : 880); }, calm() ? 0 : 800 + i * 800));
+}
+/* opening one: from the last screen, or from the link in the calendar, also on a phone that never saw the app */
+let letterIn = null;
+function letterLinked() {
+  const m = /#m=([\w-]{8,12000})/.exec(location.hash); if (!m) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  try { const o = dec(m[1]); if (o && LDAY[o.t] && typeof o.x === 'string') letterIn = o; } catch (e) {}
+}
+addEventListener('hashchange', () => { letterLinked(); if (letterIn) openLetter(letterIn); });
+function letterSong(sym) {
+  if (!AMB.isOn()) return; const c = sound(); if (!c) return; const t = c.currentTime + .1;
+  pad(c, c.destination, [220, 277.2, 329.6, 440], t, 7, .035); pad(c, c.destination, [196, 246.9, 293.7, 392], t + 3.5, 6, .03); if (SP[sym]) speak(c, c.destination, sym, t + 1.2, .22);
+}
+function openLetter(o) {
+  if (!o || !LDAY[o.t] || !String(o.x || '').trim()) return;
+  letterIn = null;
+  const k = o.t, due = isDue(k), name = cleanName(o.n), gs = (Array.isArray(o.g) ? o.g : []).slice(0, 3).map(x => clip(String(x), 60)).filter(Boolean);
+  const d = sheet(`<div class="lx"><p class="lxk">מכתב ממך${name ? ', ' + esc(name) : ''}${o.w ? `, מ-${esc(clip(String(o.w), 10))}` : ''}</p><h2>${k === 'q' ? 'לסוף 12 השבועות' : 'לסוף 2027'}</h2>
+    <div class="lxe" aria-hidden="true">${envPic(0)}</div>
+    <div class="lxt" tabindex="0" hidden><p class="lxbody">${esc(clip(String(o.x), 1200))}</p>${gs.length ? `<ul class="lxg">${gs.map(g => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}</div>
+    <p class="small lxn">${due ? '' : `עוד מוקדם. המכתב נועד ל-${ldate(k)}.`}</p>
+    <div class="nav lxnav">${due ? '<button type="button" class="btn main wide" id="lxOpen">לפתוח</button>' : '<button type="button" class="btn main wide" id="lxWait">לחכות לתאריך</button><button type="button" class="btn txt" id="lxOpen">לפתוח בכל זאת</button>'}</div></div>`, 'nofit lxs');
+  const b = d.querySelector('#lxOpen'), env = d.querySelector('.lxe'), box = d.querySelector('.lxt');
+  d.querySelector('#lxWait')?.addEventListener('click', () => d.close());
+  b.addEventListener('click', () => {
+    if (!box.hidden) return d.close();
+    b.disabled = true; env.innerHTML = envPic(1); env.animate?.([{transform: 'none'}, {transform: 'translateY(-8px) scale(1.06)', offset: .4}, {transform: 'none'}], {duration: 600}); letterSong(o.s);
+    setTimeout(() => { if (!d.open) return; env.classList.add('gone'); box.hidden = false; d.querySelector('.lxn').textContent = ''; box.animate?.([{opacity: 0, transform: 'translateY(18px)'}, {opacity: 1, transform: 'none'}], {duration: calm() ? 0 : 900, easing: 'ease-out'}); d.querySelector('#lxWait')?.remove(); b.textContent = 'לסגור'; b.className = 'btn main wide'; b.disabled = false; }, calm() ? 0 : 750);
+    did('letter_' + k);
+  });
+}
+/* the screen before the last one, for two: the letter is part of the way, not a button that has to be found */
+function giftSlide() {
+  const n = esc(clip(toName(), 14)), done = !!PAIR?.gift?.done, has = !!PAIR?.got?.gift;
+  return `<div class="gsw">${done ? H1('המכתב', toN(n), 'm') : H1('ועוד דבר אחד:', `מכתב ${toN(n)}`, 'm')}
+    <div class="gsart" aria-hidden="true">${pic(patchBack({key: 'env'}) + envelope(done ? 0 : 1))}</div>
+    ${done ? `<p class="lead gsst gsplain" role="status">${giftLine()}</p>` : `<p class="lead">${has ? `המכתב ${pg('שלו', 'שלה', 'שלהם')} כבר כאן. הוא נפתח כשהמכתב שלך נשלח.` : 'מי היית בשבילי השנה. שלושה מסכים קצרים.'}</p><p class="small">שני המכתבים נפתחים יחד, אחרי ששניכם שלחתם.</p>${wis('friend')}<button type="button" class="btn txt" id="gsLater">אחר כך</button>`}</div>`;
+}
+function wireGiftSlide(el) { el.querySelector('#gsLater')?.addEventListener('click', () => show(idx + 1)); el.querySelector('.gsre')?.addEventListener('click', resendGift); }
 const tellHTML = n => (PAIR.second && !PAIR.told && atEnd() ? `<a class="btn sun tellb" id="pTold" target="_blank" rel="noopener" href="${waHref(toldText(true))}">לספר ${toN(n)} שהמכתבים פתוחים</a>` : '');
 /* the link sent back: it opens the summary on the phone that holds it, and says so when this one does not */
 function pairBack() {
@@ -6200,10 +6650,10 @@ function pairSheet() {
   if (built && !PAIR.gift?.done) return giftCard();
   if (!PAIR.got?.gift) {
     const mineSym = built && drawnNow() ? symbolKey() : '', given = !!PAIR.gift?.done, n = esc(clip(pnm(), 16));
-    sheet(`<h2>${given ? (PAIR.pn || PAIR.got?.n ? `המכתב ${toN(n)} סגור` : 'המכתב שלך סגור') : `מחכים ${toN(n)}`}</h2><div class="duoart">${given ? pic(draw(PAIR.gift.sym, 'gift' + n)) : mineSym ? pic(draw(mineSym, 'pair')) : pic(draw('nevet', 'pair'))}<span class="q">?</span></div>
-      <p>${PAIR.role === 'a' && !PAIR.joined ? (PAIR.sent ? 'ההזמנה עוד לא נפתחה.' : atEnd() ? 'ההזמנה עוד לא נשלחה.' : 'את ההזמנה שולחים בסוף, בלחיצה אחת.') : PAIR.got ? `${n} ${pg('סיים', 'סיימה', 'סיימו')} לענות, ועכשיו ${pg('כותב', 'כותבת', 'כותבים')} לך מי היית בשביל${pg('ו', 'ה', 'ם')} השנה.` : `${n} באמצע הדרך.`}</p><p class="small">${given ? `בסוף ${PAIR.got?.n || PAIR.pn ? `הצד של ${n}` : 'הצד השני'} מופיע כפתור שמודיע לך בוואטסאפ, והסיכום נפתח כאן.` : 'כששניכם מסיימים, נפתחת כאן החשיפה.'}</p>
+    sheet(`<h2>${given ? `המכתב ${toN(esc(clip(toName(), 14)))}` : `מחכים ${toN(n)}`}</h2><div class="duoart">${given ? pic(draw(PAIR.gift.sym, 'gift' + n)) : mineSym ? pic(draw(mineSym, 'pair')) : pic(draw('nevet', 'pair'))}<span class="q">?</span></div>
+      ${given ? `<p class="gsst" role="status">${giftLine()}</p>` : ''}<p>${PAIR.role === 'a' && !PAIR.joined ? (PAIR.sent ? 'ההזמנה עוד לא נפתחה.' : atEnd() ? 'ההזמנה עוד לא נשלחה.' : 'את ההזמנה שולחים בסוף, בלחיצה אחת.') : PAIR.got ? `${n} ${pg('סיים', 'סיימה', 'סיימו')} את השאלות, אבל המכתב ${pg('ממנו', 'ממנה', 'מהם')} עוד לא נשלח.` : `${n} באמצע הדרך.`}</p>${given ? '' : '<p class="small">כששניכם מסיימים, נפתחת כאן החשיפה.</p>'}
       ${atEnd() ? waitNav(given, n) : waitQuiet(given)}<p class="small" id="pNote" role="status"></p>`, 'pairs');
-    wireWait();
+    wireWait(); $$('#sheet .gsre').forEach(b => b.addEventListener('click', resendGift));
     $('#pInv')?.addEventListener('click', inviteSheet); $('#pOk')?.addEventListener('click', closeSheet);
     $('#pEdit')?.addEventListener('click', () => { PAIR.gift.done = 0; PAIR.gift.step = 2; save(); giftCard(); });
     $('#pChk').onclick = async () => { $('#pNote').textContent = 'בודק…'; await pairCheck(); if (PAIR.got?.gift) { if ($('#pChk')) pairSheet(); } else if ($('#pNote')) $('#pNote').textContent = 'עוד לא. נעדכן כאן ברגע שזה מוכן.'; };
@@ -6214,6 +6664,15 @@ function pairSheet() {
 }
 /* side by side: what you share glows, and where you differ there is one question to ask each other */
 const WORDS_OFF = /^(של|את|עם|על|זה|זו|גם|לא|כן|היה|הייתה|היו|אני|שלי|שלנו|הוא|היא|הם|כל|יותר|מאוד|הרבה|אחד|אחת|רק|עוד|כמו|אבל|שזה|מה|איך|למה|כי|או|אם|יש|אין|אחרי|לפני|עד|בין|בלי|כמה|שנה|השנה)$/;
+/* checked against the sources: Mishnah Avot (Wikisource), the Rambam on Avot 3, Likutei Moharan II 112 */
+const WIS = {
+  now: ['אם לא עכשיו, אימתי?', 'הלל, אבות א׳ י״ד'],
+  many: ['המעלות לא יגיעו לאדם לפי רוב גודל המעשה, אבל לפי רוב מספר המעשים.', 'הרמב״ם, פירוש לאבות ג׳', 'הרבה צעדים קטנים עושים יותר ממעשה אחד גדול.'],
+  finish: ['לא עליך המלאכה לגמור, ולא אתה בן חורין ליבטל ממנה.', 'משנה, אבות ב׳ ט״ז'],
+  friend: ['עשה לך רב, וקנה לך חבר.', 'משנה, אבות א׳ ו׳'],
+  fix: ['אם אתה מאמין שיכולים לקלקל, תאמין שיכולים לתקן.', 'רבי נחמן, ליקוטי מוהר״ן תנינא קי״ב']
+};
+const wis = k => { const w = WIS[k]; return `<figure class="wis"><blockquote>״${w[0]}״</blockquote><figcaption>${w[1]}${w[2] ? `<span>${w[2]}</span>` : ''}</figcaption></figure>`; };
 const wordsOf = t => new Set(String(t || '').replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).map(w => w.replace(/^[והבלמש](?=[א-ת]{3,})/, '')).filter(w => w.length >= 3 && !WORDS_OFF.test(w)));
 const YOUW = [["etzayit", "העץ שנשענתי עליו", "הכול זז השנה, ו[אתה|את|אתם] לא זזת~.", "storm control seara"], ["medura", "המדורה", "ליד^ נהיה לי חם, גם בלי לדבר.", "storm alone quiet"], ["nemalim", "מי ש[סחב|סחבה|סחבו] איתי", "עשית~ המון דברים קטנים. ראיתי, גם כשלא אמרתי.", "build time kid"], ["yanshuf", "מי ש[ראה|ראתה|ראו] אותי", "הבנת~ מה עובר עליי גם כשאמרתי ״הכול בסדר״.", "alone storm hard"], ["nevet", "מי ש[האמין|האמינה|האמינו] בי", "האמנת~ בי כשעוד לא היה מה לראות.", "start build work wow"], ["dolfin", "מי ש[הצחיק|הצחיקה|הצחיקו] אותי", "הוצאת~ ממני צחוק, גם בשבוע שלא היה ממה לצחוק.", "wow energy perfect"], ["maayan", "המעיין", "כשנגמר לי הכוח, אצל^ התמלאתי.", "energy storm hard"], ["hasida", "מי ש[חוזר|חוזרת|חוזרים] אליי", "גם כשהיינו רחוקים, ידעתי ש[אתה חוזר|את חוזרת|אתם חוזרים].", "army change"], ["kochavim", "הכוכב שלי", "כשלא ידעתי לאן, הסתכלתי [עליך|עלייך|עליכם].", "lost change ideas"], ["agam", "השקט שלי", "ליד^ הרעש בראש נרגע.", "quiet control ideas"], ["nedida", "מי ש[עבר|עברה|עברו] קדימה", "כשהיה לי כבד, לקחת~ ממני את הרוח.", "time energy build"], ["golem", "מי ש[נתן|נתנה|נתנו] לי להשתנות", "{השתניתי|השתניתי|השתנינו} השנה, ולא נבהלת~.", "change perfect"], ["barak", "מי ש[אמר|אמרה|אמרו] לי אמת", "אמרת~ משהו שאף אחד אחר לא העז, וראיתי הכול אחרת.", "start lost change"], ["ken", "הבית שלי", "לא משנה איפה היינו, [איתך|איתך|איתכם] הרגשתי בבית.", "change quiet kid"], ["kipod", "האומץ", "היה [לך|לך|לכם] קשה השנה, ונתת~ לי להתקרב. זה לא מובן מאליו.", "hard storm health"], ["zricha", "הבוקר", "הזכרת~ לי שגם אחרי לילה כזה מתחיל יום.", "hard energy health"], ["shvil", "מי ש[הלך|הלכה|הלכו] איתי", "לא ידענו לאן זה הולך, והלכנו ביחד.", "change lost finish"], ["geshem", "הגשם הראשון", "הגעת~ בדיוק כשהתחלתי להתייבש.", "quiet energy"], ["rimon", "מי ש[זכר|זכרה|זכרו] הכול", "זכרת~ בשבילי את כל הפרטים הקטנים.", "time finish kid"], ["arafel", "האור שבערפל", "לא תמיד ראינו אחד את השני השנה. ובכל זאת ידעתי ש[אתה|את|אתם] שם.", "time storm army"], ["pnina", "הפנינה", "רבנו, התעקשנו, ויצא מזה משהו יקר.", "storm change mix"], ["agurim", "הריקוד", "בזכות^ היו השנה גם רגעים טובים סתם, בלי סיבה.", "wow mix quiet"], ["sela", "החלון", "כשנסגרתי, דרכ^ ראיתי החוצה.", "alone hard control"], ["shaked", "מי ש[התחיל|התחילה|התחילו] ראשון", "העזת~, ובזכות^ גם אני העזתי.", "start wow build"]];
 
@@ -6236,9 +6695,9 @@ function gfFlow(c) {
   const st = !tg || !g.sym ? 1 : g.step || 1, per = innerHeight < 720 ? 4 : innerWidth > 760 ? 6 : 5, O = roleOrder(c.from), pgs = Math.ceil(O.length / per), at0 = (g.round | 0) % pgs, R = roleOf(g.sym), say = t => adr(t, tg, fg), nice = t => heavy(t) !== 'loss';
   const own = String(c.from.moments || '').split(/\n/).map(t => t.trim()).filter(Boolean).filter(t => t && nice(t)).slice(0, 3), when = [...new Set([...own.map(t => clip(t, 26)), 'בבוקר רגיל', 'בלילה קשה', 'בשיחה אחת', 'כשאף אחד אחר לא ראה'])].slice(0, 6);
   const head = `<i class="mrd">${[1, 2, 3].map(i => `<b class="${i < st ? 'was' : i === st ? 'on' : ''}"></b>`).join('')}</i>`, nav = (a, b, off) => `<div class="nav bnv"><button type="button" class="btn" id="gBk">${a}</button><button type="button" class="btn main" id="gNx"${off ? ' disabled' : ''}>${b}</button></div>`;
-  const body = st === 1 ? `<section class="bpg"><h2>מי ${pgx('היה', 'הייתה', 'היו', tg || 'p')} ${n} בשבילך השנה?</h2>${ask || `<div class="gfl" role="group" aria-label="ציורים ומה כל אחד אומר">${O.slice(at0 * per, at0 * per + per).map(r => `<button type="button" class="gfr" data-gf="${r[0]}" aria-pressed="${g.sym === r[0]}">${pic(draw(r[0], 'gift' + c.n), 's')}<span><b>${esc(say(r[1]))}</b><span>${esc(say(r[2]))}</span></span></button>`).join('')}</div>`}</section>${nav(ask ? 'חזרה' : 'עוד ציורים', 'להמשיך', !g.sym || !tg)}`
+  const body = st === 1 ? `<section class="bpg"><h2>מי ${pgx('היה', 'הייתה', 'היו', tg || 'p')} ${n} בשבילך השנה?</h2>${c.note ? `<p class="v">${c.note}</p>` : ''}${ask || `<div class="gfl" role="group" aria-label="ציורים ומה כל אחד אומר">${O.slice(at0 * per, at0 * per + per).map(r => `<button type="button" class="gfr" data-gf="${r[0]}" aria-pressed="${g.sym === r[0]}">${pic(draw(r[0], 'gift' + c.n), 's')}<span><b>${esc(say(r[1]))}</b><span>${esc(say(r[2]))}</span></span></button>`).join('')}</div>`}</section>${nav(ask ? 'חזרה' : 'עוד ציורים', 'להמשיך', !g.sym || !tg)}`
     : st === 2 ? `<section class="bpg"><div class="gfh">${pic(draw(g.sym, 'gift' + c.n))}<p>${esc(say(R[2]))}</p></div><h2>מתי הרגשת את זה?</h2><p class="v">רגע אחד אמיתי. ככל שהוא קטן יותר, הוא נוגע יותר.</p><div class="signs" role="group" aria-label="מתי">${when.map(t => `<button type="button" class="tap" data-wh="${esc(t)}" aria-pressed="${g.when === t}">${esc(t)}</button>`).join('')}</div><textarea class="fld" id="gSaw" rows="2" maxlength="220" aria-label="מה קרה ברגע הזה" placeholder="מה קרה שם? משפט אחד">${esc(g.txt || '')}</textarea></section>${nav('לציור', 'להמשיך')}`
-    : `<section class="bpg"><h2>ומה זה אומר על ${n}?</h2><p class="v">עד שתי מילים. במחקר על זוגות, זה החלק במילה הטובה שבאמת הורגש.</p><div class="signs" role="group" aria-label="תכונות, אפשר שתיים">${QUAL.map(t => `<button type="button" class="tap" data-ql="${t}" aria-pressed="${(g.q || []).includes(t)}">${t}</button>`).join('')}</div>${gfLetter(g, c.n, c.from.name, tg, fg)}</section>${nav('חזרה', 'לסגור את המכתב')}`;
+    : `<section class="bpg"><h2>ומה זה אומר על ${n}?</h2><p class="v">עד שתי מילים. במחקר על זוגות, זה החלק במילה הטובה שבאמת הורגש.</p><div class="signs" role="group" aria-label="תכונות, אפשר שתיים">${QUAL.map(t => `<button type="button" class="tap" data-ql="${t}" aria-pressed="${(g.q || []).includes(t)}">${t}</button>`).join('')}</div>${gfLetter(g, c.n, c.from.name, tg, fg)}</section>${nav('חזרה', c.send || 'לסגור את המכתב')}`;
   const d = sheet(head + body, 'bond nofit gfs'), go2 = s => { g.step = s; save(); gfFlow(c); }; d.querySelector('.bpg').animate?.([{opacity: 0}, {opacity: 1}], {duration: calm() ? 0 : 300}); fitBpg(d);
   d.querySelectorAll('[data-tg]').forEach(b => { b.onclick = () => { g.tg = b.dataset.tg; save(); gfFlow(c); }; });
   d.querySelectorAll('[data-gf]').forEach(b => b.addEventListener('click', () => { g.sym = b.dataset.gf; save(); d.querySelectorAll('[data-gf]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#gNx').disabled = false; }));
@@ -6246,7 +6705,7 @@ function gfFlow(c) {
   d.querySelectorAll('[data-ql]').forEach(b => { b.onclick = () => { const q = g.q || [], i = q.indexOf(b.dataset.ql); g.q = i >= 0 ? q.filter(x => x !== b.dataset.ql) : [...q, b.dataset.ql].slice(-2); save(); d.querySelectorAll('[data-ql]').forEach(x => x.setAttribute('aria-pressed', g.q.includes(x.dataset.ql))); d.querySelector('.gfm').outerHTML = gfLetter(g, c.n, c.from.name, tg, fg); fitBpg(d); }; });
   const ta = $('#gSaw'); ta?.addEventListener('input', () => { g.txt = ta.value; save(); });
   $('#gBk').onclick = () => { if (st > 1) return go2(st - 1); if (ask) return d.close(); g.round = at0 + 1; save(); gfFlow(c); };
-  $('#gNx').onclick = () => { if (st < 3) return go2(st + 1); g.saw = clip(gfText(g, tg, fg), 300); g.done = 1; g.tg = tg; save(); did('gift'); c.end(); };
+  $('#gNx').onclick = () => { if (st < 3) return go2(st + 1); g.saw = clip(gfText(g, tg, fg), 300); g.done = 1; g.sent = 0; g.err = 0; g.tg = tg; save(); did('gift'); c.end(); };
 }
 const pgx = (m, f, p, g) => (g === 'f' ? f : g === 'p' ? p : m);
 const gfText = (g, tg, fg) => { const R = roleOf(g.sym); return [R ? `${tg === 'p' ? 'הייתם' : 'היית'} בשבילי ${adr(R[1], tg, fg)}. ${adr(R[2], tg, fg)}` : '', [g.when, (g.txt || '').trim()].filter(Boolean).join(': '), g.q?.length ? `זה אומר ${pgx('עליך', 'עלייך', 'עליכם', tg)}: ${g.q.join(', ')}.` : ''].filter(Boolean).join(' '); };
@@ -6260,7 +6719,7 @@ const gfAct = (from, to, fg, tg) => `<p class="small gfact">${esc(clip(from, 14)
 const pairTg = () => (/^[mf]$/.test(PAIR?.got?.g || '') ? PAIR.got.g : PAIR?.pgx || {mom: 'f', sis: 'f', dad: 'm', bro: 'm'}[PAIR?.role === 'a' ? PAIR?.who : ''] || '');
 function giftCard() {
   const g = PAIR.gift || (PAIR.gift = {}); if (g.sym && !roleOf(g.sym)) { g.sym = ''; g.step = 1; }
-  gfFlow({g, from: A, n: gnm(), tg: pairTg(), end: () => { PAIR.justGave = 1; PAIR.second = !!PAIR.got?.gift; pairPush(true); pairUi(); pairSheet(); }});
+  gfFlow({g, from: A, n: gnm(), tg: pairTg(), send: `לשלוח ${toN(esc(clip(toName(), 12)))}`, note: PAIR.got?.gift ? `המכתב ${pg('שלו', 'שלה', 'שלהם')} כבר כאן, ונפתח כשהמכתב שלך נשלח.` : '', end: () => { PAIR.justGave = 1; PAIR.second = !!PAIR.got?.gift; pairPush(true); pairUi(); if (cur === 'gift' && !$('#deck').hidden) { reSlides(); show(idx); } pairSheet(); }});
 }
 
 /* what is easy to name, by who the two are to each other. Small habits, never a trait of the other person */
@@ -6386,15 +6845,15 @@ function singBoth(btn, box, ka, kb, nb) {
 }
 function start(data) {
   const hot = !!(data && data.A); let o = hot ? data : null; if (!o) { try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} }
-  const from = invited(), invite = /[#&]j=/.test(location.hash), coming = /#b=/i.test(location.hash);
+  const from = invited(), invite = /[#&]j=/.test(location.hash), coming = /#[bm]=/i.test(location.hash);
   const midway = !hot && !coming && !!o?.A && ((o.step | 0) > 0 || !!o.built);
   const newFrom = !!from && !(o?.A?.from && o.A.from.n === from.n && o.A.from.s === from.s) && from.n !== o?.A?.name;
   if (midway && (invite || newFrom || !o.at || Date.now() - o.at > 20 * 60e3)) hold = 1;
-  load(o); pairInvited(); pairBack(); duoAsked(); if (from && !(A.from && A.from.n === from.n && A.from.s === from.s) && from.n !== A.name) { A.from = from; if (!built && !step) save(); }
+  load(o); pairInvited(); pairBack(); duoAsked(); letterLinked(); if (from && !(A.from && A.from.n === from.n && A.from.s === from.s) && from.n !== A.name) { A.from = from; if (!built && !step) save(); }
   const go = () => {
     if (built && D && IN.route) openDeck(); else { if (step && !built && !A.name) step = 0; renderOnb(); }
     pairUi(); if (PAIR && built) { pairPush(true); setTimeout(pairCheck, 1500); }
-    if (pairNow || pairLost) setTimeout(pairArrive, 600);
+    if (pairNow || pairLost) setTimeout(pairArrive, 600); if (letterIn) setTimeout(() => openLetter(letterIn), 400);
   };
   if (hold && (built || (step > 0 && A.name))) welcomeBack(go, invite && PAIR?.role === 'b' ? PAIR : null); else { hold = 0; go(); }
 }
