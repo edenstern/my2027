@@ -4168,10 +4168,11 @@ function wipe() {
 /* keep: an invite that has only just arrived survives starting over */
 function startOver(keep) { if (SITE && RUN.id && A.ok?.data) rpc('forget_run', {run_id: RUN.id}).catch(() => {}); if (PAIR && PAIR !== keep) rpc('pair_forget', {pair_id: PAIR.id, secret: PAIR.sec}).catch(() => {}); PAIR = keep; pairUi(); clearTimeout(sendT); sendT = 0; try { localStorage.removeItem(KEY); } catch (e) {} P1(); const from = A.from; A = Object.assign(blankA(), {from}); DUO = null; GJ = null; D = null; IN = {}; built = false; usedAI = false; step = 0; cur = 'field'; mMore = 4; RUN = {steps: {}, used: {}, shared: [], exported: []}; if (keep) save(); closeSheet(); stopTimer(); $('#deck').hidden = true; $('#onb').hidden = false; renderOnb(); }
 function welcomeBack(go, keep) {
-  let done = false, sure = false;
+  let done = false, sure = false, peek = false;
   const end = built && D && IN.route, mine = PAIR && PAIR !== keep && PAIR.role === 'a';
-  sheet(`<h2>${end ? 'כבר עשית את זה פעם' : 'עצרת באמצע'}</h2><p>${end ? 'מה שיצא לך שמור במכשיר הזה.' : 'מה שכתבת בפעם הקודמת שמור במכשיר הזה.'}</p><div class="nav"><button type="button" class="btn main wide" id="wbGo">${end ? 'לפתוח את מה שיצא לי' : 'להמשיך מאיפה שעצרתי'}</button><button type="button" class="btn wide" id="wbNew">להתחיל מהתחלה</button></div><p class="small" role="status">התחלה מהתחלה מוחקת את התשובות הקודמות${mine ? ', וגם את ההזמנה הזוגית ששלחת' : ''}.</p>`, 'back', () => { if (done) return; done = true; hold = 0; save(); go(); });
+  sheet(`<h2>${end ? 'כבר עשית את זה פעם' : 'עצרת באמצע'}</h2><p>${end ? 'מה שיצא לך שמור במכשיר הזה.' : 'מה שכתבת בפעם הקודמת שמור במכשיר הזה.'}</p><div class="nav"><button type="button" class="btn main wide" id="wbGo">${end ? 'לפתוח את מה שיצא לי' : 'להמשיך מאיפה שעצרתי'}</button>${end && RUN.done ? `<button type="button" class="btn wide" id="wbField">${duoField() ? 'לראות את השדות שלנו' : 'לראות את השדה שלי'}</button>` : ''}<button type="button" class="btn wide" id="wbNew">להתחיל מהתחלה</button></div><p class="small" role="status">התחלה מהתחלה מוחקת את התשובות הקודמות${mine ? ', וגם את ההזמנה הזוגית ששלחת' : ''}.</p>`, 'back', () => { if (done) return; done = true; hold = 0; save(); go(); if (peek && !$('#deck').hidden) { fieldBack = 'wb'; did('wbfield'); goTo('field'); } });
   $('#wbGo').onclick = closeSheet;
+  if ($('#wbField')) $('#wbField').onclick = () => { peek = true; closeSheet(); };
   $('#wbNew').onclick = e => { if (!sure) { sure = true; e.currentTarget.textContent = 'כן, למחוק ולהתחיל'; return; } done = true; hold = 0; startOver(keep); };
 }
 
@@ -4821,7 +4822,7 @@ function wireOnb(id, dir) {
   choose('year', 'year'); choose('stop', 'stop');
   $$('[data-area]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.area, i = A.areas.indexOf(k); if (i >= 0) A.areas.splice(i, 1); else if (A.areas.length < 6) A.areas.push(k); else return say('נבחרו כבר 6. כדי להחליף, קודם מורידים אחד.'); say(''); $$('[data-area]').forEach(x => x.setAttribute('aria-pressed', A.areas.includes(x.dataset.area))); paintCta(id); save(); }));
   if (id === 'symbol' && $('#shOpen')) wireSymbol(dir); if (id === 'reveal') wireRise(); if (id === 'mirror') wireMirror();
-  $$('[data-route]').forEach(b => b.addEventListener('click', () => { IN.route = b.dataset.route; cur = IN.route === 'short' ? 'scores' : 'hello'; save(); if (AION() && IN.route === 'full') build(); else openDeck(); }));
+  $$('[data-route]').forEach(b => b.addEventListener('click', () => { IN.route = b.dataset.route; cur = duoField() ? 'field' : IN.route === 'short' ? 'scores' : 'hello'; save(); if (AION() && IN.route === 'full') build(); else openDeck(); }));
 }
 
 /* ================= tailoring with Claude: only inside Claude, only when it was ticked ================= */
@@ -6211,8 +6212,14 @@ function wireCycle(el, done) {
 function slides() {
   const S = [], d = D, nm = esc(A.name), g = grown(), rows = Object.fromEntries(planted());
   const add = (id, ch, bg, html, o = {}) => S.push(Object.assign({id, ch, bg, html}, o));
-  add('field', 0, skyOf(A.year).sky, () => posterHTML(`${H1('השדה', own())}<p>${esc(d.cover_line)}</p><div class="nav"><button type="button" class="btn ear" data-tune aria-label="לשמוע אותו, המנגינה של השדה">${I.note}<span>לשמוע אותו</span></button></div>`),
-    {cls: 'full', init: el => paintPoster(el.querySelector('.poster'), {items: fieldItems(), sky: skyOf(A.year), seed: A.name, bottom: .885, ...tallFit()})});
+  add('field', 0, skyOf(A.year).sky, () => posterHTML(`${H1('השדה', own())}<p>${esc(d.cover_line)} לוחצים על ציור ורואים.</p><div class="nav"><button type="button" class="btn ear" data-tune aria-label="לשמוע אותו, המנגינה של השדה">${I.note}<span>לשמוע אותו</span></button></div>`),
+    {cls: 'full', next: () => (duoField() ? `לשדה של ${clip(other().name, 12)}` : fieldBack ? (fieldBack === 'wb' ? 'לכל הכלים' : 'חזרה לכלים') : 'להמשיך'), fwd: () => !duoField() && fieldReturn(), bck: () => fieldReturn(),
+     init: el => paintPoster(el.querySelector('.poster'), {items: fieldItems(), sky: skyOf(A.year), seed: A.name, bottom: .885, ...tallFit()})});
+  if (duoField()) add('fieldB', 0, asP2(() => skyOf(A.year).sky), () => posterHTML(`${H1('השדה', `של ${esc(clip(other().name, 14))}`)}<p>כל ציור כאן צמח מהתשובות של ${esc(clip(other().name, 14))}. לוחצים על ציור ורואים.</p><div class="nav"><button type="button" class="btn ear" data-tune2 aria-label="לשמוע אותו, המנגינה של השדה">${I.note}<span>לשמוע אותו</span></button></div>`),
+    {cls: 'full', next: () => (fieldBack ? (fieldBack === 'wb' ? 'לכל הכלים' : 'חזרה לכלים') : 'להמשיך'), fwd: () => fieldReturn(),
+     init: el => { const box = el.querySelector('.poster');
+       paintPoster(box, asP2(() => ({items: fieldItems().map(it => Object.assign({}, it, {cn: [nameOf(it), whyOf(it)]})), sky: skyOf(A.year), seed: A.name, bottom: .885, ...tallFit()})));
+       el.querySelector('[data-tune2]').addEventListener('click', ev => { const b = ev.currentTarget; asP2(() => sing(b, box)); }); }});
   add('hello', 0, K.iris, () => `<div class="st"><div><p class="eye">לפני הכול</p>${H1(nm ? nm + ',' : 'רגע', nm ? G('שב רגע', 'שבי רגע', 'שבו רגע') : 'לשבת', size(A.name) || '')}</div><p class="lead">${esc(d.hello_line)}</p></div>${side(g.name || {t: 'sprout', seed: 'hi'}, caption('הפרח שלך', petalLine()))}`, {cls: 'two', next: d.story.length ? 'לסיפור של 2026' : ''});
   d.story.forEach((s, i) => {
     const it = rows[s.from] && rows[s.from].key === s.icon ? rows[s.from] : {key: s.icon, seed: rows[s.from] ? rows[s.from].seed : seedOf(s.title)};
@@ -6258,7 +6265,7 @@ function slides() {
   add('gift', 7, K.almond, giftSlide, {cls: 'up gsl', off: () => !PAIR || !!PAIR.gift?.done, init: wireGiftSlide, fwd: () => (PAIR && !PAIR.gift?.done ? (giftCard(), true) : false), next: () => (PAIR?.gift?.done ? 'להמשיך' : 'לכתוב את המכתב')});
   add('final', 7, SKIES.winter.sky, () => finalHTML(), {cls: 'full end', init: wireFinal});
   /* the short way keeps what turns a talk into a plan */
-  const SHORT = ['scores', 'vision', 'pick', 'steps', 'steps1', 'steps2', 'week', 'weeks', 'me27', 'sign', 'road', 'wow', 'seal', 'gift', 'final'];
+  const SHORT = ['field', 'fieldB', 'scores', 'vision', 'pick', 'steps', 'steps1', 'steps2', 'week', 'weeks', 'me27', 'sign', 'road', 'wow', 'seal', 'gift', 'final'];
   return IN.route === 'short' ? S.filter(x => SHORT.includes(x.id)).map(x => Object.assign(x, {tm: 0})) : S;
 }
 async function copyPlan() {
@@ -6349,7 +6356,7 @@ const SHELF = [['.kcal', 'geut', 'היומן'], ['.klet', 'nevet', 'המכתבי
 let FS = 'arrive';
 function fitFinal(s) {
   if (!s.querySelector('#shelf')) { const k = s.querySelector('.kit'); if (!k) return; const g = [...k.querySelectorAll('.kgrid > section')].filter(x => !x.matches('.kcal,.ksign')); g.forEach(x => { const t = x.querySelector('h2')?.textContent || ''; x.id = /מחכה|מספרים/.test(t) ? 'kWho' : /עיניים/.test(t) ? 'kEye' : /במייל/.test(t) ? 'kMail' : ''; });
-    const box = document.createElement('div'); box.id = 'shelf'; box.innerHTML = `<div>${H1('כל מה', G('שיוצא איתך', 'שיוצא איתך', 'שיוצא איתכם'), 'm row')}</div><div class="shelf">${SHELF.filter(x => s.querySelector(x[0])).map(x => `<button type="button" class="tile" data-shelf="${x[0]}">${pic(draw(x[1], 'shelf'), 's')}<span>${x[2]}</span></button>`).join('')}</div>`; k.prepend(box); const bk = document.createElement('button'); bk.type = 'button'; bk.id = 'shBack'; bk.className = 'btn txt'; bk.textContent = 'לכל הכלים'; bk.onclick = () => { FS = 'shelf'; fitNow(); }; k.prepend(bk);
+    const box = document.createElement('div'); box.id = 'shelf'; box.innerHTML = `<div>${H1('כל מה', G('שיוצא איתך', 'שיוצא איתך', 'שיוצא איתכם'), 'm row')}</div><div class="shelf">${fieldTile()}${SHELF.filter(x => s.querySelector(x[0])).map(x => `<button type="button" class="tile" data-shelf="${x[0]}">${pic(draw(x[1], 'shelf'), 's')}<span>${x[2]}</span></button>`).join('')}</div>`; k.prepend(box); const bk = document.createElement('button'); bk.type = 'button'; bk.id = 'shBack'; bk.className = 'btn txt'; bk.textContent = 'לכל הכלים'; bk.onclick = () => { FS = 'shelf'; fitNow(); }; k.prepend(bk);
     const go2 = s.querySelector('#kitGo'); if (go2) { const n = go2.cloneNode(false); n.textContent = 'לכל הכלים שלך'; n.className = 'btn txt'; go2.replaceWith(n); n.onclick = () => { FS = 'shelf'; fitNow(); }; } }
   const k = s.querySelector('.kit'), hero = s.querySelector('.hero'), arr = FS === 'arrive'; offPg(hero, !arr); offPg(k, arr); s.scrollTop = 0;
   if (!arr) { const sh = s.querySelector('#shelf'); offPg(sh, FS !== 'shelf'); offPg(s.querySelector('#shBack'), FS === 'shelf'); SHELF.forEach(x => { const e = s.querySelector(x[0]); if (e) offPg2(e, FS !== x[0]); }); const kg = s.querySelector('.kgrid'); if (kg) offPg2(kg, !kg.querySelector(':scope > section:not(.sh-off)')); }
@@ -6374,6 +6381,7 @@ function renderWire() {
   $('#wbird').style.right = `clamp(8px, ${P(idx)}%, calc(100% - 8px))`;
 }
 function show(i, back) {
+  if (!/^field/.test(SL[Math.max(0, Math.min(SL.length - 1, i))]?.id || '')) fieldBack = false;
   hush(); stopTimer(); $('#toast').hidden = true; idx = Math.max(0, Math.min(SL.length - 1, i)); const s = SL[idx]; cur = s.id; if (s.fwd) gq = back || quickGoal(s.id) ? ASK.length - 1 : 0; gMode = s.id === 'scores' && D.areas.every(a => IN['sc-' + a.key]) ? 'sg' : 'sc';
   painted.clear(); const el = document.createElement('section'); el.className = 'sl ' + (s.cls || ''); el.lang = 'he'; el.setAttribute('aria-label', `מסך ${idx + 1} מתוך ${SL.length}`); el.innerHTML = s.html();
   $('#deck').classList.toggle('im', /^full/.test(s.cls || '')); $('#deck').classList.toggle('endp', s.id === 'final'); $('#deck').classList.toggle('rec', /\brec\b/.test(s.cls || '')); $('#deck').style.setProperty('--bg', s.bg); document.body.style.setProperty('--bg', s.bg);
@@ -6394,6 +6402,14 @@ function micUp(root) {
   root.querySelectorAll('textarea.fld').forEach(f => { if (f.closest('.gs') || f.closest('.vf')) return; const w = document.createElement('span'), b = document.createElement('button'), l = document.createElement('span'); w.className = 'vf'; f.replaceWith(w); b.type = 'button'; b.className = 'round mc'; b.setAttribute('aria-label', `לענות בקול: ${f.getAttribute('aria-label') || ''}`); b.innerHTML = I.mic; l.className = 'lv'; l.setAttribute('aria-live', 'polite'); w.append(f, b, l); b.addEventListener('click', e => { e.preventDefault(); talk(b, () => f); }); });
 }
 const goTo = id => { const i = SL.findIndex(s => s.id === id); if (i >= 0) show(i, i < idx); };
+/* a couple on one phone has two fields; the second is drawn while the partner holds A, and its words are fixed there */
+const duoField = () => !!(DUO?.on && !PAIR && DUO.far !== true && other()?.name);
+const asP2 = f => { if (!DUO || DUO.cur) return f(); swapP(); try { return f(); } finally { swapP(); } };
+/* opened from the last card, the field leads straight back to the tools */
+let fieldBack = false;
+const fieldReturn = () => { if (!fieldBack) return false; fieldBack = false; goTo('final'); FS = 'shelf'; fitNow(); return true; };
+const fieldTile = () => { const it = fieldItems()[0]; return `<button type="button" class="tile" data-myfield>${pic(it ? itemArt(it) : draw('savion', 'shelf'), 's')}<span>${duoField() ? 'השדות שלנו' : 'השדה שלי'}</span></button>`; };
+document.addEventListener('click', ev => { if (!ev.target.closest('[data-myfield]')) return; fieldBack = true; did('myfield'); goTo('field'); });
 function openDeck() {
   if (!D) return; P1(); GJ = DUO?.on ? 'p' : null; ALL = slides(); SL = ALL.filter(x => !x.off?.()); const i = SL.findIndex(s => s.id === cur);
   $('#onb').hidden = true; $('#deck').hidden = false; scrollTo(0, 0); show(i < 0 ? 0 : i);
@@ -6434,7 +6450,7 @@ let guarded = false;
 if (SITE) {
   const inside = () => !$('#deck').hidden || step > 0, guard = () => { if (!guarded && inside()) { guarded = true; try { history.pushState({y: 1}, ''); } catch (e) { guarded = false; } } };
   ['click', 'keydown'].forEach(n => document.addEventListener(n, () => setTimeout(guard, 60)));
-  addEventListener('popstate', () => { if (!guarded) return; guarded = false; if ($('#sheet').open) closeSheet(); else if (!$('#deck').hidden) (idx ? show(idx - 1, true) : toField()); else if (step > 0) { collect(); go(step - 1); } setTimeout(guard, 60); });
+  addEventListener('popstate', () => { if (!guarded) return; guarded = false; if ($('#sheet').open) closeSheet(); else if (!$('#deck').hidden) fieldReturn() || (idx ? show(idx - 1, true) : toField()); else if (step > 0) { collect(); go(step - 1); } setTimeout(guard, 60); });
 }
 /* ================= together, each on their own phone: an invite by link, private answers, a guess, and a reveal once both are done ================= */
 /* only on the site. Each side has its own secret; the other's answers come back from the server only when both have finished */
