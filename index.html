@@ -1101,6 +1101,7 @@ body.kb #onb.ask .q{padding-top:10px;padding-bottom:calc(var(--bar) + 20px)}
 .cst2{margin:4px 0 0;padding-inline-start:1.3em;display:grid;gap:9px;font-size:18px;line-height:1.4}
 .calq{margin-top:18px;border-top:var(--ln) solid var(--ink);padding-top:4px}.calq .nav{margin-top:8px}
 #sheet.calsh .shin{width:min(100%,640px)}
+#sheet.zsh .shin{width:min(100%,640px)}.zprev{margin:12px 0;min-height:150px;display:grid;place-items:center}.zprev canvas{display:block;width:auto;height:auto;max-width:100%;max-height:min(48vh,560px);background:#fff;border:2px solid var(--ink);border-radius:8px}
 /* the mirror: three lines about whoever answered, each with the words it came from, and one question */
 .mir{width:100%;max-width:760px;display:grid;gap:16px;margin-inline:auto;align-content:start}
 .mir h1{font-weight:400;font-size:clamp(38px,min(6vw,9vh),76px);line-height:1.04;letter-spacing:-.012em}
@@ -3820,6 +3821,7 @@ const PHASES = [
   {n: 'סיום', w: 'שבוע 12', from: [2027, 3, 21], to: [2027, 3, 28], art: 'rimon', d: 'בלי יעדים חדשים. רק מסיימים את מה שהתחלנו.'},
   {n: 'סיכום', w: 'שבוע 13', from: [2027, 3, 28], to: [2027, 4, 4], art: 'medura', d: 'מה עבד, מה לא, ומה שותלים באביב.'}
 ];
+const PCTA = ['מתחילים: באותה שעה', 'שבועות קשים: גם קטן נספר', 'דוחפים: להוסיף קצת', 'לסגור, לא להוסיף', 'לסכם ולבחור את האביב'];
 const UNTIL = '20270403T235959', GOALEND = '20270327T235959';
 const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'], BY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
 const TIMES = Array.from({length: 36}, (_, k) => `${p2(6 + Math.floor(k / 2))}:${k % 2 ? '30' : '00'}`);
@@ -3850,7 +3852,7 @@ const hm = n => `${p2(Math.floor(n / 60))}:${p2(n % 60)}`;
 const dkey = d => d[0] * 10000 + d[1] * 100 + d[2], wdOf = d => new Date(d[0], d[1] - 1, d[2], 12).getDay();
 const CAND = {am: ['07:00', '06:30', '08:00', '06:00'], noon: ['13:00', '12:30', '14:00', '12:00'], eve: ['20:00', '18:30', '19:00', '21:00', '17:30', '19:30', '17:00']};
 const likes = () => (CAND[IN.likes] ? IN.likes : 'eve');
-const wordTimes = i => { const s = `${has('s', i)} ${IN['g' + i] || ''}`; return /בוקר|לפני העבודה/.test(s) ? CAND.am : /צהריים/.test(s) ? CAND.noon : /נכד|ילד/.test(s) ? ['16:30', '17:00', '16:00'] : /בערב|לפני השינה/.test(s) ? CAND.eve : []; };
+const wordTimes = i => { const s = `${has('s', i)} ${IN['g' + i] || ''}`; return /בוקר|לפני העבודה/.test(s) ? CAND.am : /צהריים/.test(s) ? CAND.noon : /(^|\s)ערב(\s|,|$)/.test(s) ? CAND.eve : /נכד|ילד/.test(s) ? ['16:30', '17:00', '16:00'] : /בערב|לפני השינה/.test(s) ? CAND.eve : []; };
 const cands = i => [...new Set([...wordTimes(i), ...CAND[likes()], ...CAND.eve, ...TIMES])];
 /* on a work day nothing is put in the hours she said she is busy: after them, or early, before the day starts */
 const outOfWork = (days, t, n) => !IN.busy || !days.some(d => d < 5) || t >= mins(IN.busy) || t + n <= 8 * 60 + 30;
@@ -3880,6 +3882,7 @@ function layout() {
   const f = gs.filter(i => has('f', i)), used = new Set(f.map(chosenDay).filter(Boolean).map(dkey));
   f.forEach(i => { let d = chosenDay(i); if (!d) { d = nextDay(used); used.add(dkey(d)); } once('f' + i, d, IN['fh' + i], cands(i), 30, 'הצעד הראשון'); });
   if (!vision()) once('write', writeDay(), '', CAND.eve, 20, '');
+  PUSH.forEach(p => once('push' + p.w, pushDate(p.w), '', ['08:00', '08:30', '07:45', '09:00', '12:30', '07:15', '20:00'], 10, ''));
   once('half', HALFDAY, '', ['20:00', '20:30', '21:00', '19:00', '18:00'], 30, '');
   once('letter', WEND, '', ['20:00', '21:00', '20:30', '19:00'], 30, '');
   once('sum', [2027, 4, 1], '', ['20:00', '19:30', '19:00', '18:00'], 90, '');
@@ -3909,28 +3912,65 @@ const readDay = () => { if (vision()) return [2027, 1, 3]; const w = writeDay(),
 /* every event says whether it happens once or comes back, and has a name that never changes */
 /* every event in the calendar says which goal it serves */
 const goalTag = i => { const g = String(IN['g' + i] || '').split('\n')[0].trim(); let t = g.split(/\s*(?:[,:](?!\d)|[;(|–—])\s*|\s+-\s+|\.\s+|\s+(?:כדי|כך ש)\s*/)[0].trim(); if (t.length < 3) t = g; if (t.length > 26) { const w = t.split(/\s+/); t = w.shift(); while (w.length && (t + ' ' + w[0]).length <= 26) t += ' ' + w.shift(); t += '…'; } return t.replace(/[.!?]+$/, ''); };
-const goalTitle = (i, step) => { const s = String(step || '').trim(), g = String(IN['g' + i] || '').trim(), t = goalTag(i); if (!s || s === g) return g; return !t || s.includes('|') || s.startsWith(t.replace(/…$/, '')) ? s : `${t} | ${s}`; };
-const aimAll = i => `${aim(i)}${calVision() ? `\nמטרת העל: ״${calVision()}״` : ''}`;
+/* ================= the words in the calendar: the title says what to do now, the text says how to start,
+   and the four hard weeks of the line (3 to 6) each get a morning with a new voice and one small thing to do ================= */
+const ONE_OF = {אימונים: 'אימון', שיעורים: 'שיעור', ריצות: 'ריצה', הליכות: 'הליכה', מפגשים: 'מפגש', פוסטים: 'פוסט', ערבים: 'ערב', בקרים: 'בוקר'};
+/* one time of it: "3 trainings" becomes "training", and how often leaves the title */
+const coreOf = step => String(step || '').split('\n')[0].trim()
+  .replace(/^(?:[2-7]|שני|שתי|שלושה|ארבעה|חמישה)\s+(אימונים|שיעורים|ריצות|הליכות|מפגשים|פוסטים|ערבים|בקרים)(?:\s+(?:קבועים|קבועות))?(?:\s+ביומן)?/, (m, w) => ONE_OF[w])
+  .replace(/(?:,\s*|\s+)(?:(?:[2-7]|שלוש|שלושה|ארבע|חמש)\s*פעמים|פעמיים|פעם(?: אחת)?(?= ב(?:שבוע|יום)))(?: (?:בשבוע|ביום))?(?=\s*(?:,|$))/g, '')
+  .replace(/(?:,\s*|\s+)(?:כל|מדי) (?:יום|ערב|בוקר|לילה|שבוע)(?=\s*(?:,|$))/g, '')
+  .replace(/\s+(?:בשבוע|ביום)(?=\s*(?:,|$))/g, '')
+  .replace(/,\s*ביומן\s*$/, '')
+  .replace(/\s*,\s*$/, '').replace(/[.!]+$/, '').replace(/ {2,}/g, ' ').trim();
+const atWord = t => { const m = mins(t); return m < 11 * 60 ? 'הבוקר' : m >= 17 * 60 ? 'הערב' : 'היום'; };
+const goalTitle = (i, step, t = '20:00', min = 45) => {
+  let core = coreOf(step) || goalTag(i);
+  if (/^(?:\d+ דקות|רבע שעה|חצי שעה|שעה|שעתיים)(?: אחת)?(?:,|$)/.test(core)) core = coreOf(goalTag(i)) || core;
+  return `${atWord(t)}: ${core}${/דקות|דק׳|שעה|שעתיים|רבע/.test(core) ? '' : `, ${min} דק׳`}`;
+};
+const smallOf = n => (n <= 10 ? 2 : n <= 30 ? 10 : 15);
 const onceAt = k => (layout().T[k] || {}).t || '20:00';
-const ROAD = [['3.1 עד 16.1', 'מתחילים: אותה שעה, בלי לשנות'], ['17.1 עד 13.2', 'קשה באמצע: גם גרסה קטנה נספרת'], ['14.2 עד 20.3', 'דוחפים: הקצב חוזר'], ['21.3 עד 27.3', 'סיום: רק לסגור']];
-const goalDesc = (i, head) => { const n = daysOf(i).length * 12, w = String(IN['w' + i] || '').trim(); return [head, aimAll(i), `עד 27.3 זה ${n} פעמים. ${Math.ceil(n * .85)} מהן כבר נחשבות הצלחה.`, `הדרך:\n${ROAD.map(r => `${r[0]}, ${r[1]}`).join('\n')}`, stuckLine() ? `ההחלטה מראש: ${stuckLine()}` : 'ביום עמוס: 10 דקות מזה, וזה נספר.', w ? `מי יודע על זה: ${w}` : ''].filter(Boolean).join('\n\n'); };
+const goalDesc = (i, step) => {
+  const n = daysOf(i).length * 12, w = String(IN['w' + i] || '').trim(), full = String(step || '').trim();
+  return [
+    `${coreOf(full) === full ? '' : full + '\n\n'}${/דקות|שעה/.test(full) ? '' : `${minOf(i)} דקות. `}כשמגיעה השעה פשוט מתחילים, בלי לחכות לחשק.`,
+    `אין כוח? ${smallOf(minOf(i))} דקות, וזה וי.`,
+    stuckLine() ? `הכלל שלי: ${stuckLine()}` : '',
+    `בשביל: ${IN['g' + i]}${has('r', i) ? `\nסימן להצלחה: ${has('r', i)}` : ''}`,
+    `${Math.ceil(n * .85)} מתוך ${n} עד 27.3 זו הצלחה. לא צריך מושלם.`,
+    w ? `מי ששואל איך הולך: ${w}` : ''
+  ].filter(Boolean).join('\n\n');
+};
+/* the message of the fifth week; the link in the calendar opens it ready in WhatsApp */
+const HARDMSG = 'אני בשבוע הקשה של 12 השבועות שלי. אפשר לשאול אותי ביום חמישי אם עשיתי?';
+const stepNow = i => coreOf(has('s', i)) || goalTag(i);
+const PUSH = [
+  {w: 3, title: 'שבוע 3: להחליט מה הגרסה הקטנה', desc: () => `מהשבוע זה דורש יותר. זה צפוי, ככה נראה הגרף.\n\nעכשיו, 3 דקות: מה עושים ביום עייף?\n${goals().map(i => `• ${goalTag(i)}: ${smallOf(minOf(i))} דקות`).join('\n') || '• 10 דקות מהדבר החשוב'}\n\nמהיום גם הגרסה הקטנה היא וי.`},
+  {w: 4, title: 'שבוע 4: לשים טיימר ל-10 דקות', desc: () => `אין חשק? זה השבוע של זה.\n\nעכשיו: לבחור דבר אחד, לשים טיימר ל-10 דקות ולהתחיל.\n${goals().map(i => `• ${stepNow(i)}`).join('\n') || '• הדבר החשוב של היום'}\n\nכשהוא מצלצל מותר לעצור, וזה עדיין וי.`},
+  {w: 5, title: 'שבוע 5: לשלוח הודעה אחת', desc: () => { const who = whoList().find(x => x.w); return `זו התחתית של הגרף. כאן הכי כדאי לא להיות לבד.\n\nעכשיו, דקה: לשלוח ${who ? toWho(who.w) : 'לאדם אחד'}:\n״${HARDMSG}״${SITE ? `\n\nלשליחה בלחיצה:\n${HOME()}#ask` : ''}`; }},
+  {w: 6, title: 'שבוע 6: לכתוב מה כבר קרה', desc: () => `מהשבוע הבא הקו בגרף עולה.\n\nעכשיו, 2 דקות: שורה אחת על מה שכן קרה מאז 3.1. גם פעם אחת נספרת.\n\nואז רק 10 דקות מדבר אחד, לפני שהשבוע נגמר.`}
+];
+/* the morning of the first step of that week */
+const pushDate = w => { const f = goals().map(i => daysOf(i)[0]); return ymdOf(new Date(2027, 0, 3 + (w - 1) * 7 + (f.length ? Math.min(...f) : 0), 12)); };
 const ONCE = {
-  first: () => goals().filter(i => has('f', i)).map(i => ({id: 'f' + i, row: IN['f' + i], when: `${firstTxt(i)}, ${firstHour(i)}`, title: goalTitle(i, has('f', i)), goal: 1, date: firstOf(i), t: firstHour(i), min: 30, desc: [`הצעד הראשון, פעם אחת. חצי שעה, ואם זה לוקח פחות, מצוין.`, aimAll(i), has('s', i) ? `ואחרי זה, ${whenTxt(i)}: ${has('s', i)}` : ''].filter(Boolean).join('\n\n')})),
-  write: () => (vision() ? [] : [{id: 'write', row: 'לכתוב את החזון', when: `${writeDay()[2]}.${writeDay()[1]}, ${onceAt('write')}`, title: 'לכתוב את החזון, פעם אחת', date: writeDay(), t: onceAt('write'), min: 20, desc: 'משפט אחד על סוף 2027, בהווה, כאילו זה כבר קרה.\nכותבים פעם אחת, ואחר כך קוראים אותו פעם בשבוע, לפני התכנון.'}]),
-  phases: () => PHASES.map((p, k) => ({id: 'ph' + k, part: 'phases', row: 'חמישה שלבי החורף', when: 'שורה למעלה ביומן, לא תופסת זמן', title: `${p.n} | ${p.w}`, date: p.from, to: p.to, desc: p.d + (k === 1 && HALT[A.stop] ? `\n${HALT[A.stop].rule}` : '') + (goalsTxt() ? `\n\nהיעדים שלי:\n${goalsTxt()}` : '')})),
-  half: () => [{id: 'half', row: 'חצי דרך: בודקים את הציון', when: `שבת, 13.2, ${onceAt('half')}`, title: 'חצי דרך: 6 שבועות מאחוריי', date: HALFDAY, t: onceAt('half'), min: 30, desc: `${goals().length ? `עד היום היו אמורות לקרות:\n${goals().map(i => `• ${goalTag(i)}: ${daysOf(i).length * 6} מתוך ${daysOf(i).length * 12}`).join('\n')}\n\n` : ''}מתחת ל-65%? מקטינים את הצעד, לא את היעד.\n85% ומעלה? ממשיכים בדיוק ככה.`}],
-  letter: () => (letterTxt() ? [{id: 'letter', row: 'המכתב הראשון נפתח', when: `שבת, 27.3, ${onceAt('letter')}`, title: 'מכתב ממני מחכה לי', date: WEND, t: onceAt('letter'), min: 20, long: 1, desc: `כתבתי לעצמי בתחילת הדרך. לפתוח:\n${letterLink('q')}`}] : []),
-  letter27: () => (yearTxt() ? [{id: 'letter27', row: 'המכתב השני: סוף 2027', when: 'שישי, 31.12.2027, 11:00', title: 'מכתב מתחילת 2027 מחכה לי', date: [2027, 12, 31], t: '11:00', min: 20, long: 1, desc: `מה שדמיינתי שיקרה השנה. לפתוח:\n${letterLink('y')}`}] : []),
-  sum: () => [{id: 'sum', row: 'ערב סיכום החורף', when: `חמישי, 1.4, ${onceAt('sum')}`, title: 'ערב סיכום החורף', date: [2027, 4, 1], t: onceAt('sum'), min: 90, desc: `מה עבד, מה לא, ובוחרים מה שותלים באביב (מתחיל 4.4).${alsoList().length ? `\n\nגם זה חשוב לי, ואפשר לבחור ממנו לאביב:\n${alsoList().map(t => `• ${t}`).join('\n')}` : ''}${goalsTxt() ? `\n\nהיעדים שלי:\n${goalsTxt()}` : ''}`}]
+  first: () => goals().filter(i => has('f', i)).map(i => { const w = String(IN['w' + i] || '').trim(); return {id: 'f' + i, row: IN['f' + i], when: `${firstTxt(i)}, ${firstHour(i)}`, title: `צעד ראשון: ${String(IN['f' + i]).trim()}`, goal: 1, date: firstOf(i), t: firstHour(i), min: 30, desc: [`פעם אחת, חצי שעה. אם לוקח פחות, מצוין.\nפותחים טיימר ועושים רק את זה.`, `מה זה פותח: ${IN['g' + i]}`, has('s', i) ? `ומכאן, ${whenTxt(i)}: ${has('s', i)}` : '', w ? `כשזה קרה, לספר ${toWho(w)}.` : ''].filter(Boolean).join('\n\n')}; }),
+  push: () => PUSH.map((p, k) => { const d = pushDate(p.w), t = onceAt('push' + p.w); return {id: 'push' + p.w, part: 'push', row: 'חיזוק בכל שבוע קשה (3 עד 6)', gwhen: k ? '' : (a => `ארבעה בקרים, ${a[0][2]}.${a[0][1]} עד ${a[1][2]}.${a[1][1]}`)([pushDate(3), pushDate(6)]), when: `יום ${DAYS[new Date(d[0], d[1] - 1, d[2], 12).getDay()]}, ${d[2]}.${d[1]}, ${t}`, title: p.title, date: d, t, min: 10, desc: p.desc()}; }),
+  write: () => (vision() ? [] : [{id: 'write', row: 'לכתוב את החזון', when: `${writeDay()[2]}.${writeDay()[1]}, ${onceAt('write')}`, title: 'לכתוב משפט אחד: איך נראה סוף 2027', date: writeDay(), t: onceAt('write'), min: 20, desc: 'בהווה, כאילו זה כבר קרה.\nכותבים פעם אחת, ואחר כך קוראים לפני התכנון השבועי.'}]),
+  phases: () => PHASES.map((p, k) => ({id: 'ph' + k, part: 'phases', row: 'חמישה שלבי החורף', when: 'שורה למעלה ביומן, לא תופסת זמן', title: PCTA[k], date: p.from, to: p.to, desc: p.d + (k === 1 && HALT[A.stop] ? `\n\n${HALT[A.stop].rule}` : '')})),
+  half: () => [{id: 'half', row: 'חצי דרך: בודקים את הציון', when: `שבת, 13.2, ${onceAt('half')}`, title: 'לתת ציון: חצי דרך מאחוריי', date: HALFDAY, t: onceAt('half'), min: 30, desc: `${goals().length ? `עד היום היו אמורות לקרות:\n${goals().map(i => `• ${goalTag(i)}: ${daysOf(i).length * 6} מתוך ${daysOf(i).length * 12}`).join('\n')}\n\n` : ''}מתחת ל-65%? מקטינים את הצעד, לא את היעד.\n85% ומעלה? ממשיכים בדיוק ככה.\n\nלפי הגרף, התחתית כבר מאחוריי. מכאן עולים.`}],
+  letter: () => (letterTxt() ? [{id: 'letter', row: 'המכתב הראשון נפתח', when: `שבת, 27.3, ${onceAt('letter')}`, title: 'לפתוח: מכתב שכתבתי לעצמי', date: WEND, t: onceAt('letter'), min: 20, long: 1, desc: `כתבתי לעצמי בתחילת הדרך. לפתוח:\n${letterLink('q')}`}] : []),
+  letter27: () => (yearTxt() ? [{id: 'letter27', row: 'המכתב השני: סוף 2027', when: 'שישי, 31.12.2027, 11:00', title: 'לפתוח: מכתב מתחילת 2027', date: [2027, 12, 31], t: '11:00', min: 20, long: 1, desc: `מה שדמיינתי שיקרה השנה. לפתוח:\n${letterLink('y')}`}] : []),
+  sum: () => [{id: 'sum', row: 'ערב סיכום החורף', when: `חמישי, 1.4, ${onceAt('sum')}`, title: 'לסכם את החורף ולבחור את האביב', date: [2027, 4, 1], t: onceAt('sum'), min: 90, desc: `מה עבד, מה לא, ובוחרים מה שותלים באביב (מתחיל 4.4).${alsoList().length ? `\n\nגם זה חשוב לי, ואפשר לבחור ממנו לאביב:\n${alsoList().map(t => `• ${t}`).join('\n')}` : ''}${goalsTxt() ? `\n\nהיעדים שלי:\n${goalsTxt()}` : ''}`}]
 };
 const AGAIN = {
-  week: () => goals().map(i => { const d = daysOf(i); return {id: 'g' + i, row: has('s', i) || IN['g' + i], when: whenTxt(i), title: goalTitle(i, has('s', i) || IN['g' + i]), goal: 1, date: [2027, 1, 3 + d[0]], t: hourOf(i), min: minOf(i), rr: `${d.length === 7 ? 'FREQ=DAILY' : `FREQ=WEEKLY;BYDAY=${d.map(x => BY[x]).join()}`};UNTIL=${GOALEND}`, desc: goalDesc(i, `כל פעם: ${minOf(i)} דקות.`)}; }),
+  week: () => goals().map(i => { const d = daysOf(i); return {id: 'g' + i, row: has('s', i) || IN['g' + i], when: whenTxt(i), title: goalTitle(i, has('s', i) || IN['g' + i], hourOf(i), minOf(i)), goal: 1, date: [2027, 1, 3 + d[0]], t: hourOf(i), min: minOf(i), rr: `${d.length === 7 ? 'FREQ=DAILY' : `FREQ=WEEKLY;BYDAY=${d.map(x => BY[x]).join()}`};UNTIL=${GOALEND}`, desc: goalDesc(i, has('s', i) || IN['g' + i])}; }),
   read: () => { const t = layout().T.read || IN.rt2 || '21:45'; return [{id: 'read', row: 'לקרוא את החזון כל ערב, לא חובה', when: `כל ערב ב-${t}`, title: 'לקרוא את החזון לפני השינה', date: readDay(), t, min: 5, now: 1, rr: `FREQ=DAILY;UNTIL=${GOALEND}`, desc: `${calVision() ? `״${calVision()}״\n\n` : vision() ? `החזון שלי שמור באפליקציה:\n${HOME()}\n\n` : ''}קוראים, מדמיינים דקה, וזהו. לא כותבים שוב.`}]; },
   /* the score and the plan are one short weekly meeting, as the method does it */
-  plan: () => { const d = sesDay(), t = layout().T.plan || '20:00', n = weekTotal(), gs = goals(); return [{id: 'plan', row: 'ציון ותכנון, פעם בשבוע', when: `כל יום ${DAYS[d]} ב-${t}`, title: 'ציון ותכנון שבועי, 20 דקות', date: [2027, 1, 3 + d], t, min: 20, rr: `FREQ=WEEKLY;BYDAY=${BY[d]};UNTIL=${UNTIL}`, desc: [`1. ציון לשבוע שעבר: ${n ? `כמה מתוך ${n} קרו? ${Math.ceil(n * .85)} ומעלה = שבוע מצוין.` : 'מה קרה ומה לא.'}\nשבועיים ברצף מתחת ל-65%? מקטינים את הצעד, לא את היעד.\n(בפעם הראשונה מדלגים על זה.)`, gs.length ? `2. השבוע הקרוב:\n${gs.map(i => `• ${goalTag(i)}, ${whenTxt(i)}`).join('\n')}` : '2. מה נכנס השבוע, ובאיזו שעה.', calVision() ? `3. לקרוא פעם אחת את החזון:\n״${calVision()}״` : vision() ? '3. לקרוא פעם אחת את החזון, באפליקציה.' : ''].filter(Boolean).concat('״אם אתה מאמין שיכולים לקלקל, תאמין שיכולים לתקן.״ (רבי נחמן)').join('\n\n')}]; },
+  plan: () => { const d = sesDay(), t = layout().T.plan || '20:00', n = weekTotal(), gs = goals(); return [{id: 'plan', row: 'ציון ותכנון, פעם בשבוע', when: `כל יום ${DAYS[d]} ב-${t}`, title: 'לתת ציון ולתכנן שבוע, 20 דק׳', date: [2027, 1, 3 + d], t, min: 20, rr: `FREQ=WEEKLY;BYDAY=${BY[d]};UNTIL=${UNTIL}`, desc: [`1. ציון לשבוע שעבר: ${n ? `כמה מתוך ${n} קרו? ${Math.ceil(n * .85)} ומעלה = שבוע מצוין.` : 'מה קרה ומה לא.'}\nשבועיים ברצף מתחת ל-65%? מקטינים את הצעד, לא את היעד.\n(בפעם הראשונה מדלגים על זה.)`, gs.length ? `2. השבוע הקרוב:\n${gs.map(i => `• ${goalTag(i)}, ${whenTxt(i)}`).join('\n')}` : '2. מה נכנס השבוע, ובאיזו שעה.', calVision() ? `3. לקרוא פעם אחת את החזון:\n״${calVision()}״` : vision() ? '3. לקרוא פעם אחת את החזון, באפליקציה.' : ''].filter(Boolean).concat('״אם אתה מאמין שיכולים לקלקל, תאמין שיכולים לתקן.״ (רבי נחמן)').join('\n\n')}]; },
   score: () => [],
   /* the things that are not one of the three: a line at the top of one day a month, so they are seen and take no time */
-  rest: () => (alsoList().length ? [{id: 'rest', row: 'מה עם השאר? פעם בחודש', when: 'בשישי האחרון בחודש, בלי לתפוס זמן', title: 'מה עם השאר?', date: [2027, 1, 29], to: [2027, 1, 30], rr: 'FREQ=MONTHLY;BYDAY=-1FR;UNTIL=20270327', desc: `גם זה חשוב לי:\n${alsoList().map(t => `• ${t}`).join('\n')}\n\nלא משימות. רק להסתכל: משהו מזה מתחיל לדחוף? באביב אפשר להחליף בו אחד מהמובילים.`}] : [])
+  rest: () => (alsoList().length ? [{id: 'rest', row: 'מה עם השאר? פעם בחודש', when: 'בשישי האחרון בחודש, בלי לתפוס זמן', title: 'להציץ: מה עוד חשוב לי', date: [2027, 1, 29], to: [2027, 1, 30], rr: 'FREQ=MONTHLY;BYDAY=-1FR;UNTIL=20270327', desc: `גם זה חשוב לי:\n${alsoList().map(t => `• ${t}`).join('\n')}\n\nלא משימות. רק להסתכל: משהו מזה מתחיל לדחוף? באביב אפשר להחליף בו אחד מהמובילים.`}] : [])
 };
 const letterTxt = () => String(IN.letter || '').trim();
 /* ================= two letters to yourself. The words stay in the app; the calendar holds only a link that carries them, so they open on any phone ================= */
@@ -5524,8 +5564,9 @@ async function planPicture(kind) {
 }
 
 /* ---- a printed kit: three A4 pages. Every page is one picture, so the Hebrew always looks right ---- */
+function grayOut(cv) { const c = cv.getContext('2d'), d = c.getImageData(0, 0, cv.width, cv.height), a = d.data; for (let i = 0; i < a.length; i += 4) a[i] = a[i + 1] = a[i + 2] = (a[i] * 54 + a[i + 1] * 183 + a[i + 2] * 19) >> 8; c.putImageData(d, 0, 0); return cv; }
 async function kitPages() {
-  await fontsIn(); const W = 1240, H = 1754, k = 1.5, R = W - 90, gs = goals(), art = goalArt(), out = [], jpg = async cv => ({w: cv.width, h: cv.height, b: new Uint8Array(await (await blobOf(cv, 'image/jpeg', .9)).arrayBuffer())});
+  await fontsIn(); const W = 1240, H = 1754, k = 1.5, R = W - 90, gs = goals(), art = goalArt(), out = [], jpg = async cv => (grayOut(cv), {w: cv.width, h: cv.height, b: new Uint8Array(await (await blobOf(cv, 'image/jpeg', .9)).arrayBuffer())});
   const page = fill => { const [cv, c] = canvas(W, H, k); c.fillStyle = fill; c.fillRect(0, 0, W, H); c.fillStyle = K.ink; return [cv, c]; }, rule = (c, x1, x2, y, ln = 2) => { c.beginPath(); c.moveTo(x1, y); c.lineTo(x2, y); c.lineWidth = ln; c.strokeStyle = K.ink; c.stroke(); };
   /* first of all, the page that was signed */
   out.push(await jpg(await signCanvas()));
@@ -5632,6 +5673,213 @@ function pdfOf(pages) {
   const x = n, c = 3 + pages.length * 3; add(`xref\n0 ${c}\n0000000000 65535 f \n${at0.slice(1).map(v => String(v).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<</Size ${c}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`); return new Blob(out, {type: 'application/pdf'});
 }
 
+/* ================= the fridge page: one A4, black ink only, coloured in as the weeks go by =================
+   Units are tenths of a millimetre on a portrait A4. Every goal is a row of twelve flowers, one a week,
+   and a flower has as many petals as the step repeats in that week. */
+const Wall = (() => {
+  const PW = 2100, PH = 2970, M = 120, R = PW - M, L = M, IW = R - L, INK = '#111';
+  const F = (w, s) => `${w} ${s}px 'Narkis Block', Rubik, Arial, sans-serif`;
+  const say = (c, t, x, y, w, s, al = 'right') => { c.font = F(w, s); c.textAlign = al; c.fillText(t, x, y); c.textAlign = 'right'; };
+  function wrap(c, t, width, max) {
+    const out = []; let l = '';
+    for (const p of String(t).split(/\s+/).filter(Boolean)) { const n = l ? l + ' ' + p : p; if (c.measureText(n).width > width && l) { out.push(l); l = p; } else l = n; }
+    if (l) out.push(l);
+    if (out.length > max) { out.length = max; out[max - 1] = out[max - 1].replace(/\s+\S*$/, '') + '…'; }
+    return out;
+  }
+  const para = (c, t, x, y, width, w, s, max, lh = s * 1.28) => { c.font = F(w, s); for (const l of wrap(c, t, width, max)) { c.fillText(l, x, y); y += lh; } return y; };
+  const line = (c, x1, y1, x2, y2, lw = 3, dash = []) => { c.save(); c.setLineDash(dash); c.lineWidth = lw; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); };
+  const round = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+
+  const ink = v => /^#1e4531$/i.test(v);
+  const blackAndWhite = s => s.replace(/(fill|stroke)="(#[0-9a-fA-F]{3,8})"/g, (m, a, v) => `${a}="${ink(v) || a === 'stroke' ? INK : '#fff'}"`).replace(/stroke\s*:\s*#[0-9a-f]{3,8}/gi, `stroke:${INK}`).replace(/fill\s*:\s*(#[0-9a-f]{3,8})/gi, (m, v) => `fill:${ink(v) ? INK : '#fff'}`).replace(/fill="url\([^)]*\)"/g, 'fill="#fff"').replace(/var\(--[\w-]+\)/g, '#fff').replace(/opacity="[\d.]+"/g, '');
+  const drawing = (inner, px, ln = 2.4) => new Promise(ok => {
+    if (!inner || /<(script|foreignObject|image|a)\b|href\s*=/i.test(inner)) return ok(null);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="-30 -30 260 260"><style>*{vector-effect:non-scaling-stroke;stroke:${INK};stroke-width:${ln}px;stroke-linecap:round;stroke-linejoin:round}text{stroke:none}</style>${blackAndWhite(inner)}</svg>`;
+    const u = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml;charset=utf-8'})), i = new Image();
+    i.onload = () => { ok(i); setTimeout(() => URL.revokeObjectURL(u), 4000); }; i.onerror = () => ok(null); i.src = u;
+  });
+
+  /* one week: a wildflower drawn the way the site draws them (PT petals, two-tone leaves, one vein, a dotted heart).
+     Each weekly rhythm has its own flower, with exactly n white petals. Whatever is grey or black is already coloured. */
+  const LT = '#c6c6c6', DK = '#929292';
+  const BLOOMS = [['פרג', 'פעם בשבוע = פרח שלם'], ['ניצן', 'פעמיים בשבוע = 2 עלים'], ['אירוס', '3 פעמים בשבוע = 3 עלים'], ['חרדל', '4 פעמים בשבוע = 4 עלים'], ['רקפת', '5 פעמים בשבוע = 5 עלים'], ['נרקיס', '6 פעמים בשבוע = 6 עלים'], ['כלנית', 'כל יום = 7 עלים']];
+  const clamp = n => Math.max(1, Math.min(7, n || 1));
+  const rhythm = n => BLOOMS[clamp(n) - 1].join(' · ');
+  function flower(c, x, y, r, ground, n) {
+    const k = r / 100, g = (ground - y) / k, pen = 4 / k; n = clamp(n);
+    c.save(); c.translate(x, y); c.scale(k, k); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = pen;
+    const path = (d, fill, stroke = true) => { const p = new Path2D(d); if (fill) { c.fillStyle = fill; c.fill(p); } if (stroke) c.stroke(p); };
+    const at = (px, py, deg, fn, sx = 1) => { c.save(); c.translate(px, py); c.rotate(deg * Math.PI / 180); c.scale(sx, 1); fn(); c.restore(); };
+    const pip = (px, py, rr) => { c.beginPath(); c.arc(px, py, rr, 0, Math.PI * 2); c.fillStyle = INK; c.fill(); };
+    const spray = (cnt, R, rr, a0 = 0) => { for (let i = 0; i < cnt; i++) { const a = a0 + i * Math.PI * 2 / cnt; pip(Math.sin(a) * R, -Math.cos(a) * R, rr); } };
+    const vein = d => { c.save(); c.lineWidth = pen * .8; path(d); c.restore(); };
+    /* a leaf as on the site: two tones, one side in shade, one vein */
+    const leaf = (px, py, deg, l, w) => at(px, py, deg, () => { path(leafD(l, w), LT, false); path(halfD(l, w), DK, false); path(leafD(l, w)); vein(`M0 0V${-l * .78}`); });
+    const stem = d => { c.save(); c.lineWidth = pen * 2.6; path(d); c.strokeStyle = LT; c.lineWidth = pen * .9; path(d); c.restore(); };
+    const petal = d => path(d, '#fff');
+    const tall = g - 44, len = Math.min(150, tall * .82);
+
+    /* ground, then leaves and stem, then the head on top */
+    path(`M-86 ${g}H86`); vein(`M-58 ${g}q-4 -14 -14 -20M-52 ${g}q0 -16 6 -26M56 ${g}q4 -14 14 -18`);
+    const sy = [50, 50, 30, 20, 34, 20, 20][n - 1];
+    if (n === 3 || n === 6) { leaf(-8, g, -16, len * 1.05, 17); leaf(8, g, 19, len * .85, 16); }
+    if (n === 5) for (const [m, tone] of [[-1, LT], [1, DK]]) { stem(`M0 ${g}Q${m * 8} ${g - 30} ${m * 24} ${g - 40}`); at(m * 24, g - 40, m * 68, () => { path(heartD(len * .42, len * .24), tone); vein(`M0 0V${-len * .33}M0 ${-len * .13}L${-len * .11} ${-len * .22}M0 ${-len * .13}L${len * .11} ${-len * .22}`); }); }
+    stem(`M0 ${sy}C${n % 2 ? -14 : 14} ${sy + (g - sy) * .35} ${n % 2 ? 10 : -10} ${sy + (g - sy) * .7} 0 ${g}`);
+    if (n === 1 || n === 7 || n === 4) { leaf(-3, g - 8, -54, len * .66, len * .15); leaf(3, g - 20, 50, len * .56, len * .13); }
+    if (n === 2) { leaf(0, g - tall * .2, -52, len * .55, 16); leaf(0, g - tall * .38, 50, len * .48, 14); }
+
+    if (n === 1) {          /* poppy: one crinkled cup */
+      petal('M0 74C-54 74-100 28-94-48C-76-70-52-84-36-64C-24-102 24-102 36-64C52-84 76-70 94-48C100 28 54 74 0 74Z');
+      vein('M0 52V-20M-20 50Q-34 26-48-8M20 50Q34 26 48-8');
+    } else if (n === 2) {   /* a bud opening: two petals on a calyx */
+      for (const m of [-1, 1]) at(13 * m, 52, 26 * m, () => { petal(PT.point(150, 52)); vein('M0-34Q-3-66 0-98'); });
+      path('M-28 50C-22 80 22 80 28 50C16 62 6 54 0 66C-6 54-16 62-28 50Z', DK);
+    } else if (n === 3) {   /* iris: one standing petal and two that fall */
+      at(0, -14, 0, () => { petal(PT.round(94, 46)); vein('M0-14V-60M-10-18Q-18-34-22-52M10-18Q18-34 22-52'); });
+      for (const m of [1, -1]) at(0, 0, 0, () => { petal('M-13 4C-32-36-96-34-104 14C-110 52-82 78-60 56C-48 36-32 24-13 20Z'); vein('M-22 8C-42-4-62 0-78 22M-36 2l-5 12M-50 1l-5 13M-63 6l-8 11'); }, m);
+      path('M-9 6C-12 24-6 36 0 38C6 36 12 24 9 6Z', DK);
+    } else if (n === 4) {   /* wild mustard: a cross of four */
+      for (let i = 0; i < 4; i++) at(0, 0, 45 + i * 90, () => { c.translate(0, -17); petal(PT.round(88, 45)); vein('M0-18V-56M-9-26L-17-52M9-26L17-52'); });
+      spray(6, 10, 3.6); pip(0, 0, 4.5);
+    } else if (n === 5) {   /* cyclamen: five petals swept upward */
+      for (const d of [-70, -35, 35, 70, 0]) at(Math.sin(d * Math.PI / 180) * 46, 46 - Math.cos(d * Math.PI / 180) * 46, d, () => { petal('M0 0C-25-22-32-68-12-99C-5-110 7-108 12-98C28-68 25-23 0 0Z'); vein('M0-16Q-9-48-4-78'); }, d < 0 ? 1 : -1);
+      path('M-24 14C-22 44 22 44 24 14C12 4-12 4-24 14Z', DK); c.beginPath(); c.ellipse(0, 29, 11, 6, 0, 0, Math.PI * 2); c.fillStyle = INK; c.fill();
+    } else if (n === 6) {   /* narcissus: six points around a cup */
+      for (let i = 0; i < 6; i++) at(0, 0, i * 60, () => { c.translate(0, -31); petal(PT.point(73, 33)); vein('M0-14V-46'); });
+      c.beginPath(); c.arc(0, 0, 26, 0, Math.PI * 2); c.fillStyle = DK; c.fill(); c.stroke(); spray(8, 15, 3); pip(0, 0, 5.5);
+    } else {                /* anemone: a petal for every day */
+      for (let i = 0; i < 7; i++) at(0, 0, i * 360 / 7, () => { c.translate(0, -27); petal(PT.round(77, 29)); vein('M0-12V-40'); });
+      spray(14, 20, 3.4); pip(0, 0, 11);
+    }
+    c.restore();
+  }
+
+  const date = w => { const d = new Date(2027, 0, 3 + w * 7); return `${d.getDate()}.${d.getMonth() + 1}`; };
+
+  function garden(c, top, height, n, rows, cols) {
+    const cw = IW / cols, ch = height / rows;
+    for (let row = 0; row < rows; row++) {
+      const hard = []; for (let col = 0; col < cols; col++) { const w = row * cols + col; if (w >= 2 && w <= 5) hard.push(col); }
+      if (hard.length) { c.save(); c.fillStyle = '#e6e6e6'; round(c, R - (hard[hard.length - 1] + 1) * cw + 5, top + row * ch, hard.length * cw - 10, ch - 8, 26); c.fill(); c.restore(); }
+      for (let col = 0; col < cols; col++) {
+        const w = row * cols + col, x = R - (col + .5) * cw, y0 = top + row * ch, rad = Math.min(cw * .43, ch * .29);
+        flower(c, x, y0 + rad + 14, rad, y0 + ch - 52, n); c.fillStyle = INK; c.strokeStyle = INK;
+        say(c, date(w), x, y0 + ch - 14, 500, 36, 'center');
+      }
+    }
+  }
+
+  function goal(c, g, top, height, total, idx) {
+    let y = top + 62;
+    const tag = rhythm(g.n); c.font = F(500, 38); const tw = c.measureText(tag).width; c.font = F(500, 62); const t = wrap(c, g.t, IW - tw - 60, 1)[0] || ''; c.fillText(t, R, y);
+    say(c, tag, L, y - 6, 500, 38, 'left');
+    y += 62;
+    const what = [g.step, g.when].filter(Boolean).join(' · ');
+    if (what) y = para(c, what, R, y, IW, 400, 42, total > 2 ? 1 : 2, 52);
+    if (g.first) { y += 6; round(c, R - 38, y - 33, 38, 38, 8); c.lineWidth = 3.5; c.stroke(); para(c, `קודם, פעם אחת: ${g.first}${g.firstWhen ? `, ${g.firstWhen}` : ''}`, R - 58, y, IW - 58, 400, 38, 1); y += 34; }
+    const from = y + 4, room = top + height - from - 22;
+    const [rows, cols] = total === 1 ? [3, 4] : total === 2 ? [2, 6] : [1, 12];
+    garden(c, from, room, Math.max(1, Math.min(7, g.n || 1)), rows, cols);
+    if (idx < total - 1) line(c, L, top + height - 4, R, top + height - 4, 2.5, [4, 12]);
+  }
+
+  async function canvas(data, width = 2480) {
+    await Promise.all([document.fonts.load("400 90px 'Narkis Block'", 'אב'), document.fonts.load("500 90px 'Narkis Block'", 'אב')]).catch(() => {});
+    const k = width / PW, d = data, goals = (d.goals || []).filter(g => g && g.t).slice(0, 3), mine = await drawing(d.art?.name, Math.round(440 * k), 3);
+    const cv = Object.assign(document.createElement('canvas'), {width, height: Math.round(PH * k)}), c = cv.getContext('2d');
+    c.scale(k, k); c.fillStyle = '#fff'; c.fillRect(0, 0, PW, PH);
+    c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'alphabetic'; c.fillStyle = INK; c.strokeStyle = INK;
+
+    /* why: her own words, beside her own flower */
+    const tw = IW - (mine ? 390 : 0);
+    say(c, `${d.who ? d.who + ', ' : ''}בשביל זה:`, R, 190, 500, 46);
+    if (d.line) { const big = d.line.length > 46 ? 76 : 96; para(c, d.line, R, 190 + big + 24, tw, 500, big, 3, big * 1.16); }
+    else { line(c, R - tw, 340, R, 340, 2, [3, 10]); line(c, R - tw, 450, R, 450, 2, [3, 10]); }
+    if (mine) c.drawImage(mine, L - 50, 70, 440, 440);
+    line(c, L, 540, R, 540, 6);
+
+    /* how to use it, in one line */
+    say(c, 'עשית? צובעים את הלבן. פרח מלא = שבוע שלם.', R, 612, 500, 44);
+    c.save(); c.fillStyle = '#e6e6e6'; round(c, L + 410, 576, 50, 46, 10); c.fill(); c.restore(); say(c, 'שבועות קשים לכולם', L + 392, 612, 400, 38);
+
+    const top = 660, height = 1800;
+    if (goals.length) goals.forEach((g, i) => goal(c, g, top + i * height / goals.length, height / goals.length, goals.length, i));
+    else { say(c, 'היעד שלי:', R, top + 70, 500, 56); line(c, L, top + 82, R - 290, top + 82, 2, [3, 10]); say(c, 'כל שבוע אני:', R, top + 190, 400, 44); line(c, L, top + 202, R - 290, top + 202, 2, [3, 10]); garden(c, top + 250, height - 270, 1, 3, 4); }
+
+    /* what to do when it sticks */
+    const b = 2490, col = IW / 3, buddy = goals.map(g => g.buddy).find(Boolean) || '', small = goals.length ? Math.min(...goals.map(g => g.small || 10)) : 10, own = d.rule && !/ראשון/.test(d.rule);
+    line(c, L, b, R, b, 6);
+    say(c, 'כשזה נתקע', R, b + 74, 500, 52);
+    [['אין לי כוח היום', `עושים רק ${small} דקות. גם זה נצבע.`],
+     ['פספסתי שבוע', 'לא משלימים. ממשיכים בפרח הבא.'],
+     own ? ['הכלל שלי', d.rule] : ['קשה לי', `שולחים ל${buddy || '________'} מילה אחת: ״קשה״.`]].forEach(([h, t], i) => {
+      const x = R - i * col; say(c, h, x, b + 150, 500, 42); para(c, t, x, b + 204, col - 34, 400, 36, 3, 46);
+    });
+    line(c, L, 2830, R, 2830, 2.5, [4, 12]);
+    say(c, 'ב־27.3 מסתכלים כמה צבוע.', R, 2894, 500, 44);
+
+    const px = c.getImageData(0, 0, cv.width, cv.height), a = px.data;
+    for (let i = 0; i < a.length; i += 4) a[i] = a[i + 1] = a[i + 2] = (a[i] * 54 + a[i + 1] * 183 + a[i + 2] * 19) >> 8;
+    c.putImageData(px, 0, 0);
+    return cv;
+  }
+
+  /* a small pdf by hand: one portrait A4 */
+  async function pdf(cv) {
+    const jpg = await new Promise((ok, no) => cv.toBlob(b => (b ? ok(b) : no(new Error('no picture'))), 'image/jpeg', .93));
+    const bytes = new Uint8Array(await jpg.arrayBuffer()), enc = new TextEncoder(), out = [], at = []; let n = 0;
+    const add = x => { const b = typeof x === 'string' ? enc.encode(x) : x; out.push(b); n += b.length; }, obj = (i, ...x) => { at[i] = n; add(`${i} 0 obj\n`); x.forEach(add); add('\nendobj\n'); };
+    const s = 'q 595.28 0 0 841.89 0 0 cm /I Do Q';
+    add('%PDF-1.4\n');
+    obj(1, '<</Type/Catalog/Pages 2 0 R/Lang(he)/ViewerPreferences<</PrintScaling/None>>>>');
+    obj(2, '<</Type/Pages/Count 1/Kids[3 0 R]>>');
+    obj(3, '<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I 5 0 R>>>>/Contents 4 0 R>>');
+    obj(4, `<</Length ${s.length}>>stream\n${s}\nendstream`);
+    obj(5, `<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${bytes.length}>>stream\n`, bytes, '\nendstream');
+    const x = n; add(`xref\n0 6\n0000000000 65535 f \n${at.slice(1).map(v => String(v).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+    return new Blob(out, {type: 'application/pdf'});
+  }
+  return {canvas, pdf, flower, rhythm};
+})();
+
+/* ================= the fridge page: one A4, black ink, coloured in as the weeks go by ================= */
+/* what goes on it: her words as she wrote them, her own name flower, and each goal's weekly rhythm */
+function wallData() {
+  const gs = goals(), first = v => clip(String(v || '').trim().split(/(?<=[.!?])\s+|\n/)[0].replace(/\.+$/, ''), 70);
+  return {
+    who: signers().filter(Boolean).join(' ו'), line: first(vision()),
+    goals: gs.map(i => ({t: clip(IN['g' + i], 80), step: clip(has('s', i) || '', 60), when: whenTxt(i), first: clip(has('f', i) || '', 60), firstWhen: has('f', i) ? firstTxt(i) : '', small: minOf(i) <= 30 ? 10 : 15, n: has('g', i) ? daysOf(i).length : 1, buddy: has('w', i) || ''})),
+    rule: clip(stuckLine() || '', 90),
+    art: {name: A.name ? itemArt({t: 'name', key: 'name', seed: A.name, set: A.fl}) : ''}
+  };
+}
+/* a page on the fridge, half its flowers already coloured */
+const wallArt = () => `${pa('M46 30H154V176H46Z', K.paper)}${ci(100, 30, 11, K.red)}${pa('M62 58H138M74 70H138')}${[0, 1].map(r => [0, 1, 2].map(i => { const x = 70 + i * 30, y = 104 + r * 46, on = r * 3 + i < 3; return pa(`M${x} ${y}V${y + 24}M${x - 9} ${y + 24}H${x + 9}`) + at(x, y, 0, petals(5, 13, 6, [on ? (i === 1 ? K.sun : K.rose) : K.white], 'round') + ci(0, 0, 4, on ? K.ink : K.white)); }).join('')).join('')}`;
+const zineTile = () => `<button type="button" class="tile t-key" data-zine>${pic(wallArt(), 's')}<span>דף למקרר</span></button>`;
+let wallMade;
+function wallSheet() {
+  const d = sheet(`<h2>הדף למקרר</h2><p>תולים. בכל פעם שעשית, צובעים עלה.</p>
+    <div class="zprev" id="zprev" aria-busy="true"><p class="small">מציירים את הדף…</p></div>
+    <div class="nav">${canSave() ? '<button type="button" class="btn main wide" id="zGo" disabled>רגע…</button>' : ''}</div><p class="small" id="zNote" role="status"></p>
+    ${canSave() ? '<p class="small">רוצים את כל הסיכום? <button type="button" class="lnk" data-kit="pdf">להוריד ארבעה דפי A4</button></p>' : '<p class="small">ההורדה נפתחת באתר עצמו.</p>'}`, 'zsh');
+  did('zine');
+  d.querySelector('[data-kit]')?.addEventListener('click', e => busyBtn(e.currentTarget, async () => { try { await saveKit('pdf'); note('נשמרו ארבעה דפים בשחור לבן.'); } catch (x) { if (!(x && x.code === 'declined')) note('השמירה לא עבדה כאן. אפשר לנסות בדפדפן אחר.'); } }));
+  const go = d.querySelector('#zGo'), box = d.querySelector('#zprev');
+  (async () => {
+    try {
+      await fontsIn(); const cv = await Wall.canvas(wallData()); if (!box.isConnected) return;
+      const small = document.createElement('canvas'); small.width = 900; small.height = Math.round(900 * cv.height / cv.width); small.getContext('2d').drawImage(cv, 0, 0, small.width, small.height);
+      small.setAttribute('role', 'img'); small.setAttribute('aria-label', 'הדף להדפסה: פרח לכל שבוע של כל יעד, לצביעה'); box.textContent = ''; box.append(small); box.removeAttribute('aria-busy');
+      wallMade = cv; if (go) { go.disabled = false; go.textContent = 'להוריד את הדף'; }
+    } catch (e) { box.innerHTML = '<p>הדף לא צויר בדפדפן הזה. אפשר לנסות בדפדפן אחר.</p>'; if (go) go.hidden = true; }
+  })();
+  /* a toast would open behind the sheet, so the answer is written inside it */
+  const note = t => { const e = d.querySelector('#zNote'); if (e) e.textContent = t; };
+  go?.addEventListener('click', () => busyBtn(go, async () => { try { await saveFile(`2027 ${ownT()}, דף למקרר.pdf`, await Wall.pdf(wallMade)); mark('exported', 'zine'); note('נשמר. מדפיסים על A4 ותולים.'); } catch (e) { if (!(e && e.code === 'declined')) note('השמירה לא עבדה כאן. אפשר לנסות בדפדפן אחר.'); } }));
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-zine]')) wallSheet(); });
+
 /* ---- the prompt for another agent: it has to show first, and only then to write ---- */
 function agentPrompt() {
   const d = a => `${a[2]}.${a[1]}.${a[0]}`, on = e => calOn(partOf(e)), once = onceEv().filter(on), again = againEv().filter(on), flat1 = t => t.trim().replace(/([.!?:])?\s*\n+/g, (m, q) => (q || '.') + ' ').replace(/ {2,}/g, ' '), end = p => { const x = new Date(p.to[0], p.to[1] - 1, p.to[2] - 1); return `${x.getDate()}.${x.getMonth() + 1}`; };
@@ -5658,12 +5906,12 @@ const askWho = x => `היי ${helloTo(x.raw || x.w)}, ${x.g.length > 1 ? `בחר
 const startLine = () => { const d = Math.round((WK1 - new Date(new Date().setHours(0, 0, 0, 0))) / 864e5), s = IN.signedAt && signedAll() ? 'חתום. ' : ''; return s + (d > 1 ? `שבוע 1 מתחיל ביום ראשון, 3.1. עוד ${d} ימים.` : d === 1 ? 'שבוע 1 מתחיל מחר, 3.1.' : 'שבוע 1 מתחיל היום.'); };
 const firstUp = () => { const l = ONCE.first().filter(e => !over(e)).sort((a, b) => stamp(a.date, a.t).localeCompare(stamp(b.date, b.t))); if (!l.length) return ''; const e = l[0]; return `<p class="nx1"><b>${G('הדבר הראשון שלך', 'הדבר הראשון שלך', 'הדבר הראשון שלכם')}</b><span>${esc(clip(e.title, 70))}</span>${e.when}</p>`; };
 const arrived = () => { const n = signers().filter(Boolean).join(' ו'); return H1(n ? esc(clip(n, 22)) + ',' : '', G('יצאת ל-2027', 'יצאת ל-2027', 'יצאתם ל-2027'), size(n) === 'xs' ? 'm' : ''); };
-const signCard = () => { const ok = IN.signedAt && signedAll(); return `<section class="card kc ksign"><div class="kh"><span class="ka">${pic(signArt())}</span><div><h2>${ok ? 'הדף החתום' : 'הדף שלך'}</h2><p>${ok ? `החזון, היעדים והצעדים, עם החתימה מ-${esc(IN.signedAt)}. דף A4 אחד, ואחריו ערכה של 13 שבועות.` : 'החזון, היעדים והצעדים בדף A4 אחד. אפשר לחזור ולחתום כאן, או להדפיס ולחתום בעט.'}</p></div></div><div class="stops">${canSave() ? '<button type="button" class="btn sun" data-kit="pdf">להדפיס</button><button type="button" class="btn" data-kit="page">תמונה של הדף</button>' : ''}${ok ? '' : '<button type="button" class="btn" data-goto="sign">לחזור ולחתום</button>'}<button type="button" class="btn" data-pledge>${ok ? G('לשתף שחתמתי', 'לשתף שחתמתי', 'לשתף שחתמנו') : G('לשתף שיצאתי לדרך', 'לשתף שיצאתי לדרך', 'לשתף שיצאנו לדרך')}</button></div></section>`; };
+const signCard = () => { const ok = IN.signedAt && signedAll(); return `<section class="card kc ksign"><div class="kh"><span class="ka">${pic(signArt())}</span><div><h2>${ok ? 'הדף החתום' : 'הדף שלך'}</h2><p>${ok ? `החזון, היעדים והצעדים, עם החתימה מ-${esc(IN.signedAt)}.` : 'החזון, היעדים והצעדים בדף אחד. אפשר לחזור ולחתום כאן.'}</p></div></div><div class="stops">${canSave() ? '<button type="button" class="btn" data-kit="page">תמונה של הדף</button>' : ''}${ok ? '' : '<button type="button" class="btn" data-goto="sign">לחזור ולחתום</button>'}<button type="button" class="btn" data-pledge>${ok ? G('לשתף שחתמתי', 'לשתף שחתמתי', 'לשתף שחתמנו') : G('לשתף שיצאתי לדרך', 'לשתף שיצאתי לדרך', 'לשתף שיצאנו לדרך')}</button></div></section>`; };
 
 /* ================= into the calendar: Google takes events one by one, the iPhone takes a file, and nobody is left guessing which ================= */
 const calKinds = () => [['google', 'Google Calendar', 1], ...(canSave() ? [['apple', IOS ? 'היומן של האייפון' : 'Apple Calendar', IOS ? 1 : 0], ['file', 'Outlook או יומן אחר', 0]] : [])];
 const calBtns = () => calKinds().map(([k, t, sun]) => `<button type="button" class="btn${sun ? ' sun' : ''}" data-cal="${k}">${t}</button>`).join('');
-const gRank = e => (/^f\d/.test(e.id) ? 0 : /^g\d/.test(e.id) ? 1 : {plan: 2, score: 3, read: 4, write: 5, letter: 6, sum: 7, half: 8}[e.id] ?? 9);
+const gRank = e => (/^f\d/.test(e.id) ? 0 : /^g\d/.test(e.id) ? 1 : /^push/.test(e.id) ? 3 : {plan: 2, score: 3, read: 4, write: 5, letter: 6, sum: 7, half: 8}[e.id] ?? 9);
 function calSheet(kind) {
   if (!planEv().length) return toast('עוד לא נבחר מה להכניס.');
   if (!kind) return sheet(`<h2>לאיזה יומן?</h2><p>${G('בוחרים את היומן שאתה משתמש בו, וזה נכנס משם.', 'בוחרים את היומן שאת משתמשת בו, וזה נכנס משם.', 'בוחרים את היומן שאתם משתמשים בו, וזה נכנס משם.')}</p><div class="calk">${calBtns()}</div>`, 'low');
@@ -5684,7 +5932,7 @@ let gBack = false;
 function calGoogle() {
   const all = planEv().slice().sort((a, b) => gRank(a) - gRank(b)), L = all.filter(e => gRank(e) < 4 || e.long), X = all.filter(e => !L.includes(e)), isIn = e => !!(IN.gdone || {})[e.id], n = () => L.filter(isIn).length;
   const say = () => { const e = $('#gN'); if (e) e.textContent = n() === L.length ? 'מה שחייבים כבר בפנים.' : n() ? `${n()} מתוך ${L.length} בפנים.` : ''; };
-  const li = e => `<li><a class="gr1${isIn(e) ? ' in' : ''}" target="_blank" rel="noopener" data-g="${e.id}" href="${esc(gcal(e))}"><span class="on"></span><span><b>${esc(clip(e.part ? `${e.title.split(' | ')[0]}, שלב בחורף` : e.goal ? e.title : e.row, e.goal ? 70 : 46))}</b><span>${e.rr ? 'חוזר: ' : ''}${e.when}</span></span><i>${isIn(e) ? 'שוב' : 'להוסיף'}</i></a></li>`;
+  const li = e => `<li><a class="gr1${isIn(e) ? ' in' : ''}" target="_blank" rel="noopener" data-g="${e.id}" href="${esc(gcal(e))}"><span class="on"></span><span><b>${esc(clip(e.part === 'phases' ? `${e.title}, שלב בחורף` : e.title, 70))}</b><span>${e.rr ? 'חוזר: ' : ''}${e.when}</span></span><i>${isIn(e) ? 'שוב' : 'להוסיף'}</i></a></li>`;
   sheet(`<h2>ל-Google Calendar</h2><p>${L.length === 1 ? 'אירוע אחד' : L.length + ' אירועים'}, אחד אחד. לחיצה פותחת את Google עם הכול מלא, ושם רק ״שמירה״. דקה או שתיים.</p><p class="k" id="gN" role="status"></p>
     <ol class="gl">${L.map(li).join('')}</ol>${X.length ? `<details class="gx"><summary>עוד ${X.length}, למי שרוצה: שלבי החורף, חצי הדרך והסיכום${X.some(e => e.id === 'rest') ? ', ומה עם השאר' : ''}</summary><ol class="gl">${X.map(li).join('')}</ol></details>` : ''}
     <p class="small">באירוע שחוזר כדאי לוודא, לפני השמירה, שכתוב שהוא חוזר.${canSave() ? ' במחשב אפשר גם לייבא הכול בבת אחת: <button type="button" class="lnk" data-cal="file">קובץ יומן</button>.' : ''}</p>`, 'calsh');
@@ -6018,7 +6266,7 @@ function finalHTML() {
   <div class="kit" id="kit"><div class="kgrid">
     ${['q', 'y'].some(myLetter) ? `<section class="card kc klet"><div class="kh"><span class="ka">${pic(patchBack({key: 'env'}) + envelope(), 's')}</span><div><h2>המכתבים שלך</h2><p>מה כתבת, ומתי זה נפתח.</p></div></div><div class="stops">${['q', 'y'].filter(myLetter).map(k => `<button type="button" class="btn" data-letter="${k}">${lname(k)}, ${ldate(k)}</button>`).join('')}</div></section>` : ''}
     <section class="card kc kcal"><div class="kh"><span class="ka">${pic(leafCal())}</span><div><h2>הכול ביומן</h2><p id="calSay" role="status"></p></div></div>
-      <div class="twos">${[['פעם אחת', onceEv(), 1], ['חוזר', againEv(), 2]].map(([t, l, o]) => `<div><p class="k">${pillOf(o)}</p>${l.filter((e, i) => l.findIndex(x => partOf(x) === partOf(e)) === i).map(e => `<button type="button" class="cr" data-part="${partOf(e)}" aria-pressed="${calOn(partOf(e))}"><span class="on"></span><span><b>${esc(clip(e.goal ? e.title : e.row, 70))}</b><span>${e.when}</span></span></button>`).join('')}</div>`).join('')}</div>
+      <div class="twos">${[['פעם אחת', onceEv(), 1], ['חוזר', againEv(), 2]].map(([t, l, o]) => `<div><p class="k">${pillOf(o)}</p>${l.filter((e, i) => l.findIndex(x => partOf(x) === partOf(e)) === i).map(e => `<button type="button" class="cr" data-part="${partOf(e)}" aria-pressed="${calOn(partOf(e))}"><span class="on"></span><span><b>${esc(clip(e.goal ? e.title : e.row, 70))}</b><span>${e.gwhen || e.when}</span></span></button>`).join('')}</div>`).join('')}</div>
       <p class="k">לאיזה יומן?</p><div class="calk" role="group" aria-label="לאיזה יומן">${calBtns()}</div>
       <details><summary>שסוכן AI יכניס בשבילי</summary><p>הטקסט הזה נותן ל-<a class="lnk" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, ל-<a class="lnk" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> או ל-<a class="lnk" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> את כל התוכנית, ומבקש להראות לפני שיוצרים.</p><div class="nav"><button type="button" class="btn sun" id="agentCopy">להעתיק את הטקסט</button></div><pre dir="rtl" id="agentPre">${esc(agentPrompt())}</pre></details></section>
     ${gs.length || vision() ? signCard() : ''}
@@ -6446,7 +6694,7 @@ function shelfHTML(s) {
   const tile = (x, cls, art = 1) => `<button type="button" class="tile ${cls}" data-shelf="${x[0]}">${art ? pic(draw(x[1], 'shelf'), 's') : ''}<span>${x[2]}</span></button>`;
   const main = find('.track') || find('.kcal'), keys = ['.ksign', '.klet'].map(find).filter(Boolean), links = ['.offs', '.ft'].map(find).filter(Boolean);
   const rows = have.filter(x => x !== main && !keys.includes(x) && !links.includes(x));
-  return `<div class="shelf">${main ? `<button type="button" class="tile t-main" data-shelf="${main[0]}">${pic(draw(main[1], 'shelf'), 's')}<span><b>${main[2]}</b><small>${main[0] === '.kcal' ? 'להכניס את התוכנית ליומן' : 'איך היה השבוע'}</small></span></button>` : ''}<div class="t-keys">${keys.map(x => tile(x, 't-key')).join('')}${fieldTile()}</div><div class="t-rows">${rows.map(x => tile(x, 't-row')).join('')}</div><div class="t-links">${links.map(x => tile(x, 't-link', 0)).join('')}</div></div>`;
+  return `<div class="shelf">${main ? `<button type="button" class="tile t-main" data-shelf="${main[0]}">${pic(draw(main[1], 'shelf'), 's')}<span><b>${main[2]}</b><small>${main[0] === '.kcal' ? 'להכניס את התוכנית ליומן' : 'איך היה השבוע'}</small></span></button>` : ''}<div class="t-keys">${keys.map(x => tile(x, 't-key')).join('')}${zineTile()}${fieldTile()}</div><div class="t-rows">${rows.map(x => tile(x, 't-row')).join('')}</div><div class="t-links">${links.map(x => tile(x, 't-link', 0)).join('')}</div></div>`;
 }
 function fitFinal(s) {
   if (!s.querySelector('#shelf')) { const k = s.querySelector('.kit'); if (!k) return; const g = [...k.querySelectorAll('.kgrid > section')].filter(x => !x.matches('.kcal,.ksign')); g.forEach(x => { const t = x.querySelector('h2')?.textContent || ''; x.id = /מחכה|מספרים/.test(t) ? 'kWho' : /עיניים/.test(t) ? 'kEye' : /במייל/.test(t) ? 'kMail' : /גם זה/.test(t) ? 'kAlso' : ''; });
@@ -6956,6 +7204,7 @@ function singBoth(btn, box, ka, kb, nb) {
 }
 function start(data) {
   const hot = !!(data && data.A); let o = hot ? data : null; if (!o) { try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} }
+  if (location.hash === '#ask') return void location.replace(`https://wa.me/?text=${E(HARDMSG)}`);
   const from = invited(), invite = /[#&]j=/.test(location.hash), coming = /#[bm]=/i.test(location.hash);
   const midway = !hot && !coming && !!o?.A && ((o.step | 0) > 0 || !!o.built);
   const newFrom = !!from && !(o?.A?.from && o.A.from.n === from.n && o.A.from.s === from.s) && from.n !== o?.A?.name;
