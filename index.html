@@ -1925,7 +1925,7 @@ svg.il .dk{cursor:zoom-in}button .dk{cursor:pointer}
 .cycs .wis figcaption{margin-top:8px;font-size:13px;opacity:.72}
 .cycs .wis figcaption span{display:none!important}
 .cycs .cyc-src{margin:4px 0 0;text-align:center;font-size:11px;opacity:.6}
-</style><style>.vf textarea.fld,.vf input.fld{display:block}.vf .mc{top:0;bottom:0;margin-block:auto}</style><style>#ocm *{animation:none!important;transition:none!important}.envmv.up{animation:envup .5s cubic-bezier(.2,.8,.2,1) both}.envmv.dn{animation:envdn .5s cubic-bezier(.2,.8,.2,1) both}@keyframes envup{from{transform:translateY(24px)}to{transform:none}}@keyframes envdn{from{transform:translateY(-24px)}to{transform:none}}</style></head>
+</style><style>.vf textarea.fld,.vf input.fld{display:block}.vf .mc{top:0;bottom:0;margin-block:auto}</style><style>#ocm *{animation:none!important;transition:none!important}.envmv.up{animation:envup .5s cubic-bezier(.2,.8,.2,1) both}.envmv.dn{animation:envdn .5s cubic-bezier(.2,.8,.2,1) both}@keyframes envup{from{transform:translateY(24px)}to{transform:none}}@keyframes envdn{from{transform:translateY(-24px)}to{transform:none}}</style><style>.cg{margin-top:20px}.cgh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.cgh h3{margin:0;font-size:20px;font-weight:700;line-height:1.2}.cgh span{font-size:15px;line-height:1.2;opacity:.72;text-align:end}.cg .gl{margin:8px 0 0}.gr1.cr{width:100%;background:none;border:0;border-top:var(--ln) solid var(--ink);border-radius:0;font:inherit;color:inherit;text-align:start;cursor:pointer;grid-template-columns:30px minmax(0,1fr)}.gr1.cr>span:last-child>span{display:block;font-size:15px;line-height:1.3;margin-top:2px}.cg:last-of-type .gl li:last-child .cr{border-bottom:0}.cgo{position:sticky;bottom:0;margin:20px calc(-1*clamp(20px,4vw,38px)) -28px;padding:14px clamp(20px,4vw,38px) calc(22px + env(safe-area-inset-bottom));background:inherit;border-top:var(--ln) solid var(--ink);border-radius:0 0 30px 30px;display:grid;gap:10px}.cgo .k,.cgo .small,.cgo .v2{margin:0}.btn.cbig{width:100%;min-height:58px;font-size:19px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}.btn.cbig[disabled]{opacity:.45}a.btn.cbig{color:var(--ink)}.gr1.cr,.gr1.cr *{text-decoration:none!important}.gr1.cr[aria-pressed=false]>span:last-child{opacity:.5}</style></head>
 <body>
 <main id="onb">
   <header class="top" id="top"></header>
@@ -8185,39 +8185,36 @@ const arrived = () => { const n = signers().filter(Boolean).join(' ו'); return 
 const signCard = () => { const ok = IN.signedAt && signedAll(); return `<section class="card kc ksign"><div class="kh"><span class="ka">${pic(signArt())}</span><div><h2>${ok ? 'הדף החתום' : 'הדף שלך'}</h2><p>${ok ? `החזון, היעדים והצעדים, עם החתימה מ-${esc(IN.signedAt)}.` : 'החזון, היעדים והצעדים בדף אחד. אפשר לחזור ולחתום כאן.'}</p></div></div><div class="stops">${canSave() ? '<button type="button" class="btn" data-kit="page">תמונה של הדף</button>' : ''}${ok ? '' : '<button type="button" class="btn" data-goto="sign">לחזור ולחתום</button>'}<button type="button" class="btn" data-pledge>${ok ? G('לשתף שחתמתי', 'לשתף שחתמתי', 'לשתף שחתמנו') : G('לשתף שיצאתי לדרך', 'לשתף שיצאתי לדרך', 'לשתף שיצאנו לדרך')}</button></div></section>`; };
 
 /* ================= into the calendar: Google takes events one by one, the iPhone takes a file, and nobody is left guessing which ================= */
-const calKinds = () => [['google', 'Google Calendar', 1], ...(canSave() ? [['apple', IOS ? 'היומן של האייפון' : 'Apple Calendar', IOS ? 1 : 0], ['file', 'Outlook או יומן אחר', 0]] : [])];
-const calBtns = () => calKinds().map(([k, t, sun]) => `<button type="button" class="btn${sun ? ' sun' : ''}" data-cal="${k}">${t}</button>`).join('');
 const gRank = e => (/^f\d/.test(e.id) ? 0 : /^g\d/.test(e.id) ? 1 : /^push/.test(e.id) ? 3 : {plan: 2, score: 3, read: 4, write: 5, letter: 6, sum: 7, half: 8}[e.id] ?? 9);
+const CAL_G = [['go', 'התנעה', 'פעם אחת, בשבוע הראשון'], ['rt', 'רוטינות קבועות', 'חוזרות כל שבוע'], ['an', 'עוגנים מוצעים', 'נקודות בדרך, עד 27.3']];
+const calGroup = e => (/^f\d/.test(e.id) || e.id === 'write' ? 'go' : e.rr ? 'rt' : 'an');
+const calRows = () => { const by = new Map(); allEv().forEach(e => { const k = partOf(e); by.has(k) || by.set(k, []); by.get(k).push(e); });
+  return [...by].map(([k, es]) => { const e = es[0], n = es.length; return {k, g: calGroup(e), r: gRank(e), t: n > 1 ? ({push: 'משימה קטנה לכל שבוע', phases: 'שלבי החורף'}[k] || `${e.title}, ועוד ${n - 1}`) : e.title,
+    w: n > 1 ? (k === 'phases' ? `${n} שורות בראש היומן, לא תופסות זמן` : `${n} תזכורות. הראשונה: ${e.when}`) : (e.rr ? 'חוזר: ' : '') + e.when}; }).sort((a, b) => a.r - b.r); };
+const calFlip = k => { if (k === 'read') IN.readOn = !IN.readOn; else { const off = new Set(IN.calOff || []); off.has(k) ? off.delete(k) : off.add(k); IN.calOff = [...off]; } save(); };
 function calSheet(kind) {
-  if (!planEv().length) return toast('עוד לא נבחר מה להכניס.');
-  if (!kind) return sheet(`<h2>לאיזה יומן?</h2><p>${G('בוחרים את היומן שאתה משתמש בו, וזה נכנס משם.', 'בוחרים את היומן שאת משתמשת בו, וזה נכנס משם.', 'בוחרים את היומן שאתם משתמשים בו, וזה נכנס משם.')}</p><div class="calk">${calBtns()}</div>`, 'low');
-  IN.calKind = kind; save(); did('cal_' + kind);
-  if (kind === 'google') return calGoogle();
-  const ios = IOS && kind === 'apple';
-  sheet(`<h2>${kind === 'apple' ? (IOS ? 'ליומן של האייפון' : 'ל-Apple Calendar') : 'קובץ יומן'}</h2><ol class="cst2">
-    <li>${ios ? 'לוחצים על הכפתור הצהוב. אם נפתחת שאלה, בוחרים ״הצגה״ או ״הורדה״.' : 'לוחצים על הכפתור הצהוב, והקובץ יורד.'}</li>
-    <li>${ios ? 'ירד בלי להיפתח? לוחצים על החץ שליד שורת הכתובת, ואז על הקובץ.' : kind === 'apple' ? 'פותחים את הקובץ מתיקיית ההורדות.' : 'ב-Outlook וברוב היומנים: פותחים את הקובץ ומאשרים.'}</li>
-    <li>${kind === 'file' ? 'ב-Google Calendar במחשב: הגדרות, ״ייבוא וייצוא״, ובוחרים את הקובץ.' : 'ביומן שנפתח בוחרים להוסיף את כל האירועים, ואז לאיזה יומן.'}</li></ol>
-    <div class="nav"><button type="button" class="btn sun" id="icsGo">להוריד את קובץ היומן</button></div>
-    <div class="calq" id="calq" hidden><p class="k">נכנס ליומן?</p><div class="nav"><button type="button" class="btn" data-calok="1">כן, הכול בפנים</button><button type="button" class="btn" data-calok="0">לא הצליח</button></div></div>
-    <p class="small">${kind === 'apple' ? 'היומן שלך הוא Google Calendar? ' : 'Google Calendar מייבא קובץ כזה רק במחשב. '}<button type="button" class="lnk" data-cal="google">להוסיף ישר ל-Google</button></p>`, 'calsh');
-  $('#icsGo').addEventListener('click', async e => { await saveIcs(e.currentTarget); const q = $('#calq'); if (q) { q.hidden = false; q.scrollIntoView({block: 'nearest'}); } });
-  $$('[data-calok]').forEach(b => b.addEventListener('click', () => { const ok = b.dataset.calok === '1'; did(ok ? 'cal_ok' : 'cal_fail'); $('#calq').innerHTML = ok ? '<p class="v2">מעולה. ביום ראשון, 3.1, זה מתחיל.</p>' : `<p>קורה, בעיקר בטלפון. שתי דרכים שעובדות תמיד:</p><div class="nav"><button type="button" class="btn sun" data-cal="google">אחד אחד, ל-Google</button>${canSave() ? '<button type="button" class="btn" data-kit2="pdf">להדפיס במקום</button>' : ''}</div>`; }));
-}
-let gBack = false;
-function calGoogle() {
-  const all = planEv().slice().sort((a, b) => gRank(a) - gRank(b)), L = all.filter(e => gRank(e) < 4 || e.long), X = all.filter(e => !L.includes(e)), isIn = e => !!(IN.gdone || {})[e.id], n = () => L.filter(isIn).length;
-  const say = () => { const e = $('#gN'); if (e) e.textContent = n() === L.length ? 'מה שחייבים כבר בפנים.' : n() ? `${n()} מתוך ${L.length} בפנים.` : ''; };
-  const li = e => `<li><a class="gr1${isIn(e) ? ' in' : ''}" target="_blank" rel="noopener" data-g="${e.id}" href="${esc(gcal(e))}"><span class="on"></span><span><b>${esc(clip(e.part === 'phases' ? `${e.title}, שלב בחורף` : e.title, 70))}</b><span>${e.rr ? 'חוזר: ' : ''}${e.when}</span></span><i>${isIn(e) ? 'שוב' : 'להוסיף'}</i></a></li>`;
-  sheet(`<h2>ל-Google Calendar</h2><p>${L.length === 1 ? 'אירוע אחד' : L.length + ' אירועים'}, אחד אחד. לחיצה פותחת את Google עם הכול מלא, ושם רק ״שמירה״. דקה או שתיים.</p><p class="k" id="gN" role="status"></p>
-    <ol class="gl">${L.map(li).join('')}</ol>${X.length ? `<details class="gx"><summary>עוד ${X.length}, למי שרוצה: שלבי החורף, חצי הדרך והסיכום${X.some(e => e.id === 'rest') ? ', ומה עם השאר' : ''}</summary><ol class="gl">${X.map(li).join('')}</ol></details>` : ''}
-    <p class="small">באירוע שחוזר כדאי לוודא, לפני השמירה, שכתוב שהוא חוזר.${canSave() ? ' במחשב אפשר גם לייבא הכול בבת אחת: <button type="button" class="lnk" data-cal="file">קובץ יומן</button>.' : ''}</p>`, 'calsh');
-  say();
-  $$('[data-g]').forEach(a => a.addEventListener('click', () => { IN.gdone = Object.assign({}, IN.gdone, {[a.dataset.g]: 1}); save(); mark('exported', 'google'); setTimeout(() => { if (!a.isConnected) return; a.classList.add('in'); a.querySelector('i').textContent = 'שוב'; say(); }, 500); }));
-  if (!gBack) { gBack = true; document.addEventListener('visibilitychange', () => { if (!document.hidden) $('.gl .gr1:not(.in)')?.scrollIntoView({block: 'center', behavior: calm() ? 'auto' : 'smooth'}); }); }
+  if (!allEv().length) return toast('עוד לא נבחר מה להכניס.');
+  const goog = kind === 'google' || !canSave(); if (kind) { IN.calKind = kind; save(); } did('cal_' + (goog ? 'google' : 'file'));
+  const rows = calRows(), row = r => `<li><button type="button" class="gr1 cr${calOn(r.k) ? ' in' : ''}" data-cp="${esc(r.k)}" aria-pressed="${calOn(r.k)}"><span class="on"></span><span><b>${esc(clip(r.t, 70))}</b><span>${esc(r.w)}</span></span></button></li>`;
+  sheet(`<h2>להכניס ליומן</h2><p>מסמנים מה נכנס. הכפתור למטה מכניס את כל מה שמסומן.</p>
+    ${CAL_G.map(([g, t, s]) => { const L = rows.filter(r => r.g === g); return L.length ? `<section class="cg"><div class="cgh"><h3>${t}</h3><span>${s}</span></div><ol class="gl">${L.map(row).join('')}</ol></section>` : ''; }).join('')}
+    <div class="cgo" id="cgo"></div>`, 'calsh nofit');
+  const foot = () => { const box = $('#cgo'); if (!box) return;
+    if (goog) { const all = planEv().slice().sort((a, b) => gRank(a) - gRank(b)), isIn = e => !!(IN.gdone || {})[e.id], must = all.filter(e => gRank(e) < 4 || e.long), L = must.some(e => !isIn(e)) ? must : all, left = L.filter(e => !isIn(e)), e = left[0], more = L !== must;
+      box.innerHTML = !all.length ? '<p class="k" role="status">לא סומן כלום.</p>' : !e ? '<p class="v2" role="status">הכול בפנים, ב-Google.</p>'
+        : `<p class="k" role="status">${more ? `מה שחייבים כבר בפנים. נשארו ${left.length}, למי שרוצה. הבא: ${esc(clip(e.title, 44))}` : `הבא, ${L.length - left.length + 1} מתוך ${L.length}: ${esc(clip(e.title, 44))}`}</p><a class="btn${more ? '' : ' sun'} cbig" id="gNext" target="_blank" rel="noopener" href="${esc(gcal(e))}">להוסיף ל-Google</a><p class="small">Google מקבל אירוע אחד בכל פעם: הוא נפתח מלא, ושם רק ״שמירה״.${canSave() ? ' יומן אחר? <button type="button" class="lnk" data-cal="file">קובץ אחד עם הכול</button>' : ''}</p>`;
+      $('#gNext')?.addEventListener('click', () => { IN.gdone = Object.assign({}, IN.gdone, {[e.id]: 1}); save(); mark('exported', 'google'); setTimeout(foot, 700); }); return; }
+    const n = planEv().length;
+    box.innerHTML = `<p class="k" role="status">${!n ? 'לא סומן כלום.' : n === 1 ? 'אירוע אחד נכנס ליומן.' : `${n} אירועים נכנסים ליומן.`}</p><button type="button" class="btn sun cbig" id="calGo"${n ? '' : ' disabled'}>להכניס ליומן</button>
+      <div class="calq" id="calq" hidden><p class="k">נכנס ליומן?</p><div class="nav"><button type="button" class="btn" data-calok="1">כן, הכול בפנים</button><button type="button" class="btn" data-calok="0">לא הצליח</button></div></div>
+      <p class="small">נפתח קובץ יומן אחד, ושם בוחרים להוסיף הכול. ביומן של Google זה לא נפתח? <button type="button" class="lnk" data-cal="google">להוסיף ישר ל-Google</button></p>`;
+    $('#calGo')?.addEventListener('click', async ev => { await saveIcs(ev.currentTarget); const q = $('#calq'); if (q) { q.hidden = false; q.scrollIntoView({block: 'nearest'}); } });
+    $$('[data-calok]').forEach(b => b.addEventListener('click', () => { const ok = b.dataset.calok === '1'; did(ok ? 'cal_ok' : 'cal_fail'); $('#calq').innerHTML = ok ? '<p class="v2">מעולה. ביום ראשון, 3.1, זה מתחיל.</p>' : `<p>קורה, בעיקר בטלפון. שתי דרכים שעובדות תמיד:</p><div class="nav"><button type="button" class="btn sun" data-cal="google">ישר ל-Google</button>${canSave() ? '<button type="button" class="btn" data-kit2="pdf">להדפיס במקום</button>' : ''}</div>`; })); };
+  $$('[data-cp]').forEach(b => b.addEventListener('click', () => { calFlip(b.dataset.cp); const on = calOn(b.dataset.cp); b.classList.toggle('in', on); b.setAttribute('aria-pressed', on); foot(); }));
+  foot();
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-cal],[data-calopen]'); if (b) { e.preventDefault(); return calSheet(b.dataset.cal || IN.calKind || ''); }
+  const b = e.target.closest('[data-cal],[data-calopen]'); if (b) { e.preventDefault(); return calSheet(b.dataset.cal || ''); }
   const k = e.target.closest('[data-kit2]'); if (k) busyBtn(k, () => saveKit(k.dataset.kit2));
 });
 
@@ -8543,7 +8540,7 @@ function finalHTML() {
     ${['q', 'y'].some(myLetter) ? `<section class="card kc klet"><div class="kh"><span class="ka">${pic(patchBack({key: 'env'}) + envelope(), 's')}</span><div><h2>המכתבים שלך</h2><p>מה כתבת, ומתי זה נפתח.</p></div></div><div class="stops">${['q', 'y'].filter(myLetter).map(k => `<button type="button" class="btn" data-letter="${k}">${lname(k)}, ${ldate(k)}</button>`).join('')}</div></section>` : ''}
     <section class="card kc kcal"><div class="kh"><span class="ka">${pic(leafCal())}</span><div><h2>הכול ביומן</h2><p id="calSay" role="status"></p></div></div>
       <div class="twos">${[['פעם אחת', onceEv(), 1], ['חוזר', againEv(), 2]].map(([t, l, o]) => `<div><p class="k">${pillOf(o)}</p>${l.filter((e, i) => l.findIndex(x => partOf(x) === partOf(e)) === i).map(e => `<button type="button" class="cr" data-part="${partOf(e)}" aria-pressed="${calOn(partOf(e))}"><span class="on"></span><span><b>${esc(clip(e.goal ? e.title : e.row, 70))}</b><span>${e.gwhen || e.when}</span></span></button>`).join('')}</div>`).join('')}</div>
-      <p class="k">לאיזה יומן?</p><div class="calk" role="group" aria-label="לאיזה יומן">${calBtns()}</div>
+      <div class="calk"><button type="button" class="btn sun" data-calopen>להכניס ליומן</button></div>
       <details><summary>שסוכן AI יכניס בשבילי</summary><p>הטקסט הזה נותן ל-<a class="lnk" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, ל-<a class="lnk" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> או ל-<a class="lnk" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> את כל התוכנית, ומבקש להראות לפני שיוצרים.</p><div class="nav"><button type="button" class="btn sun" id="agentCopy">להעתיק את הטקסט</button></div><pre dir="rtl" id="agentPre">${esc(agentPrompt())}</pre></details></section>
     ${gs.length || vision() ? signCard() : ''}
     ${alsoList().length ? kcard('nevet', 'גם זה חשוב לי', 'בלי משימות. פעם בחודש מסתכלים, ובאביב אפשר להחליף.', `<ul class="alsol">${alsoList().map(t => `<li>${esc(t)}</li>`).join('')}</ul>`) : ''}
