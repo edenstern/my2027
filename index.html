@@ -1925,7 +1925,7 @@ svg.il .dk{cursor:zoom-in}button .dk{cursor:pointer}
 .cycs .wis figcaption{margin-top:8px;font-size:13px;opacity:.72}
 .cycs .wis figcaption span{display:none!important}
 .cycs .cyc-src{margin:4px 0 0;text-align:center;font-size:11px;opacity:.6}
-</style><style>.vf textarea.fld,.vf input.fld{display:block}.vf .mc{top:0;bottom:0;margin-block:auto}</style></head>
+</style><style>.vf textarea.fld,.vf input.fld{display:block}.vf .mc{top:0;bottom:0;margin-block:auto}</style><style>#ocm *{animation:none!important;transition:none!important}.envmv.up{animation:envup .5s cubic-bezier(.2,.8,.2,1) both}.envmv.dn{animation:envdn .5s cubic-bezier(.2,.8,.2,1) both}@keyframes envup{from{transform:translateY(24px)}to{transform:none}}@keyframes envdn{from{transform:translateY(-24px)}to{transform:none}}</style></head>
 <body>
 <main id="onb">
   <header class="top" id="top"></header>
@@ -3594,7 +3594,32 @@ function fitBox(inner, pad = 0) {
   return {x: b.x + b.width / 2 - side / 2, y: b.y + b.height - side * (1 - pad), s: side, bx: b.x, by: b.y, bw: b.width, bh: b.height};
 }
 function picFit(inner, cls, pad) { const v = fitBox(inner, pad); return `<svg class="il${cls ? ' ' + cls : ''}" viewBox="${f1(v.x)} ${f1(v.y)} ${f1(v.s)} ${f1(v.s)}" aria-hidden="true">${inner}</svg>`; }
-const pic = (inner, cls = '') => `<svg class="il${cls ? ' ' + cls : ''}" viewBox="0 0 200 200" aria-hidden="true">${inner}</svg>`;
+const OCM = new Map(); let ocHost = null;
+const inkBox = g => { const sv = g.ownerSVGElement, inv = sv.getScreenCTM().inverse(); let L = 1e9, T = 1e9, R = -1e9, B = -1e9;
+  const box = (q, m) => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] of [[q.x, q.y], [q.x + q.width, q.y], [q.x, q.y + q.height], [q.x + q.width, q.y + q.height]]) { const X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f; a = Math.min(a, X); b = Math.min(b, Y); c = Math.max(c, X); d = Math.max(d, Y); } return [a, b, c, d]; };
+  g.querySelectorAll('path,circle,ellipse,rect,line,polygon,polyline').forEach(e => { if (e.closest('clipPath,defs,mask,pattern')) return;
+    const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return; if ((cs.fill === 'none' || +cs.fillOpacity === 0) && (cs.stroke === 'none' || +cs.strokeOpacity === 0)) return;
+    for (let a = e; a && a !== sv; a = a.parentNode) if (+getComputedStyle(a).opacity === 0) return;
+    let bb; try { bb = e.getBBox(); } catch (x) { return; } if (!bb.width && !bb.height) return;
+    const sw = cs.stroke === 'none' ? 0 : parseFloat(cs.strokeWidth) / 2 || 0; let q = box({x: bb.x - sw, y: bb.y - sw, width: bb.width + 2 * sw, height: bb.height + 2 * sw}, inv.multiply(e.getScreenCTM()));
+    for (let a = e; a && a !== sv; a = a.parentNode) { const m = /#([^)"']+)/.exec(a.getAttribute('clip-path') || ''); if (!m) continue; const c = sv.querySelector('#' + CSS.escape(m[1])); if (!c) continue;
+      let k = [1e9, 1e9, -1e9, -1e9]; const am = inv.multiply(a.getScreenCTM()); [...c.children].forEach(ch => { try { const w = box(ch.getBBox(), am); k = [Math.min(k[0], w[0]), Math.min(k[1], w[1]), Math.max(k[2], w[2]), Math.max(k[3], w[3])]; } catch (x) {} });
+      if (k[2] > k[0]) q = [Math.max(q[0], k[0]), Math.max(q[1], k[1]), Math.min(q[2], k[2]), Math.min(q[3], k[3])]; }
+    if (q[2] <= q[0] || q[3] <= q[1]) return; L = Math.min(L, q[0]); T = Math.min(T, q[1]); R = Math.max(R, q[2]); B = Math.max(B, q[3]); });
+  return R < L ? null : [L, T, R, B]; };
+const onPatch = inner => {                                   /* whatever stands on a patch stands in the middle of it */
+  if (!inner.startsWith('<path class="pbk"')) return inner;
+  const cut = inner.indexOf('/>') + 2, patch = inner.slice(0, cut), art = inner.slice(cut); if (!art) return inner;
+  let d = OCM.get(art);
+  if (d === undefined) { d = ''; try {
+    if (!ocHost) { ocHost = document.createElement('div'); ocHost.id = 'ocm'; ocHost.setAttribute('aria-hidden', 'true'); ocHost.style.cssText = 'position:fixed;left:-420px;top:0;width:200px;height:200px;opacity:0;pointer-events:none;overflow:hidden'; }
+    if (!ocHost.isConnected) document.body.appendChild(ocHost);
+    ocHost.innerHTML = `<svg class="il" viewBox="0 0 200 200">${patch}<g>${art}</g></svg>`;
+    const s = ocHost.firstChild, a = s.firstChild.getBBox(), q = inkBox(s.lastChild); ocHost.innerHTML = '';
+    if (q) { const x = a.x + a.width / 2 - (q[0] + q[2]) / 2, y = a.y + a.height / 2 - (q[1] + q[3]) / 2; if (Math.abs(x) > 1 || Math.abs(y) > 1) d = ` transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"`; }
+  } catch (e) { d = ''; } if (OCM.size > 300) OCM.clear(); OCM.set(art, d); }
+  return `${patch}<g class="oc"${d}>${art}</g>`; };
+const pic = (inner, cls = '') => `<svg class="il${cls ? ' ' + cls : ''}" viewBox="0 0 200 200" aria-hidden="true">${onPatch(inner)}</svg>`;
 const H1 = (a, b, cls = '') => `<h1${cls ? ` class="${cls}"` : ''}>${a}${b ? `${a ? (/\brow\b/.test(cls) ? ' ' : ' <br>') : ''}<span class="pl">${b}</span>` : ''}</h1>`;
 const ico = d => `<svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const I = {
@@ -9195,7 +9220,7 @@ function wireWait() {
 /* sealing: both envelopes close in front of the writer */
 let chx = null;
 function chime(f = 880) { if (!AMB.isOn()) return; try { chx = chx || new (window.AudioContext || window.webkitAudioContext)(); const t = chx.currentTime, o = chx.createOscillator(), g = chx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.1, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + 1.4); o.connect(g); g.connect(chx.destination); o.start(t); o.stop(t + 1.5); } catch (e) {} }
-const envPic = open => pic(patchBack({key: 'env'}) + envelope(open));
+const envPic = (open, mv) => pic(patchBack({key: 'env'}) + (mv && !calm() ? `<g class="envmv ${open ? 'dn' : 'up'}">${envelope(open)}</g>` : envelope(open)));
 function sealHTML() {
   const L = ['q', 'y'].filter(myLetter);
   return `<div class="sealw">${H1(L.length > 1 ? G('שני מכתבים ממך,', 'שני מכתבים ממך,', 'שני מכתבים מכם,') : G('מכתב ממך,', 'מכתב ממך,', 'מכתב מכם,'), G('אליך', 'אלייך', 'אליכם'), 'm')}
@@ -9204,7 +9229,7 @@ function sealHTML() {
 }
 function wireSeal(el) {
   if (!IN.sealed) { IN.sealed = today(); save(); }
-  [...el.querySelectorAll('.env2')].forEach((e, i) => setTimeout(() => { if (!e.isConnected) return; e.innerHTML = envPic(0); e.animate?.([{transform: 'none'}, {transform: 'scale(1.1)', offset: .4}, {transform: 'none'}], {duration: 520, easing: 'ease-out'}); chime(i ? 1175 : 880); }, calm() ? 0 : 800 + i * 800));
+  [...el.querySelectorAll('.env2')].forEach((e, i) => setTimeout(() => { if (!e.isConnected) return; e.innerHTML = envPic(0, 1); e.animate?.([{transform: 'none'}, {transform: 'scale(1.1)', offset: .4}, {transform: 'none'}], {duration: 520, easing: 'ease-out'}); chime(i ? 1175 : 880); }, calm() ? 0 : 800 + i * 800));
 }
 /* opening one: from the last screen, or from the link in the calendar, also on a phone that never saw the app */
 let letterIn = null;
@@ -9231,7 +9256,7 @@ function openLetter(o) {
   d.querySelector('#lxWait')?.addEventListener('click', () => d.close());
   b.addEventListener('click', () => {
     if (!box.hidden) return d.close();
-    b.disabled = true; env.innerHTML = envPic(1); env.animate?.([{transform: 'none'}, {transform: 'translateY(-8px) scale(1.06)', offset: .4}, {transform: 'none'}], {duration: 600}); letterSong(o.s);
+    b.disabled = true; env.innerHTML = envPic(1, 1); env.animate?.([{transform: 'none'}, {transform: 'translateY(-8px) scale(1.06)', offset: .4}, {transform: 'none'}], {duration: 600}); letterSong(o.s);
     setTimeout(() => { if (!d.open) return; env.classList.add('gone'); box.hidden = false; d.querySelector('.lxn').textContent = ''; box.animate?.([{opacity: 0, transform: 'translateY(18px)'}, {opacity: 1, transform: 'none'}], {duration: calm() ? 0 : 900, easing: 'ease-out'}); d.querySelector('#lxWait')?.remove(); b.textContent = 'לסגור'; b.className = 'btn main wide'; b.disabled = false; }, calm() ? 0 : 750);
     did('letter_' + k);
   });
