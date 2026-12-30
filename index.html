@@ -5255,7 +5255,7 @@ function welcomeBack(go, keep) {
 /* before the first question: what stays here, what is asked for, and two equal ways to go on */
 let asking = null; /* the question waits while someone reads the small print */
 /* ================= the address at the door: once, before the first question ================= */
-const MAIL_SAY = 'המייל נשמר אצל Eden Stern Studio לרישום לחוויה, ולא מועבר לאף אחד.';
+const MAIL_SAY = 'המייל נשמר אצל Eden Stern Studio בשביל התזכורת, ולא מועבר לאף אחד.';
 const MAIL_ASK = 'אשמח לקבל מ-Eden Stern Studio רעיונות והצעות שמתאימים ליעדים שלי';
 const TYPOS = {'gmail.con': 'gmail.com', 'gmial.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gnail.com': 'gmail.com', 'hotmail.con': 'hotmail.com', 'walla.con': 'walla.com'};
 /* without the tick there is an address and nothing else */
@@ -5276,13 +5276,13 @@ function mailSend() {
 }
 function mailGate(next) {
   if (!GATE || A.mail) return next();
-  did('gate');
-  sheet(`<div class="mailart" aria-hidden="true">${pic(patchBack({key: 'env'}) + envelope())}</div><h2>על שם מי השדה?</h2>
+  did('gate'); let gone = 0;
+  sheet(`<div class="mailart" aria-hidden="true">${pic(patchBack({key: 'env'}) + envelope())}</div><h2>${IN.letter ? 'ב-27.3 נפתח המכתב שלך' : 'ב-27.3 נגמרים 12 השבועות'}</h2><p class="lead">${IN.letter ? 'נשלח לך מייל באותו בוקר, שלא יישאר סגור.' : 'נשלח לך מייל באותו בוקר, לבדוק מה מהיעדים קרה.'}</p>
     <form id="gate" novalidate><label class="k" for="gm">המייל שלך</label><input class="fld" type="email" id="gm" autocomplete="email" inputmode="email" enterkeyhint="go" dir="ltr" maxlength="120" placeholder="name@gmail.com">
     <p class="err" id="gerr" role="status"></p>
     <label class="aiopt"><input type="checkbox" id="gk"><span>${MAIL_ASK}</span></label>
-    <div class="nav"><button type="submit" class="btn sun wide">לפתוח את השדה</button></div></form>
-    <p class="small fine">${MAIL_SAY} ${legal('privacy', 'פרטיות')}</p>`, 'low');
+    <div class="nav"><button type="submit" class="btn sun wide">להזכיר לי ב-27.3</button></div></form>
+    <p class="small fine">${MAIL_SAY} ${legal('privacy', 'פרטיות')}</p>`, 'low', () => { if (!gone) { gone = 1; next(); } }); { const d = $('#sheet'), x = d.querySelector('.x'); if (x) x.hidden = true; d.onclick = null; d.oncancel = e => e.preventDefault(); }
   let warned = '';
   $('#gate').addEventListener('submit', e => {
     e.preventDefault();
@@ -5293,7 +5293,7 @@ function mailGate(next) {
       warned = m; say(`<button type="button" class="lnk" id="gfix">התכוונת ל־<bdi dir="ltr">${esc(u + '@' + TYPOS[d])}</bdi>?</button>`);
       $('#gfix').onclick = () => { f.value = u + '@' + TYPOS[d]; say(''); f.focus(); }; return;
     }
-    A.mail = m; A.mk = $('#gk').checked; did('mail'); if (A.mk) did('mail_yes'); save(); mailSend(); closeSheet(); next();
+    A.mail = m; A.mk = $('#gk').checked; did('mail'); if (A.mk) did('mail_yes'); save(); mailSend(); gone = 1; $('#sheet').oncancel = null; closeSheet(); next();
   });
 }
 /* ================= doing it with Claude: who, that they chose it, and that they finished. Never what they wrote there ================= */
@@ -5683,7 +5683,7 @@ let many = null; function howMany() { const put = () => { const e = $('#many'); 
 const footHTML = () => `<p class="small legal">${legal('privacy', 'פרטיות')} ${legal('terms', 'תנאים')} ${legal('accessibility', 'נגישות')}</p>`;
 const introHTML = () => posterHTML(`${H1('איזו שנה', 'הייתה לך?')}
   <p>${PAIR?.role === 'b' && !built ? `${PAIR.pn ? esc(PAIR.pn) + pg(' מזמין אותך', ' מזמינה אותך', ' מזמין/ה אותך') : 'הוזמנת'} לעשות את זה יחד: כל אחד עונה לבד מהטלפון שלו, ובסוף מגלים יחד מה דומה, מה שונה, ומה כל אחד ראה בשני. 10 שאלות, ויוצאים גם עם תוכנית ל-2027.` : A.from ? `קיבלת את זה באהבה מ${/^[א-ת]/.test(A.from.n) ? '' : '-'}${esc(A.from.n)}. שם יצאה שנת ${SP[A.from.s].d}. עכשיו תורך: 10 שאלות על 2026, ותוכנית לשלושה חודשים ביומן.` : '10 שאלות על 2026, ואז מחליטים מה רוצים מ-2027.'}</p>
-  <p class="small"><span id="many"></span>בסוף יש לך תוכנית לשלושה חודשים, ביומן. 15 דקות, ${GATE ? 'נכנסים עם מייל' : 'בלי הרשמה'}.${INAPP ? ' כדי לשמור תמונות ולענות בקול, כדאי לפתוח את הדף בדפדפן הרגיל.' : ''}</p>
+  <p class="small"><span id="many"></span>בסוף יש לך תוכנית לשלושה חודשים, ביומן. 15 דקות, בלי הרשמה.${INAPP ? ' כדי לשמור תמונות ולענות בקול, כדאי לפתוח את הדף בדפדפן הרגיל.' : ''}</p>
   <div class="nav">${built ? '<button type="button" class="btn main" id="obOpen">לשדה שלי</button><button type="button" class="btn" data-wipe>להתחיל מחדש</button>' : `<button type="button" class="btn main" id="obStart">${step || A.name ? 'להמשיך' : 'להתחיל'}</button>`}</div>${footHTML()}`, '<p class="brand">יוצאים ל-2027</p>', ' low home');
 /* before the first question: what they will leave with, and how it goes */
 const FAR_SITE = 'https://edenstern.github.io/my2027/', FAR_CLAUDE_TXT = 'את זה עושים באתר: כל אחד מקבל קישור משלו, ובסוף רואים הכול זה לצד זה.';
@@ -6047,7 +6047,7 @@ function wireOnb(id, dir) {
     if (typeof t === 'string' && atRisk(t) && !RUN.cared) { RUN.cared = 1; return care(on); }
     if (!(DUO?.on && (id === 'hard' || id === 'proud')) && deepStep(id)) return; on();
   });
-  $('#obStart')?.addEventListener('click', () => { const n = () => mailGate(() => go(abPick() === 'b' ? STEPS.indexOf('prep') : 1)); A.ok && A.ok.v === CONSENT ? n() : consent(n); });
+  $('#obStart')?.addEventListener('click', () => { const n = () => go(abPick() === 'b' ? STEPS.indexOf('prep') : 1); A.ok && A.ok.v === CONSENT ? n() : consent(n); });
   $('#prepNext')?.addEventListener('click', () => go(step + 1)); if ($('#opn')) wireFilm(); else { clearTimeout(flT); document.body.classList.remove('inFilm'); }
   $$('[data-cl]').forEach(b => b.addEventListener('click', async () => {
     const on = b.dataset.cl === '1', say = t => { const e = $('#aiSay'); if (e) e.textContent = t; }, mark1 = v => { IN.cl = v; save(); $$('[data-cl]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.cl === v)); }; if (!on) { mark1(0); return say('הכול נשאר במכשיר.'); }
@@ -8794,7 +8794,7 @@ function slides() {
   add('wow', 7, K.almond, wowHTML, {cls: 'full wowsl', off: () => !goals().length && !vision(), init: wireWow, next: 'להמשיך'});
   add('seal', 7, '#FBE7A6', sealHTML, {cls: 'up seals', off: () => !letterTxt() && !yearTxt(), init: wireSeal, next: 'להמשיך'});
   add('gift', 7, K.almond, giftSlide, {cls: 'up gsl', off: () => !PAIR || !!PAIR.gift?.done, init: wireGiftSlide, fwd: () => (PAIR && !PAIR.gift?.done ? (giftCard(), true) : false), next: () => (PAIR?.gift?.done ? 'להמשיך' : 'לכתוב את המכתב')});
-  add('final', 7, SKIES.winter.sky, () => finalHTML(), {cls: 'full end', init: wireFinal});
+  add('final', 7, SKIES.winter.sky, () => finalHTML(), {cls: 'full end', init: (...a) => { wireFinal(...a); setTimeout(() => { if (SL[idx]?.id === 'final' && !$('#sheet').open ) mailGate(() => {}); }, 2600); }});
   /* the short way keeps what turns a talk into a plan */
   const SHORT = ['field', 'fieldB', 'scores', 'vision', 'pick', 'steps', 'steps1', 'steps2', 'week', 'weeks', 'me27', 'sign', 'road', 'wow', 'seal', 'gift', 'final'];
   return IN.route === 'short' ? S.filter(x => SHORT.includes(x.id)).map(x => Object.assign(x, {tm: 0})) : S;
