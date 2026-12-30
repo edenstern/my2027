@@ -1901,7 +1901,7 @@ svg.il .dk{cursor:zoom-in}button .dk{cursor:pointer}
 #sheet:has(#gate) .shin{margin-block:auto 0}
 #gate .gno{margin:10px 0 0;text-align:center}
 @media (max-height:520px){#sheet:has(#gate) .mailart{display:none}#sheet:has(#gate) .shin{padding-block:18px 14px}#sheet:has(#gate) .shin h2{font-size:26px;margin-bottom:8px}#gate .aiopt{margin-top:8px}#gate .nav{margin-top:10px}}
-</style></head>
+</style><style>.ywlater{margin:10px 0 0;text-align:center;font-size:15px}.ywlater .lnk{text-align:center}</style></head>
 <body>
 <main id="onb">
   <header class="top" id="top"></header>
@@ -4840,7 +4840,7 @@ const writeDay = () => { const d = new Date(2027, 0, 2), t = inDays(1); return y
 const readDay = () => { if (vision()) return [2027, 1, 3]; const w = writeDay(), d = new Date(w[0], w[1] - 1, w[2] + 1), s = new Date(2027, 0, 3); return ymdOf(d > s ? d : s); };
 /* every event says whether it happens once or comes back, and has a name that never changes */
 /* every event in the calendar says which goal it serves */
-const goalTag = i => { const g = String(IN['g' + i] || '').split('\n')[0].trim(); let t = g.split(/\s*(?:[,:](?!\d)|[;(|–—])\s*|\s+-\s+|\.\s+|\s+(?:כדי|כך ש)\s*/)[0].trim(); if (t.length < 3) t = g; if (t.length > 26) { const w = t.split(/\s+/); t = w.shift(); while (w.length && (t + ' ' + w[0]).length <= 26) t += ' ' + w.shift(); t += '…'; } return t.replace(/[.!?]+$/, ''); };
+const planName = () => clip(String(IN['nm-plan'] || '').trim(), 40) || 'סיכום שבוע ותכנון הבא'; const goalTag = i => { const own = String(IN['nm-g' + i] || '').trim(); if (own) return clip(own, 40); const g = String(IN['g' + i] || '').split('\n')[0].trim(); let t = g.split(/\s*(?:[,:](?!\d)|[;(|–—])\s*|\s+-\s+|\.\s+|\s+(?:כדי|כך ש)\s*/)[0].trim(); if (t.length < 3) t = g; if (t.length > 26) { const w = t.split(/\s+/); t = w.shift(); while (w.length && (t + ' ' + w[0]).length <= 26) t += ' ' + w.shift(); t += '…'; } return t.replace(/[.!?]+$/, ''); };
 /* ================= the words in the calendar: the title says what to do now, the text says how to start,
    and the four hard weeks of the line (3 to 6) each get a morning with a new voice and one small thing to do ================= */
 const ONE_OF = {אימונים: 'אימון', שיעורים: 'שיעור', ריצות: 'ריצה', הליכות: 'הליכה', מפגשים: 'מפגש', פוסטים: 'פוסט', ערבים: 'ערב', בקרים: 'בוקר'};
@@ -4896,7 +4896,7 @@ const AGAIN = {
   week: () => goals().map(i => { const d = daysOf(i); return {id: 'g' + i, row: has('s', i) || IN['g' + i], when: whenTxt(i), title: goalTitle(i, has('s', i) || IN['g' + i], hourOf(i), minOf(i)), goal: 1, date: [2027, 1, 3 + d[0]], t: hourOf(i), min: minOf(i), rr: `${d.length === 7 ? 'FREQ=DAILY' : `FREQ=WEEKLY;BYDAY=${d.map(x => BY[x]).join()}`};UNTIL=${GOALEND}`, desc: goalDesc(i, has('s', i) || IN['g' + i])}; }),
   read: () => { const t = layout().T.read || IN.rt2 || '21:45'; return [{id: 'read', row: 'לקרוא את החזון כל ערב, לא חובה', when: `כל ערב ב-${t}`, title: 'לקרוא את החזון לפני השינה', date: readDay(), t, min: 5, now: 1, rr: `FREQ=DAILY;UNTIL=${GOALEND}`, desc: `${calVision() ? `״${calVision()}״\n\n` : vision() ? `החזון שלי שמור באפליקציה:\n${HOME()}\n\n` : ''}קוראים, מדמיינים דקה, וזהו. לא כותבים שוב.`}]; },
   /* the score and the plan are one short weekly meeting, as the method does it */
-  plan: () => { const d = sesDay(), t = layout().T.plan || '20:00', n = weekTotal(), gs = goals(); return [{id: 'plan', row: 'ציון ותכנון, פעם בשבוע', when: `כל יום ${DAYS[d]} ב-${t}`, title: 'לתת ציון ולתכנן שבוע, 20 דק׳', date: [2027, 1, 3 + d], t, min: 20, rr: `FREQ=WEEKLY;BYDAY=${BY[d]};UNTIL=${UNTIL}`, desc: [`1. ציון לשבוע שעבר: ${n ? `כמה מתוך ${n} קרו? ${Math.ceil(n * .85)} ומעלה = שבוע מצוין.` : 'מה קרה ומה לא.'}\nשבועיים ברצף מתחת ל-65%? מקטינים את הצעד, לא את היעד.\n(בפעם הראשונה מדלגים על זה.)`, gs.length ? `2. השבוע הקרוב:\n${gs.map(i => `• ${goalTag(i)}, ${whenTxt(i)}`).join('\n')}` : '2. מה נכנס השבוע, ובאיזו שעה.', calVision() ? `3. לקרוא פעם אחת את החזון:\n״${calVision()}״` : vision() ? '3. לקרוא פעם אחת את החזון, באפליקציה.' : ''].filter(Boolean).concat('״אם אתה מאמין שיכולים לקלקל, תאמין שיכולים לתקן.״ (רבי נחמן)').join('\n\n')}]; },
+  plan: () => { const d = sesDay(), t = layout().T.plan || '20:00', n = weekTotal(), gs = goals(); return [{id: 'plan', row: `${planName()}, פעם בשבוע`, when: `כל יום ${DAYS[d]} ב-${t}`, title: IN['nm-plan'] ? `${planName()}, 20 דק׳` : 'לתת ציון ולתכנן שבוע, 20 דק׳', date: [2027, 1, 3 + d], t, min: 20, rr: `FREQ=WEEKLY;BYDAY=${BY[d]};UNTIL=${UNTIL}`, desc: [`1. ציון לשבוע שעבר: ${n ? `כמה מתוך ${n} קרו? ${Math.ceil(n * .85)} ומעלה = שבוע מצוין.` : 'מה קרה ומה לא.'}\nשבועיים ברצף מתחת ל-65%? מקטינים את הצעד, לא את היעד.\n(בפעם הראשונה מדלגים על זה.)`, gs.length ? `2. השבוע הקרוב:\n${gs.map(i => `• ${goalTag(i)}, ${whenTxt(i)}`).join('\n')}` : '2. מה נכנס השבוע, ובאיזו שעה.', calVision() ? `3. לקרוא פעם אחת את החזון:\n״${calVision()}״` : vision() ? '3. לקרוא פעם אחת את החזון, באפליקציה.' : ''].filter(Boolean).concat('״אם אתה מאמין שיכולים לקלקל, תאמין שיכולים לתקן.״ (רבי נחמן)').join('\n\n')}]; },
   score: () => [],
   /* the things that are not one of the three: a line at the top of one day a month, so they are seen and take no time */
   rest: () => (alsoList().length ? [{id: 'rest', row: 'מה עם השאר? פעם בחודש', when: 'בשישי האחרון בחודש, בלי לתפוס זמן', title: 'להציץ: מה עוד חשוב לי', date: [2027, 1, 29], to: [2027, 1, 30], rr: 'FREQ=MONTHLY;BYDAY=-1FR;UNTIL=20270327', desc: `גם זה חשוב לי:\n${alsoList().map(t => `• ${t}`).join('\n')}\n\nלא משימות. רק להסתכל: משהו מזה מתחיל לדחוף? באביב אפשר להחליף בו אחד מהמובילים.`}] : [])
@@ -5054,18 +5054,18 @@ const goalFwd = () => { if (gq >= ASK.length - 1) return false; gq++; wireGoal.p
 /* ================= her week, before it goes into any calendar: when she is busy, what lands where, nothing on top of anything ================= */
 const WTONE = [K.almond, '#FBE7A6', '#E6E4BE'], DAYL = 'אבגדהוש';
 const daysShort = d => (d.length === 7 ? 'כל יום' : d.map(x => DAYL[x] + '׳').join(', '));
-const weekRows = () => { const gs = goals(), P = layout(); return [...gs.map((i, n) => ({k: 'g' + i, c: WTONE[n], name: goalTag(i), days: daysOf(i), t: P.T['g' + i], n: minOf(i)})), {k: 'plan', c: K.iris, name: 'ציון ותכנון', days: [sesDay()], t: P.T.plan, n: 20}]; };
+const weekRows = () => { const gs = goals(), P = layout(); return [...gs.map((i, n) => ({k: 'g' + i, c: WTONE[n], name: goalTag(i), days: daysOf(i), t: P.T['g' + i], n: minOf(i)})), {k: 'plan', c: K.iris, name: planName(), days: [sesDay()], t: P.T.plan, n: 20}]; };
 function weekHTML() {
   const P = layout(), R = weekRows(), off = offDays(), n = weekTotal(), good = Math.ceil(n * .85);
   const seg = (lab, name, opts, cur) => `<div class="ywp stay"><span class="k">${lab}</span><div class="seg" role="group" aria-label="${lab}">${opts.map(o => `<button type="button" data-${name}="${o[0]}" aria-pressed="${cur === o[0]}">${o[1]}</button>`).join('')}</div></div>`;
-  return `<div class="ywh">${H1('השבוע', G('שלך', 'שלך', 'שלכם'), 'm row')}<p class="v">${G('מתי אתה תפוס?', 'מתי את תפוסה?', 'מתי אתם תפוסים?')} משם זה מסתדר, בלי חפיפות.</p></div>
-  <div class="ywprefs">${seg(G('עסוק עד', 'עסוקה עד', 'עסוקים עד'), 'busy', [['14:00', '14:00'], ['17:00', '17:00'], ['19:00', '19:00'], ['', 'משתנה']], IN.busy || '')}${seg('נוח לי', 'likes', [['am', 'בבוקר'], ['noon', 'בצהריים'], ['eve', 'בערב']], likes())}</div>
+  return `<div class="ywh">${H1('השבוע', G('שלך', 'שלך', 'שלכם'), 'm row')}<p class="v">לחיצה על שורה קובעת את היום והשעה שמתאימים ${G('לך', 'לך', 'לכם')}.</p></div>
+  <div class="ywprefs">${seg('נוח לי', 'likes', [['am', 'בבוקר'], ['noon', 'בצהריים'], ['eve', 'בערב']], likes())}</div>
   <div class="ywgw"><div class="ywg">${DAYS.map((d, k) => { const l = R.filter(r => r.days.includes(k)).sort((a, b) => mins(a.t) - mins(b.t)); return `<button type="button" class="ywc${off.includes(k) ? ' off' : ''}" data-off="${k}" aria-pressed="${off.includes(k)}" aria-label="יום ${d}: ${l.map(r => `${esc(r.name)} ב-${r.t}`).join(', ') || 'פנוי'}. לחיצה מסמנת שאין זמן ביום הזה"><b>${DAYL[k]}</b>${l.map(r => `<i style="--c:${r.c}">${r.t}</i>`).join('')}</button>`; }).join('')}</div><p class="ywn">לחיצה על יום: אין לי זמן בו.</p></div>
   <div class="ywl">${R.map(r => `<button type="button" class="ywr" data-slot="${r.k}" style="--c:${r.c}"><i></i><span><b>${esc(r.name)}</b><span>${daysShort(r.days)} ב-${r.t}, ${r.n} דק׳</span></span></button>`).join('')}</div>
-  <p class="ywm" role="status">${P.moved.length ? esc(P.moved[0]) : n > 1 ? (good === n ? `${n} פעמים בשבוע. את כולן? שבוע מצוין.` : `${n} פעמים בשבוע. ${good} מהן = שבוע מצוין.`) : 'פעם אחת בשבוע. זה מספיק כדי להתחיל.'}</p>`;
+  <p class="ywm" role="status">${P.moved.length ? esc(P.moved[0]) : n > 1 ? (good === n ? `${n} פעמים בשבוע. ${G('ביצעת את כולן? גאים בך.', 'ביצעת את כולן? גאים בך.', 'ביצעתם את כולן? גאים בכם.')}` : `${n} פעמים בשבוע. ${good} מהן = שבוע מצוין.`) : 'פעם אחת בשבוע. זה מספיק כדי להתחיל.'}</p><p class="ywlater"><button type="button" class="lnk" data-wlater>אין כוח להחליט עכשיו? אפשר לדלג, השעות נשארות פתוחות לשינוי במסך היומן.</button></p>`;
 }
 function wireWeek(el) {
-  const again = () => { el.innerHTML = weekHTML(); wireWeek(el); fitNow(); };
+  const again = () => { el.innerHTML = weekHTML(); wireWeek(el); fitNow(); }; el.querySelector('[data-wlater]')?.addEventListener('click', () => { did('week_later'); $('#bNext')?.click(); });
   el.querySelectorAll('[data-busy]').forEach(b => b.addEventListener('click', () => { IN.busy = b.dataset.busy; save(); did('busy'); again(); }));
   el.querySelectorAll('[data-likes]').forEach(b => b.addEventListener('click', () => { IN.likes = b.dataset.likes; save(); again(); }));
   el.querySelectorAll('[data-off]').forEach(b => b.addEventListener('click', () => { const s = new Set(offDays()), k = +b.dataset.off; if (s.has(k)) s.delete(k); else if (s.size < 6) s.add(k); IN.off = [...s].sort().join(''); if (s.has(k)) { goals().forEach(i => { const d = String(IN['d' + i] || ''); if (d.includes(k) && d.length > 1) IN['d' + i] = d.replace(String(k), ''); }); if (IN.sd === k) delete IN.sd; } save(); again(); }));
@@ -5075,10 +5075,10 @@ function wireWeek(el) {
 function slotSheet(k, done) {
   const isG = k[0] === 'g', i = isG ? +k.slice(1) : -1, n = isG ? minOf(i) : 20; let days = isG ? daysOf(i) : [sesDay()], t = isG ? hourOf(i) : layout().T.plan, touched = 0;
   const body = () => { const L = freeTimes(k, days, n); if (!L.includes(t)) { t = [...L].sort((a, b) => Math.abs(mins(a) - mins(t)) - Math.abs(mins(b) - mins(t)))[0] || t; touched = 1; } return `<p class="k">${isG ? 'באילו ימים' : 'באיזה יום'}</p><div class="dys" role="group" aria-label="ימים">${DAYS.map((d, x) => `<button type="button" data-d="${x}" aria-label="יום ${d}" aria-pressed="${days.includes(x)}">${DAYL[x]}</button>`).join('')}</div><p class="k">באיזו שעה</p>${pickSel('slotT', L.map(x => [x, x]), t, 'שעה')}<p class="small">${n} דקות בכל פעם. מוצגות רק שעות פנויות.</p>`; };
-  const d = sheet(`<h2>${isG ? esc(goalTag(i)) : 'ציון ותכנון'}</h2><div id="slotB">${body()}</div><div class="nav"><button type="button" class="btn sun" id="slotOk">לשמור</button></div>`, 'low wkslot');
+  const d = sheet(`<h2>${isG ? esc(goalTag(i)) : esc(planName())}</h2>${isG ? '' : '<p class="small" style="margin-top:0">פעם בשבוע, 20 דקות: ציון לשבוע שעבר ותכנון השבוע הבא.</p>'}<p class="k">השם ביומן</p><input class="fld" id="slotN" maxlength="40" value="${esc(isG ? goalTag(i) : planName())}" aria-label="השם ביומן"><div id="slotB">${body()}</div><div class="nav"><button type="button" class="btn sun" id="slotOk">לשמור</button></div>`, 'low wkslot');
   const wire = () => { d.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { const x = +b.dataset.d; if (!isG) days = [x]; else { const s = new Set(days); if (s.has(x) && s.size > 1) s.delete(x); else s.add(x); days = [...s].sort(); } $('#slotB').innerHTML = body(); wire(); })); $('#slotT').addEventListener('change', e => { t = e.target.value; touched = 1; }); };
   wire();
-  $('#slotOk').addEventListener('click', () => { if (isG) { IN['d' + i] = days.join(''); if (touched) IN['h' + i] = t; } else { IN.sd = days[0]; if (touched) IN.rt0 = t; } save(); closeSheet(); done(); });
+  $('#slotOk').addEventListener('click', () => { if (0) {} { const nv = $('#slotN').value.trim(), was = isG ? goalTag(i) : planName(); if (!nv) delete IN['nm-' + k]; else if (nv !== was) IN['nm-' + k] = nv; } if (isG) { IN['d' + i] = days.join(''); if (touched) IN['h' + i] = t; } else { IN.sd = days[0]; if (touched) IN.rt0 = t; } save(); closeSheet(); done(); });
 }
 /* a first step: its date, and the hours that are free on that date */
 function firstSheet(i, done) {
