@@ -7,7 +7,7 @@
 <meta name="description" content="10 שאלות קצרות על 2026, וכל תשובה צומחת לציור. בסוף: שדה משלך ועד 3 יעדים ל-2027. כרבע שעה.">
 <meta property="og:title" content="כמה פעמים אמרת ״אתחיל מחר״?">
 <meta property="og:description" content="מסכמים את 2026 והופכים את 2027 ליעדים קטנים ביומן. רבע שעה, כשירות לציבור.">
-<meta property="og:image" content="og-mahar2.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F8F4EE"><link rel="icon" href="flower.png">
 <meta name="claude:search" content="סיכום שנה אישי ותכנון 2027 בעולם של טבע ישראלי, קודם כול לטלפון. עונים על 10 שאלות קצרות בכתב או בקול, וכל תשובה מצמיחה איור משלה בשדה: פרח מאותיות השם, ציפור לכל אדם קרוב, חיה או צמח לכל רגע. בסוף שלושה פתקים עם מה שכתבת נפתחים ומגלים איזו שנה זו הייתה (״שנת הדוכיפת״), עם הסבר, שיר, תמונה וסרטון לשיתוף. אחר כך תוכנית ל-12 שבועות: חזון במשפט, עד שלושה יעדים, צעד ראשון אחד ומה חוזר כל שבוע, יומן מלא, ציון שבועי, מכתב לעצמך, רקע למסך הנעילה, ערכה להדפסה ופרומפט לסוכן AI. בעברית, איורי קו דק בצבעי פסטל. דומה לסדנת סיכום שנה, ל-Wrapped או ל-12 Week Year.">
 <style>
@@ -1896,6 +1896,11 @@ svg.il .dk{cursor:zoom-in}button .dk{cursor:pointer}
 @media (max-height:520px){body:has(.ptx.home) .tip{display:none}}
 </style><style>
 @media(max-width:820px){form:has(#fPeople) .taps{justify-items:stretch}form:has(#fPeople) .taps>*{justify-content:center;text-align:center}}
+</style><style>
+#sheet:has(#gate){overflow:hidden auto}
+#sheet:has(#gate) .shin{margin-block:auto 0}
+#gate .gno{margin:10px 0 0;text-align:center}
+@media (max-height:520px){#sheet:has(#gate) .mailart{display:none}#sheet:has(#gate) .shin{padding-block:18px 14px}#sheet:has(#gate) .shin h2{font-size:26px;margin-bottom:8px}#gate .aiopt{margin-top:8px}#gate .nav{margin-top:10px}}
 </style></head>
 <body>
 <main id="onb">
@@ -4480,7 +4485,7 @@ function suggestions() {
   (D?.goals || []).forEach(g => add(g.goal, g.step, g.who, g.why || 'הצעה', g.k, g.know, g.first));
   return out.slice(0, 6);
 }
-const keptLines = () => [String(IN.signA || '').trim(), ...(D?.story || []).map((s, i) => has('st-', i) && `${s.title}: ${has('st-', i)}`), ...(D?.insights || []).map((s, i) => has('in-', i)),
+const keptLines = () => [String(IN.signA || '').trim(), String(IN.m26 || '').trim(), ...(D?.story || []).map((s, i) => has('st-', i) && `${s.title}: ${has('st-', i)}`), ...(D?.insights || []).map((s, i) => has('in-', i)),
   ...(D?.areas || []).flatMap(a => [0, 1].map(n => String(IN['ar-' + a.key + '-' + n] || '').trim()).filter(Boolean).map(t => `${short(a)}: ${t}`))].filter(Boolean);
 const seedOpen = () => { if (IN.openSeed || String(IN.open || '').trim()) return; const L = [...(D?.insights || []).map((s, i) => has('in-', i)), ...(D?.areas || []).map(a => String(IN['ar-' + a.key + '-2'] || '').trim())].filter(Boolean);
   if (!L.length) return; IN.openSeed = 1; IN.open = L.join('\n'); const f = $('#open'); if (f) f.value = IN.open; save(); };
@@ -4489,7 +4494,7 @@ function planText() {
   part('החזון', [vision()]); if (IN.v29) part('2029', [IN.v29]);
   gs.forEach((i, n) => part(`יעד ${n + 1}: ${IN['g' + i]}`, [has('r', i) && `סימן להצלחה: ${has('r', i)}`, has('f', i) && `פעם אחת: ${has('f', i)} (${firstTxt(i)})`, has('s', i) && `כל שבוע: ${has('s', i)} (${whenTxt(i)})`, has('w', i) && `יודעים על זה: ${has('w', i)}`]));
   part('הציונים', (D?.areas || []).filter(a => IN['sc-' + a.key] || IN['sg-' + a.key]).map(a => `${a.name}:${IN['sc-' + a.key] ? ` היום ${IN['sc-' + a.key]}` : ''}${IN['sg-' + a.key] ? ` בסוף 2027 ${IN['sg-' + a.key]}` : ''}`));
-  part('מה לוקחים ל-2027', (D?.areas || []).filter(a => IN['ar-' + a.key + '-2']).map(a => `${a.name}: ${IN['ar-' + a.key + '-2']}`)); part('גם זה חשוב לי', alsoList().map(t => `• ${t}`)); part('מחכה לאביב', openLines().filter(l => sortOf(l) === 'later')); part('מה גיליתי ב-2026', keptLines());
+  part('מה לוקחים ל-2027', (D?.areas || []).filter(a => IN['ar-' + a.key + '-2']).map(a => `${a.name}: ${IN['ar-' + a.key + '-2']}`)); part('גם זה חשוב לי', alsoList().map(t => `• ${t}`)); part('מחכה לאביב', openLines().filter(l => sortOf(l) === 'later')); part('עוד פתוח', openLines().filter(l => !sortOf(l))); part('מה גיליתי ב-2026', keptLines());
   if (stuckLine()) part('אם נתקעים', [stuckLine()]);
   L.push(`כל יום ${DAYS[sesDay()]} ב-${layout().T.plan}: ציון לשבוע שעבר ותכנון לשבוע הקרוב (85% זה שבוע מצוין).`); return L.join('\n');
 }
@@ -5266,7 +5271,7 @@ const mailRow = () => {
     marketing: on, consent_text: on ? `${MAIL_SAY} | ${MAIL_ASK}` : MAIL_SAY, consent_version: CONSENT, source: RUN.source};
 };
 /* nobody waits for the server: the way in is open at once, and a send that failed is tried again later */
-let mailBusy = false;
+let mailBusy = false; setInterval(() => mailSend(), 20000);
 function mailSend() {
   if (!GATE || !A.mail || mailBusy) return;
   const row = mailRow(), sig = JSON.stringify([row.email, row.marketing, row.name, row.note]);
@@ -5281,9 +5286,9 @@ function mailGate(next) {
     <form id="gate" novalidate><label class="k" for="gm">המייל שלך</label><input class="fld" type="email" id="gm" autocomplete="email" inputmode="email" enterkeyhint="go" dir="ltr" maxlength="120" placeholder="name@gmail.com">
     <p class="err" id="gerr" role="status"></p>
     <label class="aiopt"><input type="checkbox" id="gk"><span>${MAIL_ASK}</span></label>
-    <div class="nav"><button type="submit" class="btn sun wide">להזכיר לי ב-27.3</button></div></form>
-    <p class="small fine">${MAIL_SAY} ${legal('privacy', 'פרטיות')}</p>`, 'low', () => { if (!gone) { gone = 1; next(); } }); { const d = $('#sheet'), x = d.querySelector('.x'); if (x) x.hidden = true; d.onclick = null; d.oncancel = e => e.preventDefault(); }
-  let warned = '';
+    <div class="nav"><button type="submit" class="btn sun wide">להזכיר לי ב-27.3</button></div><p class="gno"><button type="button" class="lnk" id="gNo">לא עכשיו</button></p></form>
+    <p class="small fine">${MAIL_SAY} ${legal('privacy', 'פרטיות')}</p>`, 'low nofit', () => { if (!gone) { gone = 1; next(); } });
+  let warned = ''; $('#gNo').onclick = () => { did('mail_no'); closeSheet(); }; { const d = $('#sheet'), was = d.onclose; d.onclose = e => { was?.(e); const hd = document.querySelector('#stage h1, main h1'); if (hd) { hd.tabIndex = -1; hd.focus({preventScroll: true}); } }; }
   $('#gate').addEventListener('submit', e => {
     e.preventDefault();
     const f = $('#gm'), m = f.value.trim().toLowerCase(), say = t => { $('#gerr').innerHTML = t; };
@@ -5683,7 +5688,7 @@ let many = null; function howMany() { const put = () => { const e = $('#many'); 
 const footHTML = () => `<p class="small legal">${legal('privacy', 'פרטיות')} ${legal('terms', 'תנאים')} ${legal('accessibility', 'נגישות')}</p>`;
 const introHTML = () => posterHTML(`${H1('איזו שנה', 'הייתה לך?')}
   <p>${PAIR?.role === 'b' && !built ? `${PAIR.pn ? esc(PAIR.pn) + pg(' מזמין אותך', ' מזמינה אותך', ' מזמין/ה אותך') : 'הוזמנת'} לעשות את זה יחד: כל אחד עונה לבד מהטלפון שלו, ובסוף מגלים יחד מה דומה, מה שונה, ומה כל אחד ראה בשני. 10 שאלות, ויוצאים גם עם תוכנית ל-2027.` : A.from ? `קיבלת את זה באהבה מ${/^[א-ת]/.test(A.from.n) ? '' : '-'}${esc(A.from.n)}. שם יצאה שנת ${SP[A.from.s].d}. עכשיו תורך: 10 שאלות על 2026, ותוכנית לשלושה חודשים ביומן.` : '10 שאלות על 2026, ואז מחליטים מה רוצים מ-2027.'}</p>
-  <p class="small"><span id="many"></span>בסוף יש לך תוכנית לשלושה חודשים, ביומן. 15 דקות, בלי הרשמה.${INAPP ? ' כדי לשמור תמונות ולענות בקול, כדאי לפתוח את הדף בדפדפן הרגיל.' : ''}</p>
+  <p class="small"><span id="many"></span>בסוף יש לך תוכנית לשלושה חודשים, ביומן. 15 דקות. בסוף משאירים מייל לתזכורת.${INAPP ? ' כדי לשמור תמונות ולענות בקול, כדאי לפתוח את הדף בדפדפן הרגיל.' : ''}</p>
   <div class="nav">${built ? '<button type="button" class="btn main" id="obOpen">לשדה שלי</button><button type="button" class="btn" data-wipe>להתחיל מחדש</button>' : `<button type="button" class="btn main" id="obStart">${step || A.name ? 'להמשיך' : 'להתחיל'}</button>`}</div>${footHTML()}`, '<p class="brand">יוצאים ל-2027</p>', ' low home');
 /* before the first question: what they will leave with, and how it goes */
 const FAR_SITE = 'https://edenstern.github.io/my2027/', FAR_CLAUDE_TXT = 'את זה עושים באתר: כל אחד מקבל קישור משלו, ובסוף רואים הכול זה לצד זה.';
@@ -6057,7 +6062,7 @@ function wireOnb(id, dir) {
   $$('[data-far]').forEach(b => b.addEventListener('click', () => { const far = b.dataset.far === '1'; if (!DUO) DUO = {on: true, who: PAIR?.who || '', cur: 0, B: blankA()}; DUO.on = true; DUO.far = far; if (!far && PAIR?.role === 'a') PAIR = null; $$('[data-far]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#prepErr').textContent = ''; howPaint(); save(); }));
   $$('[data-duo]').forEach(b => b.addEventListener('click', () => { const on = b.dataset.duo === '1'; P1(); if (PAIR?.role === 'a') { if (!DUO) DUO = {on: true, who: PAIR.who, cur: 0, far: true, B: blankA()}; PAIR = null; } if (on && !DUO) DUO = {on: true, who: '', cur: 0, B: blankA()}; if (DUO) DUO.on = on; if (!on) DUO = DUO && (DUO.B.name || DUO.B.year) ? Object.assign(DUO, {on: false}) : null; $$('[data-duo]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#whos').hidden = !on; { const h = document.querySelector('.pwho > span'); if (h) h.dataset.art = on ? 'zug' : 'shvil'; if (h) h.innerHTML = pic(draw(on ? 'zug' : 'shvil', 'prep')); } if ($('#howTxt')) { $$('[data-far]').forEach(x => x.setAttribute('aria-pressed', String(!!DUO && DUO.far !== undefined && (x.dataset.far === '1') === DUO.far))); howPaint(); } $('#prepErr').textContent = ''; save(); }));
   $$('[data-who]').forEach(b => b.addEventListener('click', () => { if (!DUO) DUO = {on: true, who: '', cur: 0, far: PAIR ? true : undefined, B: blankA()}; DUO.who = b.dataset.who; if (PAIR?.role === 'a') PAIR.who = b.dataset.who; $$('[data-who]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#prepErr').textContent = ''; howPaint(); save(); }));
-  $('#obBack')?.addEventListener('click', () => { collect(); if ($('#qbox').classList.contains('dp')) { save(); return renderOnb('swap'); } if (id === 'reveal' || id === 'symbol') { P1(); return go(STEPS.indexOf('wish')); } if (id === 'mirror' && $('.mrp') && mrI > 0) return mrShow(mrI - 1); if (DUO?.on && QS.includes(id) && DUO.r) { const s = roundStart(id); if (step > s) return go(step - 1); if (DUO.cur) { swapP(); let z = step; while (!ROUND_END.includes(STEPS[z])) z++; return go(z); } if (step > STEPS.indexOf('name')) { swapP(); return go(step - 1); } } else { if (DUO?.on && QS.includes(id) && DUO.cur) { swapP(); return go(step); } if (DUO?.on && QS.includes(id) && step > STEPS.indexOf('name')) { swapP(); return go(step - 1); } } P1(); go(step - 1); });
+  $('#obBack')?.addEventListener('click', () => { collect(); if (id === 'name' && !SITE?.intro) { save(); return go(0); } if ($('#qbox').classList.contains('dp')) { save(); return renderOnb('swap'); } if (id === 'reveal' || id === 'symbol') { P1(); return go(STEPS.indexOf('wish')); } if (id === 'mirror' && $('.mrp') && mrI > 0) return mrShow(mrI - 1); if (DUO?.on && QS.includes(id) && DUO.r) { const s = roundStart(id); if (step > s) return go(step - 1); if (DUO.cur) { swapP(); let z = step; while (!ROUND_END.includes(STEPS[z])) z++; return go(z); } if (step > STEPS.indexOf('name')) { swapP(); return go(step - 1); } } else { if (DUO?.on && QS.includes(id) && DUO.cur) { swapP(); return go(step); } if (DUO?.on && QS.includes(id) && step > STEPS.indexOf('name')) { swapP(); return go(step - 1); } } P1(); go(step - 1); });
   if (id === 'onward') wireOnward();
   if (id === 'wish') wireDream();
   $('#obOpen')?.addEventListener('click', () => (IN.route ? openDeck() : go(STEPS.indexOf('reveal'))));
@@ -8794,7 +8799,7 @@ function slides() {
   add('wow', 7, K.almond, wowHTML, {cls: 'full wowsl', off: () => !goals().length && !vision(), init: wireWow, next: 'להמשיך'});
   add('seal', 7, '#FBE7A6', sealHTML, {cls: 'up seals', off: () => !letterTxt() && !yearTxt(), init: wireSeal, next: 'להמשיך'});
   add('gift', 7, K.almond, giftSlide, {cls: 'up gsl', off: () => !PAIR || !!PAIR.gift?.done, init: wireGiftSlide, fwd: () => (PAIR && !PAIR.gift?.done ? (giftCard(), true) : false), next: () => (PAIR?.gift?.done ? 'להמשיך' : 'לכתוב את המכתב')});
-  add('final', 7, SKIES.winter.sky, () => finalHTML(), {cls: 'full end', init: (...a) => { wireFinal(...a); setTimeout(() => { if (SL[idx]?.id === 'final' && !$('#sheet').open ) mailGate(() => {}); }, 2600); }});
+  add('final', 7, SKIES.winter.sky, () => finalHTML(), {cls: 'full end', init: (...a) => { wireFinal(...a); let tapped = 0; const seen = () => { tapped = Date.now(); }; addEventListener('pointerdown', seen, true); const ask = n => setTimeout(() => { if (SL[idx]?.id !== 'final' || RUN.mailAsked || A.mail) return removeEventListener('pointerdown', seen, true); if ($('#sheet').open || Date.now() - tapped < 6000) return n < 6 ? ask(n + 1) : 0; RUN.mailAsked = 1; removeEventListener('pointerdown', seen, true); mailGate(() => {}); }, n ? 4000 : 2600); ask(0); }});
   /* the short way keeps what turns a talk into a plan */
   const SHORT = ['field', 'fieldB', 'scores', 'vision', 'pick', 'steps', 'steps1', 'steps2', 'week', 'weeks', 'me27', 'sign', 'road', 'wow', 'seal', 'gift', 'final'];
   return IN.route === 'short' ? S.filter(x => SHORT.includes(x.id)).map(x => Object.assign(x, {tm: 0})) : S;
