@@ -1901,7 +1901,25 @@ svg.il .dk{cursor:zoom-in}button .dk{cursor:pointer}
 #sheet:has(#gate) .shin{margin-block:auto 0}
 #gate .gno{margin:10px 0 0;text-align:center}
 @media (max-height:520px){#sheet:has(#gate) .mailart{display:none}#sheet:has(#gate) .shin{padding-block:18px 14px}#sheet:has(#gate) .shin h2{font-size:26px;margin-bottom:8px}#gate .aiopt{margin-top:8px}#gate .nav{margin-top:10px}}
-</style><style>.ywlater{margin:10px 0 0;text-align:center;font-size:15px}.ywlater .lnk{text-align:center}</style><style>.ywadd{margin:8px 0 2px;font-size:15px;display:flex;justify-content:flex-start}.ywxl{display:flex;flex-direction:column;gap:8px;margin-top:6px}.ywxl .tap{text-align:start;white-space:normal;height:auto;padding-block:10px;line-height:1.3}.ywxl .tap[aria-pressed="true"]{background:var(--sun)}.ywxl .tap:disabled{opacity:.45}</style></head>
+</style><style>.ywlater{margin:10px 0 0;text-align:center;font-size:15px}.ywlater .lnk{text-align:center}</style><style>.ywadd{margin:8px 0 2px;font-size:15px;display:flex;justify-content:flex-start}.ywxl{display:flex;flex-direction:column;gap:8px;margin-top:6px}.ywxl .tap{text-align:start;white-space:normal;height:auto;padding-block:10px;line-height:1.3}.ywxl .tap[aria-pressed="true"]{background:var(--sun)}.ywxl .tap:disabled{opacity:.45}</style><style>
+.poster .ptx.low.home>p:not(.legal):not(.brand){max-width:var(--hw,100%);margin-inline:auto;margin-top:16px;font-size:17px;line-height:1.4}
+.poster .ptx.low.home>p.small:not(.legal){margin-top:8px;font-size:14px;line-height:1.45;opacity:.74}
+.poster .ptx.low.home .nav{inset-inline:0;width:var(--hw,calc(100% - 40px));max-width:calc(100% - 40px);margin-inline:auto;bottom:calc(50px + env(safe-area-inset-bottom))}
+.ptx.low.home .legal{bottom:calc(8px + env(safe-area-inset-bottom))}
+@media (min-width:900px) and (min-height:521px){
+.poster .ptx.low.home>p:not(.legal):not(.brand){margin-top:32px;font-size:18px}
+.poster .ptx.low.home>p.small:not(.legal){margin-top:8px;font-size:15px}
+.poster .ptx.low.home .nav{margin-top:32px}
+.ptx.low.home .legal{bottom:8px}
+}
+</style><script>
+/* the opening column is as wide as the ink of the headline */
+(() => { let wait = 0, seen = null; const ro = new ResizeObserver(() => soon());
+  const fit = () => { wait = 0; const t = document.querySelector('.ptx.home'); if (!t) { seen = null; return; } const h = t.querySelector('h1'); if (h && h !== seen) { seen = h; ro.disconnect(); ro.observe(h); }
+    let a = 1e9, b = -1e9; t.querySelectorAll('h1 .ln').forEach(e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(); if (r.width) { a = Math.min(a, r.left); b = Math.max(b, r.right); } }); if (b <= a) return; const v = Math.round(b - a) + 'px'; if (t.style.getPropertyValue('--hw') !== v) t.style.setProperty('--hw', v); };
+  function soon() { if (!wait) wait = requestAnimationFrame(fit); }
+  new MutationObserver(soon).observe(document.documentElement, {childList: true, subtree: true}); addEventListener('resize', soon); document.fonts && document.fonts.ready.then(soon); soon(); })();
+</script></head>
 <body>
 <main id="onb">
   <header class="top" id="top"></header>
