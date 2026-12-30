@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>יוצאים ל-2027 · סיכום שנה שצומח לציורים</title>
 <meta name="description" content="10 שאלות קצרות על 2026, וכל תשובה צומחת לציור. בסוף: שדה משלך ועד 3 יעדים ל-2027. כרבע שעה.">
-<meta property="og:title" content="2026 נגמרת. איזו שנה הייתה לך?">
-<meta property="og:description" content="10 שאלות קצרות, וכל תשובה צומחת לציור. בסוף: שדה משלך ויעדים ל-2027. כרבע שעה.">
-<meta property="og:image" content="og.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="כמה פעמים אמרת ״אתחיל מחר״?">
+<meta property="og:description" content="מסכמים את 2026 והופכים את 2027 ליעדים קטנים ביומן. רבע שעה, כשירות לציבור.">
+<meta property="og:image" content="og-mahar.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F8F4EE"><link rel="icon" href="flower.png">
 <meta name="claude:search" content="סיכום שנה אישי ותכנון 2027 בעולם של טבע ישראלי, קודם כול לטלפון. עונים על 10 שאלות קצרות בכתב או בקול, וכל תשובה מצמיחה איור משלה בשדה: פרח מאותיות השם, ציפור לכל אדם קרוב, חיה או צמח לכל רגע. בסוף שלושה פתקים עם מה שכתבת נפתחים ומגלים איזו שנה זו הייתה (״שנת הדוכיפת״), עם הסבר, שיר, תמונה וסרטון לשיתוף. אחר כך תוכנית ל-12 שבועות: חזון במשפט, עד שלושה יעדים, צעד ראשון אחד ומה חוזר כל שבוע, יומן מלא, ציון שבועי, מכתב לעצמך, רקע למסך הנעילה, ערכה להדפסה ופרומפט לסוכן AI. בעברית, איורי קו דק בצבעי פסטל. דומה לסדנת סיכום שנה, ל-Wrapped או ל-12 Week Year.">
 <style>
@@ -1890,7 +1890,7 @@ svg.il .dk{cursor:zoom-in}button .dk{cursor:pointer}
 .tiles .tile:nth-child(3n):not([aria-pressed=true])>svg.il{animation-name:tl-bob;animation-duration:3.9s;animation-delay:-2.4s}
 }
 </style>
-<meta property="og:image" content="https://edenstern.github.io/my2027/og.jpg"><meta property="og:url" content="https://edenstern.github.io/my2027/"><style>
+<meta property="og:image" content="https://edenstern.github.io/my2027/og-mahar.jpg"><meta property="og:url" content="https://edenstern.github.io/my2027/"><style>
 .ptx.low.home .legal{position:fixed;inset-inline:0;bottom:calc(2px + env(safe-area-inset-bottom));margin:0 auto;width:max-content;max-width:calc(100% - 24px);z-index:7;padding:0 16px;border-radius:999px;background:rgba(248,244,238,.92);justify-content:center;gap:2px 20px;font-size:14px}
 @media (min-width:900px) and (min-height:521px){.ptx.low.home .legal{font-size:16px;bottom:10px}}
 @media (max-height:520px){body:has(.ptx.home) .tip{display:none}}
@@ -4480,12 +4480,16 @@ function suggestions() {
   (D?.goals || []).forEach(g => add(g.goal, g.step, g.who, g.why || 'הצעה', g.k, g.know, g.first));
   return out.slice(0, 6);
 }
+const keptLines = () => [String(IN.signA || '').trim(), ...(D?.story || []).map((s, i) => has('st-', i) && `${s.title}: ${has('st-', i)}`), ...(D?.insights || []).map((s, i) => has('in-', i)),
+  ...(D?.areas || []).flatMap(a => [0, 1].map(n => String(IN['ar-' + a.key + '-' + n] || '').trim()).filter(Boolean).map(t => `${short(a)}: ${t}`))].filter(Boolean);
+const seedOpen = () => { if (IN.openSeed || String(IN.open || '').trim()) return; const L = [...(D?.insights || []).map((s, i) => has('in-', i)), ...(D?.areas || []).map(a => String(IN['ar-' + a.key + '-2'] || '').trim())].filter(Boolean);
+  if (!L.length) return; IN.openSeed = 1; IN.open = L.join('\n'); const f = $('#open'); if (f) f.value = IN.open; save(); };
 function planText() {
   const L = [`יוצאים ל-2027${A.name ? ', ' + A.name : ''}`, 'החורף: 3.1 עד 27.3.2027', ''], gs = goals(), part = (t, l) => { l = l.filter(Boolean); if (l.length) L.push(t, ...l, ''); };
   part('החזון', [vision()]); if (IN.v29) part('2029', [IN.v29]);
   gs.forEach((i, n) => part(`יעד ${n + 1}: ${IN['g' + i]}`, [has('r', i) && `סימן להצלחה: ${has('r', i)}`, has('f', i) && `פעם אחת: ${has('f', i)} (${firstTxt(i)})`, has('s', i) && `כל שבוע: ${has('s', i)} (${whenTxt(i)})`, has('w', i) && `יודעים על זה: ${has('w', i)}`]));
   part('הציונים', (D?.areas || []).filter(a => IN['sc-' + a.key] || IN['sg-' + a.key]).map(a => `${a.name}:${IN['sc-' + a.key] ? ` היום ${IN['sc-' + a.key]}` : ''}${IN['sg-' + a.key] ? ` בסוף 2027 ${IN['sg-' + a.key]}` : ''}`));
-  part('מה לוקחים ל-2027', (D?.areas || []).filter(a => IN['ar-' + a.key + '-2']).map(a => `${a.name}: ${IN['ar-' + a.key + '-2']}`)); part('גם זה חשוב לי', alsoList().map(t => `• ${t}`)); part('מחכה לאביב', openLines().filter(l => sortOf(l) === 'later'));
+  part('מה לוקחים ל-2027', (D?.areas || []).filter(a => IN['ar-' + a.key + '-2']).map(a => `${a.name}: ${IN['ar-' + a.key + '-2']}`)); part('גם זה חשוב לי', alsoList().map(t => `• ${t}`)); part('מחכה לאביב', openLines().filter(l => sortOf(l) === 'later')); part('מה גיליתי ב-2026', keptLines());
   if (stuckLine()) part('אם נתקעים', [stuckLine()]);
   L.push(`כל יום ${DAYS[sesDay()]} ב-${layout().T.plan}: ציון לשבוע שעבר ותכנון לשבוע הקרוב (85% זה שבוע מצוין).`); return L.join('\n');
 }
@@ -6910,7 +6914,7 @@ async function kitPages() {
   { const [cv, c] = page('#FFFFFF'); say1(c, 'לאן', R, 160, 400, 92); pill(c, 'כל זה הולך', R + 10, 186, 74, 800, K.sun); let y = 350; const part = (t, v, n = 5) => { if (!v) return; say1(c, t, R, y, 500, 34); y += 12; c.font = F(400, 31); wrapLines(c, v, W - 180, n).forEach(l => { y += 42; say1(c, l, R, y, 400, 31); }); y += 78; };
     part('החזון שלי, סוף 2027', vision(), 6); part('הסימן הראשון שזה קורה', A.wish2, 2); part('2029, במשפט אחד', IN.v29, 2);
     const sc = (D?.areas || []).filter(a => IN['sc-' + a.key]); if (sc.length) { say1(c, 'הציונים: היום, ובסוף 2027', R, y, 500, 34); y += 30; sc.forEach(a => { const v = +IN['sc-' + a.key], t = +IN['sg-' + a.key] || 0; y += 52; say1(c, short(a), R, y, 400, 30); for (let n = 1; n <= 10; n++) { c.beginPath(); c.arc(R - 270 - n * 50, y - 10, 15, 0, 7); c.lineWidth = 2; c.strokeStyle = K.ink; if (n <= v) { c.fillStyle = K.moss; c.fill(); } else if (n <= t) { c.fillStyle = K.sun; c.fill(); } c.stroke(); } c.fillStyle = K.ink; }); y += 78; }
-    part('מה לוקחים ל-2027', (D?.areas || []).filter(a => IN['ar-' + a.key + '-2']).map(a => `${short(a)}: ${IN['ar-' + a.key + '-2']}`).join('. '), 5); part('גם זה חשוב לי', alsoList().join(', '), 3); part('מחכה לאביב, 4.4', openLines().filter(l => sortOf(l) === 'later').join(', '), 4);
+    if (y < H - 780) part('מה גיליתי ב-2026', keptLines().join('. '), 5); part('מה לוקחים ל-2027', (D?.areas || []).filter(a => IN['ar-' + a.key + '-2']).map(a => `${short(a)}: ${IN['ar-' + a.key + '-2']}`).join('. '), 5); part('גם זה חשוב לי', alsoList().join(', '), 3); part('מחכה לאביב, 4.4', openLines().filter(l => sortOf(l) === 'later').join(', '), 4);
     if (y < H - 420) { const s = 300, im = await artImage(symbolItem(), s, 2, bare(symbolItem())); putArt(c, im, W / 2 - s / 2, H - 400, s); } out.push(await jpg(cv)); }
   return out;
 }
@@ -8772,7 +8776,7 @@ function slides() {
   add('vision', 2, K.peach, () => `<div class="st"><div><p class="eye">${IN.route === 'short' ? 'עכשיו קדימה' : 'אחרי השנה שהייתה'}</p>${H1('איך נראה', 'סוף 2027?', 'm')}</div><p class="lead">${A.wish ? `זה מה ${G('שכתבת', 'שכתבת', 'שכתבתם')} קודם. אפשר לשנות, אפשר להשאיר.` : 'לכתוב כאילו זה כבר קרה. משפט אחד מספיק.'}</p>
     <textarea class="fld big2" id="v27" rows="3" maxlength="240" aria-label="החזון לסוף 2027" placeholder="${ownWay() ? 'כאילו זה כבר קרה' : esc(visionPh())}">${esc(vision())}</textarea>${visionHelp()}${IN.route === 'short' ? '' : `<label class="hr"><span class="k" style="display:block;margin-bottom:8px">ובעוד שנתיים, ב-2029?</span>${ta('v29', '2029 במשפט אחד', '', 1)}</label>`}<p class="cap2">כדאי לקרוא את המשפט הזה מדי פעם, לפני השינה.</p></div>
     <div class="sa"><div class="pic">${pic(draw('har', A.name))}</div></div>`, {cls: 'two vis', init: wireVision, tm: IN.route === 'short' ? 0 : 5, next: () => IN.route === 'short' ? 'לבחור יעדים' : 'להמשיך'});
-  add('open', 3, '#E6E4BE', () => `<div class="st"><div><p class="eye">לפני שבוחרים</p>${H1('כל מה', 'שפתוח', 'm')}</div><p class="lead">שורה לכל דבר, ופסיק פותח שורה חדשה. פרויקטים, החלטות, רעיונות, דברים שמחכים.</p>${ta('open', 'כל מה שפתוח, שורה לכל דבר', '', 8)}</div><div class="sa"><div class="pic" id="openArt"></div><p class="cap" id="openCap" role="status"></p></div>`, {cls: 'two', tm: 10, next: 'למיין', init: () => { const p = () => { const n = openLines().length; $('#openArt').innerHTML = pic(patchBack({key: 'savion'}) + FLORA.savion(rng('open'), Math.max(1, Math.min(8, n)))); $('#openCap').innerHTML = n ? `<b>${n === 1 ? 'זרע אחד' : n + ' זרעים'} באוויר.</b> עכשיו נחליט מי נוחת.` : 'כל שורה היא זרע באוויר.'; }; const f = $('#open'), tidy = t => oneEach(t).replace(/\n[ \t]+/g, '\n'), apart = () => { const v = f.value, w = tidy(v); if (w === v) return; const at = tidy(v.slice(0, f.selectionStart)).length; f.value = w; if (document.activeElement === f) f.setSelectionRange(at, at); }; apart(); IN.open = f.value; p(); growBox(f); f.addEventListener('input', () => { apart(); IN.open = f.value; p(); growBox(f); }); }});
+  add('open', 3, '#E6E4BE', () => `<div class="st"><div><p class="eye">לפני שבוחרים</p>${H1('כל מה', 'שפתוח', 'm')}</div><p class="lead">שורה לכל דבר, ופסיק פותח שורה חדשה. פרויקטים, החלטות, רעיונות, דברים שמחכים.</p>${ta('open', 'כל מה שפתוח, שורה לכל דבר', '', 8)}</div><div class="sa"><div class="pic" id="openArt"></div><p class="cap" id="openCap" role="status"></p></div>`, {cls: 'two', tm: 10, next: 'למיין', init: () => { seedOpen(); const p = () => { const n = openLines().length; $('#openArt').innerHTML = pic(patchBack({key: 'savion'}) + FLORA.savion(rng('open'), Math.max(1, Math.min(8, n)))); $('#openCap').innerHTML = n ? `<b>${n === 1 ? 'זרע אחד' : n + ' זרעים'} באוויר.</b> עכשיו נחליט מי נוחת.` : 'כל שורה היא זרע באוויר.'; }; const f = $('#open'), tidy = t => oneEach(t).replace(/\n[ \t]+/g, '\n'), apart = () => { const v = f.value, w = tidy(v); if (w === v) return; const at = tidy(v.slice(0, f.selectionStart)).length; f.value = w; if (document.activeElement === f) f.setSelectionRange(at, at); }; apart(); IN.open = f.value; p(); growBox(f); f.addEventListener('input', () => { apart(); IN.open = f.value; p(); growBox(f); }); }});
   add('sort', 3, '#E6E4BE', () => {
     const L = openLines(); if (!L.length) return `${H1('מה', 'נכנס עכשיו?', 'm row')}<p class="lead">עוד אין מה למיין. אפשר לחזור צעד ולכתוב את מה שפתוח, או פשוט להמשיך.</p>`;
     return `<div class="head">${H1('מה', 'נכנס עכשיו?', 'm row')}<p class="v" id="sortN" role="status"></p></div><div class="sortl">${L.map((l, i) => `<div class="so"><p class="t">${esc(l)}</p><div class="seg" role="group" aria-label="${esc(l)}">${[['now', 'בחורף הזה'], ['later', 'אחר כך'], ['free', 'לשחרר']].map(o => `<button type="button" data-so="${i}" data-v="${o[0]}" aria-pressed="${sortOf(l) === o[0]}">${o[1]}</button>`).join('')}</div></div>`).join('')}</div>`;
