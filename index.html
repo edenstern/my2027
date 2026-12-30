@@ -6047,7 +6047,7 @@ function wireOnb(id, dir) {
     if (typeof t === 'string' && atRisk(t) && !RUN.cared) { RUN.cared = 1; return care(on); }
     if (!(DUO?.on && (id === 'hard' || id === 'proud')) && deepStep(id)) return; on();
   });
-  $('#obStart')?.addEventListener('click', () => { const n = () => go(abPick() === 'b' ? STEPS.indexOf('prep') : 1); A.ok && A.ok.v === CONSENT ? n() : consent(n); });
+  $('#obStart')?.addEventListener('click', () => { const n = () => go(SITE?.intro ? (abPick() === 'b' ? STEPS.indexOf('prep') : 1) : STEPS.indexOf('name')); A.ok && A.ok.v === CONSENT ? n() : consent(n); });
   $('#prepNext')?.addEventListener('click', () => go(step + 1)); if ($('#opn')) wireFilm(); else { clearTimeout(flT); document.body.classList.remove('inFilm'); }
   $$('[data-cl]').forEach(b => b.addEventListener('click', async () => {
     const on = b.dataset.cl === '1', say = t => { const e = $('#aiSay'); if (e) e.textContent = t; }, mark1 = v => { IN.cl = v; save(); $$('[data-cl]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.cl === v)); }; if (!on) { mark1(0); return say('הכול נשאר במכשיר.'); }
