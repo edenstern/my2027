@@ -1901,7 +1901,7 @@ svg.il .dk{cursor:zoom-in}button .dk{cursor:pointer}
 #sheet:has(#gate) .shin{margin-block:auto 0}
 #gate .gno{margin:10px 0 0;text-align:center}
 @media (max-height:520px){#sheet:has(#gate) .mailart{display:none}#sheet:has(#gate) .shin{padding-block:18px 14px}#sheet:has(#gate) .shin h2{font-size:26px;margin-bottom:8px}#gate .aiopt{margin-top:8px}#gate .nav{margin-top:10px}}
-</style><style>.ywlater{margin:10px 0 0;text-align:center;font-size:15px}.ywlater .lnk{text-align:center}</style></head>
+</style><style>.ywlater{margin:10px 0 0;text-align:center;font-size:15px}.ywlater .lnk{text-align:center}</style><style>.ywadd{margin:8px 0 2px;font-size:15px;display:flex;justify-content:flex-start}.ywxl{display:flex;flex-direction:column;gap:8px;margin-top:6px}.ywxl .tap{text-align:start;white-space:normal;height:auto;padding-block:10px;line-height:1.3}.ywxl .tap[aria-pressed="true"]{background:var(--sun)}.ywxl .tap:disabled{opacity:.45}</style></head>
 <body>
 <main id="onb">
   <header class="top" id="top"></header>
@@ -4804,7 +4804,7 @@ function layout() {
   gs.filter(i => IN['h' + i]).forEach(i => week('g' + i, daysOf(i), IN['h' + i], [], minOf(i), goalTag(i)));
   week('plan', [sesDay()], IN.rt0, ['20:00', '20:30', '21:00', '19:00', '18:30', ...TIMES], 20, 'הציון והתכנון');
   gs.filter(i => !IN['h' + i]).forEach(i => week('g' + i, daysOf(i), '', cands(i), minOf(i), goalTag(i)));
-  if (IN.readOn) week('read', [0, 1, 2, 3, 4, 5, 6], IN.rt2, ['21:45', '22:00', '22:15', '21:30', '22:30', '21:15', ...TIMES], 5, 'קריאת החזון');
+  extras().forEach((e, j) => week('x' + j, exDays(e), e.h || '', [...CAND[likes()], ...CAND.eve, ...TIMES], 30, exName(e))); if (IN.readOn) week('read', [0, 1, 2, 3, 4, 5, 6], IN.rt2, ['21:45', '22:00', '22:15', '21:30', '22:30', '21:15', ...TIMES], 5, 'קריאת החזון');
   /* what happens once: checked against the week that is running on that date, and against the other one-time things */
   const running = d => { const k = dkey(d), wd = wdOf(d); return W.filter(p => p.days.includes(wd) && k >= dkey(WSTART) && k <= (p.k === 'plan' ? 20270403 : dkey(WEND))); };
   const once = (k, date, want, list, n, name) => { const t = pick(want, list, [wdOf(date)], n, x => !running(date).some(p => clash(p, x, n)) && !O.some(o => dkey(o.date) === dkey(date) && clash(o, x, n)), name); O.push({k, date, t, n}); T[k] = {date, t: hm(t)}; };
@@ -4913,7 +4913,7 @@ const letterLink = k => (SITE ? `${HOME()}#m=${enc(myLetter(k))}` : HOME());
 /* a long text is a letter, and a letter is not written into the calendar */
 const calVision = () => { const v = vision(); return v.length <= 100 ? v : ''; };
 const over = e => !e.rr && new Date(...(e.to ? [e.to[0], e.to[1] - 1, e.to[2]] : [e.date[0], e.date[1] - 1, e.date[2] + 1])) < new Date();
-const onceEv = () => Object.values(ONCE).flatMap(f => f()).filter(e => !over(e)), againEv = () => Object.values(AGAIN).flatMap(f => f());
+const onceEv = () => Object.values(ONCE).flatMap(f => f()).filter(e => !over(e)), againEv = () => [...Object.values(AGAIN).flatMap(f => f()), ...extraEv()];
 const allEv = () => [...onceEv(), ...againEv()], partOf = e => e.part || e.id;
 const calOn = k => (k === 'read' ? !!IN.readOn : (IN.calOff || []).indexOf(k) < 0);
 const planEv = () => allEv().filter(e => calOn(partOf(e)));
@@ -5054,24 +5054,48 @@ const goalFwd = () => { if (gq >= ASK.length - 1) return false; gq++; wireGoal.p
 /* ================= her week, before it goes into any calendar: when she is busy, what lands where, nothing on top of anything ================= */
 const WTONE = [K.almond, '#FBE7A6', '#E6E4BE'], DAYL = 'אבגדהוש';
 const daysShort = d => (d.length === 7 ? 'כל יום' : d.map(x => DAYL[x] + '׳').join(', '));
-const weekRows = () => { const gs = goals(), P = layout(); return [...gs.map((i, n) => ({k: 'g' + i, c: WTONE[n], name: goalTag(i), days: daysOf(i), t: P.T['g' + i], n: minOf(i)})), {k: 'plan', c: K.iris, name: planName(), days: [sesDay()], t: P.T.plan, n: 20}]; };
+const weekRows = () => { const gs = goals(), P = layout(); return [...gs.map((i, n) => ({k: 'g' + i, c: WTONE[n], name: goalTag(i), days: daysOf(i), t: P.T['g' + i], n: minOf(i)})), {k: 'plan', c: K.iris, name: planName(), days: [sesDay()], t: P.T.plan, n: 20}, ...extraRows(P)]; };
 function weekHTML() {
   const P = layout(), R = weekRows(), off = offDays(), n = weekTotal(), good = Math.ceil(n * .85);
   const seg = (lab, name, opts, cur) => `<div class="ywp stay"><span class="k">${lab}</span><div class="seg" role="group" aria-label="${lab}">${opts.map(o => `<button type="button" data-${name}="${o[0]}" aria-pressed="${cur === o[0]}">${o[1]}</button>`).join('')}</div></div>`;
   return `<div class="ywh">${H1('השבוע', G('שלך', 'שלך', 'שלכם'), 'm row')}<p class="v">לחיצה על שורה קובעת את היום והשעה שמתאימים ${G('לך', 'לך', 'לכם')}.</p></div>
   <div class="ywprefs">${seg('נוח לי', 'likes', [['am', 'בבוקר'], ['noon', 'בצהריים'], ['eve', 'בערב']], likes())}</div>
   <div class="ywgw"><div class="ywg">${DAYS.map((d, k) => { const l = R.filter(r => r.days.includes(k)).sort((a, b) => mins(a.t) - mins(b.t)); return `<button type="button" class="ywc${off.includes(k) ? ' off' : ''}" data-off="${k}" aria-pressed="${off.includes(k)}" aria-label="יום ${d}: ${l.map(r => `${esc(r.name)} ב-${r.t}`).join(', ') || 'פנוי'}. לחיצה מסמנת שאין זמן ביום הזה"><b>${DAYL[k]}</b>${l.map(r => `<i style="--c:${r.c}">${r.t}</i>`).join('')}</button>`; }).join('')}</div><p class="ywn">לחיצה על יום: אין לי זמן בו.</p></div>
-  <div class="ywl">${R.map(r => `<button type="button" class="ywr" data-slot="${r.k}" style="--c:${r.c}"><i></i><span><b>${esc(r.name)}</b><span>${daysShort(r.days)} ב-${r.t}, ${r.n} דק׳</span></span></button>`).join('')}</div>
-  <p class="ywm" role="status">${P.moved.length ? esc(P.moved[0]) : n > 1 ? (good === n ? `${n} פעמים בשבוע. ${G('ביצעת את כולן? גאים בך.', 'ביצעת את כולן? גאים בך.', 'ביצעתם את כולן? גאים בכם.')}` : `${n} פעמים בשבוע. ${good} מהן = שבוע מצוין.`) : 'פעם אחת בשבוע. זה מספיק כדי להתחיל.'}</p><p class="ywlater"><button type="button" class="lnk" data-wlater>אין כוח להחליט עכשיו? אפשר לדלג, השעות נשארות פתוחות לשינוי במסך היומן.</button></p>`;
+  ${extraPick()}<div class="ywl">${R.map(r => `<button type="button" class="ywr" data-slot="${r.k}" style="--c:${r.c}"><i></i><span><b>${esc(r.name)}</b><span>${daysShort(r.days)} ב-${r.t}, ${r.n} דק׳</span></span></button>`).join('')}</div>
+  <p class="ywm" role="status">${P.moved.length ? esc(P.moved[0]) : n > 1 ? (good === n ? `${n} פעמים בשבוע. ${G('ביצעת את כולן? גאים בך.', 'ביצעת את כולן? גאים בך.', 'ביצעתם את כולן? גאים בכם.')}` : `${n} פעמים בשבוע. ${good} מהן = שבוע מצוין.`) : 'פעם אחת בשבוע. זה מספיק כדי להתחיל.'}</p><p class="ywlater"><button type="button" class="lnk" data-wlater>אין כוח להחליט עכשיו? אפשר לדלג ולקבוע במסך היומן.</button></p>`;
 }
 function wireWeek(el) {
-  const again = () => { el.innerHTML = weekHTML(); wireWeek(el); fitNow(); }; el.querySelector('[data-wlater]')?.addEventListener('click', () => { did('week_later'); $('#bNext')?.click(); });
+  const again = () => { el.innerHTML = weekHTML(); wireWeek(el); fitNow(); }; el.querySelector('[data-xopen]')?.addEventListener('click', () => extraPickSheet(again)); el.querySelector('[data-wlater]')?.addEventListener('click', () => { did('week_later'); $('#bNext')?.click(); });
   el.querySelectorAll('[data-busy]').forEach(b => b.addEventListener('click', () => { IN.busy = b.dataset.busy; save(); did('busy'); again(); }));
   el.querySelectorAll('[data-likes]').forEach(b => b.addEventListener('click', () => { IN.likes = b.dataset.likes; save(); again(); }));
   el.querySelectorAll('[data-off]').forEach(b => b.addEventListener('click', () => { const s = new Set(offDays()), k = +b.dataset.off; if (s.has(k)) s.delete(k); else if (s.size < 6) s.add(k); IN.off = [...s].sort().join(''); if (s.has(k)) { goals().forEach(i => { const d = String(IN['d' + i] || ''); if (d.includes(k) && d.length > 1) IN['d' + i] = d.replace(String(k), ''); }); if (IN.sd === k) delete IN.sd; } save(); again(); }));
-  el.querySelectorAll('[data-slot]').forEach(b => b.addEventListener('click', () => slotSheet(b.dataset.slot, again)));
+  el.querySelectorAll('[data-slot]').forEach(b => b.addEventListener('click', () => (b.dataset.slot[0] === 'x' ? extraSheet(+b.dataset.slot.slice(1), again) : slotSheet(b.dataset.slot, again))));
 }
 /* one weekly thing: which days, and only the hours that are still free */
+function extras() { return (Array.isArray(IN.extra) ? IN.extra : []).filter(e => e && String(e.t || '').trim()).slice(0, 3); }
+function exName(e) { return clip(String(e.nm || e.t).trim(), 40); }
+function exDays(e) { const off = offDays(); let d = [...new Set(String(e.d ?? '').replace(/[^0-6]/g, ''))].map(Number).filter(x => !off.includes(x)); if (!d.length) d = [[0, 1, 2, 3, 4, 5, 6].find(x => !off.includes(x)) ?? 0]; return d.sort(); }
+function extraRows(P) { return extras().map((e, j) => ({k: 'x' + j, c: K.olive, name: exName(e), days: exDays(e), t: P.T['x' + j], n: 30})); }
+function extraEv() { const P = layout(); return extras().map((e, j) => { const d = exDays(e), t = P.T['x' + j] || e.h || '20:00'; return {id: 'x' + j, row: exName(e), when: `${daysShort(d)} ב-${t}`, title: exName(e), date: [2027, 1, 3 + d[0]], t, min: 30, rr: `${d.length === 7 ? 'FREQ=DAILY' : `FREQ=WEEKLY;BYDAY=${d.map(x => BY[x]).join()}`};UNTIL=${GOALEND}`, desc: 'מתוך ״גם זה חשוב לי״.'}; }); }
+function extraPick() { if (!alsoList().length && !extras().length) return ''; return `<p class="ywadd"><button type="button" class="lnk" data-xopen>+ להוסיף לשבוע מ״גם זה חשוב לי״</button></p>`; }
+function extraPickSheet(done) {
+  const body = () => { const have = extras(), L = [...new Set([...alsoList(), ...have.map(e => e.t)])]; return L.map(t => { const on = have.some(e => norm(e.t) === norm(t)); return `<button type="button" class="tap" data-xt="${esc(t)}" aria-pressed="${on}"${!on && have.length >= 3 ? ' disabled' : ''}>${esc(t)}</button>`; }).join(''); };
+  const d = sheet(`<h2>גם זה חשוב לי</h2><p class="lead">מה מזה נכנס לשבוע? עד 3, חצי שעה כל אחד.</p><div class="ywxl" id="xlB">${body()}</div><div class="nav"><button type="button" class="btn sun" id="xOk">סיימתי</button></div>`, 'low wkslot', done);
+  const wire = () => d.querySelectorAll('[data-xt]').forEach(b => b.addEventListener('click', () => { const t = b.dataset.xt, L = extras().map(x => ({...x})), i = L.findIndex(e => norm(e.t) === norm(t)); if (i >= 0) { L.splice(i, 1); IN.extra = L; save(); did('week_remove'); } else { addExtra(t); did('week_add'); } $('#xlB').innerHTML = body(); wire(); }));
+  wire(); $('#xOk').addEventListener('click', closeSheet);
+}
+function addExtra(t) { const off = offDays(), R = weekRows(), day = [0, 1, 2, 3, 4, 5, 6].filter(x => !off.includes(x)).sort((a, b) => R.filter(r => r.days.includes(a)).length - R.filter(r => r.days.includes(b)).length || a - b)[0] ?? 0; IN.extra = [...extras(), {t: clip(String(t).trim(), 60), d: String(day), h: ''}]; save(); }
+function exFree(j, days) { const R = weekRows().filter(r => r.k !== 'x' + j && r.t).map(r => ({days: r.days, t: mins(r.t), n: r.n})); return TIMES.filter(t => freeWeekly(R, days, mins(t), 30) && mins(t) + 30 <= 23 * 60); }
+function extraSheet(j, done) {
+  const e = extras()[j]; if (!e) return; let days = exDays(e), t = layout().T['x' + j] || e.h || '20:00', touched = 0;
+  const body = () => { const L = exFree(j, days); if (L.length && !L.includes(t)) { t = [...L].sort((a, b) => Math.abs(mins(a) - mins(t)) - Math.abs(mins(b) - mins(t)))[0]; touched = 1; } return `<p class="k">באילו ימים</p><div class="dys" role="group" aria-label="ימים">${DAYS.map((d, x) => `<button type="button" data-d="${x}" aria-label="יום ${d}" aria-pressed="${days.includes(x)}">${DAYL[x]}</button>`).join('')}</div><p class="k">באיזו שעה</p>${pickSel('slotT', (L.length ? L : [t]).map(x => [x, x]), t, 'שעה')}<p class="small">30 דקות בכל פעם. מוצגות רק שעות פנויות.</p>`; };
+  const d = sheet(`<h2>${esc(exName(e))}</h2><p class="k">השם ביומן</p><input class="fld" id="slotN" maxlength="40" value="${esc(exName(e))}" aria-label="השם ביומן"><div id="slotB">${body()}</div><div class="nav"><button type="button" class="btn" id="slotRm">להוריד מהשבוע</button><button type="button" class="btn sun" id="slotOk">לשמור</button></div>`, 'low wkslot');
+  const wire = () => { d.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { const x = +b.dataset.d, s = new Set(days); if (s.has(x) && s.size > 1) s.delete(x); else s.add(x); days = [...s].sort(); $('#slotB').innerHTML = body(); wire(); })); $('#slotT').addEventListener('change', ev => { t = ev.target.value; touched = 1; }); };
+  wire();
+  const put = L => { IN.extra = L; save(); closeSheet(); done(); };
+  $('#slotOk').addEventListener('click', () => { const L = extras().map(x => ({...x})), nv = $('#slotN').value.trim(); if (!L[j]) return closeSheet(); L[j].d = days.join(''); if (touched) L[j].h = t; if (nv && nv !== L[j].t) L[j].nm = nv; else delete L[j].nm; put(L); });
+  $('#slotRm').addEventListener('click', () => { const L = extras().map(x => ({...x})); L.splice(j, 1); did('week_remove'); put(L); });
+}
 function slotSheet(k, done) {
   const isG = k[0] === 'g', i = isG ? +k.slice(1) : -1, n = isG ? minOf(i) : 20; let days = isG ? daysOf(i) : [sesDay()], t = isG ? hourOf(i) : layout().T.plan, touched = 0;
   const body = () => { const L = freeTimes(k, days, n); if (!L.includes(t)) { t = [...L].sort((a, b) => Math.abs(mins(a) - mins(t)) - Math.abs(mins(b) - mins(t)))[0] || t; touched = 1; } return `<p class="k">${isG ? 'באילו ימים' : 'באיזה יום'}</p><div class="dys" role="group" aria-label="ימים">${DAYS.map((d, x) => `<button type="button" data-d="${x}" aria-label="יום ${d}" aria-pressed="${days.includes(x)}">${DAYL[x]}</button>`).join('')}</div><p class="k">באיזו שעה</p>${pickSel('slotT', L.map(x => [x, x]), t, 'שעה')}<p class="small">${n} דקות בכל פעם. מוצגות רק שעות פנויות.</p>`; };
@@ -5100,11 +5124,11 @@ function roadHTML() {
   
   <ol class="rdl">${f.map(e => `<li><button type="button" data-first="${e.id.slice(1)}"><b>${e.date[2]}.${e.date[1]}</b><span><strong>${esc(e.row)}</strong><span>צעד ראשון, ${e.t}</span></span></button></li>`).join('')}
   ${row('3.1', 'שבוע 1 מתחיל', n > 1 ? `${n} פעמים בשבוע, בשעות קבועות` : 'בשעה קבועה')}${row('13.2', 'חצי דרך', 'בודקים ציון, ומתקנים אם צריך')}${row('27.3', letterTxt() ? 'המכתב שלך נפתח' : 'שבוע 12 נסגר', 'מה שנשתל, נקטף')}${row('1.4', 'ערב סיכום', 'בוחרים מה שותלים באביב')}</ol>
-  <div class="rdc"><button type="button" class="btn sun" data-calopen>להכניס את זה ליומן</button><p class="small">אין חפיפות ביניהם. את היומן שלך האפליקציה לא רואה.</p></div>`;
+  <div class="rdc"><button type="button" class="btn sun" data-calopen>להכניס את זה ליומן</button><p class="small">אין חפיפות ביניהם. את היומן שלך האפליקציה לא רואה.</p><p class="ywlater"><button type="button" class="lnk" data-toweek>לשנות ימים ושעות</button></p></div>`;
 }
 function wireRoad(el) {
   const again = () => { el.innerHTML = roadHTML(); wireRoad(el); fitNow(); };
-  el.querySelectorAll('[data-first]').forEach(b => b.addEventListener('click', () => firstSheet(+b.dataset.first, again)));
+  el.querySelectorAll('[data-first]').forEach(b => b.addEventListener('click', () => firstSheet(+b.dataset.first, again))); el.querySelector('[data-toweek]')?.addEventListener('click', () => show(SL.findIndex(x => x.id === 'week'), true));
 }
 
 /* the letter grows out of the winter that was just planned */
