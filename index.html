@@ -4905,7 +4905,8 @@ const atWord = t => { const m = mins(t); return m < 11 * 60 ? 'הבוקר' : m >
 const goalTitle = (i, step, t = '20:00', min = 45) => {
   let core = coreOf(step) || goalTag(i);
   if (/^(?:\d+ דקות|רבע שעה|חצי שעה|שעה|שעתיים)(?: אחת)?(?:,|$)/.test(core)) core = coreOf(goalTag(i)) || core;
-  return `${atWord(t)}: ${core}${/דקות|דק׳|שעה|שעתיים|רבע/.test(core) ? '' : `, ${min} דק׳`}`;
+  const ar = (AREAS.find(a => a.k === IN['k' + i]) || {}).s, dur = min === 60 ? 'שעה' : min === 120 ? 'שעתיים' : min === 90 ? 'שעה וחצי' : `${min} דק׳`;
+  return `${ar ? ar + ': ' : ''}${core}${/דקות|דק׳|שעה|שעתיים|רבע/.test(core) ? '' : `, ${dur}`}`;
 };
 const smallOf = n => (n <= 10 ? 2 : n <= 30 ? 10 : 15);
 const onceAt = k => (layout().T[k] || {}).t || '20:00';
