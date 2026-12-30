@@ -1919,7 +1919,13 @@ svg.il .dk{cursor:zoom-in}button .dk{cursor:pointer}
     let a = 1e9, b = -1e9; t.querySelectorAll('h1 .ln').forEach(e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(); if (r.width) { a = Math.min(a, r.left); b = Math.max(b, r.right); } }); if (b <= a) return; const v = Math.round(b - a) + 'px'; if (t.style.getPropertyValue('--hw') !== v) t.style.setProperty('--hw', v); };
   function soon() { if (!wait) wait = requestAnimationFrame(fit); }
   new MutationObserver(soon).observe(document.documentElement, {childList: true, subtree: true}); addEventListener('resize', soon); document.fonts && document.fonts.ready.then(soon); soon(); })();
-</script></head>
+</script><style>
+.cycs .wis{justify-self:center;align-self:center;margin:16px auto 0;max-width:min(34ch,100%);text-align:center;background:none;padding:0;border-radius:0}
+.cycs .wis blockquote{font-size:17px;line-height:1.4;font-weight:700;text-wrap:balance}
+.cycs .wis figcaption{margin-top:8px;font-size:13px;opacity:.72}
+.cycs .wis figcaption span{display:none!important}
+.cycs .cyc-src{margin:4px 0 0;text-align:center;font-size:11px;opacity:.6}
+</style></head>
 <body>
 <main id="onb">
   <header class="top" id="top"></header>
@@ -8833,7 +8839,7 @@ function slides() {
     <div class="pickmore">${ownWay() && !IN.ideas ? `<button type="button" class="more2" id="ideas">${G('לקטוף ממה שכתבת', 'לקטוף ממה שכתבת', 'לקטוף ממה שכתבתם')}</button>` : ''}${window.claude && !SITE ? `<button type="button" class="btn sun" id="askAI"${ownWay() && !IN.ideas ? ' hidden' : ''}>עוד הצעות מ-Claude</button>` : ''}</div><p class="note" id="aiNote" role="status"></p>`, {cls: 'up', init: wirePick, skipPg: () => goals().length > 0, next: () => (goals().length > 1 ? 'ליעד הראשון' : goals().length ? 'לדייק את היעד' : 'בלי יעדים כרגע')});
   [0, 1, 2].forEach(n => add('steps' + (n || ''), 3, [K.sky, '#E6E4BE', K.almond][n], () => goalHTML(n), {cls: 'up goal', off: () => goals().length <= n, init: () => wireGoal(n), fwd: goalFwd, bck: goalBck, next: () => gq < ASK.length - 1 ? ASK[gq].next : goals().length > n + 1 ? 'ליעד הבא' : 'לשבוע שלי'}));
   add('week', 4, K.iris, weekHTML, {cls: 'up ywk', off: () => !goals().length, init: wireWeek, next: 'להמשיך'});
-  const st = HALT[A.stop]; add('weeks', 4, K.sand, () => `<div>${H1('ככה נראים', '12 שבועות', 'm row')}</div><button type="button" class="cyc" aria-label="גרף של 12 שבועות: האנרגיה מתחילה גבוה, יורדת לשפל באמצע הדרך, ועולה עד שבוע 12. לחיצה מריצה שוב"></button><p class="cyc-cap" role="status"></p>${wis('many')}<p class="cyc-src">לפי ״מעגל השינוי״ בספר The 12 Week Year</p>`, {cls: 'up cycs', init: wireCycle, next: 'להמשיך'});
+  const st = HALT[A.stop]; add('weeks', 4, K.sand, () => `<div>${H1('ככה נראים', '12 שבועות', 'm row')}</div><button type="button" class="cyc" aria-label="גרף של 12 שבועות: האנרגיה מתחילה גבוה, יורדת לשפל באמצע הדרך, ועולה עד שבוע 12. לחיצה מריצה שוב"></button><p class="cyc-src">לפי ״מעגל השינוי״, The 12 Week Year</p><p class="cyc-cap" role="status"></p>${wis('many')}`, {cls: 'up cycs', init: wireCycle, next: 'להמשיך'});
   add('me27', 5, K.almond, () => { const gs = goals(); return `<div class="st"><div><p class="eye">${yearTxt() ? 'מכתב ראשון מתוך שניים. ' : ''}נפתח ב-27.3, בסוף 12 השבועות</p>${H1(G('מכתב ממך,', 'מכתב ממך,', 'מכתב מכם,'), G('אליך', 'אלייך', 'אליכם'), 'm')}</div><p class="lead">${G('מה תרצה לקרוא ביום הזה?', 'מה תרצי לקרוא ביום הזה?', 'מה תרצו לקרוא ביום הזה?')}</p>${ta('letter', 'מכתב לעצמך', '', 5)}${thinkHTML('letter', '#letter', 'מילה ראשונה')}<div class="signs" hidden role="group" aria-label="התחלות של משפט, לחיצה כותבת">${OPENERS().map(t => `<button type="button" class="tap" data-op="${esc(t)}">${esc(t)}…</button>`).join('')}</div></div>
     <div class="sa"><div class="pic">${pic(patchBack({key: 'env'}) + envelope())}</div>${gs.length ? `<div class="lset"><p class="k">סימנים להצלחה</p>${gs.map(i => `<p>${esc(clip(has('r', i) || IN['g' + i], 60))}</p>`).join('')}</div>` : ''}</div>`; }, {cls: 'two letter', init: el => el.querySelectorAll('[data-op]').forEach(b => b.addEventListener('click', () => { const f = $('#letter'), v = f.value.trimEnd(); f.value = (v ? v + (/[.!?]$/.test(v) ? '\n' : '.\n') : '') + b.dataset.op + (/ש$/.test(b.dataset.op) ? '' : ' '); f.dispatchEvent(new Event('input', {bubbles: true})); f.focus(); f.setSelectionRange(f.value.length, f.value.length); b.hidden = true; })), next: () => (goals().length || vision() ? 'להמשיך לחתימה' : 'לראות את התוכנית שלי')});
   add('sign', 6, '#FBE7A6', signHTML, {cls: 'up sign', off: () => !goals().length && !vision(), init: wireSign, next: () => (signedAll() ? 'ליומן שלי' : 'להמשיך בלי חתימה')});
