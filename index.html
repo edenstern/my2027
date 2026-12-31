@@ -3540,7 +3540,7 @@ function speak(ctx, out, key, t, v = .3) { const [d, fn] = VX[voiceOf(key)[0]]; 
 
 /* the mood of the year is the scale and the pace */
 const MODE = {build: [[0, 2, 4, 5, 7, 9, 11], .4], change: [[0, 2, 4, 6, 7, 9, 11], .42], storm: [[0, 2, 3, 5, 7, 8, 10], .4], quiet: [[0, 2, 4, 7, 9, 12, 14], .56], wow: [[0, 2, 4, 5, 7, 9, 10], .31], mix: [[0, 2, 3, 5, 7, 9, 10], .4]};
-const MOODS = {build: 'סולם בהיר ויציב, כי זו הייתה שנה של בנייה', change: 'סולם שקצת מרחף, כי זו הייתה שנה של שינויים', storm: 'סולם מינורי, כי זו הייתה שנה סוערת', quiet: 'קצב איטי ומעט תווים, כי זו הייתה שנה שקטה', wow: 'קצב מהיר, כי זו הייתה שנה מטורפת', mix: 'גם מז׳ור וגם מינור, כי היה קצת מהכול'};
+const MOODS = {build: 'סולם בהיר ויציב, כי זו הייתה שנה של בנייה', change: 'סולם שקצת מרחף, כי זו הייתה שנה של שינויים', storm: 'סולם מינורי, כי זו הייתה שנה של טלטלות', quiet: 'קצב איטי ומעט תווים, כי זו הייתה שנה שקטה', wow: 'קצב מהיר, כי זו הייתה שנה של שיאים', mix: 'גם מז׳ור וגם מינור, כי היה קצת מזה וקצת מזה'};
 /* a force always sounds the same, so what came back in the year comes back in the song */
 const CHORD = {S: 5, M: 3, C: 1, B: 4, K: 0, R: 0, Q: 3, F: 4};
 function tuning() { const [sc, beat] = MODE[A.year] || MODE.build, key = [0, 2, 3, 5, -2, -4][hash(A.name) % 6], deg = d => 261.63 * 2 ** ((sc[((d % 7) + 7) % 7] + 12 * Math.floor(d / 7) + key) / 12); return {beat, deg}; }
@@ -3706,7 +3706,7 @@ const AREAS = [
 ];
 const AREA = Object.fromEntries(AREAS.map(a => [a.k, a]));
 const DEFAULT_AREAS = ['family', 'health', 'work', 'money', 'friends', 'me'];
-const YEARS = [['build', 'שנה של בנייה', 'ken'], ['change', 'שנה של שינויים', 'parpar'], ['storm', 'שנה סוערת', 'seara'], ['quiet', 'שנה שקטה', 'agam'], ['wow', 'שנה מטורפת', 'gal'], ['mix', 'קצת מהכול', 'zer']];
+const YEARS = [['build', 'שנה של בנייה', 'ken'], ['change', 'שנה של שינויים', 'parpar'], ['storm', 'שנה של טלטלות', 'seara'], ['quiet', 'שנה שקטה', 'agam'], ['wow', 'שנה של שיאים', 'gal'], ['mix', 'קצת מזה וקצת מזה', 'zer']];
 /* what usually stops them half way: it tailors the insight, the weekly step, the reminders and the message in the hard weeks */
 const HALT = {
   ideas: {n: 'יותר מדי רעיונות', art: 'savion', opt: 8, t: ['הרבה רעיונות,', 'פוקוס אחד'], see: 'כשהכול חשוב, שום דבר לא זז עד הסוף. זה לא חוסר יכולת, זה עודף אפשרויות.', do: 'בוחרים אחד לחורף. כל השאר נכתבים בצד ומחכים לאביב.', q: 'איזה רעיון אחד, אם יקרה, יזיז את כל השאר?', rule: 'רעיון חדש באמצע? נכתב בצד, ומחכה לאביב.', tag: 'כל זרע עף לכיוון אחר'},
@@ -3993,15 +3993,15 @@ function mirror() {
   const yq = M.slice(0, 2).map(s => mq(s.t, 26)), yN = M.length, yL = 'איך {קראת} לשנה';
   if (grief) A.year && 0; else if (A.year === 'quiet' && yN >= 3) add('year', 7.2, 'agam', yL, 'שקטה,', 'ובכל זאת', `{קראת} לה ״שנה שקטה״, ו{כתבת} בה ${yN} רגעים, ביניהם ${yq[0]}. אולי שקט {אצלך} הוא לא שלא קרה כלום, אלא שזה עבר בלי רעש.`, yq.join(' · '), 'מי שעובר דברים גדולים בשקט לא תמיד מקבל עליהם קרדיט. גם לא מעצמו.', 'על מה מהשנה מגיע {לך} קרדיט שעוד לא {קיבלת}?');
   if (!grief && A.year === 'storm') {
-    if (P.length) add('year', 7, 'seara', yL, 'סערה,', 'ומשהו ביד', `{קראת} לה ״שנה סוערת״, ובכל זאת יש {לך} במה להתגאות: ${mq(P[0], 40)}. סערה שיוצאים ממנה עם משהו ביד היא לא רק סערה.`, mq(P[0], 40), 'מה שהחזיק בסערה יחזיק גם בחורף הזה.', 'מה החזיק {אותך} כשהכי נשב?');
-    else add('year', 7, 'seara', yL, 'סערה,', 'ועדיין כאן', `{קראת} לה ״שנה סוערת״, ואת ״במה ${proudOf}״ {השארת} ריק. אחרי שנה כזאת, זה ש{הגעת} עד לכאן ו{עצרת} לסכם אותה הוא כבר תשובה.`, '״שנה סוערת״', 'לא חייבים לצאת מסערה עם הישג. מספיק לצאת ממנה.', 'מה [היית אומר|היית אומרת|הייתם אומרים] לחבר שעבר את אותה שנה?');
+    if (P.length) add('year', 7, 'seara', yL, 'טלטלות,', 'ומשהו ביד', `{קראת} לה ״שנה של טלטלות״, ובכל זאת יש {לך} במה להתגאות: ${mq(P[0], 40)}. סערה שיוצאים ממנה עם משהו ביד היא לא רק סערה.`, mq(P[0], 40), 'מה שהחזיק בסערה יחזיק גם בחורף הזה.', 'מה החזיק {אותך} כשהכי נשב?');
+    else add('year', 7, 'seara', yL, 'טלטלות,', 'ועדיין כאן', `{קראת} לה ״שנה של טלטלות״, ואת ״במה ${proudOf}״ {השארת} ריק. אחרי שנה כזאת, זה ש{הגעת} עד לכאן ו{עצרת} לסכם אותה הוא כבר תשובה.`, '״שנה של טלטלות״', 'לא חייבים לצאת מסערה עם הישג. מספיק לצאת ממנה.', 'מה [היית אומר|היית אומרת|הייתם אומרים] לחבר שעבר את אותה שנה?');
   }
   if (!grief && A.year === 'build' && yN) add('year', 6.8, 'ken', yL, 'בנייה,', 'ומה עכשיו', `{קראת} לה ״שנה של בנייה״, ורואים את זה: ${yq.join(' ו')}.${H.some(t => /עומס/.test(t)) ? ' ובצד השני {כתבת} ״העומס״. בנייה עולה, והחשבון הגיע.' : ''} מה שנבנה נשאר.`, yq.join(' · '), 'אחרי שנה של בנייה, השאלה היא לא רק מה עוד לבנות. היא גם ממה כבר מותר ליהנות.', 'ממה ש{בנית} השנה עוד לא {נהנית}?');
   if (!grief && A.year === 'change' && yN) add('year', 6.8, 'parpar', yL, 'שינויים,', 'ומה נשאר', `{קראת} לה ״שנה של שינויים״: ${yq.join(' ו')}. כשהרבה זז בבת אחת, מה שנשאר במקום הוא מה שבאמת {שלך}.`, yq.join(' · '), 'אחרי שנה שבה הרבה זז, גם שגרה אחת יציבה היא יעד.', 'מה נשאר אותו דבר, בכל השינויים?');
-  if (!grief && A.year === 'wow' && yN) add('year', 6.6, 'gal', yL, 'מטורפת,', 'ומה נשאר', `{קראת} לה ״שנה מטורפת״, ו{כתבת} ${yN === 1 ? 'רגע אחד' : yN + ' רגעים'}: ${yq.join(' ו')}. שנה כזאת לא חוזרת פעמיים, וגם לא צריך שתחזור.`, yq.join(' · '), 'אחרי שנה מטורפת, שנה רגילה וטובה היא גם הישג.', 'מה מהטירוף הזה שווה להשאיר?');
+  if (!grief && A.year === 'wow' && yN) add('year', 6.6, 'gal', yL, 'שיאים,', 'ומה נשאר', `{קראת} לה ״שנה של שיאים״, ו{כתבת} ${yN === 1 ? 'רגע אחד' : yN + ' רגעים'}: ${yq.join(' ו')}. שנה כזאת לא חוזרת פעמיים, וגם לא צריך שתחזור.`, yq.join(' · '), 'אחרי שנה של שיאים, שנה רגילה וטובה היא גם הישג.', 'מה מהשיאים האלה שווה להשאיר?');
   if (!grief && A.year === 'mix') {
     const tl = [...new Set(S.filter(s => ['moments', 'work'].includes(s.q)).flatMap(s => s.th).filter(k => MIR_N[k] && !['load', 'path'].includes(k)))].slice(0, 3).map(k => MIR_N[k][0]);
-    if (tl.length >= 2) add('year', 7, 'zer', yL, 'קצת', 'מהכול', `{בחרת} ״קצת מהכול״, ובאמת: ${tl.join(' וגם ')}, באותה שנה. כשיש קצת מהכול, קשה להרגיש שדבר אחד באמת התקדם.`, yq.join(' · '), 'בחורף הזה דבר אחד מקבל את הבמה. השאר לא נעלמים, הם מחכים.', 'ממה שווה שיהיה יותר, אם אפשר רק דבר אחד?');
+    if (tl.length >= 2) add('year', 7, 'zer', yL, 'קצת מזה', 'וקצת מזה', `{בחרת} ״קצת מזה וקצת מזה״, ובאמת: ${tl.join(' וגם ')}, באותה שנה. כשיש קצת מזה וקצת מזה, קשה להרגיש שדבר אחד באמת התקדם.`, yq.join(' · '), 'בחורף הזה דבר אחד מקבל את הבמה. השאר לא נעלמים, הם מחכים.', 'ממה שווה שיהיה יותר, אם אפשר רק דבר אחד?');
   }
 
   /* 3. what was hardest: many things at once, or one that deserves its own line */
@@ -5680,7 +5680,7 @@ document.addEventListener('click', e => {
 const tapHTML = (id, first = '') => `<div class="taps" role="group" aria-label="הצעות, לחיצה מוסיפה לתשובה">${first}${TAP[id]().map(t => id === 'people' && CNT[t] ? cntHTML(t) : `<button type="button" class="tap" data-tap="${esc(t)}">${t}</button>`).join('')}</div>`;
 /* the guide listens: the opening line of a question comes from the answers before it */
 function sayOf(id) {
-  const n = folk().length - 1, hv = moments().find(t => heavy(t)), y = {build: 'שנה של בנייה.', change: 'הרבה זז השנה.', storm: 'שנה סוערת.', quiet: 'שנה שקטה.', wow: 'שנה מטורפת.', mix: 'קצת מהכול.'};
+  const n = folk().length - 1, hv = moments().find(t => heavy(t)), y = {build: 'שנה של בנייה.', change: 'הרבה זז השנה.', storm: 'שנה של טלטלות.', quiet: 'שנה שקטה.', wow: 'שנה של שיאים.', mix: 'קצת מזה וקצת מזה.'};
   return {
     name: A.from ? `הפרח של ${esc(A.from.n)} כבר בשדה. לידו יצמח שלך.` : '',
     year: A.name ? `נעים להכיר, ${esc(clip(A.name, 16))}.` : '',
@@ -5827,7 +5827,6 @@ function duoAsked() { const w = new URLSearchParams(location.search).get('duo');
 const prepHTML = () => `<div class="prep"><div class="pwho"><span aria-hidden="true" data-art="${DUO?.on || PAIR ? 'zug' : 'shvil'}">${pic(draw(DUO?.on || PAIR ? 'zug' : 'shvil', 'prep'))}</span><div>${H1('רגע לפני', 'שמתחילים', 'row')}<p>כדאי למצוא 15 דקות שקטות. אפשר לעצור באמצע, הכול נשמר.</p></div></div>
   ${PAIR?.role === 'b' ? `<div class="duo"><p class="help">עוברים את זה יחד${PAIR.pn ? ' עם ' + esc(PAIR.pn) : ''}</p><p class="small">כל אחד מהטלפון שלו. כששניכם מסיימים, כל אחד בוחר ציור לשני וכותב לו משפט אחד, ואז רואים הכול זה לצד זה.</p></div>` : `<div class="duo"><p class="help" id="duoLab">לבד או עם מישהו?</p><div class="pair" role="group" aria-labelledby="duoLab"><button type="button" class="chip" data-duo="0" aria-pressed="${!DUO?.on && !PAIR}">לבד</button><button type="button" class="chip" data-duo="1" aria-pressed="${!!DUO?.on || !!PAIR}">יחד עם מישהו</button></div>
   <div class="whos" id="whos"${DUO?.on || PAIR ? '' : ' hidden'}><p class="help" id="whoLab">עם מי?</p><div class="pair" role="group" aria-labelledby="whoLab">${WHO.map(w => `<button type="button" class="chip" data-who="${w[0]}" aria-pressed="${(PAIR?.who || DUO?.who) === w[0]}">${w[1]}</button>`).join('')}</div>
-  <p class="help" id="howLab">נמצאים באותו מקום?</p><div class="pair" role="group" aria-labelledby="howLab"><button type="button" class="chip" data-far="0" aria-pressed="${!PAIR && DUO?.far === false}">כן, בטלפון אחד</button><button type="button" class="chip" data-far="1" aria-pressed="${!!PAIR || DUO?.far === true}">לא, כל אחד מהטלפון שלו</button></div>
   <p class="small" id="howTxt">${howSay()}</p></div></div>`}
   ${farAway() ? '' : SITE ? aiSite() : window.claude ? aiPick() : ''}<div class="nav"><button type="button" class="btn main" id="prepGo"${farAway() ? ' hidden' : ''}>להתחיל</button><a class="btn main" id="prepSite" target="_blank" rel="noopener" href="${siteLink()}"${farAway() ? '' : ' hidden'}>לפתוח את האתר</a></div><p class="err" id="prepErr" role="status"></p></div>`;
 const ONE_TXT = 'עונים בתורות. כל אחד מקבל שנה משלו, ובסוף בונים תוכנית משותפת.', FAR_TXT = 'את ההזמנה שולחים בסוף, בלחיצה אחת. כל אחד עונה מתי שנוח לו, ורואים את שתי השנים זו לצד זו.';
@@ -6181,9 +6180,9 @@ function wireOnb(id, dir) {
     const on = b.dataset.cl === '1', say = t => { const e = $('#aiSay'); if (e) e.textContent = t; }, mark1 = v => { IN.cl = v; save(); $$('[data-cl]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.cl === v)); }; if (!on) { mark1(0); return say('הכול נשאר במכשיר.'); }
     b.disabled = true; say('מתחבר ל-Claude שלך…'); try { const s = await claude(); await s('Answer with the single word: ok', {modelTier: 'quick'}); mark1(1); did('ai_on'); say('מחובר. התשובות יישלחו ל-Claude בחשבון שלך, וייספרו במכסה שלך.'); } catch (e) { mark1(0); say(aiErr(e)); } b.disabled = false;
   }));
-  $('#prepGo')?.addEventListener('click', () => { if (DUO?.on && !DUO.who) { $('#prepErr').textContent = 'עם מי עוברים את זה? לוחצים על אחת האפשרויות.'; return; } if (DUO?.on && DUO.far === undefined && !PAIR) { $('#prepErr').textContent = 'באותו מקום או לא? לוחצים על אחת האפשרויות.'; return; } if (DUO?.on && DUO.far && FAR()) { if (!PAIR || PAIR.role !== 'a') PAIR = {role: 'a', id: uid(), sec: secret(), bsec: secret(), who: DUO.who}; else PAIR.who = DUO.who; DUO = null; save(); } go(step + 1); });
+  $('#prepGo')?.addEventListener('click', () => { if (DUO?.on && !DUO.who) { $('#prepErr').textContent = 'עם מי עוברים את זה? לוחצים על אחת האפשרויות.'; return; } if (DUO?.on && !DUO.B.name) DUO.far = true; if (DUO?.on && DUO.far === undefined && !PAIR) { $('#prepErr').textContent = 'באותו מקום או לא? לוחצים על אחת האפשרויות.'; return; } if (DUO?.on && DUO.far && FAR()) { if (!PAIR || PAIR.role !== 'a') PAIR = {role: 'a', id: uid(), sec: secret(), bsec: secret(), who: DUO.who}; else PAIR.who = DUO.who; DUO = null; save(); } go(step + 1); });
   $$('[data-far]').forEach(b => b.addEventListener('click', () => { const far = b.dataset.far === '1'; if (!DUO) DUO = {on: true, who: PAIR?.who || '', cur: 0, B: blankA()}; DUO.on = true; DUO.far = far; if (!far && PAIR?.role === 'a') PAIR = null; $$('[data-far]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#prepErr').textContent = ''; howPaint(); save(); }));
-  $$('[data-duo]').forEach(b => b.addEventListener('click', () => { const on = b.dataset.duo === '1'; P1(); if (PAIR?.role === 'a') { if (!DUO) DUO = {on: true, who: PAIR.who, cur: 0, far: true, B: blankA()}; PAIR = null; } if (on && !DUO) DUO = {on: true, who: '', cur: 0, B: blankA()}; if (DUO) DUO.on = on; if (!on) DUO = DUO && (DUO.B.name || DUO.B.year) ? Object.assign(DUO, {on: false}) : null; $$('[data-duo]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#whos').hidden = !on; { const h = document.querySelector('.pwho > span'); if (h) h.dataset.art = on ? 'zug' : 'shvil'; if (h) h.innerHTML = pic(draw(on ? 'zug' : 'shvil', 'prep')); } if ($('#howTxt')) { $$('[data-far]').forEach(x => x.setAttribute('aria-pressed', String(!!DUO && DUO.far !== undefined && (x.dataset.far === '1') === DUO.far))); howPaint(); } $('#prepErr').textContent = ''; save(); }));
+  $$('[data-duo]').forEach(b => b.addEventListener('click', () => { const on = b.dataset.duo === '1'; P1(); if (PAIR?.role === 'a') { if (!DUO) DUO = {on: true, who: PAIR.who, cur: 0, far: true, B: blankA()}; PAIR = null; } if (on && !DUO) DUO = {on: true, who: '', cur: 0, B: blankA()}; if (DUO) { DUO.on = on; if (on && !DUO.B.name) DUO.far = true; } if (!on) DUO = DUO && (DUO.B.name || DUO.B.year) ? Object.assign(DUO, {on: false}) : null; $$('[data-duo]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#whos').hidden = !on; { const h = document.querySelector('.pwho > span'); if (h) h.dataset.art = on ? 'zug' : 'shvil'; if (h) h.innerHTML = pic(draw(on ? 'zug' : 'shvil', 'prep')); } if ($('#howTxt')) { $$('[data-far]').forEach(x => x.setAttribute('aria-pressed', String(!!DUO && DUO.far !== undefined && (x.dataset.far === '1') === DUO.far))); howPaint(); } $('#prepErr').textContent = ''; save(); }));
   $$('[data-who]').forEach(b => b.addEventListener('click', () => { if (!DUO) DUO = {on: true, who: '', cur: 0, far: PAIR ? true : undefined, B: blankA()}; DUO.who = b.dataset.who; if (PAIR?.role === 'a') PAIR.who = b.dataset.who; $$('[data-who]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#prepErr').textContent = ''; howPaint(); save(); }));
   $('#obBack')?.addEventListener('click', () => { collect(); if (id === 'name' && !SITE?.intro) { save(); return go(0); } if ($('#qbox').classList.contains('dp')) { save(); return renderOnb('swap'); } if (id === 'symbol' && IN.qk && !IN.deep) { go(STEPS.indexOf('name')); return quick27(1); } if (id === 'reveal' || id === 'symbol') { P1(); return go(STEPS.indexOf('wish')); } if (id === 'mirror' && $('.mrp') && mrI > 0) return mrShow(mrI - 1); if (DUO?.on && QS.includes(id) && DUO.r) { const s = roundStart(id); if (step > s) return go(step - 1); if (DUO.cur) { swapP(); let z = step; while (!ROUND_END.includes(STEPS[z])) z++; return go(z); } if (step > STEPS.indexOf('name')) { swapP(); return go(step - 1); } } else { if (DUO?.on && QS.includes(id) && DUO.cur) { swapP(); return go(step); } if (DUO?.on && QS.includes(id) && step > STEPS.indexOf('name')) { swapP(); return go(step - 1); } } P1(); go(step - 1); });
   if (id === 'onward') wireOnward();
@@ -6366,7 +6365,8 @@ function big27(it) {
 const QK27 = {
   full: ['מלאה', ['tzufit', 'rimon', 'limon']],
   change: ['משתנה', ['kalanit', 'teena', 'kochavim']],
-  calm: ['שקטה', ['irus', 'tal', 'zug']]};
+  calm: ['שקטה', ['irus', 'tal', 'zug']],
+  mix: ['קצת מזה וקצת מזה', ['rimon', 'kalanit', 'irus']]};
 function quick27(n, mood) {
   const box = $('#qbox'); hush(); box.className = 'q qk27'; $('#strip').hidden = true; reach('qk' + n);
   $('#top').classList.remove('over');
@@ -6376,7 +6376,7 @@ function quick27(n, mood) {
   $('#qkBack').onclick = () => n === 1 ? go(STEPS.indexOf('name')) : quick27(1);
   box.querySelectorAll('[data-qk]').forEach(b => b.onclick = () => {
     if (n === 1) return quick27(2, b.dataset.qk);
-    IN.qk = b.dataset.qk; IN.deep = 0; A.year = {full: 'build', change: 'change', calm: 'quiet'}[mood]; did('quick'); save();
+    IN.qk = b.dataset.qk; IN.deep = 0; A.year = {full: 'build', change: 'change', calm: 'quiet', mix: 'mix'}[mood]; did('quick'); save();
     go(STEPS.indexOf('symbol'), 'drawn');
   });
   scrollTo(0, 0);
