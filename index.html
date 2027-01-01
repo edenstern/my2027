@@ -6097,7 +6097,7 @@ function quickGoals7() {
     [0, 1, 2].forEach(i => { IN['g' + i] = ''; delete IN['nm-g' + i]; }); const meet = !!$('#meet130')?.checked; picked.forEach(plantGoal); [0, 1, 2].forEach(i => { IN['l' + i] = ''; }); picked.forEach((s, i) => { IN['s' + i] = s.step; IN['l' + i] = s.lead === 'שנינו' ? '' : s.lead || ''; }); IN.route = 'short'; did('goals_quick'); save();
     const evs = AGAIN.week();
     if (meet) evs.push({id: 'meet', title: 'זוגיות: 15 דקות על היעדים', when: 'כל מוצאי שבת, 21:00', date: [2027, 1, 9], t: '21:00', min: 15, rr: `FREQ=WEEKLY;BYDAY=SA;UNTIL=${GOALEND}`, desc: 'מה קרה השבוע, ומה הדבר הבא.'});
-    cal7(evs, 'בשעות קבועות, עד 27.3', 'עכשיו ליומן', 'steps', `<ol>${evs.map(e => `<li><span>${esc(e.title)}<small>${e.when}</small></span><a target="_blank" rel="noopener" href="${gcal(e)}">ל-Google</a></li>`).join('')}</ol>`);
+    cal7(evs, 'בשעות קבועות, עד 27.3', 'עכשיו ליומן', 'steps', `<ol>${evs.map(e => `<li><span>${esc(e.title)}<small>${e.when}</small></span><a target="_blank" rel="noopener" href="${gcal(e)}">ל-Google</a></li>`).join('')}</ol>`, true);
   };
 }
 function later7() {
@@ -6105,11 +6105,17 @@ function later7() {
   const ev = {id: 'later', title: 'הצעד הראשון שלי ל-2027', date: e.date, t: e.t, min: 20, desc: `ממשיכים מכאן: ${HOME()}\nבאותו מכשיר, השדה נשמר בו.`};
   cal7([ev], G('השנה שלך שמורה', 'השנה שלך שמורה', 'השנה שלכם שמורה'), `נתראה ב-${e.date[2]}.${e.date[1]}`, 'letter', `<ol><li><span>${esc(ev.title)}, ${e.t}</span><a target="_blank" rel="noopener" href="${gcal(ev)}">ל-Google</a></li></ol>`);
 }
-function cal7(evs, small, big, pictureKey, rows) {
+/* after goals the calendar is not the end: a small way to the vision board from the start,
+   and once the file is on the phone the large button leads there and the small one brings the file again */
+function cal7(evs, small, big, pictureKey, rows, board) {
   const box = $('.ch7'); scrollTo(0, 0);
   box.innerHTML = scr7(small, big, `<div class="on27art">${big7(pictureKey)}</div>`,
-    `${rows}<button type="button" class="btn main" id="calAll">להוסיף ליומן של הטלפון</button><p class="ln7"><button type="button" id="calField">${G('לראות את השדה שלי', 'לראות את השדה שלי', 'לראות את השדה שלנו')}</button></p>`);
-  $('#calAll').onclick = async () => { try { await saveFile('2027.ics', new Blob([ics(evs)], {type: 'text/calendar;charset=utf-8'})); mark('exported', 'calendar'); toast('הקובץ ירד. לפתוח אותו, ואז ״הוספה״.'); } catch (x) { if (!(x && x.code === 'declined')) toast('הקובץ לא ירד. אפשר להוסיף דרך Google.'); } };
+    `${rows}<button type="button" class="btn main" id="calAll">להוסיף ליומן של הטלפון</button><p class="ln7">${board ? '<button type="button" id="calBoard">ללוח החזון</button>' : ''}<button type="button" id="calField">${G('לראות את השדה שלי', 'לראות את השדה שלי', 'לראות את השדה שלנו')}</button></p>`);
+  const file = async () => { try { await saveFile('2027.ics', new Blob([ics(evs)], {type: 'text/calendar;charset=utf-8'})); mark('exported', 'calendar'); toast('הקובץ ירד. לפתוח אותו, ואז ״הוספה״.'); return true; } catch (x) { if (!(x && x.code === 'declined')) toast('הקובץ לא ירד. אפשר להוסיף דרך Google.'); return false; } };
+  const toBoard = () => { did('cal_board'); IN.route = 'short'; save(); openDeck(); goTo('final'); FS = 'shelf'; fitNow(); };
+  const all = $('#calAll'), brd = $('#calBoard'); let onPhone = false;
+  all.onclick = async () => { if (onPhone) return toBoard(); if (await file() && brd) setTimeout(() => { if (!all.isConnected) return; onPhone = true; all.textContent = 'ללוח החזון'; brd.textContent = 'להוריד שוב'; }, 1400); };
+  if (brd) brd.onclick = () => (onPhone ? file() : toBoard());
   $('#calField').onclick = toField7;
 }
 /* the next evening that suits a talk: Thursday or Saturday */
