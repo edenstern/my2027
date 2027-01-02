@@ -2251,6 +2251,132 @@ html body #onb .hp129 .bloom129 svg.il{width:min(56vw,230px);height:auto;max-hei
 html body .seahome h1{background-image:none!important;background-color:#FFFDF8!important;border:1.5px solid #17120F;border-radius:26px;box-sizing:border-box}
 html body #onb .hp129 .bloom129{overflow:hidden;min-height:0}
 html body #onb .hp129 .bloom129 svg.il{height:100%!important;width:auto!important;max-height:min(200px,17vh)!important;aspect-ratio:1}
+
+html body #cg .cg-hit button[data-move]{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+html body #sheet .pp134-p{display:block;margin:2px auto 12px;max-height:22dvh;max-width:60%;border:1.5px solid #17120F;border-radius:10px}
+html body #sheet .pp134-more{display:grid;gap:10px;margin:0 0 14px}
+html body #sheet .pp134-more .btn{width:100%;margin:0}
+html body #sheet .pp134-more .btn.got::after{content:" ✓"}
+html body #sheet.pp134 h2{text-align:right}
+html body #sheet.pp134 .pp134-ask{text-align:right;margin:0 0 12px;font-size:18px}
+html body #bye{position:fixed;inset:0;z-index:60;background:#C4E9FB;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));overflow:auto;direction:rtl;animation:pp134in .5s ease both}
+html body #bye .c{background:#FFFDF8;border:1.5px solid #17120F;border-radius:26px;width:min(100%,430px);padding:22px 22px 14px;text-align:right;margin:auto 0}
+html body #bye .art{display:block;margin:0 auto 14px;height:min(30dvh,250px);width:auto;max-width:100%;aspect-ratio:1}
+html body #bye h1{font-size:34px;line-height:1.1;margin:0 0 8px}
+html body #bye p{font-size:18px;line-height:1.45;margin:0 0 16px}
+html body #bye .btn{width:100%;margin:0 0 6px}
+html body #bye .lnk{display:block;width:100%;min-height:44px;font-size:16px}
+html body #bye .by{font-size:15px;margin:6px 0 0;text-align:center}
+@keyframes pp134in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html body #bye{animation:none}}
+
+html body #onb.hd27 #qbox form.qt .qa.qa.qa.qa{position:static!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;visibility:visible!important;transform:none!important;min-height:0;margin:4px 0 10px}
+html body #onb.hd27 #qbox form.qt .qa.qa.qa.qa .art{position:static;width:124px;height:124px;flex:none;margin:0;visibility:visible!important}
+html body #onb.hd27 #qbox form.qt .qa.qa.qa.qa .tag{display:none}
+@media (max-height:700px){html body #onb.hd27 #qbox form.qt .qa.qa.qa.qa .art{width:96px;height:96px}}
+
+/* titles stand on the paper, no box */
+html body #onb #qbox .hc27.hc27.hc27,html body #onb .hc27.hc27.hc27.hc27{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 0 0!important;margin:0 0 16px!important;width:100%!important;max-width:430px}
+html body #onb .hc27.hc27 h1,html body #onb .hc27.hc27 h1 .pl{font-family:FRT,serif!important;font-weight:400!important;font-size:38px!important;line-height:1.08!important}
+html body #onb .hc27.hc27 p{font-size:17px!important;margin-top:8px!important}
+html body #onb#onb.hd27 #qbox form.qt.qt{padding-inline:4px!important}
+html body #onb#onb:has(#qbox.q):not(:has(#fName)) .sea27,html body #onb#onb.mr27:has(.mrp) .sea27{display:none!important}
+/* one top bar: back, progress, sound, all on the 20px margin */
+html body #onb #top .round,html body #qkBack.round.round{position:absolute!important;right:20px!important;top:12px!important;width:42px!important;height:42px!important;background:#FFFDF8!important;border:1.5px solid #17120F!important}
+html body #onb #top .cnt.cnt{position:absolute!important;left:72px!important;right:72px!important;top:23px!important;margin:0!important;text-align:center!important;white-space:nowrap}
+html body button.snd.snd{left:20px!important;top:12px!important;width:42px!important;height:42px!important;border:1.5px solid #17120F!important;background:#FFFDF8!important}
+html body #onb .tr27.tr27 svg.mk,html body #onb .tr27.tr27 .brd{visibility:hidden!important}
+html body #onb .tr27 .ln27{position:absolute;top:32px;height:2px;border-radius:2px;background:rgba(23,18,15,.16);left:4px;right:4px}
+html body #onb .tr27 .ln27.done{background:#17120F;left:auto}
+/* one bottom button */
+html body #onb .nav .btn.main.main,html body #onb button#wdGo.btn.main,html body #onb button#mirGo.btn.main,html body #onb button#cta.btn.main{min-height:56px!important;height:56px;border-radius:30px!important;font-size:18px!important;font-weight:700!important}
+/* tiles: soft, and the chosen one fills with colour and gets a tick */
+html body #onb #qbox .wdg button.tile,html body #onb #qbox .wdg button,html body #onb#onb #qbox .tiles .tile{position:relative;background:#F5EFE3!important;border:2.5px solid transparent!important;border-radius:18px!important;box-shadow:none!important}
+html body #onb#onb #qbox .wdg button[aria-pressed="true"],html body #onb#onb #qbox .tiles .tile[aria-pressed="true"]{background:var(--c27,#F7D154)!important;border-color:#17120F!important;font-weight:700!important}
+html body #onb#onb #qbox .wdg button[aria-pressed="true"]::after,html body #onb#onb #qbox .tiles .tile[aria-pressed="true"]::after{content:'✓';position:absolute;top:5px;right:5px;width:18px;height:18px;border-radius:50%;background:#17120F;color:#FFFDF8;font:700 12px/18px sans-serif;text-align:center}
+html body #onb .wdg button:nth-child(4n+1),html body #onb .tiles .tile:nth-child(4n+1){--c27:#F7D154}
+html body #onb .wdg button:nth-child(4n+2),html body #onb .tiles .tile:nth-child(4n+2){--c27:#C4E9FB}
+html body #onb .wdg button:nth-child(4n+3),html body #onb .tiles .tile:nth-child(4n+3){--c27:#F6C3D6}
+html body #onb .wdg button:nth-child(4n),html body #onb .tiles .tile:nth-child(4n){--c27:#D7DE9A}
+html body #onb#onb #qbox.qk27 .wd27{width:min(100% - 40px,440px)!important;margin-inline:auto!important;left:auto!important;right:auto!important}
+html body #onb#onb #qbox.qk27 .wd27 .wdg{width:100%!important;gap:10px!important}
+html body #onb#onb #qbox.qk27 .wdg button{width:auto!important;height:clamp(85px,13.2vh,112px)!important}
+html body #onb#onb #qbox.qk27 .wdg button svg.il{width:100%!important;height:100%!important}
+html body #onb#onb #qbox.qk27 .wdg button>span{width:clamp(52px,9.4vh,76px)!important;height:clamp(52px,9.4vh,76px)!important}
+/* chips and writing fields */
+html body #onb#onb #qbox .taps button:not([aria-pressed="true"]),html body #onb#onb #qbox .taps .tap.cnt9{background:#F5EFE3!important;border-color:transparent!important}
+html body #onb#onb #qbox .taps button[aria-pressed="true"]{background:#C4E9FB!important;border:2px solid #17120F!important}
+html body #onb#onb #qbox textarea.fld,html body #onb#onb #qbox .o3 textarea{background:#F5EFE3!important;border:2px solid transparent!important;border-radius:18px!important;box-shadow:none!important}
+html body #onb#onb #qbox textarea.fld:focus,html body #onb#onb #qbox .o3 textarea:focus{border-color:#17120F!important}
+html body #onb#onb #qbox .comp svg.dog{display:none!important}
+/* the name screen: the flower is the hero, on the sea */
+html body #onb#onb.hd27 #qbox form.qt .qa.qa.qa.qa.qa .art{width:clamp(110px,22vh,230px)!important;height:clamp(110px,22vh,230px)!important}
+html body #onb#onb #qbox input#fName.fld{background:transparent!important;border:0!important;border-bottom:2px solid #17120F!important;border-radius:0!important;box-shadow:none!important;text-align:center;font:400 34px/1.5 FRT,serif!important;margin-top:18px}
+html body #onb#onb #qbox form.qt:has(#fName) #gLab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html body #onb#onb #qbox form.qt:has(#fName) .pair{display:flex;gap:0!important;border:1.5px solid #17120F;border-radius:30px;padding:4px;background:#FFFDF8;margin-top:12px}
+html body #onb#onb #qbox form.qt:has(#fName) .pair .chip{flex:1;border:0!important;border-radius:26px!important;background:transparent!important;box-shadow:none!important;min-height:44px}
+html body #onb#onb #qbox form.qt:has(#fName) .pair .chip[aria-pressed="true"]{background:#17120F!important;color:#FFFDF8!important}
+html body #onb .sea27[data-n27] svg.wv{top:auto!important;bottom:0!important}
+html body #onb#onb #qbox.qk27 .wd27,html body #onb#onb #qbox.qk27 .wd27 .wdg{padding-inline:0!important}
+/* one progress line only: the old strip at the top edge is gone */
+html body #onb#onb.ask::after{display:none!important}
+html body #onb .sea27[data-n27]{height:var(--h27)!important}
+/* the observation screens fit the height: smaller drawing, and "is it right?" stays above the button */
+html body #onb#onb.mr27 .mrp .mri{height:clamp(76px,12.5vh,170px)!important;width:auto!important;margin-block:0 2px!important}
+html body #onb#onb.mr27 .mrp .mri svg{height:100%!important}
+html body #onb#onb.mr27 .mrp .mrs{margin-block:0!important;line-height:1.4!important}
+html body #onb#onb.mr27 .mrp .tipn{margin-block:8px 0!important;padding-top:8px!important}
+html body #onb#onb.mr27 .mrp .mrf{margin-top:4px!important;gap:2px!important}
+@media (max-height:700px){html body #onb#onb.mr27 .mrp .hc27.hc27{margin-bottom:6px!important}html body #onb#onb.mr27 .mrp .mrs{font-size:16px!important}html body #onb#onb.mr27 .mrp .tipn{font-size:15px!important;line-height:1.35!important}}
+/* the room under a question matches the bar that covers it, so nothing scrolls for nothing */
+html body #onb#onb.ask.hd27{padding-bottom:108px!important}
+/* small phones (640 high): a size down, so the button never covers an answer */
+@media (max-height:660px){
+html body #onb .hc27.hc27 h1,html body #onb .hc27.hc27 h1 .pl{font-size:32px!important}
+html body #onb .hc27.hc27.hc27.hc27{margin-bottom:8px!important}
+html body #onb#onb #qbox.qk27 .wdg button{height:72px!important}
+html body #onb#onb #qbox.qk27 .wd27 .wdg{gap:7px!important}
+html body #onb#onb #qbox.qk27 .wdg button>span{width:44px!important;height:44px!important}}
+/* the three notes, a screen each */
+.ns27{position:fixed;inset:0;z-index:30;background:var(--c);display:flex;flex-direction:column;padding:10px max(20px,calc(50vw - 200px)) calc(22px + env(safe-area-inset-bottom));direction:rtl;color:#17120F;animation:ns27in .35s ease both}
+@keyframes ns27in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.ns27 .bars{display:flex;gap:6px;flex:none}.ns27 .bars u{text-decoration:none;flex:1;height:3px;border-radius:2px;background:rgba(23,18,15,.2)}.ns27 .bars u.on{background:#17120F}
+.ns27 .nsb{align-self:flex-start;width:42px;height:42px;margin-top:2px;border-radius:50%;border:1.5px solid #17120F;background:#FFFDF8;display:grid;place-items:center;flex:none;padding:0}
+.ns27 .nsb svg{width:20px;height:20px}
+.ns27 .stk{width:32px;height:32px;margin:min(5vh,34px) 0 10px;flex:none}
+.ns27 h2{font:400 clamp(32px,10vw,42px)/1.14 FRT,serif;margin:0;text-align:right;text-wrap:balance;flex:none}
+.ns27 p{font-size:20px;line-height:1.4;margin:16px 0 0;text-align:right;text-wrap:balance;flex:none}
+.ns27 .pic{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 0}
+.ns27 .pic svg{width:min(270px,100%);height:100%;max-height:290px;overflow:visible}
+.ns27 .btn.main{flex:none;width:100%;min-height:56px;border-radius:30px;font-size:18px;font-weight:700}
+html body:has(.ns27) button.snd,html body:has(.ns27) .rvb{visibility:hidden!important}
+@media (prefers-reduced-motion:reduce){.ns27{animation:none}}
+
+html body :is(h1,h2,h3,.hc27 p,.ycard,.ycard *,.ns27 p,.mrs,.tipn){text-wrap:balance}
+html body :is(p,li,label,small){text-wrap:pretty}
+html body .tile span,html body button span,html body button{text-wrap:balance}
+
+@media (min-width:821px){
+html body #onb.ask.hd27 #qbox{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important}
+html body #onb.ask.hd27 #qbox>*{width:min(560px,calc(100% - 48px))!important;max-width:560px!important;margin-inline:auto!important;flex:none}
+html body #onb.ask.hd27 #qbox .tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body #onb.ask.hd27 #qbox .tiles.years .tile{min-height:0!important;height:min(138px,18vh)!important;overflow:hidden}
+html body #onb.ask.hd27 #qbox .tiles.years .tile svg.il{width:min(76px,10vh)!important;height:min(76px,10vh)!important;flex:none!important;margin:0 auto!important}
+html body #onb.hd27 #qbox.qk27{display:flex!important;flex-direction:column!important;align-items:center!important}
+html body #onb.hd27 #qbox.qk27>.wd27{width:458px!important;margin-inline:auto!important;flex:none}
+html body #onb.hd27 #qbox.qk27 .wd27 .hc27{width:100%!important;margin-inline:0!important}
+html body #onb.hd27 #qbox.qk27 .wd27 .wdg{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important}
+html body #onb.hd27 #qbox.qk27 .hc27 h1,html body #onb.hd27 #qbox.qk27 .hc27 h1 .pl{font-size:min(45px,6.2vh)!important;line-height:1.08!important}
+html body #onb.hd27 #qbox.qk27 .hc27 p{font-size:18px!important}
+html body #onb.ask.hd27 #qbox .tiles.areas{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body #onb.ask.hd27 #qbox .hc27 h1,html body #onb.ask.hd27 #qbox .hc27 h1 .pl{font-size:min(45px,6.2vh)!important;line-height:1.08!important}
+html body #onb.ask.hd27 #qbox .hc27 p:not(.eye){font-size:18px!important}
+html body #onb.ask.hd27 #qbox .nav{width:458px!important;max-width:458px!important}
+html body #onb.ask.hd27 #cta{min-height:min(60px,8.4vh)!important;font-size:20px!important}
+}
+html body #onb .top{z-index:8}
+html body .drgo{animation-delay:.3s}
 </style></head>
 <body>
 <main id="onb">
@@ -5069,7 +5195,7 @@ function sources() {
     out.push({it, w, f, near, text, say: o.say || (heavy(text) ? (o.hard ? 'מה שהיה הכי קשה' : 'רגע קשה מ-2026') : `״${clip(it.text, 44)}״`), lab: it.lab || o.lab, known: !!tp.length});
   };
   if (A.year) add(g.year, 1.5, 'F', wordKeys().length ? {f: SF2[wordKeys()[0]], say: IN.words.join(' · ')} : {f: YF[A.year], near: yearOf(A.year)[2], say: yearOf(A.year)[1]});
-  const n = folk().length; if (n) add(g.people, Math.min(1.5, .5 + n * .2), 'K', {f: 'K', say: n === 1 ? 'ציפור אחת על הענף' : `${n} ציפורים על הענף`});
+  const n = folk().length; if (n) add(g.people, Math.min(1.5, .5 + n * .2), 'K', {f: 'K', say: 'מי שהיה לצידך'});
   add(g.work, .8, 'B'); g.m.filter(Boolean).forEach(it => add(it, 1, 'F'));
   add(g.hard, .9, 'S', {plus: 'S', more: A.hard2, hard: 1}); add(g.proud, 1.8, 'F', {more: A.proud2});
   if (A.areas.length) add(g.areas, .8, 'F', {f: A.areas.map(k => AF[k]).filter(Boolean).join('').slice(0, 6), say: A.areas.slice(0, 3).map(k => AREA[k].s).join(', '), lab: 'מה שחשוב לך'});
@@ -5706,7 +5832,7 @@ function mailGate(next) {
       warned = m; say(`<button type="button" class="lnk" id="gfix">התכוונת ל־<bdi dir="ltr">${esc(u + '@' + TYPOS[d])}</bdi>?</button>`);
       $('#gfix').onclick = () => { f.value = u + '@' + TYPOS[d]; say(''); f.focus(); }; return;
     }
-    A.mail = m; A.mk = $('#gk').checked; did('mail'); if (A.mk) did('mail_yes'); save(); mailSend(); gone = 1; $('#sheet').oncancel = null; closeSheet(); next();
+    A.mail = m; A.mk = $('#gk').checked; did('mail'); if (A.mk) did('mail_yes'); save(); mailSend(); gone = 1; $('#sheet').oncancel = null; closeSheet(); next(); toast('הכתובת נשמרה.');
   });
 }
 /* ================= doing it with Claude: who, that they chose it, and that they finished. Never what they wrote there ================= */
@@ -5977,11 +6103,12 @@ const HOWTO = {hard: SITE ? 'מילה אחת מספיקה. אפשר גם לדל�
 function qHTML(id) {
   const say = sayOf(id) ? `<p class="say">${sayOf(id)}</p>` : '';
   switch (id) {
-    case 'name': return two(`${say}${H1('איך', A.g === 'p' ? 'קוראים לכם?' : 'קוראים לך?')}
+    case 'name': return `<form class="qt" id="obForm" autocomplete="off">${say}${H1('איך', A.g === 'p' ? 'קוראים לכם?' : 'קוראים לך?')}
       <p class="help" style="padding-inline-end:124px">${A.g === 'p' ? 'שני השמות. למשל: עדן ויאיר.' : 'כל אות מוסיפה עלה לפרח שלך. אפשר גם כינוי.'}</p>
+      <div class="qa"><div class="art" id="art"></div><div class="tag" id="tag" aria-live="polite"></div></div>
       <input type="text" class="fld" id="fName" autocomplete="given-name" enterkeyhint="next" value="${esc(A.name)}" maxlength="30" aria-label="השם שלך">
       <p class="help" id="gLab" style="margin:16px 0 10px">${A.g === 'p' ? 'איך לפנות אליכם?' : 'איך לפנות אליך?'}</p>
-      <div class="pair" role="group" aria-labelledby="gLab">${[['f', 'את'], ['m', 'אתה'], ['p', 'אתם']].map(x => `<button type="button" class="chip" data-g="${x[0]}" aria-pressed="${A.g === x[0]}">${x[1]}</button>`).join('')}</div>${navHTML()}`);
+      <div class="pair" role="group" aria-labelledby="gLab">${[['f', 'את'], ['m', 'אתה'], ['p', 'אתם']].map(x => `<button type="button" class="chip" data-g="${x[0]}" aria-pressed="${A.g === x[0]}">${x[1]}</button>`).join('')}</div>${navHTML()}</form>`;
     case 'year': return `<form class="qt" id="obForm">${say}${H1('איזו שנה', 'הייתה 2026?', 'row')}
       <p class="help">לבחור את מה שהכי קרוב. בלי לחשוב הרבה.</p>
       <div class="tiles years" role="group" aria-label="איך הייתה 2026">${YEARS.map(y => `<button type="button" class="tile" data-year="${y[0]}" aria-pressed="${A.year === y[0]}">${pic(draw(y[2], 'year'))}<span>${y[1]}</span></button>`).join('')}</div>${navHTML()}</form>`;
@@ -6912,7 +7039,7 @@ const F = (w, s) => `${w} ${s}px 'Narkis Block', Rubik, Heebo, Arial, sans-serif
 const fontsIn = () => Promise.all([document.fonts.load('700 100px FRT', 'אבג 2027'), document.fonts.load("400 90px 'Narkis Block'", 'אב'), document.fonts.load("500 90px 'Narkis Block'", 'אב'), ...(SITE ? [document.fonts.load('400 40px Rubik', 'ab'), document.fonts.load('500 40px Rubik', 'אb')] : [])]).catch(() => {});
 function canvas(w, h, k = 1) { const cv = Object.assign(document.createElement('canvas'), {width: Math.round(w * k), height: Math.round(h * k)}), c = cv.getContext('2d'); c.scale(k, k); c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'alphabetic'; c.fillStyle = K.ink; return [cv, c]; }
 const blobOf = (cv, type = 'image/png', q) => new Promise((ok, no) => cv.toBlob(b => (b ? ok(b) : no(new Error('blob'))), type, q));
-function wrapLines(c, t, w, max = 4) { const out = []; let l = ''; for (const p of String(t).split(/\s+/)) { const n = l ? l + ' ' + p : p; if (c.measureText(n).width > w && l) { out.push(l); l = p; } else l = n; } if (l) out.push(l); if (out.length > max) { out.length = max; out[max - 1] = out[max - 1].replace(/\s+\S*$/, '') + '…'; } return out; }
+function wrapLines(c, t, w, max = 4) { const out = []; let l = ''; for (const p of String(t).split(/\s+/)) { const n = l ? l + ' ' + p : p; if (c.measureText(n).width > w && l) { out.push(l); l = p; } else l = n; } if (l) out.push(l); if (out.length > max) { out.length = max; out[max - 1] = out[max - 1].replace(/\s+\S*$/, '') + '…'; } return lone27(c, out, w); }
 const say1 = (c, t, x, y, w, s) => { c.font = F(w, s); c.fillText(t, x, y); };
 /* older phones have no roundRect */
 function rounded(c, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); if (c.roundRect) return c.roundRect(x, y, w, h, r); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
@@ -7532,7 +7659,7 @@ const Wall = (() => {
     for (const p of String(t).split(/\s+/).filter(Boolean)) { const n = l ? l + ' ' + p : p; if (c.measureText(n).width > width && l) { out.push(l); l = p; } else l = n; }
     if (l) out.push(l);
     if (out.length > max) { out.length = max; out[max - 1] = out[max - 1].replace(/\s+\S*$/, '') + '…'; }
-    return out;
+    return lone27(c, out, width);
   }
   const para = (c, t, x, y, width, w, s, max, lh = s * 1.28) => { c.font = F(w, s); for (const l of wrap(c, t, width, max)) { c.fillText(l, x, y); y += lh; } return y; };
   const line = (c, x1, y1, x2, y2, lw = 3, dash = []) => { c.save(); c.setLineDash(dash); c.lineWidth = lw; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); };
@@ -8042,16 +8169,17 @@ async function artBuild(fmt, scale, all, d, big, turn = 0) {
   const free = () => put.map((p, i) => p ? -1 : i).filter(i => i > 0), rest = list.filter(p => p !== heart);
   rest.filter(p => p.type !== 'art').forEach(p => { const i = free().sort((a, b) => cells[b].area - cells[a].area || a - b)[0]; if (i != null) put[i] = p; });
   rest.filter(p => p.type === 'art').forEach(p => { const i = free()[0]; if (i != null) put[i] = p; });
+  if (cgMine()) pp133Spots(put, fmt);
   const tiles = [], SPARE = ['waves', 'flower', 'arcs', 'rays', 'stripes'];
   for (let i = 0; i < cells.length; i++) {
     const s = cells[i];
     if (!put[i]) { artPattern(c, i >= grid.n ? s.tint : SPARE[i % SPARE.length], s.shape, s.cell, u); continue; }
-    const t = {p: put[i], cell: s.cell, shape: s.shape, tint: i >= grid.n ? ART_TINTS[i % ART_TINTS.length] : s.tint, ...s.cell};
+    const t = {p: put[i], slot: i, cell: s.cell, shape: s.shape, tint: i >= grid.n ? ART_TINTS[i % ART_TINTS.length] : s.tint, ...s.cell};
     const [cv, k] = canvas(Math.max(1, t.w), Math.max(1, t.h), scale); k.translate(-t.x, -t.y); await artTile(k, t, u, scale); t.cv = cv; tiles.push(t);
   }
   const kept = cgMine() ? (cgState().pos || {})[fmt] || {} : {}, made = bsPlace(words.map((p, i) => bsMake(p, i, u, scale, big, turn)), tiles, box, u, turn, kept, W, H);
   if (cgMine() && made.some(t => !kept[t.p.id])) { const st = cgState(); st.pos = {...st.pos, [fmt]: {...kept, ...Object.fromEntries(made.map(t => [t.p.id, [(t.x + t.w / 2) / W, (t.y + t.h / 2) / H]]))}}; save(); }
-  return {base, tiles: [...tiles, ...made], W, H, u, box};
+  return {base, tiles: [...tiles, ...made], cells: cells.map(q => q.cell), W, H, u, box};
 }
 async function visionBoard(d = visionData(), kind = 'poster', photos = [], scale = 1) {
   await boardFonts();
@@ -8258,7 +8386,9 @@ function cgSpan(c, text, font, x0, x1) {
 }
 function cgSide(c, text, font, size, edge, y, right) { const m = cgInk(c, text, font, size); c.fillText(text, right ? edge - m.r : edge + m.l, y); return m; }
 const CG_HEAD = s => F(500, s);
-function cgWrap(c, text, maxW) { const out = []; let line = ''; for (const w of String(text).split(' ')) { const next = line ? line + ' ' + w : w; if (line && c.measureText(next).width > maxW) { out.push(line); line = w; } else line = next; } if (line) out.push(line); return out; }
+/* no lone word in a drawn picture either */
+function lone27(c, out, w) { for (let i = out.length - 1; i > 0; i--) { if (out[i].trim().split(/\s+/).length > 1) continue; const prev = out[i - 1].split(' '); if (prev.length < 3) continue; const next = prev[prev.length - 1] + ' ' + out[i]; if (c.measureText(next).width <= w) { prev.pop(); out[i - 1] = prev.join(' '); out[i] = next; } } return out; }
+function cgWrap(c, text, maxW) { const out = []; let line = ''; for (const w of String(text).split(' ')) { const next = line ? line + ' ' + w : w; if (line && c.measureText(next).width > maxW) { out.push(line); line = w; } else line = next; } if (line) out.push(line); return lone27(c, out, maxW); }
 /* the largest size at which the words sit inside, with lines of a similar length */
 function cgFit(c, text, font, maxW, maxH, lh, maxSize) {
   let lo = 4, hi = Math.min(maxSize || maxH, maxH), best = {size: lo, lines: [text]};
@@ -8414,8 +8544,8 @@ async function cgPaint(first) {
     });
     if (q < 1) return requestAnimationFrame(frame);
     landed = true;
-    hit.innerHTML = b.tiles.map(t => `<button type="button" data-cg="tile" data-v="${esc(t.p.id)}" style="left:${(t.x / W * 100).toFixed(3)}%;top:${(t.y / H * 100).toFixed(3)}%;width:${(t.w / W * 100).toFixed(3)}%;height:${(t.h / H * 100).toFixed(3)}%" aria-label="${esc(t.p.t || '')}"${t.sticker ? ' data-drag="1"' : ''}></button>`).join(''); cgDrag(hit, b, scale);
-    if (first) cgSay('נוגעים בכל חלק כדי להחליף או לשנות. מדבקות אפשר לגרור.');
+    hit.innerHTML = b.tiles.map(t => `<button type="button" data-cg="tile" data-v="${esc(t.p.id)}" style="left:${(t.x / W * 100).toFixed(3)}%;top:${(t.y / H * 100).toFixed(3)}%;width:${(t.w / W * 100).toFixed(3)}%;height:${(t.h / H * 100).toFixed(3)}%" aria-label="${esc(t.p.t || '')}"${t.sticker ? ' data-drag="1"' : ' data-move="1"'}></button>`).join(''); cgDrag(hit, b, scale); pp133Drag(hit, b, scale);
+    if (first) cgSay('גוררים כדי להזיז. נוגעים כדי להחליף או לשנות.');
     if (!first) cgSound('tap', .18);
   };
   requestAnimationFrame(frame);
@@ -8433,8 +8563,8 @@ function cgClick(ev) {
   if (what === 'close') return cgClose();
   if (what === 'tab') { CG.tab = v; cgMarks(); CG.el.querySelector('.cg-chips').scrollLeft = 0; return cgChips(); }
   if (what === 'fmt') { s.fmt = v; s.turn = 0; save(); cgMarks(); cgSay(v === 'print' ? '' : v === 'post' ? 'בגודל של פוסט באינסטגרם.' : 'בגודל של סטורי.'); return cgPaint(true); }
-  if (what === 'turn') { s.turn++; s.pos = {}; save(); cgSound('fold', 7 + s.turn); return cgPaint(); }
-  if (what === 'all') { cgSound('clap', .25); const all = cgEverything(P); s.ids = []; CG.rects = new Map(); s.ids = all; s.pos = {}; s.turn = 0; s.big = ''; save(); cgSay('הכול על הלוח. נגיעה בחלק מגדילה או מוציאה אותו.'); cgChips(); return cgPaint(true); }
+  if (what === 'turn') { s.turn++; s.pos = {}; s.spots = {}; save(); cgSound('fold', 7 + s.turn); return cgPaint(); }
+  if (what === 'all') { cgSound('clap', .25); const all = cgEverything(P); s.ids = []; CG.rects = new Map(); s.ids = all; s.pos = {}; s.spots = {}; s.turn = 0; s.big = ''; save(); cgSay('הכול על הלוח. נגיעה בחלק מגדילה או מוציאה אותו.'); cgChips(); return cgPaint(true); }
   if (what === 'chip') {
     if (ids.includes(v)) { cgSound('peel'); return cgSet(ids.filter(x => x !== v)); }
     if (ids.length >= CG_MAX) return cgSay('הלוח מלא. מוציאים משהו כדי להוסיף.');
@@ -8448,7 +8578,7 @@ function cgClick(ev) {
   }
   if (what === 'swap') return pp131Swap(v);
   if (what === 'edit') return pp131Ask(v);
-  if (what === 'big') { s.big = s.big === v ? '' : v; s.turn = 0; save(); cgSound('fold', 3); return cgPaint(); }
+  if (what === 'big') { pp133Unspot(v); s.big = s.big === v ? '' : v; s.turn = 0; save(); cgSound('fold', 3); return cgPaint(); }
   if (what === 'out') { cgSound('peel'); return cgSet(ids.filter(x => x !== v)); }
   if (what === 'save') return cgSave(b);
 }
@@ -8476,7 +8606,7 @@ async function cgSave(btn) {
     const cv = await cgFull(fmt);
     if (fmt === 'print') await saveFile(`${boardName(d)}.pdf`, await Wall.pdf(cv));
     else await saveFile(`${boardName(d)} ${CG_FMT[fmt].n}.jpg`, await blobOf(cv, 'image/jpeg', .93), true);
-    cgSound('bell'); cgSay(fmt === 'print' ? 'נשמר. מדפיסים על A4 או A3 ותולים במקום שרואים כל יום.' : 'מוכן. מעלים לאינסטגרם מהגלריה.'); mark('exported', 'collage-' + fmt);
+    cgSound('bell'); cgSay(fmt === 'print' ? 'נשמר. מדפיסים על A4 או A3 ותולים במקום שרואים כל יום.' : 'מוכן. מעלים לאינסטגרם מהגלריה.'); mark('exported', 'collage-' + fmt); pp134Saved(fmt);
   } catch (e) { if (e?.code === 'declined' || e?.name === 'AbortError') cgSay(''); else { console.warn(e); cgSay('השמירה לא הצליחה. אפשר לנסות שוב, או לצלם את המסך.'); } }
   finally { btn?.removeAttribute('aria-busy'); }
 }
@@ -8516,12 +8646,12 @@ async function vbSave(kind) {
     if (!canSave()) return vbBig(kind === 'print' && cgMine() ? await cgFull('print', .5) : await visionBoard(d, kind === 'print' ? 'poster' : 'phone', vbPhotos, kind === 'print' ? .5 : 1));
     if (kind === 'print') { const cv = cgMine() ? await cgFull('print') : await visionBoard(d, 'poster', vbPhotos); await saveFile(`${boardName(d)}.pdf`, await Wall.pdf(cv)); vbNote('נשמר. מדפיסים על A4 או A3, ותולים במקום שרואים כל יום.'); }
     else { const cv = await visionBoard(d, 'phone', vbPhotos); await saveFile(`${boardName(d)}.jpg`, await blobOf(cv, 'image/jpeg', .93), true); vbNote('בטלפון: פותחים את התמונה ומגדירים כרקע.'); }
-    mark('exported', 'vision-' + kind);
+    mark('exported', 'vision-' + kind); pp134Saved(kind);
   } catch (e) { if (e?.code === 'declined' || e?.name === 'AbortError') vbNote(''); else { console.warn(e); vbNote('השמירה לא הצליחה. אפשר לנסות שוב, או לצלם את המסך.'); } }
   finally { btn?.removeAttribute('aria-busy'); }
 }
 function vbBig(cv) {
-  vbNote(''); const d = sheet(`<h2>${G('לוח החזון שלך', 'לוח החזון שלך', 'לוח החזון שלכם')}</h2><div class="vb-full"><img alt="לוח החזון"></div><p class="small">כדי לשמור, מצלמים את המסך.</p>`, 'vision');
+  vbNote(''); const d = sheet(`<h2>${G('לוח החזון שלך', 'לוח החזון שלך', 'לוח החזון שלכם')}</h2><div class="vb-full"><img alt="לוח החזון"></div><p class="small">כדי לשמור, מצלמים את המסך.</p><div class="nav"><button type="button" class="btn main wide" data-pp134="done">צילמתי, סיימתי</button></div>`, 'vision');
   d.querySelector('.vb-full img').src = cv.toDataURL('image/jpeg', .9);
 }
 document.addEventListener('click', ev => {
@@ -9547,10 +9677,278 @@ const pp131Text = n => { if (A.g !== 'p' || DUO?.on || n.parentElement?.closest(
   if (t !== n.nodeValue) n.nodeValue = t; };
 const pp131All = x => { if (x.nodeType === 3) return pp131Text(x); if (x.nodeType !== 1) return; const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT); while (w.nextNode()) pp131Text(w.currentNode); };
 new MutationObserver(ms => { if (A.g !== 'p') return; for (const m of ms) { if (m.type === 'characterData') pp131Text(m.target); else m.addedNodes.forEach(pp131All); } }).observe(document.body, {childList: true, subtree: true, characterData: true});
+
+/* ---------- moving pieces on the board ---------- */
+function pp133Spots(put, fmt) {
+  const spots = (cgState().spots || {})[fmt] || {};
+  Object.entries(spots).forEach(([id, i]) => { const from = put.findIndex(p => p && p.id === id); if (from < 0 || i >= put.length || from === i) return; const o = put[i]; put[i] = put[from]; put[from] = o; });
+}
+function pp133Unspot(id) {
+  const all = cgState().spots || {};
+  Object.values(all).forEach(m => Object.keys(m).forEach(k => { if (k === id || m[k] === 0) delete m[k]; }));
+}
+function pp133Move(id, otherId, from, to) {
+  const s = cgState(), m = {...((s.spots || {})[s.fmt] || {})};
+  Object.keys(m).forEach(k => { if (m[k] === from || m[k] === to) delete m[k]; });
+  m[id] = to; if (otherId) m[otherId] = from;
+  s.spots = {...s.spots, [s.fmt]: m};
+}
+function pp133Drag(hit, b, scale) {
+  const c = CG.el.querySelector('canvas').getContext('2d'), {W, H} = CG_FMT[cgState().fmt];
+  const grid = b.tiles.filter(t => !t.sticker), stuck = b.tiles.filter(t => t.sticker);
+  const blit = t => c.drawImage(t.cv, t.x * scale, t.y * scale, t.w * scale, t.h * scale);
+  const rect = r => [r.x * scale, r.y * scale, r.w * scale, r.h * scale];
+  hit.querySelectorAll('[data-move]').forEach(btn => {
+    const t = grid.find(o => o.p.id === btn.dataset.v); if (!t) return;
+    let from = null, moved = false, x = t.x, y = t.y, over = -1;
+    const paint = () => {
+      c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(b.base, 0, 0);
+      grid.forEach(o => o !== t && blit(o));
+      c.save(); c.fillStyle = '#F4EFE4'; c.fillRect(...rect(t.cell)); c.setLineDash([12 * scale, 10 * scale]); c.lineWidth = 3 * scale; c.strokeStyle = '#17120F'; c.strokeRect(...rect(t.cell)); c.restore();
+      if (over >= 0 && over !== t.slot) { c.save(); c.lineWidth = 12 * scale; c.strokeStyle = '#CB381F'; c.strokeRect(...rect(b.cells[over])); c.restore(); }
+      stuck.forEach(blit);
+      c.save(); c.shadowColor = 'rgba(23,18,15,.35)'; c.shadowBlur = 36 * scale; c.shadowOffsetY = 16 * scale; c.globalAlpha = .96;
+      c.drawImage(t.cv, (x - t.w * .02) * scale, (y - t.h * .02) * scale, t.w * 1.04 * scale, t.h * 1.04 * scale); c.restore();
+    };
+    btn.addEventListener('pointerdown', ev => { const k = W / hit.getBoundingClientRect().width; from = {px: ev.clientX, py: ev.clientY, k}; x = t.x; y = t.y; over = -1; moved = false; try { btn.setPointerCapture(ev.pointerId); } catch (e) {} });
+    btn.addEventListener('pointermove', ev => {
+      if (!from) return; const dx = ev.clientX - from.px, dy = ev.clientY - from.py;
+      if (!moved) { if (Math.hypot(dx, dy) < 8) return; moved = true; CG.el.querySelector('.cg-pop').hidden = true; cgSound('peel'); }
+      x = t.x + dx * from.k; y = t.y + dy * from.k;
+      const r = hit.getBoundingClientRect(), fx = (ev.clientX - r.left) * from.k, fy = (ev.clientY - r.top) * from.k;
+      over = b.cells.findIndex(q => fx >= q.x && fx <= q.x + q.w && fy >= q.y && fy <= q.y + q.h); paint();
+    });
+    const end = ev => {
+      if (!from) return; from = null; if (!moved) return;
+      btn.dataset.skip = '1'; setTimeout(() => delete btn.dataset.skip, 150);
+      CG.rects.set(t.p.id, {x, y, w: t.w, h: t.h});
+      if (ev.type === 'pointerup' && over >= 0 && over !== t.slot) {
+        const other = grid.find(o => o.slot === over), s = cgState();
+        s.ids = s.ids || b.tiles.map(o => o.p.id); pp133Move(t.p.id, other?.p.id, t.slot, over); save(); cgSound('tap', .25); cgSay('הוזז.');
+      }
+      cgPaint();
+    };
+    btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', end);
+  });
+}
+
+
+/* ---------- after the board is saved: take more, then goodbye ---------- */
+const pp134Got = new Set();
+let pp134T = 0;
+function pp134Saved(kind) {
+  pp134Got.add(kind); clearTimeout(pp134T);
+  pp134T = setTimeout(() => { if (CG) cgClose(); pp134Offer(); }, 700);
+}
+async function pp134Offer() {
+  if (document.getElementById('bye')) return;
+  const cal = document.querySelector('#stage .vb-more');
+  const d = sheet(`<h2>נשמר.</h2><p class="pp134-ask">${G('רוצה לקחת עוד משהו?', 'רוצה לקחת עוד משהו?', 'רוצים לקחת עוד משהו?')}</p><img class="pp134-p" alt="הלוח שלך" hidden>
+    <div class="pp134-more">
+      <button type="button" class="btn line${pp134Got.has('phone') ? ' got' : ''}" data-pp134="phone">רקע לטלפון</button>
+      <button type="button" class="btn line${pp134Got.has('story') ? ' got' : ''}" data-pp134="story">תמונה לסטורי</button>
+      ${cal ? '<button type="button" class="btn line" data-pp134="cal">להכניס ליומן</button>' : ''}
+    </div>
+    <div class="nav"><button type="button" class="btn main wide" data-pp134="done">סיימתי</button></div>`, 'low nofit pp134');
+  try { const cv = await cgFull('print', .2), img = d.querySelector('.pp134-p'); if (img) { img.src = cv.toDataURL('image/jpeg', .85); img.hidden = false; } } catch (e) { /* the buttons are enough */ }
+}
+async function pp134Take(btn) {
+  const what = btn.dataset.pp134;
+  if (what === 'done') { closeSheet(); return pp134Bye(); }
+  if (what === 'cal') { closeSheet(); document.querySelector('#stage .vb-more')?.click(); return; }
+  btn.setAttribute('aria-busy', 'true');
+  try {
+    const d = visionData(), cv = what === 'phone' ? await visionBoard(d, 'phone', vbPhotos) : await cgFull('story');
+    if (!canSave()) { closeSheet(); return vbBig(cv); }
+    await saveFile(`${boardName(d)}${what === 'story' ? ' סטורי' : ''}.jpg`, await blobOf(cv, 'image/jpeg', .93), true);
+    pp134Got.add(what); btn.classList.add('got'); mark('exported', 'after-' + what);
+  } catch (e) { if (!(e?.code === 'declined' || e?.name === 'AbortError')) { console.warn(e); toast('השמירה לא הצליחה. אפשר לנסות שוב.'); } }
+  finally { btn.removeAttribute('aria-busy'); }
+}
+function pp134Bye() {
+  if (document.getElementById('bye')) return;
+  if (CG) cgClose(); closeSheet(); did('bye');
+  const art = big27({key: 'kalanit', seed: A.name || 2}), el = document.createElement('div');
+  el.id = 'bye'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'byeT');
+  el.innerHTML = `<div class="c"><svg class="il art" viewBox="${art.vb}" aria-hidden="true">${art.in}</svg>
+    <h1 id="byeT" tabindex="-1">נתראה ב-27.3</h1>
+    <p>אז נגמרים 12 השבועות. עד אז, צעד אחד בשבוע מספיק.</p>
+    <button type="button" class="btn main" data-bye="share">לשלוח לחברים</button>
+    ${GATE && !A.mail ? `<button type="button" class="lnk" data-bye="mail">${G('להזכיר לי ב-27.3', 'להזכיר לי ב-27.3', 'להזכיר לנו ב-27.3')}</button>` : ''}
+    <button type="button" class="lnk" data-bye="back">לחזור ללוח</button>
+    <p class="by">באהבה, עדן</p></div>`;
+  const behind = [...document.body.children].filter(x => !x.inert && x.tagName !== 'DIALOG' && x.tagName !== 'SCRIPT');
+  document.body.append(el); behind.forEach(x => { x.inert = true; });
+  const leave = () => { behind.forEach(x => { x.inert = false; }); el.remove(); };
+  el.addEventListener('click', async ev => {
+    const what = ev.target.closest('[data-bye]')?.dataset.bye; if (!what) return;
+    if (what === 'back') return leave();
+    if (what === 'mail') return mailGate(() => {});
+    const text = shareText('share');
+    mark('shared', 'bye');
+    if (navigator.share) { try { await navigator.share({text}); return; } catch (e) { if (e?.name === 'AbortError') return; } }
+    copyText(text); ev.target.closest('[data-bye]').textContent = 'הקישור הועתק';
+  });
+  el.querySelector('#byeT').focus({preventScroll: true});
+}
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-pp134]'); if (b) pp134Take(b); });
+
+
+/* the three notes: each one joins two answers and says something she did not write */
+function insights27() {
+  const t = v => (Array.isArray(v) ? v.join(' ') : String(v || '')).trim();
+  const moments = [A.moments, ...(grown().m || []).map(x => x && x.text)].map(t).join(' '), work = t(A.work), hard = t([A.hard, A.hard2].filter(Boolean)), proud = t([A.proud, A.proud2].filter(Boolean));
+  const areas = A.areas || [], people = folk().length, out = [];
+  const sens = s => !!s && (atRisk(s) || !!heavy(s));
+  if (softly()) return [{h: 'לא כל שנה צריך לסכם.', p: 'אפשר פשוט להניח אותה.', k: 'nevet'}];
+  /* only a plain, positive mention counts: "we did not get pregnant" must not read as a birth */
+  const has = (s, re) => s.split(/[.,;\n]| ו(?=לא )/).some(c => re.test(c) && !/(^| )(לא|בלי|אין|טיפול\S*|פוריות)( |$)/.test(c));
+  const doing = moments + ' . ' + work;
+  if (has(moments, /דירה|בית חדש|עברנו|עברתי/) && has(moments + ' . ' + work, /עסק/)) out.push({h: G('השנה בנית שני בתים.', 'השנה בנית שני בתים.', 'השנה בניתם שני בתים.'), p: 'אחד לגור בו, ואחד להתפרנס ממנו.', k: 'ken'});
+  else if (has(moments, /נולד|תינוק|לידה|ילדתי|הריון/) && work) out.push({h: G('השנה עבדת בשתי משמרות.', 'השנה עבדת בשתי משמרות.', 'השנה עבדתם בשתי משמרות.'), p: 'אחת בעבודה, ואחת בבית.', k: 'ken'});
+  else if (has(moments, /דירה|בית חדש|עברנו|עברתי/)) out.push({h: G('השנה החלפת נוף.', 'השנה החלפת נוף.', 'השנה החלפתם נוף.'), p: G('ולבית חדש לוקח זמן עד שהוא שלך.', 'ולבית חדש לוקח זמן עד שהוא שלך.', 'ולבית חדש לוקח זמן עד שהוא שלכם.'), k: 'ken'});
+  else if (has(doing, /פוטר|סגרתי|סגרנו|התפטר|עזבתי|עזבנו/)) out.push({h: G('השנה סגרת פרק.', 'השנה סגרת פרק.', 'השנה סגרתם פרק.'), p: 'מה שיבוא אחריו עוד פתוח.', k: 'parpar'});
+  else if (has(doing, /פתחתי|פתחנו|עבודה חדשה|קידום|התחלתי|התחלנו/)) out.push({h: G('השנה לקחת על עצמך משהו חדש.', 'השנה לקחת על עצמך משהו חדש.', 'השנה לקחתם על עצמכם משהו חדש.'), p: G('החלק הכי מפחיד כבר מאחוריך.', 'החלק הכי מפחיד כבר מאחוריך.', 'החלק הכי מפחיד כבר מאחוריכם.'), k: 'nevet'});
+  else {
+    const Y = {build: ['זו הייתה שנה של יסודות.', 'לא הכול רואים עדיין, וזה בסדר.', 'ken'], change: ['השנה דברים החליפו מקום.', G('ואתה עדיין מוצא את שלך.', 'ואת עדיין מוצאת את שלך.', 'ואתם עדיין מוצאים את שלכם.'), 'parpar'],
+      storm: ['זו לא הייתה שנה קלה.', G('ועדיין, הגעת עד הסוף שלה.', 'ועדיין, הגעת עד הסוף שלה.', 'ועדיין, הגעתם עד הסוף שלה.'), 'nevet'], quiet: ['זו הייתה שנה שקטה.', 'גם שקט הוא משהו שבונים.', 'agam'],
+      wow: [G('השנה היה לך רגע גבוה.', 'השנה היה לך רגע גבוה.', 'השנה היה לכם רגע גבוה.'), G('שווה לזכור איך הגעת אליו.', 'שווה לזכור איך הגעת אליו.', 'שווה לזכור איך הגעתם אליו.'), 'gal'], mix: ['בשנה הזאת היה הכול.', 'לא חייבים לסכם אותה במילה אחת.', 'kalanit']}[A.year] || ['השנה הזאת כבר מאחור.', 'מה ששווה לקחת ממנה, יבוא איתך.', 'kalanit'];
+    out.push({h: Y[0], p: Y[1], k: Y[2]});
+  }
+  /* what was hard, next to what they chose for 2027 */
+  const TOP = [['couple', /זוגיות|בן הזוג|בת הזוג|לשנינו/, ['couple'], G('זמן לזוגיות', 'זמן לזוגיות', 'זמן של שניכם'), 'agurim'], ['money', /כסף|פרנסה|חוב|הוצאות|משכורת|כלכל/, ['money'], 'שקט בכסף', 'nevet'],
+    ['health', /בריאות|שינה|עייפ|כושר|כאב|גוף/, ['health'], 'כוח בגוף', 'agam'], ['family', /משפחה|הורים|ילדים/, ['family', 'kids'], 'זמן למשפחה', 'zug'], ['work', /עבודה|עסק|עומס|לקוחות|משמרות/, ['work'], 'אוויר בעבודה', 'nevet'],
+    ['me', /לעצמי|לעצמנו|שקט/, ['me', 'calm'], G('זמן לעצמך', 'זמן לעצמך', 'זמן לעצמכם'), 'agam']];
+  if (hard && !sens(hard)) {
+    const hit = TOP.find(x => x[1].test(hard));
+    if (hit && hit[2].includes(areas[0])) out.push(/מעט|אין|חסר|לא מספיק|לא היה/.test(hard)
+      ? {h: G('מה שהיה חסר לך הוא הדבר הראשון שביקשת.', 'מה שהיה חסר לך הוא הדבר הראשון שביקשת.', 'מה שהיה חסר לכם הוא הדבר הראשון שביקשתם.'), p: hit[3] + '.', k: hit[4]}
+      : {h: G('מה שהיה קשה הוא הדבר הראשון שבחרת ל-2027.', 'מה שהיה קשה הוא הדבר הראשון שבחרת ל-2027.', 'מה שהיה קשה הוא הדבר הראשון שבחרתם ל-2027.'), p: G('כבר יש לך מאיפה להתחיל.', 'כבר יש לך מאיפה להתחיל.', 'כבר יש לכם מאיפה להתחיל.'), k: hit[4]});
+    else if (hit && hit[2].some(a => areas.includes(a))) out.push({h: G('לא ברחת ממה שהיה קשה.', 'לא ברחת ממה שהיה קשה.', 'לא ברחתם ממה שהיה קשה.'), p: 'הוא כבר ברשימה של 2027.', k: hit[4]});
+    else if (hit && areas.length) out.push({h: 'מה שהיה קשה לא נכנס לרשימה של 2027.', p: 'אולי הוא מבקש מקום: ' + hit[3] + '.', k: hit[4]});
+    else out.push({h: G('נתת מקום גם למה שלא הלך.', 'נתת מקום גם למה שלא הלך.', 'נתתם מקום גם למה שלא הלך.'), p: 'מה שרואים, אפשר לתכנן סביבו.', k: 'nevet'});
+  } else if (hard) out.push({h: 'לא הכול צריך תוכנית.', p: 'יש דברים שרק צריכים זמן.', k: 'nevet'});
+  else if (A.stop) out.push({h: G('כבר עכשיו אתה יודע איפה זה נעצר.', 'כבר עכשיו את יודעת איפה זה נעצר.', 'כבר עכשיו אתם יודעים איפה זה נעצר.'), p: G('אז הפעם תבנה סביב זה.', 'אז הפעם תבני סביב זה.', 'אז הפעם תבנו סביב זה.'), k: 'nevet'});
+  /* what they are proud of, and who was there */
+  if (proud && !sens(proud)) {
+    if (/יחד|ביחד|אנחנו|משפחה|חברים/.test(proud)) out.push({h: G('יותר מכל, אתה גאה שלא היית לבד.', 'יותר מכל, את גאה שלא היית לבד.', 'יותר מכל, אתם גאים שהייתם יחד.'), p: G('את זה כבר יש לך.', 'את זה כבר יש לך.', 'את זה כבר יש לכם.'), k: 'zug'});
+    else if (/לא ויתר|המשכ|החזק|שרד|עמדתי|עמדנו|עברתי|עברנו|התמד/.test(proud)) out.push({h: G('הגאווה שלך היא על זה שלא הרפית.', 'הגאווה שלך היא על זה שלא הרפית.', 'הגאווה שלכם היא על זה שלא הרפיתם.'), p: G('הכוח הזה הולך איתך ל-2027.', 'הכוח הזה הולך איתך ל-2027.', 'הכוח הזה הולך איתכם ל-2027.'), k: 'kalanit'});
+    else if (/למד|התחל|העז|פעם ראשונה|לראשונה/.test(proud)) out.push({h: G('אתה גאה בצעד ראשון.', 'את גאה בצעד ראשון.', 'אתם גאים בצעד ראשון.'), p: 'ראשון, לא אחרון.', k: 'nevet'});
+    else out.push({h: 'ב-2027 לא מתחילים מאפס.', p: G('מה שאתה גאה בו כבר שלך.', 'מה שאת גאה בו כבר שלך.', 'מה שאתם גאים בו כבר שלכם.'), k: 'kalanit'});
+  } else if (people > 1) out.push({h: G('השנה הזאת לא עברה עליך לבד.', 'השנה הזאת לא עברה עליך לבד.', 'השנה הזאת לא עברה עליכם לבד.'), p: 'יש עם מי לחלוק גם את הבאה.', k: 'zug'});
+  else if (people === 1) out.push({h: G('היה מי שעבר את זה איתך.', 'היה מי שעבר את זה איתך.', 'היה מי שעבר את זה איתכם.'), p: 'שווה להגיד תודה.', k: 'zug'});
+  const seen = new Set(), spare = ['kalanit', 'nevet', 'agam', 'zug'];
+  out.forEach(o => { if (seen.has(o.k)) o.k = spare.find(k => !seen.has(k)); seen.add(o.k); });
+  return out.slice(0, 3);
+}
+const NSC27 = ['#F7D154', '#EE9CB8', '#A9C4F2'];
+const art27 = k => { const seed = A.name + '|ns', inner = rooted(k, draw(k, seed)), v = fitBox(inner, 0); return `<svg viewBox="${f1(v.x)} ${f1(v.y)} ${f1(v.s)} ${f1(v.s)}" aria-hidden="true">${inner}</svg>`; };
+drawHTML = function () {
+  const n = insights27().length, many = ['פתק אחד', 'שני פתקים', 'שלושה פתקים'][n - 1] || 'שלושה פתקים';
+  const flap = (side, i) => `<span class="fl ${side}" aria-hidden="true"><span class="face in">${sheetSVG(A.name + side + i, '#FFFDF6', 340, 50, false)}</span><span class="face out">${sheetSVG(A.name + side + i + 'o', OUT[i % 3], 340, 50, false)}${side === 't' ? stickerSVG() : ''}</span></span>`;
+  return `<div class="draw jar"><div class="dtx">${H1('מה למדנו', G('עליך?', 'עליך?', 'עליכם?'))}
+    <p id="dSay" role="status">${many}. ${G('פתח', 'פתחי', 'פתחו')} בנגיעה.</p></div>
+    <div class="stage"><ol class="trio" id="trio">${Array.from({length: n}, (_, i) => `<li><button type="button" class="nt" aria-label="פתק ${ORD[i]}. לפתוח"><span class="sheet">${sheetSVG(A.name + i, '#FFFDF6')}<i class="fold a"></i><i class="fold b"></i></span>${flap('b', i)}${flap('t', i)}</button></li>`).join('')}</ol></div>
+    ${rvBar(1)}<div class="dgo"><button type="button" class="btn txt skipd" id="dSkip">לדלג</button></div></div>`;
+};
+wireDraw = function () {
+  stopCookies(); const list = insights27(), btns = [...$('#trio').children];
+  const close = () => document.querySelectorAll('.ns27').forEach(e => e.remove());
+  const show = i => {
+    close(); const o = list[i], last = i === list.length - 1;
+    const el = document.createElement('div'); el.className = 'ns27'; el.style.setProperty('--c', NSC27[i % 3]); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'פתק ' + ORD[i]);
+    el.innerHTML = `<div class="bars">${list.map((_, k) => `<u class="${k <= i ? 'on' : ''}"></u>`).join('')}</div><button type="button" class="nsb" aria-label="חזרה">${I.back}</button>${stickerSVG()}<h2>${esc(o.h)}</h2><p>${esc(o.p)}</p><div class="pic">${art27(o.k)}</div><button type="button" class="btn main" id="nsNext">${last ? G('לראות את השנה שלך', 'לראות את השנה שלך', 'לראות את השנה שלכם') : 'לפתק הבא'}</button>`;
+    document.body.appendChild(el);
+    const c = AMB.isOn() ? sound() : null; if (c) { const at = c.currentTime + .02; CRAFT.peel(c, at); CRAFT.fold(c, at + .05, i * 2 + 1); if (last) CRAFT.bell(c, at + .4); }
+    el.querySelector('.nsb').addEventListener('click', () => (i ? show(i - 1) : close()));
+    el.querySelector('#nsNext').addEventListener('click', () => { if (!last) return show(i + 1); close(); opened(); });
+    el.querySelector('#nsNext').focus({preventScroll: true});
+  };
+  btns.forEach((li, i) => li.querySelector('.nt').addEventListener('click', () => show(i)));
+  $('#dSkip').addEventListener('click', opened);
+  did('draw');
+};
+/* the progress line, the name screen's sea, and the count on the button */
+(() => {
+  const set = (e, k, v) => { if (e.style.getPropertyValue(k) !== v) e.style.setProperty(k, v, 'important'); };
+  const run = () => {
+    document.querySelectorAll('.tr27').forEach(tr => {
+      const brd = tr.querySelector('.brd'), bud = tr.querySelector('.bud'); if (!brd || !bud) return;
+      let a = tr.querySelector('.ln27:not(.done)'), b = tr.querySelector('.ln27.done');
+      if (!a) { a = document.createElement('i'); a.className = 'ln27'; b = document.createElement('i'); b.className = 'ln27 done'; tr.prepend(a, b); }
+      const w = tr.clientWidth, pc = /%/.test(brd.style.left) ? parseFloat(brd.style.left) / 100 * w : brd.offsetLeft, x = Math.max(26, Math.min(w - 26, pc + brd.offsetWidth / 2));
+      set(b, 'width', Math.max(0, w - 4 - x) + 'px'); set(b, 'right', '4px'); set(bud, 'left', (x - bud.offsetWidth / 2) + 'px');
+    });
+    const name = document.querySelector('#onb #fName'), sea = document.querySelector('#onb .sea27');
+    if (sea) {
+      const art = name && document.querySelector('#onb #art');
+      if (art && art.offsetHeight) { set(document.body, '--h27', Math.round(art.getBoundingClientRect().bottom + scrollY - 6) + 'px'); if (!sea.dataset.n27) sea.dataset.n27 = 1; }
+      else if (sea.dataset.n27) delete sea.dataset.n27;
+    }
+    const go = document.querySelector('#wdGo');
+    if (go) { const n = document.querySelectorAll('.wdg button[aria-pressed="true"]').length, s = `להמשיך · ${n} מתוך 3`; if (n && go.textContent !== s) go.textContent = s; }
+  };
+  let q = 0; const later = () => { if (q) return; q = 1; setTimeout(() => { q = 0; run(); }, 60); };
+  new MutationObserver(later).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'hidden']});
+  addEventListener('resize', later); later(); setTimeout(run, 500);
+})();
+
+/* the last two words of every paragraph stay together */
+(() => {
+  const SKIP = 'script,style,textarea,input,select,svg,canvas,[contenteditable],[aria-pressed],#wdGo';
+  const run = () => {
+    const groups = []; let cur = null, block = null;
+    const walk = el => {
+      for (const n of el.childNodes) {
+        if (n.nodeType === 3) {
+          if (!cur) { cur = []; groups.push(cur); }
+          cur.push(n);
+        } else if (n.nodeType === 1) {
+          if (n.tagName === 'BR') { cur = null; continue; }
+          if (n.matches(SKIP)) { if (getComputedStyle(n).display !== 'inline') cur = null; continue; }
+          const inline = getComputedStyle(n).display === 'inline';
+          if (!inline) cur = null;
+          walk(n);
+          if (!inline) cur = null;
+        }
+      }
+    };
+    walk(document.body);
+    for (const g of groups) {
+      const all = g.map(n => n.data).join(''), text = all.replace(/\s+$/, '');
+      if (text.trim().split(/\s+/).length < 3) continue;
+      const m = text.match(/\s+(?=\S+$)/); if (!m || m[0].includes('\u00a0')) continue;
+      let at = m.index;
+      for (const n of g) {
+        if (at < n.data.length) { n.data = n.data.slice(0, at) + '\u00a0' + n.data.slice(at + m[0].length); break; }
+        at -= n.data.length;
+      }
+    }
+  };
+  /* a label of two or three words cannot be split without leaving one alone: it stays on one line, a little smaller */
+  const words = e => e.textContent.trim().split(/\s+/).length;
+  const tall = e => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].filter(b => b.width > 1).map(b => Math.round((b.top + b.bottom) / 16))).size > 1; };
+  const short = () => {
+    for (const e of document.querySelectorAll('.tile span, button span, button')) {
+      if (e.children.length || !e.clientWidth || words(e) < 2 || words(e) > 3) continue;
+      if (e.dataset.fit27) { e.style.fontSize = e.style.whiteSpace = ''; }
+      if (!tall(e)) continue;
+      e.dataset.fit27 = 1; e.style.whiteSpace = 'nowrap';
+      for (let s = parseFloat(getComputedStyle(e).fontSize); s > 14 && e.scrollWidth > e.clientWidth + 1; ) e.style.fontSize = (s -= .5) + 'px';
+      const t = e.closest('.tile');
+      if (t && e.scrollWidth > e.clientWidth + 1) { t.style.paddingInline = '3px'; t.style.gap = '1px'; }
+      if (e.scrollWidth > e.clientWidth + 1) e.style.fontSize = e.style.whiteSpace = '';
+    }
+  };
+  let q = 0; const later = () => { if (q) return; q = 1; setTimeout(() => { q = 0; run(); short(); }, 30); };
+  addEventListener('resize', later);
+  new MutationObserver(later).observe(document.body, {subtree: true, childList: true, characterData: true});
+  later();
+})();
 /* after the wish: her own lines become the list */
 const dreamLines = () => [A.wish, A.wish2, A.take].filter(Boolean).join('\n').replace(/(אני|אנחנו) בסוף 2027,?\s*/g, '')
   .split(/[.!?\n;•]+|,\s*|\s+(?=וגם |ואני |ואנחנו |ויש |והתחל)/)
-  .map(s => s.trim().replace(/^(וגם|גם)\s+/, '').replace(/^ו(?=אני |אנחנו |יש |התחל|עבר)/, '').trim())
+  .map((s, i) => s.trim().replace(/^(וגם|גם)\s+/, '').replace(i ? /^ו(?!יז|עד|תק|ידא|רד|יטמ|ו|תיק|יל)/ : /^ו(?=אני |אנחנו |יש |התחל|עבר)/, '').trim())
   .filter(s => s.length >= 6 || s.split(/\s+/).length >= 2)
   .filter((s, i, a) => a.findIndex(x => norm(x) === norm(s)) === i).slice(0, 6).map(s => clip(s, 70));
 const hope129 = () => `<div class="on27 ch7 hp129">${scr7(String(A.wish || '').trim() || feelWords().length ? 'המשאלה יצאה לדרך' : 'עכשיו 2027', 'זה יכול לקרות', `<div class="on27art bloom129" aria-hidden="true"><svg class="il" viewBox="${big27({key: 'kalanit', seed: 2}).vb}">${big27({key: 'kalanit', seed: 2}).in}</svg></div>`,
@@ -9709,7 +10107,7 @@ let guarded = false;
 if (SITE) {
   const inside = () => !$('#deck').hidden || step > 0, guard = () => { if (!guarded && inside()) { guarded = true; try { history.pushState({y: 1}, ''); } catch (e) { guarded = false; } } };
   ['click', 'keydown'].forEach(n => document.addEventListener(n, () => setTimeout(guard, 60)));
-  addEventListener('popstate', () => { if (!guarded) return; guarded = false; if ($('#sheet').open) closeSheet(); else if (!$('#deck').hidden) fieldReturn() || (idx ? show(idx - 1, true) : toField()); else if (step > 0) { collect(); go(step - 1); } setTimeout(guard, 60); });
+  addEventListener('popstate', () => { if (!guarded) return; guarded = false; if ($('#sheet').open) closeSheet(); else if (!$('#deck').hidden) fieldReturn() || (idx ? show(idx - 1, true) : toField()); else if (step > 0) { collect(); if (STEPS[step] === 'name' && !SITE?.intro) { save(); go(0); } else go(step - 1); } setTimeout(guard, 60); });
 }
 /* ================= together, each on their own phone: an invite by link, private answers, a guess, and a reveal once both are done ================= */
 /* only on the site. Each side has its own secret; the other's answers come back from the server only when both have finished */
